@@ -70,6 +70,7 @@ def main():
    pilot=root/'jobs/optimized_warm_pilot_cfl1_01/RESU'
    checkpoint=pilot if name=='A01_cylinder_G1' and pilot.exists() else initial
    batch=1;cfl=128.;state=dict(status='running',case=name,grid=list(map(int,[c['nx'],c['ny'],c['nz']])),source_interpolation=str(initial),checkpoint=str(checkpoint),next_batch=batch,next_cfl=cfl,history=[],accepted=False)
+  state.update(exe_sha256=sha(EXE),probe_sha256=sha(PROBE))
   candidate=None;failure_count=0
   while batch<=10000:
    control=read(CONTROL) if CONTROL.exists() else {}

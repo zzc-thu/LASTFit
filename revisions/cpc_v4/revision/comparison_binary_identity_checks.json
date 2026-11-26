@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "scope": "Actual ended native solver/probe identity is recovered without summary-level fields; does not accept this unconverged field.",
+  "solver_sha256": "ac8a69891cef696bdb438710cfb613204d0c82c9e527b8d30f55141ae011ec4f",
+  "probe_sha256": "f59398b2d556bcef1dd7424554e42dc446e0ed721991430a75e51afbfcbf0991",
+  "production_converged": false
+}

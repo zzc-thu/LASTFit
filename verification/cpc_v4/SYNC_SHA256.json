@@ -915,8 +915,8 @@
       "bytes": 3668
     },
     "revisions/cpc_v4/revision/compare_cylinder_three_grids.py": {
-      "sha256": "a7c7d3889e0f40c311042ace3c067bb402415acf31b09e7915856d3755c97fbc",
-      "bytes": 7865
+      "sha256": "146ab94103e0769f74c0801ad2bd0b61ba186a78eaf9a1ead4c289411a93c40b",
+      "bytes": 8668
     },
     "revisions/cpc_v4/revision/compile_approved_revision.py": {
       "sha256": "d941dbb8dbe1e24bda50fbf44d522c5ee241ca1c4ed29165f3720a808c38e741",
@@ -1699,8 +1699,8 @@
       "bytes": 203
     },
     "revisions/cpc_v4/revision/run_cylinder_grid_convergence.py": {
-      "sha256": "c129c07f7c98ff70810cd982da799d10dc29c1583aa9821849db9d8feded56cc",
-      "bytes": 11052
+      "sha256": "4d1114c996af4c8ff7d1f91759cb1afda4174a010194faf5e9c37502c7252268",
+      "bytes": 11112
     },
     "revisions/cpc_v4/revision/run_extended_preflight.ps1": {
       "sha256": "5137347be90dff59a12c259dac623f3a82272b9fe9bd945f23bc26bf9881e4dd",
@@ -20357,6 +20357,10 @@
     "verification/cpc_v4/STAGED_REVISION_CHECKS.json": {
       "sha256": "ef3b2e3b80331d8900c9c0b44efaf08122457660550192af85cc5eb426b6adf2",
       "bytes": 643
+    },
+    "revisions/cpc_v4/revision/comparison_binary_identity_checks.json": {
+      "sha256": "c8115002ee8ff5af9fc7180f039ef58e6f93e6f7713fe788ba2b159b3db32d8b",
+      "bytes": 373
     }
   },
   "production_runs_launched": true,

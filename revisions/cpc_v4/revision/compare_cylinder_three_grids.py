@@ -11,6 +11,13 @@ import sys,csv,json
 R=Path(__file__).resolve().parents[1];sys.path.insert(0,str(R/'revision'))
 from run_cylinder_grid_convergence import D,O,read,dump,observe,cfg,sha,passed,np
 NAMES=['A01_cylinder_G1','A02_cylinder_G2','A03_cylinder_G3']
+def checkpoint_binary_identity(s):
+ record=read(Path(s['checkpoint']).parent/'run_record.json')
+ assert record['exit_code']==0 and record['action']=='solver' and record['native_steady_exit_marker_present']
+ assert record['config_sha256']==sha(Path(s['checkpoint']).parent/'Config.cfg')
+ if 'exe_sha256' in s:assert s['exe_sha256']==record['exe_sha256']
+ probe=read(Path(s['acceptance_probe'])/'run_record.json');assert probe['exit_code']==0 and probe['action']=='probe'
+ return record['exe_sha256'],probe['exe_sha256']
 def relative_norm(a,b,t):
  e=a-b
  integ=np.trapezoid if hasattr(np,'trapezoid') else np.trapz
@@ -20,9 +27,13 @@ def main():
  for name in NAMES:
   s=read(D/(name+'_progress.json'));assert s['status']=='accepted' and s['accepted'] and passed(s['final_metrics']),name
   assert max(s['extra_iteration_relative_drift'].values())<=1e-8
+  # Native final-job records are authoritative even for newly created case
+  # states that predate the redundant summary-level identity fields.
+  s['exe_sha256'],s['probe_sha256']=checkpoint_binary_identity(s)
   c=cfg(O/name/'Config.cfg');obs,files=observe(Path(s['checkpoint']),c)
   assert files==s['checkpoint_sha256'],'Accepted checkpoint changed'
   assert s['exe_sha256']==states[0]['exe_sha256'] if states else True
+  assert s['probe_sha256']==states[0]['probe_sha256'] if states else True
   xy=obs['x'][:2].mean(axis=2);M=np.column_stack([2*xy[0],2*xy[1],np.ones(xy.shape[1])]);cx,cy,cc=np.linalg.lstsq(M,np.sum(xy*xy,axis=0),rcond=None)[0]
   radius=np.sqrt(cc+cx*cx+cy*cy);assert abs(radius-c['r_head'])<1e-10
   # The windward stagnation point is (cx-R,cy), not the first outlet row.
