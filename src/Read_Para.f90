@@ -15,6 +15,7 @@ subroutine Read_Para
   use SF_CFD_Global,only: k_infty,epsilon,LNS_dt,LNS_STEPS_MAX,IF_Continue_LNS,Pert_Type,Geometry_Type
   ! funs and subs
   use mpi
+  use Krylov_SubSpace,only:GMRES_Dimension,GMRES_Restarts
   implicit none
   integer( kind = ik )::  Int_parameters(1:50)                             
   real(    kind = rk ):: Real_parameters(1:50)
@@ -25,7 +26,7 @@ subroutine Read_Para
                              TotalTimeSteps,StepsOutputScreen,StepsWriteData,StepChangeCFLStart,&
                              StepChangeCFL,Output_Residual_Mode,Select_Scheme,AnalysisType,&
                              k_infty,epsilon,LNS_dt,LNS_STEPS_MAX,IF_Continue_LNS,Pert_Type,Geometry_Type,&
-                             IF_FixedDeltaTime,FixedDeltaTime
+                             IF_FixedDeltaTime,FixedDeltaTime,GMRES_Dimension,GMRES_Restarts
   
 
   ! Read Parameters Using Namelist, only the main process MyId = 0 read the information
@@ -65,6 +66,8 @@ subroutine Read_Para
     Int_parameters(21)          = LNS_STEPS_MAX
     Int_parameters(22)          = IF_Continue_LNS
     Int_parameters(23)          = Geometry_Type
+    Int_parameters(24)          = GMRES_Dimension
+    Int_parameters(25)          = GMRES_Restarts
     
   CALL MPI_Bcast( Int_parameters,50_ik,MPI_INTEGER,0,MPI_COMM_WORLD,IERR)
     
@@ -91,6 +94,8 @@ subroutine Read_Para
     LNS_STEPS_MAX               = Int_parameters(21)
     IF_Continue_LNS             = Int_parameters(22)
     Geometry_Type               = Int_parameters(23)
+    GMRES_Dimension             = Int_parameters(24)
+    GMRES_Restarts              = Int_parameters(25)
  
   Real_parameters(1) =AoA_Deg                      
   Real_parameters(2) =AoS_Deg                      

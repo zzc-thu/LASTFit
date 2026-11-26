@@ -1,0 +1,11 @@
+quantity,value
+linear_status,0
+krylov_dimension,40
+restart_budget,4
+configured_relative_tolerance,  1.0000000000000001E-01
+packed_rhs_L2,  2.3402815178538455E-01
+independent_rhs_L2,  2.3402815178538455E-01
+packed_true_relative_residual,  6.6487132086917852E-02
+independent_true_relative_residual,  6.6487132086917852E-02
+independent_absolute_linear_residual,  1.5559860639812122E-02
+algebraic_rhs_L2,  0.0000000000000000E+00

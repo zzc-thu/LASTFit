@@ -1,0 +1,48 @@
+{
+  "status": "finished",
+  "action": "probe",
+  "case": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1",
+  "job": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\algebraic_linear_audit_old_01",
+  "steps": 0,
+  "ranks": 2,
+  "cold": false,
+  "config_sha256": "e46309dcb22fa41dd97d14684abb286b3a8df19ba17701cf4ca809f24614f181",
+  "exe_sha256": "aedde62cc4d8adebda97adba23934102f6e948a3f764792731c1049204947416",
+  "source_exe": "code\\LASTFit_portability_repair\\build_optimized_R18\\operator_test.exe",
+  "started_utc": "2026-11-26T17:08:08Z",
+  "sample_interval_seconds": 2,
+  "peak_total_MPI_rank_working_set": 831795200,
+  "peak_total_MPI_rank_private_bytes": 2542723072,
+  "production_acceptance": false,
+  "initial_checkpoint": "Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00046_cfl1300\\RESU",
+  "initial_checkpoint_sha256": {
+    "SF_Results00000.flowsfg": "d1b7bda4cb8c84a03c79e35ec0159c6e8ec5438b84a05e0d76fa7d8d20019911",
+    "SF_Results00000.shksfg": "ad9e521e9c5bfd4e7f08b5d3cd2011fe177a5c606fd704ecced4e11d3d317694",
+    "SF_Results00001.flowsfg": "80751a37e7abba0992c3c7a2e310f9094b6a16a1da7ba680f5d8107933a45974",
+    "SF_Results00001.shksfg": "3b3355c9d6553b9f65b01f2e512befa579fdf5b34f1c16b6e6b970458f5e07a7"
+  },
+  "launcher_pid": 8268,
+  "elapsed_seconds": 19.79599999997299,
+  "first_rank_launch_seconds": 2.1560000000172295,
+  "last_processes": [
+    {
+      "pid": 34096,
+      "parent": 10512,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\algebraic_linear_audit_old_01\\operator_test.exe",
+      "working_set": 421441536,
+      "private_bytes": 1275019264,
+      "peak_working_set": 422998016
+    },
+    {
+      "pid": 36812,
+      "parent": 10512,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\algebraic_linear_audit_old_01\\operator_test.exe",
+      "working_set": 408985600,
+      "private_bytes": 1263435776,
+      "peak_working_set": 410296320
+    }
+  ],
+  "exit_code": 0,
+  "first_rank_to_end_seconds": 17.639999999955762,
+  "finished_utc": "2026-11-26T17:08:28Z"
+}

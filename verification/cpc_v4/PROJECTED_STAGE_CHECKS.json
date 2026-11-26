@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "baseline": "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+  "production_source_files_exact": 60,
+  "source_manifest_exact": true,
+  "native_interpolated_inputs_verified": true,
+  "final_executables_verified": true,
+  "Python_scripts_syntax_checked": 10,
+  "raw_primal_AD_unchanged_by_implicit_row_repair": true,
+  "medium_new_iterations": 0,
+  "steady_convergence_claimed": false,
+  "manuscript_results_added": false,
+  "legacy_CRLF_and_trailing_whitespace_preserved": true
+}

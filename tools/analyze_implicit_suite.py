@@ -12,7 +12,10 @@ for case in m['cases']:
       'production_action_AD_relative_error','matvec_state_cache_mutation','production_action_zero',
       'coupled_true_linear_residual','coupled_known_solution_error','GMRES_step_true_linear_residual',
       'GMRES_step_nonlinear_rhs_ratio','GMRES_step_geometry_cache_error','DPLUR_step_dt',
-      'DPLUR_step_geometry_cache_error','DPLUR_step_nonlinear_rhs_ratio']
+      'DPLUR_step_geometry_cache_error','DPLUR_step_nonlinear_rhs_ratio',
+      'dense_nonnormal_solution_error','selected_rhs_reference_error',
+      'implicit_primal_taylor_error_eps1','implicit_primal_taylor_error_eps2','implicit_primal_taylor_error_eps3',
+      'implicit_primal_taylor_ratio_21','implicit_primal_taylor_ratio_32']
     assert [r['check'] for r in rows]==expected_names,case['name']
     values={r['check']:float(r['value']) for r in rows}
     for r in rows:

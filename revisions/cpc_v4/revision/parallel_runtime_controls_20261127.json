@@ -1,0 +1,24 @@
+{
+  "captured_utc": "2026-11-26T18:07:49.501241+00:00",
+  "controls": {
+    "control.json": {
+      "batch_steps": 20,
+      "max_cfl": 1300.0,
+      "pause_after_batch": false,
+      "cfl_cap_reason": "Repeated true-GMRES tolerance rejection near CFL 1800-1900, while CFL 1295-1377 batches pass; cap pseudo-time CFL to reduce repeated rejected work, keeping all equation and acceptance tolerances unchanged."
+    },
+    "control_A01_cylinder_G1.json": {
+      "batch_steps": 10,
+      "max_cfl": 8192.0
+    },
+    "control_A03_cylinder_G3.json": {
+      "batch_steps": 10,
+      "max_cfl": 8192.0
+    }
+  },
+  "scope": "Runtime settings snapshot. Live progress and controller locks remain local.",
+  "initial_fine_batch_steps": 2,
+  "current_fine_batch_steps": 10,
+  "reason": "After positive finite-state checks in the first batches, use ten fine steps per batch to reduce repeated initialization/output.",
+  "medium_new_iterations": 0
+}

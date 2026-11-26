@@ -1,0 +1,18 @@
+    call sf_lf_bound(lf_alpha(1),lf_sigma(1,:,:,:),nx_local,ny_local,nz_local,overlap)
+    call sf_lf_bound(lf_alpha(2),lf_sigma(2,:,:,:),nx_local,ny_local,nz_local,overlap)
+    call sf_lf_bound(lf_alpha(3),lf_sigma(3,:,:,:),nx_local,ny_local,nz_local,overlap)
+    ! Spatially frozen smooth LF bound; constants have identically zero dissipation.
+    do k=1-overlap,nz_local+overlap
+    do j=1,ny_local
+    do i=1-overlap,nx_local+overlap
+      fp(:,i,j,k)=.5d0*(invfhat(:,i,j,k)+lf_alpha(1)*ucons0(:,i,j,k))
+      fm(:,i,j,k)=.5d0*(invfhat(:,i,j,k)-lf_alpha(1)*ucons0(:,i,j,k))
+      sigma_eta=lf_alpha(2)*sign(1.d0,jaco(i,j,k))
+      sigma_zeta=lf_alpha(3)*sign(1.d0,jaco(i,j,k))
+      gp(:,i,j,k)=.5d0*(invghat(:,i,j,k)+sigma_eta*ucons0(:,i,j,k))
+      gm(:,i,j,k)=.5d0*(invghat(:,i,j,k)-sigma_eta*ucons0(:,i,j,k))
+      hp(:,i,j,k)=.5d0*(invhhat(:,i,j,k)+sigma_zeta*ucons0(:,i,j,k))
+      hm(:,i,j,k)=.5d0*(invhhat(:,i,j,k)-sigma_zeta*ucons0(:,i,j,k))
+    enddo
+    enddo
+    enddo

@@ -12,6 +12,11 @@ EXE=R/'code/LASTFit_portability_repair/build_optimized_R18/SFSolver.exe';PROBE=E
 if not EXE.exists():
  EXE=O/'A01_cylinder_G1/bin/SFSolver_optimized.exe';PROBE=EXE.with_name('steady_acceptance_probe.exe')
 CONTROL=D/'control.json'
+SUMMARY=D/'serial_progress.json'
+ACTIVE_BUILD=R/'revision/active_solver_build.json'
+if ACTIVE_BUILD.exists():
+ _build=json.loads(ACTIVE_BUILD.read_text(encoding='utf8'))
+ EXE=R/_build['solver_exe'];PROBE=R/_build['probe_exe']
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def dump(p,d):
  tmp=p.with_suffix('.json.tmp');tmp.write_text(json.dumps(d,ensure_ascii=False,indent=2),encoding='utf8')
@@ -36,7 +41,7 @@ def delta(a,b):return {k:float(np.max(np.abs(a[k]-b[k]))/max(1.,float(np.max(np.
 def job(root,name,action,checkpoint,steps,cfl):
  args=[sys.executable,'-X','utf8','-B','-S',str(R/'revision/run_native_job.py'),'--case',str(root),'--name',name,'--exe',str(EXE if action=='solver' else PROBE),'--action',action,'--checkpoint',str(checkpoint),'--max-seconds','3600','--cfl',str(cfl)]
  if action=='solver':args+=['--steps',str(steps)]
- log=D/(root.name+'_'+name+'.txt')
+ log=D/(root.parent.name+'_'+root.name+'_'+name+'.txt')
  with log.open('w',encoding='utf8') as f:done=subprocess.run(args,cwd=R,stdout=f,stderr=subprocess.STDOUT)
  path=root/'jobs'/name
  return done.returncode,path
@@ -47,16 +52,24 @@ def verify_probe(m):
  assert all(np.isfinite(v) for v in m.values())
  assert min(m[k] for k in ['min_J','min_rho','min_p','min_H','cfl_start_dt_bound'])>0
 def main():
- ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--only',choices=['A01_cylinder_G1','A02_cylinder_G2','A03_cylinder_G3']);ap.add_argument('--batch-steps',type=int,default=100);ap.add_argument('--resume',action='store_true');args=ap.parse_args()
- assert read(R/'revision/optimized_build_probe_checks.json')['status']=='PASS'
- assert sha(EXE)==read(R/'revision/optimized_build_probe_checks.json')['optimized_executable_sha256']
- assert read(R/'revision/steady_acceptance_diagnostic_checks.json')['status']=='PASS'
- assert sha(PROBE)==read(R/'revision/steady_acceptance_diagnostic_checks.json')['acceptance_probe_sha256']
+ global SUMMARY
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--only',choices=['A01_cylinder_G1','A03_cylinder_G3']);ap.add_argument('--batch-steps',type=int,default=100);ap.add_argument('--resume',action='store_true');args=ap.parse_args()
+ SUMMARY=D/(args.only+'_queue.json') if args.only else D/'serial_progress.json'
+ if ACTIVE_BUILD.exists():
+  build=read(ACTIVE_BUILD);assert build['status']=='PASS'
+  assert sha(EXE)==build['solver_sha256'] and sha(PROBE)==build['probe_sha256']
+ else:
+  assert read(R/'revision/optimized_build_probe_checks.json')['status']=='PASS'
+  assert sha(EXE)==read(R/'revision/optimized_build_probe_checks.json')['optimized_executable_sha256']
+  assert read(R/'revision/steady_acceptance_diagnostic_checks.json')['status']=='PASS'
+  assert sha(PROBE)==read(R/'revision/steady_acceptance_diagnostic_checks.json')['acceptance_probe_sha256']
  ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
- cases=[args.only] if args.only else ['A01_cylinder_G1','A02_cylinder_G2','A03_cylinder_G3']
+ cases=[args.only] if args.only else ['A01_cylinder_G1','A03_cylinder_G3']
  overall=dict(status='running',priority='cylinder_three_grid_first; cold-start performance postponed',code_baseline='dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13',exe_sha256=sha(EXE),probe_sha256=sha(PROBE),controller_sha256=sha(Path(__file__)),grids=[[51,31,20],[101,61,20],[201,121,20]],source='archived converged 101x61x20 cylinder, interpolated/repartitioned; current operator acceptance required',rhs_scope='independent physical DOFs; raw algebraic-row RHS retained separately',rhs_tolerance=1e-9,boundary_projection_tolerance=1e-11,shock_velocity_tolerance=1e-10,shock_acceleration_tolerance=1e-10,extra_iteration_quantity_tolerance=1e-8,cases={})
  for name in cases:
-  root=O/name;statepath=D/(name+'_progress.json');initial=root/'interpolated_initial_01';c=cfg(root/'Config.cfg')
+  root=O/name
+  if (root/'active_run_case.json').exists():root=root/read(root/'active_run_case.json')['case_directory']
+  statepath=D/(name+'_progress.json');initial=root/'interpolated_initial_01';c=cfg(root/'Config.cfg')
   assert initial.exists(),f'Initial interpolation not prepared: {name}'
   ir=read(initial/'interpolation_report.json');assert ir['target_config_sha256']==sha(root/'Config.cfg') and ir['physical_rho_min']>0 and ir['physical_p_min']>0
   for filename,h in ir['files'].items():assert sha(initial/filename)==h,'Interpolated initial checkpoint changed'
@@ -74,14 +87,16 @@ def main():
   candidate=None;failure_count=0
   while batch<=10000:
    control=read(CONTROL) if CONTROL.exists() else {}
+   case_control=D/('control_'+name+'.json')
+   if case_control.exists():control.update(read(case_control))
    if control.get('pause_after_batch',False):
     state.update(status='paused_at_checkpoint',checkpoint=str(checkpoint),next_batch=batch,next_cfl=cfl);dump(statepath,state)
-    overall.update(status='paused_at_checkpoint');overall['cases'][name]=state;dump(D/'progress.json',overall);return
+    overall.update(status='paused_at_checkpoint');overall['cases'][name]=state;dump(SUMMARY,overall);return
    steps=int(control.get('batch_steps',args.batch_steps));assert 1<=steps<=500
    max_cfl=float(control.get('max_cfl',8192.));assert 1<=max_cfl<=65536
    cfl=min(cfl,max_cfl)
    state.update(status='running',active_batch=batch,active_cfl=cfl,checkpoint=str(checkpoint),next_batch=batch,next_cfl=cfl)
-   dump(statepath,state);overall['cases'][name]=state;dump(D/'progress.json',overall)
+   dump(statepath,state);overall['cases'][name]=state;dump(SUMMARY,overall)
    label=f'convergence_b{batch:05d}_cfl{cfl:.4g}'
    code,work=job(root,label,'solver',checkpoint,steps,cfl)
    if code!=0:
@@ -120,18 +135,14 @@ def main():
    # solve always restores the previous native checkpoint; failed runs are retained.
    if prior and norm<=prior['rhs_max']*1.05:cfl=min(max_cfl,cfl*1.4)
    state.update(checkpoint=str(checkpoint),next_batch=batch,next_cfl=cfl);dump(statepath,state)
-   overall['cases'][name]=state;dump(D/'progress.json',overall)
+   overall['cases'][name]=state;dump(SUMMARY,overall)
   else:raise RuntimeError('Native convergence not established at controller iteration limit')
-  overall['cases'][name]=state;dump(D/'progress.json',overall)
- overall['status']='selected_cases_accepted';dump(D/'progress.json',overall)
- if cases==['A01_cylinder_G1','A02_cylinder_G2','A03_cylinder_G3']:
-  result=subprocess.run([sys.executable,'-X','utf8','-B','-S',str(R/'revision/compare_cylinder_three_grids.py')],cwd=R)
-  assert result.returncode==0,'All flows accepted, but comparison requires inspection'
-  overall['status']='three_grids_accepted_and_compared';overall['comparison']='results/cylinder_grid_convergence_20261126/comparison/comparison.json';dump(D/'progress.json',overall)
+  overall['cases'][name]=state;dump(SUMMARY,overall)
+ overall['status']='selected_cases_accepted';dump(SUMMARY,overall)
  print('Selected cylinder cases accepted; see progress.json for comparison status.',flush=True)
 if __name__=='__main__':
  try:main()
  except Exception as error:
-  if (D/'progress.json').exists():
-   progress=read(D/'progress.json');progress.update(status='stopped_requires_inspection',error_type=type(error).__name__,error=str(error),checkpoint_files_preserved=True);dump(D/'progress.json',progress)
+  if (SUMMARY).exists():
+   progress=read(SUMMARY);progress.update(status='stopped_requires_inspection',error_type=type(error).__name__,error=str(error),checkpoint_files_preserved=True);dump(SUMMARY,progress)
   raise

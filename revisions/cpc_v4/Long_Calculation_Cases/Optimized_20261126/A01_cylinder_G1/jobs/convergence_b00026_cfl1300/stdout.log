@@ -1,0 +1,93 @@
+|===================================================================================================|
+|                                                                                                   |
+|                                                                                                   |
+|                               _        _    ____ _____ _____ _ _                                  |
+|                              | |      / \  / ___|_   _|  ___(_) |_                                |
+|                              | |     / _ \ \___ \ | | | |_  | | __|                               |
+|                              | |___ / ___ \ ___) || | |  _| | | |_                                |
+|                              |_____/_/   \_\____/ |_| |_|   |_|\__|                               |
+|                                                                             Version 0.1.0         |
+|                                                                                                   |
+|                     The fitting solver is first developed at LAST Group @Tsinghua University      |
+|                                                                                                   |
+|                                                           Developed By Zhichao Zhu & Youcheng Xi  |
+|                                                                                                   |
+|                                                                                                   |
+|                                                                                                   |
+|                                                                                                   |
+|===================================================================================================|
+  Reading the input parameters 
+  Reading finished 
+ Process-    1  /    2 MPI Grid is activated. Allocated mesh size:    26 X   31 X   20.
+ Process-    2  /    2 MPI Grid is activated. Allocated mesh size:    25 X   31 X   20.
+ Output the initial grid
+ Output the initial grid .vts files
+ Output the initial grid finished
+We are reading the initial fields from previous simulation
+The CONT file exists, we will read the initial fields from it
+ Reading flow
+ Reading ShockH and ShockV
+We have read the initial fields from previous simulation
+子目录或文件 RESU 已经存在。
+处理: RESU 时出错。
+ Output the result .vts files
+ ==========================================================
+                                                           
+  If your program takes more than 500 steps to reach a     
+  steady state, you are probably doing something wrong.    
+                                                           
+  Numerical Computation of Compressible and Viscous Flows  
+                                   - Robert W. MacCormack  
+                                                           
+ ==========================================================
+                     Start Time Loop                       
+ 
+ 
+ 
+    CFL  =    1300.00000,    TimeStep DT0 =   1.94732E-02
+ 
+=========================================================================================
+   Its   |   Ave Rho Res   |   Ave RhoE Res   |   Ave ShockH Res   |   Ave ShockV Res   |
+      20      0.4864E-04         0.2059E-04           0.9536E-05           0.4464E-05
+=========================================================================================
+ Saving ShockH and ShockV
+ Saving finished
+ Saving flow DATA Ucons0
+ Saving finished
+子目录或文件 -p 已经存在。
+处理: -p 时出错。
+子目录或文件 RESU 已经存在。
+处理: RESU 时出错。
+ Output the result .vts files
+ ==========================================================
+                                                           
+  If your program takes more than 500 steps to reach a     
+  steady state, you are probably doing something wrong.    
+                                                           
+  Numerical Computation of Compressible and Viscous Flows  
+                                   - Robert W. MacCormack  
+                                                           
+ ==========================================================
+                     End Time Loop                         
+                                                           
+               Output the final results                    
+=========================================================================================
+ Saving ShockH and ShockV
+ Saving finished
+ Saving flow DATA Ucons0
+ Saving finished
+子目录或文件 -p 已经存在。
+处理: -p 时出错。
+子目录或文件 RESU 已经存在。
+处理: RESU 时出错。
+ Output the result .vts files
+ ==========================================================
+                                                           
+             Deallocate memory for the variables           
+                                                           
+ ==========================================================
+ ==========================================================
+                                                           
+               Deallocate MPI Environment                  
+                                                           
+ ==========================================================

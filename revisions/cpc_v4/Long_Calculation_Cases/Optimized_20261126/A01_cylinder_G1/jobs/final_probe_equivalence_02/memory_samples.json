@@ -1,0 +1,81 @@
+[
+  {
+    "elapsed": 3.1869999999762513,
+    "rank_working_set": 0,
+    "rank_private_bytes": 0,
+    "processes": []
+  },
+  {
+    "elapsed": 5.842999999993481,
+    "rank_working_set": 0,
+    "rank_private_bytes": 0,
+    "processes": []
+  },
+  {
+    "elapsed": 8.25,
+    "rank_working_set": 2064384,
+    "rank_private_bytes": 65642496,
+    "processes": [
+      {
+        "pid": 25636,
+        "parent": 19072,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\final_probe_equivalence_02\\steady_acceptance_probe.exe",
+        "working_set": 2064384,
+        "private_bytes": 65642496,
+        "peak_working_set": 2064384
+      }
+    ]
+  },
+  {
+    "elapsed": 10.53100000001723,
+    "rank_working_set": 4145152,
+    "rank_private_bytes": 131297280,
+    "processes": [
+      {
+        "pid": 25636,
+        "parent": 19072,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\final_probe_equivalence_02\\steady_acceptance_probe.exe",
+        "working_set": 2072576,
+        "private_bytes": 65650688,
+        "peak_working_set": 2072576
+      },
+      {
+        "pid": 38048,
+        "parent": 19072,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\final_probe_equivalence_02\\steady_acceptance_probe.exe",
+        "working_set": 2072576,
+        "private_bytes": 65646592,
+        "peak_working_set": 2072576
+      }
+    ]
+  },
+  {
+    "elapsed": 12.64000000001397,
+    "rank_working_set": 4145152,
+    "rank_private_bytes": 131297280,
+    "processes": [
+      {
+        "pid": 25636,
+        "parent": 19072,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\final_probe_equivalence_02\\steady_acceptance_probe.exe",
+        "working_set": 2072576,
+        "private_bytes": 65650688,
+        "peak_working_set": 2072576
+      },
+      {
+        "pid": 38048,
+        "parent": 19072,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\final_probe_equivalence_02\\steady_acceptance_probe.exe",
+        "working_set": 2072576,
+        "private_bytes": 65646592,
+        "peak_working_set": 2072576
+      }
+    ]
+  },
+  {
+    "elapsed": 14.811999999976251,
+    "rank_working_set": 0,
+    "rank_private_bytes": 0,
+    "processes": []
+  }
+]

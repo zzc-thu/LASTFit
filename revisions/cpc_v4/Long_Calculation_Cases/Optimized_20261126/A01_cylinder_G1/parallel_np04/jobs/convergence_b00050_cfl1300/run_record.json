@@ -1,0 +1,70 @@
+{
+  "status": "finished",
+  "action": "solver",
+  "case": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\parallel_np04",
+  "job": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\parallel_np04\\jobs\\convergence_b00050_cfl1300",
+  "steps": 10,
+  "ranks": 4,
+  "cold": false,
+  "config_sha256": "1d0f74db6848dd65b59ff562f79fd73c6e91f3e3b78ef70facb14c3ee8fc815c",
+  "exe_sha256": "b00b0aacbf40b16c03d85f3191f6b1f62fce726dfaaf86f922cbf6d7ba4947bf",
+  "source_exe": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_projected_implicit_repair\\build_optimized_R18\\SFSolver.exe",
+  "started_utc": "2026-11-26T17:51:47Z",
+  "sample_interval_seconds": 2,
+  "peak_total_MPI_rank_working_set": 1045614592,
+  "peak_total_MPI_rank_private_bytes": 1513705472,
+  "production_acceptance": false,
+  "initial_checkpoint": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\parallel_np04\\jobs\\selected_system_pilot_01\\RESU",
+  "initial_checkpoint_sha256": {
+    "SF_Results00000.flowsfg": "2fa08e110b962c241321b06f9a39ecb234f2ec52d5d4a711a1233b91810bc184",
+    "SF_Results00000.shksfg": "d7546b6e3eed8d419bd32c81d7603b6075a04f4dc6f26292faf809fb72ffdb35",
+    "SF_Results00001.flowsfg": "57b15d839ea8acc7dcf2168eea6812b136466de29d73d06b75ca1382023cdb65",
+    "SF_Results00001.shksfg": "cb7029cdab36079e5ee82917cdc95fc8ea7371d53f0e609a9abf269e09c0650b",
+    "SF_Results00002.flowsfg": "32ed9114435d6e4344ae685ce2762b02a31d9c6227ea20cfd171168e5fcf98ee",
+    "SF_Results00002.shksfg": "f66b2591d68e55408dfd3be93c07b3a079a301029c2f685aae48415fb09741fc",
+    "SF_Results00003.flowsfg": "349f92c2d1d97203779fa6900cb294938d3182bfa7df0fe309ef46fe7a378d1d",
+    "SF_Results00003.shksfg": "a805de3b2ea60608dc69611172dcdd03f7f6a192f0d491004a243288c2985895"
+  },
+  "launcher_pid": 34472,
+  "elapsed_seconds": 82.03200000000652,
+  "first_rank_launch_seconds": 2.375,
+  "last_processes": [
+    {
+      "pid": 19200,
+      "parent": 33660,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\parallel_np04\\jobs\\convergence_b00050_cfl1300\\SFSolver.exe",
+      "working_set": 136007680,
+      "private_bytes": 378732544,
+      "peak_working_set": 265072640
+    },
+    {
+      "pid": 19188,
+      "parent": 33660,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\parallel_np04\\jobs\\convergence_b00050_cfl1300\\SFSolver.exe",
+      "working_set": 130592768,
+      "private_bytes": 367497216,
+      "peak_working_set": 264196096
+    },
+    {
+      "pid": 37512,
+      "parent": 33660,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\parallel_np04\\jobs\\convergence_b00050_cfl1300\\SFSolver.exe",
+      "working_set": 130588672,
+      "private_bytes": 367497216,
+      "peak_working_set": 264220672
+    },
+    {
+      "pid": 1268,
+      "parent": 33660,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\parallel_np04\\jobs\\convergence_b00050_cfl1300\\SFSolver.exe",
+      "working_set": 125284352,
+      "private_bytes": 367366144,
+      "peak_working_set": 253644800
+    }
+  ],
+  "exit_code": 0,
+  "first_rank_to_end_seconds": 79.65700000000652,
+  "finished_utc": "2026-11-26T17:53:09Z",
+  "native_iterations_completed": 10,
+  "native_steady_exit_marker_present": true
+}

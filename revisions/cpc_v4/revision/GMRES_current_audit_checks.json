@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "old_false_acceptance": {
+    "linear_status": 0.0,
+    "configured_relative_tolerance": 0.1,
+    "packed_rhs_L2": 3.675582557165384,
+    "independent_rhs_L2": 0.2576565460115306,
+    "packed_true_relative_residual": 0.09560823521209706,
+    "independent_true_relative_residual": 1.195810113246731,
+    "independent_absolute_linear_residual": 0.30810830346480994,
+    "algebraic_rhs_L2": 3.666540636463181
+  },
+  "corrected_default_budget_rejects_honestly": {
+    "linear_status": 1.0,
+    "configured_relative_tolerance": 0.1,
+    "packed_rhs_L2": 0.2576565460115306,
+    "independent_rhs_L2": 0.2576565460115306,
+    "packed_true_relative_residual": 0.16244533605532052,
+    "independent_true_relative_residual": 0.16244533605532052,
+    "independent_absolute_linear_residual": 0.041855104203696245,
+    "algebraic_rhs_L2": 0.0
+  },
+  "corrected_explicit_budget": {
+    "linear_status": 0.0,
+    "krylov_dimension": 40.0,
+    "restart_budget": 4.0,
+    "configured_relative_tolerance": 0.1,
+    "packed_rhs_L2": 0.23402815178538455,
+    "independent_rhs_L2": 0.23402815178538455,
+    "packed_true_relative_residual": 0.06648713208691785,
+    "independent_true_relative_residual": 0.06648713208691785,
+    "independent_absolute_linear_residual": 0.015559860639812122,
+    "algebraic_rhs_L2": 0.0
+  },
+  "generic_GMRES_algorithm_unchanged": true,
+  "nonlinear_probe_max_scaled_difference": 0.0,
+  "implicit_configurations": 13,
+  "diagnostic_records": 312,
+  "numeric_threshold_checks": 234,
+  "MPI_comparisons": 12,
+  "coarse_before": 0.0015319502777937511,
+  "coarse_after_five_steps": 5.9737865483921714e-05,
+  "fine_first_step_independent_residual": 0.5567868644699815,
+  "steady_solutions_accepted": false,
+  "active_build": {
+    "status": "PASS",
+    "baseline": "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+    "solver_exe": "code/LASTFit_projected_implicit_repair/build_optimized_R18/SFSolver.exe",
+    "probe_exe": "code/LASTFit_projected_implicit_repair/build_optimized_R18/steady_acceptance_probe.exe",
+    "solver_sha256": "b00b0aacbf40b16c03d85f3191f6b1f62fce726dfaaf86f922cbf6d7ba4947bf",
+    "probe_sha256": "a52250766c3801f40afa2f61021c45247b4068cf4b82f166a452259ff69e32d0",
+    "source_manifest": "code/LASTFit_projected_implicit_repair/IMPLICIT_ROW_MANIFEST.json",
+    "validation": "results/implicit_native/acceptance_independent_rows_final_20261127/analysis.json",
+    "scope": "Validated software/operator selection plus bounded native pilots; no steady convergence claim.",
+    "raw_nonlinear_and_AD_changed": false
+  }
+}

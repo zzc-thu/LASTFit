@@ -1,0 +1,36 @@
+|===================================================================================================|
+|                                                                                                   |
+|                                                                                                   |
+|                               _        _    ____ _____ _____ _ _                                  |
+|                              | |      / \  / ___|_   _|  ___(_) |_                                |
+|                              | |     / _ \ \___ \ | | | |_  | | __|                               |
+|                              | |___ / ___ \ ___) || | |  _| | | |_                                |
+|                              |_____/_/   \_\____/ |_| |_|   |_|\__|                               |
+|                                                                             Version 0.1.0         |
+|                                                                                                   |
+|                     The fitting solver is first developed at LAST Group @Tsinghua University      |
+|                                                                                                   |
+|                                                           Developed By Zhichao Zhu & Youcheng Xi  |
+|                                                                                                   |
+|                                                                                                   |
+|                                                                                                   |
+|                                                                                                   |
+|===================================================================================================|
+  Reading the input parameters 
+  Reading finished 
+ Process-    1  /    2 MPI Grid is activated. Allocated mesh size:    26 X   31 X   20.
+ Process-    2  /    2 MPI Grid is activated. Allocated mesh size:    25 X   31 X   20.
+ Output the initial grid
+ Output the initial grid .vts files
+ Output the initial grid finished
+We are reading the initial fields from previous simulation
+The CONT file exists, we will read the initial fields from it
+ Reading flow
+ Reading ShockH and ShockV
+We have read the initial fields from previous simulation
+子目录或文件 RESU 已经存在。
+处理: RESU 时出错。
+ Output the result .vts files
+GMRES iterations=16 true relative residual=  9.560824E-02 status=0
+ LINEAR_ACCEPTANCE_AUDIT: no state update, no time steps, no convergence accepta
+ nce.

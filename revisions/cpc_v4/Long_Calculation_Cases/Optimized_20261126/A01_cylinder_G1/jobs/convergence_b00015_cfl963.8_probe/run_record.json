@@ -1,0 +1,48 @@
+{
+  "status": "finished",
+  "action": "probe",
+  "case": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1",
+  "job": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00015_cfl963.8_probe",
+  "steps": 0,
+  "ranks": 2,
+  "cold": false,
+  "config_sha256": "e2b67e7176331400ea1726df64f6cd54e3d200d6365cadb62643d51a21eabbe2",
+  "exe_sha256": "f59398b2d556bcef1dd7424554e42dc446e0ed721991430a75e51afbfcbf0991",
+  "source_exe": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_portability_repair\\build_optimized_R18\\steady_acceptance_probe.exe",
+  "started_utc": "2026-11-26T15:54:59Z",
+  "sample_interval_seconds": 2,
+  "peak_total_MPI_rank_working_set": 657936384,
+  "peak_total_MPI_rank_private_bytes": 2358726656,
+  "production_acceptance": false,
+  "initial_checkpoint": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00015_cfl963.8\\RESU",
+  "initial_checkpoint_sha256": {
+    "SF_Results00000.flowsfg": "2e9a8c5c467bb499cf8f02fd7a610ed7f7a0cb9a8375369b342fc27611ecc4c2",
+    "SF_Results00000.shksfg": "953173a0e679feff26a8d0c84c82aeb32ed3bac4e1f62fa7da1ec44090f3e4a3",
+    "SF_Results00001.flowsfg": "76f941aa695a27d71ec14f1bb5f452c83e7b2418adf2eef746de5e46c1ad36cb",
+    "SF_Results00001.shksfg": "148908cd87bbd2cd5cd15e74aa3c8cacd905fa467bc209533bcc29163401ac4f"
+  },
+  "launcher_pid": 2800,
+  "elapsed_seconds": 9.061999999976251,
+  "first_rank_launch_seconds": 2.172000000020489,
+  "last_processes": [
+    {
+      "pid": 2100,
+      "parent": 35236,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00015_cfl963.8_probe\\steady_acceptance_probe.exe",
+      "working_set": 334143488,
+      "private_bytes": 1183064064,
+      "peak_working_set": 334143488
+    },
+    {
+      "pid": 8152,
+      "parent": 35236,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00015_cfl963.8_probe\\steady_acceptance_probe.exe",
+      "working_set": 323792896,
+      "private_bytes": 1175662592,
+      "peak_working_set": 323792896
+    }
+  ],
+  "exit_code": 0,
+  "first_rank_to_end_seconds": 6.889999999955762,
+  "finished_utc": "2026-11-26T15:55:08Z"
+}

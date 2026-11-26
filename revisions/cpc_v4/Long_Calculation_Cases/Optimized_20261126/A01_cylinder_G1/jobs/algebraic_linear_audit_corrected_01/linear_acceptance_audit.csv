@@ -1,0 +1,9 @@
+quantity,value
+linear_status,1
+configured_relative_tolerance,  1.0000000000000001E-01
+packed_rhs_L2,  2.5765654601153060E-01
+independent_rhs_L2,  2.5765654601153060E-01
+packed_true_relative_residual,  1.6244533605532052E-01
+independent_true_relative_residual,  1.6244533605532052E-01
+independent_absolute_linear_residual,  4.1855104203696245E-02
+algebraic_rhs_L2,  0.0000000000000000E+00

@@ -6,6 +6,8 @@ module Krylov_SubSpace
  implicit none
  integer::last_linear_status=0,last_linear_iterations=0
  real(rk)::last_linear_residual=0.d0
+ ! Explicit input controls; the historical 10-by-2 budget remains the default.
+ integer::GMRES_Dimension=MaxKrylovSubSpace,GMRES_Restarts=MaxRestartedNumber
  abstract interface
    subroutine matvec_interface(n,x,y)
      import rk
@@ -15,6 +17,14 @@ module Krylov_SubSpace
    end subroutine
  end interface
  contains
+ logical function independent_flow_row(i,j) result(active)
+ use MPI_Global,only:npx,npx0
+ integer,intent(in)::i,j
+ active=j>1.and.j<ny
+ if(ModelType==1.and.npx==0.and.i==1)active=.false.
+ if(Select_Scheme==1.and.npx==npx0-1.and.i==nx_local)active=.false.
+ end function independent_flow_row
+
  function norm_vec(x) result(value)
  real(rk),intent(in)::x(:)
  real(rk)::value,scale,global_scale,local_sum,global_sum
@@ -153,7 +163,10 @@ module Krylov_SubSpace
  do j=1,ny-1
  do i=1,nx_local
  do l=1,5
-   idx=idx+1;v_out(idx)=v_in(idx)/dt0-rd(l,i,j,k)
+   idx=idx+1;v_out(idx)=v_in(idx)/dt0
+   ! Algebraic wall/extrapolation rows have no evolution equation. Keep an
+   ! uncoupled identity row for their unused correction variables.
+   if(independent_flow_row(i,j))v_out(idx)=v_out(idx)-rd(l,i,j,k)
  enddo
  enddo
  enddo
@@ -175,7 +188,8 @@ module Krylov_SubSpace
  do j=1,ny-1
  do i=1,nx_local
  do l=1,5
-   idx=idx+1;b(idx)=dUcons0(l,i,j,k)
+   idx=idx+1;b(idx)=0.d0
+   if(independent_flow_row(i,j))b(idx)=dUcons0(l,i,j,k)
  enddo
  enddo
  enddo
@@ -195,7 +209,7 @@ module Krylov_SubSpace
  UconsOld=Ucons0;ShockH_old=ShockH;ShockV_old=ShockV
  dUcons0_old=dUcons0;ShockAc_old=ShockAc
  call FormRHS(Nsize,RHS_Krylov)
- call gmres(Nsize,RHS_Krylov,DeltaSolu,MaxKrylovSubSpace,InnerGmresTol,MaxRestartedNumber,0,status=ist)
+ call gmres(Nsize,RHS_Krylov,DeltaSolu,GMRES_Dimension,InnerGmresTol,GMRES_Restarts,0,status=ist)
  if(present(status))status=ist
  if(ist/=0)then
    if(present(status))return
@@ -240,6 +254,9 @@ module Krylov_SubSpace
      ist=95;message='Unknown steady solver selector.'
    else if(Select_Kind_Solver==3.and.Select_Kind_Precon_Solver/=0)then
      ist=96;message='The GMRES route currently supports no preconditioner; select preconditioner 0.'
+   else if(Select_Kind_Solver==3.and.(GMRES_Dimension<1.or.GMRES_Dimension>128.or. &
+           GMRES_Restarts<1.or.GMRES_Restarts>100))then
+     ist=97;message='GMRES_Dimension must be 1..128 and GMRES_Restarts must be 1..100.'
    endif
  endif
  if(present(status))then

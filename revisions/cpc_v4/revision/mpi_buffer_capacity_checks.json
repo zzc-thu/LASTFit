@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "Actual uneven-partition 2D MPI buffered output gather; all physical values match exactly on one and four MPI ranks.",
+  "checks": [
+    {
+      "MPI_ranks": 1,
+      "buffer_capacity_bytes": 64000000,
+      "exact_field_mismatch": 0
+    },
+    {
+      "MPI_ranks": 4,
+      "buffer_capacity_bytes": 64000000,
+      "exact_field_mismatch": 0
+    }
+  ],
+  "exe_sha256": "b97cc89da1f3f73a93961094655dc098534b66b93492360a7f3c19ffa808eaff"
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "warm initial guess, not a steady acceptance certificate",
+  "source": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\interpolated_initial_01",
+  "source_config_sha256": "5c166faafed42e58674a8c2f41a84cecedcfaccce76a6ef79d2b933bbdaf090a",
+  "source_files": {
+    "SF_Results00000.flowsfg": "3b0dad233f405417b77d745f4c7f1eed2998598781bc54fff55f194643ee16e9",
+    "SF_Results00000.shksfg": "95024673f33b292bcb160694ed9872b0ced1b0b5d36c16064a68f02d7a5e8aa7",
+    "SF_Results00001.flowsfg": "63b8bc782d2076f2c43d13c74f258d3fde16a1da1cca5cbc08c1399d4d3d3741",
+    "SF_Results00001.shksfg": "da912f1f0e4709dfd5afa9ae4235c6d87f57727edbe503cef9c3960c6c1555a4"
+  },
+  "target_config_sha256": "1630335a8d6f5bba5886b557f18e6f3ca3ee8dd3d75973101e52925343e9b309",
+  "physical_rho_min": 0.980377197155573,
+  "physical_p_min": 0.11291532058097498,
+  "method": "Exact native-record repartition; physical Q, XYZ, H and V are bitwise identical",
+  "physical_values_bitwise_preserved": true,
+  "lineage": "published medium -> fine interpolation already prepared -> exact repartition",
+  "source_accepted": false,
+  "current_operator_acceptance_required": true,
+  "solver_executed": false,
+  "files": {
+    "SF_Results00000.flowsfg": "291c68af55f5031961119d581de9c0cbca988ea3d6c058315c45b653a9598bb9",
+    "SF_Results00000.shksfg": "b568dc9a1e5c07edb98fec5def52124df9ef472d20820ca40f2acca32f5a0b55",
+    "SF_Results00001.flowsfg": "ce3934ebfaf7ea52c13ea19000df2562705e5c9a2f6f0a4b29cee374a2c652c1",
+    "SF_Results00001.shksfg": "7d2ba98ac1e7b2b42cf3b84685edeb5755b6282cc46861755750eed2abfcde1a",
+    "SF_Results00002.flowsfg": "0bad3f5fdc5cfc9fa769c8b06f729372857ae51ff608d2a8dfb18c6aa1ba724a",
+    "SF_Results00002.shksfg": "6d0cc4ca0d9643c92e553f4db5c7314293b5a8008f946dbbc4bf9ca8a2ce8e01",
+    "SF_Results00003.flowsfg": "c66d23dea2461d16ee279c2ba670af47c410835acc5cf19821513a0c78d93c2f",
+    "SF_Results00003.shksfg": "583a8dc0c7a3ceaad4042359dd4134b972bdf6c28ca270acef9d83d2e28202d8"
+  }
+}

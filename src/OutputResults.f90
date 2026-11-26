@@ -134,6 +134,10 @@ SUBROUTINE Parallel_OutputFunction(FileNumber,Uin,Nx,Ny,nx_local,ny_local)
     enddo
     
     ! Attension this buff2 is used along the colum index first
+    if(8_8*int(nx_local,8)*int(ny_local,8)+int(MPI_BSEND_OVERHEAD,8)>8_8*IBUFFER_SIZE)then
+      write(*,*)'Buffered 2-D output exceeds configured MPI buffer capacity.'
+      call MPI_Abort(MPI_COMM_WORLD,98,ierr)
+    endif
     call MPI_Bsend(buff2(1,1),nx_local*ny_local,MPI_DOUBLE_PRECISION,0,9001,MPI_COMM_WORLD,ierr)
   endif
   

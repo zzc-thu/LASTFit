@@ -108,7 +108,7 @@ Module_LNS.o: Module_LNS.f90 Module_Constant.o Module_CFD.o
 util.o: util.f90 Module_Constant.o Module_CFD.o
 	$(FC) $(FLFLAGS) -c util.f90
 
-Read_Para.o: Read_Para.f90 Module_Constant.o Module_CFD.o Module_Parallel.o
+Read_Para.o: Read_Para.f90 Module_Constant.o Module_CFD.o Module_Parallel.o Module_Krylov.o
 	$(FC) $(FLFLAGS) -c Read_Para.f90
 
 Initial_Grid.o: Initial_Grid.f90 Module_Constant.o Module_CFD.o Module_Parallel.o

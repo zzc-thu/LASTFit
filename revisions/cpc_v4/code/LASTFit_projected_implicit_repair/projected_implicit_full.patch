@@ -1,0 +1,149 @@
+--- parent/src/Makefile
++++ child/src/Makefile
+@@ -108,7 +108,7 @@
+ util.o: util.f90 Module_Constant.o Module_CFD.o
+ 	$(FC) $(FLFLAGS) -c util.f90
+ 
+-Read_Para.o: Read_Para.f90 Module_Constant.o Module_CFD.o Module_Parallel.o
++Read_Para.o: Read_Para.f90 Module_Constant.o Module_CFD.o Module_Parallel.o Module_Krylov.o
+ 	$(FC) $(FLFLAGS) -c Read_Para.f90
+ 
+ Initial_Grid.o: Initial_Grid.f90 Module_Constant.o Module_CFD.o Module_Parallel.o
+--- parent/src/Module_Krylov.f90
++++ child/src/Module_Krylov.f90
+@@ -6,6 +6,8 @@
+  implicit none
+  integer::last_linear_status=0,last_linear_iterations=0
+  real(rk)::last_linear_residual=0.d0
++ ! Explicit input controls; the historical 10-by-2 budget remains the default.
++ integer::GMRES_Dimension=MaxKrylovSubSpace,GMRES_Restarts=MaxRestartedNumber
+  abstract interface
+    subroutine matvec_interface(n,x,y)
+      import rk
+@@ -15,6 +17,14 @@
+    end subroutine
+  end interface
+  contains
++ logical function independent_flow_row(i,j) result(active)
++ use MPI_Global,only:npx,npx0
++ integer,intent(in)::i,j
++ active=j>1.and.j<ny
++ if(ModelType==1.and.npx==0.and.i==1)active=.false.
++ if(Select_Scheme==1.and.npx==npx0-1.and.i==nx_local)active=.false.
++ end function independent_flow_row
++
+  function norm_vec(x) result(value)
+  real(rk),intent(in)::x(:)
+  real(rk)::value,scale,global_scale,local_sum,global_sum
+@@ -153,7 +163,10 @@
+  do j=1,ny-1
+  do i=1,nx_local
+  do l=1,5
+-   idx=idx+1;v_out(idx)=v_in(idx)/dt0-rd(l,i,j,k)
++   idx=idx+1;v_out(idx)=v_in(idx)/dt0
++   ! Algebraic wall/extrapolation rows have no evolution equation. Keep an
++   ! uncoupled identity row for their unused correction variables.
++   if(independent_flow_row(i,j))v_out(idx)=v_out(idx)-rd(l,i,j,k)
+  enddo
+  enddo
+  enddo
+@@ -175,7 +188,8 @@
+  do j=1,ny-1
+  do i=1,nx_local
+  do l=1,5
+-   idx=idx+1;b(idx)=dUcons0(l,i,j,k)
++   idx=idx+1;b(idx)=0.d0
++   if(independent_flow_row(i,j))b(idx)=dUcons0(l,i,j,k)
+  enddo
+  enddo
+  enddo
+@@ -195,7 +209,7 @@
+  UconsOld=Ucons0;ShockH_old=ShockH;ShockV_old=ShockV
+  dUcons0_old=dUcons0;ShockAc_old=ShockAc
+  call FormRHS(Nsize,RHS_Krylov)
+- call gmres(Nsize,RHS_Krylov,DeltaSolu,MaxKrylovSubSpace,InnerGmresTol,MaxRestartedNumber,0,status=ist)
++ call gmres(Nsize,RHS_Krylov,DeltaSolu,GMRES_Dimension,InnerGmresTol,GMRES_Restarts,0,status=ist)
+  if(present(status))status=ist
+  if(ist/=0)then
+    if(present(status))return
+@@ -240,6 +254,9 @@
+      ist=95;message='Unknown steady solver selector.'
+    else if(Select_Kind_Solver==3.and.Select_Kind_Precon_Solver/=0)then
+      ist=96;message='The GMRES route currently supports no preconditioner; select preconditioner 0.'
++   else if(Select_Kind_Solver==3.and.(GMRES_Dimension<1.or.GMRES_Dimension>128.or. &
++           GMRES_Restarts<1.or.GMRES_Restarts>100))then
++     ist=97;message='GMRES_Dimension must be 1..128 and GMRES_Restarts must be 1..100.'
+    endif
+  endif
+  if(present(status))then
+--- parent/src/Module_Parallel.f90
++++ child/src/Module_Parallel.f90
+@@ -8,7 +8,9 @@
+   logical :: If_parallel
+   ! Define MPI Buffer Size
+   ! Define the buffer layer for MPI sendrecv
+-  INTEGER( kind = ik ), PARAMETER:: IBUFFER_SIZE = 100000000;
++  ! Only the guarded 2-D output gather uses buffered sends. Halo traffic uses
++  ! send/receive operations and does not need an 800-MB reserve on every rank.
++  INTEGER( kind = ik ), PARAMETER:: IBUFFER_SIZE = 8000000;
+   ! Define the MPI Communicator
+   INTEGER( kind = ik ):: MyId           ! My process ID           
+   INTEGER( kind = ik ):: NumProcess     ! Number of processes
+--- parent/src/OutputResults.f90
++++ child/src/OutputResults.f90
+@@ -134,9 +134,13 @@
+     enddo
+     
+     ! Attension this buff2 is used along the colum index first
++    if(8_8*int(nx_local,8)*int(ny_local,8)+int(MPI_BSEND_OVERHEAD,8)>8_8*IBUFFER_SIZE)then
++      write(*,*)'Buffered 2-D output exceeds configured MPI buffer capacity.'
++      call MPI_Abort(MPI_COMM_WORLD,98,ierr)
++    endif
+     call MPI_Bsend(buff2(1,1),nx_local*ny_local,MPI_DOUBLE_PRECISION,0,9001,MPI_COMM_WORLD,ierr)
+   endif
+   
+   call MPI_BARRIER(MPI_COMM_WORLD,ierr)
+ 
+-END SUBROUTINE Parallel_OutputFunction        +END SUBROUTINE Parallel_OutputFunction        
+--- parent/src/Read_Para.f90
++++ child/src/Read_Para.f90
+@@ -15,6 +15,7 @@
+   use SF_CFD_Global,only: k_infty,epsilon,LNS_dt,LNS_STEPS_MAX,IF_Continue_LNS,Pert_Type,Geometry_Type
+   ! funs and subs
+   use mpi
++  use Krylov_SubSpace,only:GMRES_Dimension,GMRES_Restarts
+   implicit none
+   integer( kind = ik )::  Int_parameters(1:50)                             
+   real(    kind = rk ):: Real_parameters(1:50)
+@@ -25,7 +26,7 @@
+                              TotalTimeSteps,StepsOutputScreen,StepsWriteData,StepChangeCFLStart,&
+                              StepChangeCFL,Output_Residual_Mode,Select_Scheme,AnalysisType,&
+                              k_infty,epsilon,LNS_dt,LNS_STEPS_MAX,IF_Continue_LNS,Pert_Type,Geometry_Type,&
+-                             IF_FixedDeltaTime,FixedDeltaTime
++                             IF_FixedDeltaTime,FixedDeltaTime,GMRES_Dimension,GMRES_Restarts
+   
+ 
+   ! Read Parameters Using Namelist, only the main process MyId = 0 read the information
+@@ -65,6 +66,8 @@
+     Int_parameters(21)          = LNS_STEPS_MAX
+     Int_parameters(22)          = IF_Continue_LNS
+     Int_parameters(23)          = Geometry_Type
++    Int_parameters(24)          = GMRES_Dimension
++    Int_parameters(25)          = GMRES_Restarts
+     
+   CALL MPI_Bcast( Int_parameters,50_ik,MPI_INTEGER,0,MPI_COMM_WORLD,IERR)
+     
+@@ -91,6 +94,8 @@
+     LNS_STEPS_MAX               = Int_parameters(21)
+     IF_Continue_LNS             = Int_parameters(22)
+     Geometry_Type               = Int_parameters(23)
++    GMRES_Dimension             = Int_parameters(24)
++    GMRES_Restarts              = Int_parameters(25)
+  
+   Real_parameters(1) =AoA_Deg                      
+   Real_parameters(2) =AoS_Deg                      
+@@ -184,4 +189,4 @@
+   ! Initialize the Output File Number;
+   OutputFileNo = 0_ik;
+ 
+-end subroutine Read_Para+end subroutine Read_Para

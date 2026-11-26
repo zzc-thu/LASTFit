@@ -1,0 +1,48 @@
+{
+  "status": "failed",
+  "action": "solver",
+  "case": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1",
+  "job": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00023_cfl1814",
+  "steps": 20,
+  "ranks": 2,
+  "cold": false,
+  "config_sha256": "618bb6b2362b9cf3bf91b561bda2aa313222a786d74e11890b704837cc5237bd",
+  "exe_sha256": "ac8a69891cef696bdb438710cfb613204d0c82c9e527b8d30f55141ae011ec4f",
+  "source_exe": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_portability_repair\\build_optimized_R18\\SFSolver.exe",
+  "started_utc": "2026-11-26T16:08:04Z",
+  "sample_interval_seconds": 2,
+  "peak_total_MPI_rank_working_set": 825434112,
+  "peak_total_MPI_rank_private_bytes": 2534211584,
+  "production_acceptance": false,
+  "initial_checkpoint": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00022_cfl1296\\RESU",
+  "initial_checkpoint_sha256": {
+    "SF_Results00000.flowsfg": "ad034453815a9dde8e5f463b2ab094ff10bcb851eab8e2e689ca07fe484d387a",
+    "SF_Results00000.shksfg": "6ca5574c591d879b80e52af75a972e5719dc325751863cbd55e3a1df325c0ccf",
+    "SF_Results00001.flowsfg": "3a30a18a135e99fdd7a669c34a2272b0ecbac848a3c511076fd0f640bd23c912",
+    "SF_Results00001.shksfg": "3b8d268d312dee7dcaee4ab43b49201dc3fcd9a46075d57a009df5f6f3fc1a21"
+  },
+  "launcher_pid": 25292,
+  "elapsed_seconds": 10.375,
+  "first_rank_launch_seconds": 2.0939999999827705,
+  "last_processes": [
+    {
+      "pid": 31608,
+      "parent": 31448,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00023_cfl1814\\SFSolver.exe",
+      "working_set": 418627584,
+      "private_bytes": 1270960128,
+      "peak_working_set": 419266560
+    },
+    {
+      "pid": 40080,
+      "parent": 31448,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00023_cfl1814\\SFSolver.exe",
+      "working_set": 406355968,
+      "private_bytes": 1263251456,
+      "peak_working_set": 406913024
+    }
+  ],
+  "exit_code": 92,
+  "first_rank_to_end_seconds": 8.28100000001723,
+  "finished_utc": "2026-11-26T16:08:14Z"
+}

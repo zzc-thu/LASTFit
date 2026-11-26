@@ -1,0 +1,248 @@
+[
+  {
+    "elapsed": 0.046999999962281436,
+    "rank_working_set": 0,
+    "rank_private_bytes": 0,
+    "processes": []
+  },
+  {
+    "elapsed": 2.0939999999827705,
+    "rank_working_set": 0,
+    "rank_private_bytes": 0,
+    "processes": []
+  },
+  {
+    "elapsed": 4.14100000000326,
+    "rank_working_set": 49577984,
+    "rank_private_bytes": 478175232,
+    "processes": [
+      {
+        "pid": 24384,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 12423168,
+        "private_bytes": 119533568,
+        "peak_working_set": 12423168
+      },
+      {
+        "pid": 38760,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 12365824,
+        "private_bytes": 119549952,
+        "peak_working_set": 12365824
+      },
+      {
+        "pid": 13684,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 12369920,
+        "private_bytes": 119541760,
+        "peak_working_set": 12369920
+      },
+      {
+        "pid": 16252,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 12419072,
+        "private_bytes": 119549952,
+        "peak_working_set": 12419072
+      }
+    ]
+  },
+  {
+    "elapsed": 6.202999999979511,
+    "rank_working_set": 6312738816,
+    "rank_private_bytes": 7149076480,
+    "processes": [
+      {
+        "pid": 24384,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 1599840256,
+        "private_bytes": 1803534336,
+        "peak_working_set": 1599840256
+      },
+      {
+        "pid": 38760,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 1570983936,
+        "private_bytes": 1781673984,
+        "peak_working_set": 1570983936
+      },
+      {
+        "pid": 13684,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 1571057664,
+        "private_bytes": 1782198272,
+        "peak_working_set": 1571057664
+      },
+      {
+        "pid": 16252,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 1570856960,
+        "private_bytes": 1781669888,
+        "peak_working_set": 1570856960
+      }
+    ]
+  },
+  {
+    "elapsed": 8.35999999998603,
+    "rank_working_set": 6348267520,
+    "rank_private_bytes": 7711420416,
+    "processes": [
+      {
+        "pid": 24384,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 1618505728,
+        "private_bytes": 1950863360,
+        "peak_working_set": 1644351488
+      },
+      {
+        "pid": 38760,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 1576747008,
+        "private_bytes": 1920036864,
+        "peak_working_set": 1614872576
+      },
+      {
+        "pid": 13684,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 1576812544,
+        "private_bytes": 1920557056,
+        "peak_working_set": 1614942208
+      },
+      {
+        "pid": 16252,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 1576202240,
+        "private_bytes": 1919963136,
+        "peak_working_set": 1614385152
+      }
+    ]
+  },
+  {
+    "elapsed": 10.452999999979511,
+    "rank_working_set": 6600097792,
+    "rank_private_bytes": 7741329408,
+    "processes": [
+      {
+        "pid": 24384,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 1687556096,
+        "private_bytes": 1965309952,
+        "peak_working_set": 1687556096
+      },
+      {
+        "pid": 38760,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 1644986368,
+        "private_bytes": 1935040512,
+        "peak_working_set": 1644986368
+      },
+      {
+        "pid": 13684,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 1623441408,
+        "private_bytes": 1906831360,
+        "peak_working_set": 1623441408
+      },
+      {
+        "pid": 16252,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 1644113920,
+        "private_bytes": 1934147584,
+        "peak_working_set": 1644113920
+      }
+    ]
+  },
+  {
+    "elapsed": 12.546999999962281,
+    "rank_working_set": 4352147456,
+    "rank_private_bytes": 7741329408,
+    "processes": [
+      {
+        "pid": 24384,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 1030664192,
+        "private_bytes": 1965309952,
+        "peak_working_set": 1687556096
+      },
+      {
+        "pid": 38760,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 1644986368,
+        "private_bytes": 1935040512,
+        "peak_working_set": 1644986368
+      },
+      {
+        "pid": 13684,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 32382976,
+        "private_bytes": 1906831360,
+        "peak_working_set": 1623441408
+      },
+      {
+        "pid": 16252,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 1644113920,
+        "private_bytes": 1934147584,
+        "peak_working_set": 1644113920
+      }
+    ]
+  },
+  {
+    "elapsed": 14.625,
+    "rank_working_set": 4114173952,
+    "rank_private_bytes": 9284714496,
+    "processes": [
+      {
+        "pid": 24384,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 499228672,
+        "private_bytes": 2351570944,
+        "peak_working_set": 1687556096
+      },
+      {
+        "pid": 38760,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 1052180480,
+        "private_bytes": 2311446528,
+        "peak_working_set": 1973374976
+      },
+      {
+        "pid": 13684,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 532361216,
+        "private_bytes": 2311143424,
+        "peak_working_set": 1623441408
+      },
+      {
+        "pid": 16252,
+        "parent": 14172,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\parallel_np04\\jobs\\convergence_b00001_cfl128_probe\\steady_acceptance_probe.exe",
+        "working_set": 2030403584,
+        "private_bytes": 2310553600,
+        "peak_working_set": 2036224000
+      }
+    ]
+  }
+]

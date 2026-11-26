@@ -1,0 +1,31 @@
+{
+  "status": "finished",
+  "action": "probe",
+  "case": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1",
+  "job": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00034_cfl1300_probe",
+  "steps": 0,
+  "ranks": 2,
+  "cold": false,
+  "config_sha256": "e46309dcb22fa41dd97d14684abb286b3a8df19ba17701cf4ca809f24614f181",
+  "exe_sha256": "f59398b2d556bcef1dd7424554e42dc446e0ed721991430a75e51afbfcbf0991",
+  "source_exe": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_portability_repair\\build_optimized_R18\\steady_acceptance_probe.exe",
+  "started_utc": "2026-11-26T16:33:36Z",
+  "sample_interval_seconds": 2,
+  "peak_total_MPI_rank_working_set": 0,
+  "peak_total_MPI_rank_private_bytes": 0,
+  "production_acceptance": false,
+  "initial_checkpoint": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00034_cfl1300\\RESU",
+  "initial_checkpoint_sha256": {
+    "SF_Results00000.flowsfg": "c7397320445ba64672abdd9ce38b88e5ce08103bde3a6e3dc1c7b7493cf05f62",
+    "SF_Results00000.shksfg": "4b016ccad954a06ad824de35681ae7e8a88a2a75d828dd028c429121aa3e11e4",
+    "SF_Results00001.flowsfg": "d74cc9de6d2373a3eb412e0c84fb79189a86ada21f8cc6cf0fcd0c78d4cd7503",
+    "SF_Results00001.shksfg": "72ed691a9eb2198de661d7a5d644866548b202ff0071029d902b3fc9a537edfe"
+  },
+  "launcher_pid": 20716,
+  "elapsed_seconds": 4.14000000001397,
+  "first_rank_launch_seconds": null,
+  "last_processes": [],
+  "exit_code": 0,
+  "first_rank_to_end_seconds": null,
+  "finished_utc": "2026-11-26T16:33:40Z"
+}

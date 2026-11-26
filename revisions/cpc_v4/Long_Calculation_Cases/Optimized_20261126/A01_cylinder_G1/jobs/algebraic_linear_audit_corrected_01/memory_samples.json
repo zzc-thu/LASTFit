@@ -1,0 +1,146 @@
+[
+  {
+    "elapsed": 0.030999999959021807,
+    "rank_working_set": 0,
+    "rank_private_bytes": 0,
+    "processes": []
+  },
+  {
+    "elapsed": 2.077999999979511,
+    "rank_working_set": 4145152,
+    "rank_private_bytes": 1606172672,
+    "processes": [
+      {
+        "pid": 30484,
+        "parent": 21704,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\algebraic_linear_audit_corrected_01\\operator_test.exe",
+        "working_set": 2072576,
+        "private_bytes": 803086336,
+        "peak_working_set": 2072576
+      },
+      {
+        "pid": 22680,
+        "parent": 21704,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\algebraic_linear_audit_corrected_01\\operator_test.exe",
+        "working_set": 2072576,
+        "private_bytes": 803086336,
+        "peak_working_set": 2072576
+      }
+    ]
+  },
+  {
+    "elapsed": 4.125,
+    "rank_working_set": 4145152,
+    "rank_private_bytes": 1606172672,
+    "processes": [
+      {
+        "pid": 30484,
+        "parent": 21704,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\algebraic_linear_audit_corrected_01\\operator_test.exe",
+        "working_set": 2072576,
+        "private_bytes": 803086336,
+        "peak_working_set": 2072576
+      },
+      {
+        "pid": 22680,
+        "parent": 21704,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\algebraic_linear_audit_corrected_01\\operator_test.exe",
+        "working_set": 2072576,
+        "private_bytes": 803086336,
+        "peak_working_set": 2072576
+      }
+    ]
+  },
+  {
+    "elapsed": 6.171999999962281,
+    "rank_working_set": 831381504,
+    "rank_private_bytes": 2542727168,
+    "processes": [
+      {
+        "pid": 30484,
+        "parent": 21704,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\algebraic_linear_audit_corrected_01\\operator_test.exe",
+        "working_set": 422273024,
+        "private_bytes": 1275015168,
+        "peak_working_set": 422273024
+      },
+      {
+        "pid": 22680,
+        "parent": 21704,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\algebraic_linear_audit_corrected_01\\operator_test.exe",
+        "working_set": 409108480,
+        "private_bytes": 1267712000,
+        "peak_working_set": 409108480
+      }
+    ]
+  },
+  {
+    "elapsed": 8.21899999998277,
+    "rank_working_set": 831709184,
+    "rank_private_bytes": 2542727168,
+    "processes": [
+      {
+        "pid": 30484,
+        "parent": 21704,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\algebraic_linear_audit_corrected_01\\operator_test.exe",
+        "working_set": 422375424,
+        "private_bytes": 1275015168,
+        "peak_working_set": 422375424
+      },
+      {
+        "pid": 22680,
+        "parent": 21704,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\algebraic_linear_audit_corrected_01\\operator_test.exe",
+        "working_set": 409333760,
+        "private_bytes": 1267712000,
+        "peak_working_set": 409333760
+      }
+    ]
+  },
+  {
+    "elapsed": 10.280999999959022,
+    "rank_working_set": 829726720,
+    "rank_private_bytes": 2534191104,
+    "processes": [
+      {
+        "pid": 30484,
+        "parent": 21704,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\algebraic_linear_audit_corrected_01\\operator_test.exe",
+        "working_set": 420814848,
+        "private_bytes": 1270747136,
+        "peak_working_set": 423018496
+      },
+      {
+        "pid": 22680,
+        "parent": 21704,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\algebraic_linear_audit_corrected_01\\operator_test.exe",
+        "working_set": 408911872,
+        "private_bytes": 1263443968,
+        "peak_working_set": 410279936
+      }
+    ]
+  },
+  {
+    "elapsed": 12.34399999998277,
+    "rank_working_set": 832102400,
+    "rank_private_bytes": 2542727168,
+    "processes": [
+      {
+        "pid": 30484,
+        "parent": 21704,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\algebraic_linear_audit_corrected_01\\operator_test.exe",
+        "working_set": 422379520,
+        "private_bytes": 1275015168,
+        "peak_working_set": 423018496
+      },
+      {
+        "pid": 22680,
+        "parent": 21704,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\algebraic_linear_audit_corrected_01\\operator_test.exe",
+        "working_set": 409722880,
+        "private_bytes": 1267712000,
+        "peak_working_set": 410279936
+      }
+    ]
+  }
+]

@@ -1,0 +1,265 @@
+{
+  "baseline": "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+  "parent": "LASTFit_gcl_repair",
+  "source": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_projected_implicit_repair",
+  "exe_sha256": "2643e3066d078ebb6c8a8f57fe47f4842e8580721578dd421714c1d177457ac2",
+  "source_hashes": {
+    "src\\Calculate_TimeSteps.f90": "7d1c3841de6a11ce9f1d2eb7514fd163df3663f97f6c2ede49316b4c0fbe5b39",
+    "src\\Calculate_UshkDeri_CV1.f90": "edbf97c10ee67fa4b96c1b7b9a3f76405dfe2e604c5a113f04901571a8813430",
+    "src\\Module_Monitor.f90": "a063eb4fb79e210dd841420f285186a428b866fe58090ba269bf33bf9281621f",
+    "src\\Module_Krylov.f90": "fbcbdc7ba4bc637e155e66f76915245461033d20aadf9db824a038822f374c23",
+    "tests\\native_temporal.f90": "1974ff5c3558c82ee4a104277165b1790816d276b4da99a263ffd19c46c3c614",
+    "tests\\native_hifire_grid_light.f90": "57f58f7f67c3ac4bc3898bc91f1e11f58bc00d60b4239d8e3c5398a5c51155bd",
+    "src\\Unified_Primal_d.f90": "908e33094e9f8fb6f845171a21b9108bd8dfcd74c404845152e5e63b36848c0d",
+    "src\\Shared_Boundary.f90": "eb1b4a6f41d771ecce22e20be4475f2c827d00fbd64d5f5fd718a98558c8e7bc",
+    "tests\\native_grid_template.f90": "2b2a74b6842231b7a8dea1f291199a2f96bd4cbe684ffea4d1e928e8c2dfe785",
+    "src\\Module_RK4.f90": "c6ab2d0a1dfedcd89195f986644085575fc649870aeca0d51a8a358656c6e15c",
+    "src\\Shared_Boundary_d.f90": "1a9e90228597a7358cc423a0aba2334a0ee334eb111bef166749add8fc6dbb7d",
+    "tests\\native_mpi_output_buffer.f90": "40d992694ada8f4fb210690692c2170b42050deb8b5bf9fb26c5fc663518f811",
+    "src\\Complete_Flux_un_d.f90": "10d082f82d63b97e7044612d42c548dbaa7715764ca7eae68c5fed8f2797fe35",
+    "src\\Unified_Primal.f90": "a0c6b6d707ac379964897d1802331503ec01e6a7fae3291ab23c60e434fdb543",
+    "tests\\production_probe.f90": "7f8575006b5450aafcc394ea748091045c251f26b4cdc502ee1279b0b032f6ef",
+    "tests\\steady_linear_acceptance_audit.f90": "57a3364a6883bd8471669d17679fac15f5a301c34c2815be3d4a267151e6d885",
+    "src\\Calculate_Flux.f90": "943f4112982a46f945d2ef7ba52e58dd24083ad2fc5b6c6afd51f02417f34aa2",
+    "src\\Calculate_UshkDeri_CV3.f90": "e7539937ecde98db8db323c5787850aac3e4724a0f9772b5328e65825c644748",
+    "src\\Calculate_Jaco.f90": "cfb954600b2915246a14fc2998b4858efc44e83444ac997bd3e1b0bf0d6098f9",
+    "src\\Complete_Flux_un.f90": "260aef3b9f2ef78996acfe4dfc34af6f300394154bdaa58dd3f3ee42df07bd88",
+    "src\\main.f90": "2aae752af8ffbc4e983f5c2315142ea9c293c5346fc4fb32cca8c6ea591f857f",
+    "src\\Calculate_freestream.f90": "1e8e132a683e8df85dad6f4699afdf2b18f30c6d5a88b11f881863a652454318",
+    "src\\LNS_shockBC_d.f90": "6fbb056dc56932d54464fff4b4098c34ac8202bb777b749908cd61b2416370cb",
+    "src\\Update_Variables.f90": "28b61c773bcb98f707daf1282ad2ac221284db48cea04a602544e5914155c967",
+    "src\\OutputResults.f90": "29a8700e6ddae1b9de75dae43d99dae7be3149b25021e1bbd655f9ec947e9996",
+    "src\\Calculate_Flux_Wenochar5th.f90": "3ee63157c6ed45c0e23d9a56643eaabbcb617f455cb14976ba771ffce6907a56",
+    "src\\Calculate_UshkDeri_CV2.f90": "be5378bad23251f5fbe9d603c0ce10785edc9d4abaea23a1ab3d005412a136d2",
+    "tests\\native_case_preflight.f90": "f8fec17771bdbb7d745fed0e10b0b352b542468c60fb53d089570d1a8162fed9",
+    "src\\Module_MultiGrid.f90": "b306bd66957e24c152f9f3376b5d6c5003f9af4861834044fc913b9d0259698d",
+    "src\\Module_DPLUR.f90": "43463a3423e49e930cdadf60916ef0b9401a82042c51bc8d9fce9bca2e2d9ef1",
+    "src\\Singular_Initial_Fields.f90": "28642107a62ebe3a132dddb71d78c6eb009d29f6235a75fda36d88ebbed669bd",
+    "src\\Calculate_Flux_Weno5th.f90": "4695a9ac8665a2e8a5296e830791f8c07ef2718f654f40ed59cad19040825d6e",
+    "src\\Module_EPS.f90": "9ef7a989fc0b95ea4033c508712a61d1118e3cc245ab653cb948282935d01cd9",
+    "tests\\native_cfl.f90": "60b1b1a3543f0b0dd2fd0e47ccb63103347bcf61e87b6c2ce479fa6f51934426",
+    "src\\Initial_Fields.f90": "07771a6fa9901f0f1a9aef65a95f86621dc94cbb4d2c368e3a244c45f848f3da",
+    "src\\Calculate_UshkDeri_CV4.f90": "ada6a46cf1ff039571d3988ccf42f3983d81f518b0014cace81f7c37753e2049",
+    "tests\\steady_acceptance_probe.f90": "b89626af8360d52887cb35b552a7d710889de0e1f78b6c4160563bdc1fb02af5",
+    "src\\Module_FD_Weno5th.f90": "bd9aa47c024c0e06cc9e251ee159d54dccd43ca9a0da0cf458f057cb302b3a06",
+    "src\\Module_RK4_unsteady.f90": "761dd1d7e03de05d5674a86153ff45ba6fd9931571f7e0f6c5af87dad34425f7",
+    "src\\Module_FD_5th.f90": "0b25ca14a33fa7d24f0986507a1078d063a8e4f57633e9581ee9ae0374ddaed8",
+    "src\\Calculate_ShockAcDeri.f90": "3da747dcbdc2ba3b8e48f59bab6c7cf1f3ed6aac990c8f1cd58cf3f0b4595bc4",
+    "src\\Read_Para.f90": "624cf18d02e0cf3e835c5035c21aa26d94c5568864cc06510eed906d8f1881c0",
+    "src\\Module_Parallel.f90": "fb0d96d78e793359f104a53450079aed06c40e30b65d4b974594ab25da93e37c",
+    "src\\LNS_shockBC.f90": "26ea531f78f877ae07c2dacaa4cb2c7d81b12e3cc3887904673b677f5b388930",
+    "src\\Shared_GCL_d.f90": "cdf53c62a4b80fc58446727c1745f42114cdb20c1e7cfebf26448532d2d465b0",
+    "src\\Module_OutputParaView.f90": "28aa16ede7d80624510a2cbc68c75d944abd8c307f67b17119f80cd3e8ab8bf2",
+    "tests\\production_probe_owned.f90": "b3add053753a9b05603ed19d6ecc7879e9b6f12135e2afa51a3eaebc1ac3afba",
+    "tests\\production_reference.f90": "59a4e5fa56f57dc301d35e10c30d8a12791c430cc3960f5d345eac494e89c6bc",
+    "src\\CompleteFlux_D_mpi.f90": "42e656eb2bd4b5d89b7fde2b06af837b56104143cc887833642d2ccee9a8cb73",
+    "src\\Shared_GCL_Maps.f90": "b7a54788f792bd459ced609efd58619653491aed4237a28dd0f1d9ac590ef513",
+    "src\\Calculate_AcDeri.f90": "242e06a576daea89f10d9de2c951b1980dc3685791e99d6570b4189b8cb5ca9a",
+    "src\\Module_Constant.f90": "10787ea4f3788ec30de498a1fae02e9e0c8e37e672dbb0c6e72589e173569b20",
+    "src\\Shared_Production.f90": "c93e340262cff691023ded2bbeed53f2e47664c687ff308b4ceaa6d277e04f14",
+    "src\\Calculate_UshkDeri_CV5.f90": "990cc70edc93a044541246f114b862e6edb4629f1097615c8ee4361a7bb8bf65",
+    "src\\Module_LNS.f90": "0b8510c23b5051e56a6cde7871b023ca6f755ab2ed4716b35f1824d56ce3859a",
+    "src\\util.f90": "6af4c8987fae9dd3d367d889519116c9ad681eb3a04a45c46f6741614a47ecf9",
+    "src\\Complete_Flux_d.f90": "e76a7abd3027c06c20f793b804a00c688fdac299995dfca25eafc70c162e3038",
+    "src\\Shared_Linear_Maps.f90": "4e68d7784e4848a6031b84f7df09160b7ba00d4dea35721de69808c7524bf33a",
+    "src\\Module_Dir.f90": "142b5f3dce195dcb0590e82ca7bf4fd70e23d809e9c914f44a9a06d333846e76",
+    "tests\\native_implicit.f90": "22d762395d6723e00b51fda65690b124f1687d0491842518d63732d43dfe5f12",
+    "src\\Module_SFitting.f90": "6120c4bd655189fd774b49dc72ca2f3e04433057a79213fdb01fb5445fc328f2",
+    "src\\Shared_GCL.f90": "26cb6fb26be69a637db882ee60aa2f015434efac4922cb9c77fb8a5885aec1c4",
+    "src\\Initial_Grid.f90": "667e5568ef2640d1c2ef60b267fb784cfe2ea8e5fa32deb67d6a257eba7a53de",
+    "src\\Module_CFD.f90": "e125ebc033fa7db5ea730f00056aa1bfef87541d448317096aecacb19e376b03",
+    "tests\\native_taylor_resolved.f90": "1b345aa4b3c0ac1db0ec01091a82f71565202ad9e4185da53693925b464ad8d5",
+    "src\\Calculate_Pert.f90": "7568302d5ec934190bbd68494c824b3a72082edb8cb32a13c2f7fe7293df5c00",
+    "tests\\native_taylor.f90": "7504723058a4f94a82a94c5e87d86e9d39912ea75ebc1defd7fbf311ec136a41",
+    "src\\Module_Griddistributions.f90": "828b6779a0f46fbaf8c7b353375e041537a8ad57f932e594147679aebaba1db0",
+    "src\\Module_FD_1st.f90": "f976801e65f27eaa9263752dd6a16fbc18ae580d7681ed04cbdd6db220d3e1d6",
+    "src\\Singular_Initial_Grid.f90": "290c5f772f216cebeb29163bca855941e84b44d4e4d40be5b32da33d2a612f5b"
+  },
+  "cases": [
+    {
+      "scheme": 5,
+      "twall": 2,
+      "name": "model1_low_np1",
+      "high": 0,
+      "np": 1,
+      "model": 1
+    },
+    {
+      "scheme": 5,
+      "twall": 2,
+      "name": "model4_low_np1",
+      "high": 0,
+      "np": 1,
+      "model": 4
+    },
+    {
+      "scheme": 5,
+      "twall": 2,
+      "name": "model1_low_np2",
+      "high": 0,
+      "np": 2,
+      "model": 1
+    },
+    {
+      "scheme": 5,
+      "twall": 2,
+      "name": "model4_low_np2",
+      "high": 0,
+      "np": 2,
+      "model": 4
+    },
+    {
+      "scheme": 5,
+      "twall": 2,
+      "name": "model1_low_np4",
+      "high": 0,
+      "np": 4,
+      "model": 1
+    },
+    {
+      "scheme": 5,
+      "twall": 2,
+      "name": "model4_low_np4",
+      "high": 0,
+      "np": 4,
+      "model": 4
+    },
+    {
+      "scheme": 5,
+      "twall": 2,
+      "name": "model1_high_np1",
+      "high": 1,
+      "np": 1,
+      "model": 1
+    },
+    {
+      "scheme": 5,
+      "twall": 2,
+      "name": "model4_high_np1",
+      "high": 1,
+      "np": 1,
+      "model": 4
+    },
+    {
+      "scheme": 5,
+      "twall": 2,
+      "name": "model1_high_np4",
+      "high": 1,
+      "np": 4,
+      "model": 1
+    },
+    {
+      "scheme": 5,
+      "twall": 2,
+      "name": "model4_high_np4",
+      "high": 1,
+      "np": 4,
+      "model": 4
+    },
+    {
+      "scheme": 5,
+      "twall": -1,
+      "name": "model4_adiabatic_np1",
+      "high": 0,
+      "np": 1,
+      "model": 4
+    },
+    {
+      "scheme": 1,
+      "twall": 2,
+      "name": "model1_first_order_np1",
+      "high": 0,
+      "np": 1,
+      "model": 1
+    },
+    {
+      "scheme": 1,
+      "twall": 2,
+      "name": "model4_first_order_np1",
+      "high": 0,
+      "np": 1,
+      "model": 4
+    }
+  ],
+  "max_seconds_per_case": 180,
+  "grid_regular": [
+    13,
+    9,
+    8
+  ],
+  "grid_polar": [
+    12,
+    9,
+    8
+  ],
+  "scope": "Native implicit algebra/adapters and one-step admissibility/cache checks; not production convergence",
+  "frequency_frozen": true,
+  "completed": true,
+  "records": [
+    {
+      "case": "model1_low_np1",
+      "elapsed_seconds": 3.5197859,
+      "exit_code": 0
+    },
+    {
+      "case": "model4_low_np1",
+      "elapsed_seconds": 1.3440343,
+      "exit_code": 0
+    },
+    {
+      "case": "model1_low_np2",
+      "elapsed_seconds": 1.1096151,
+      "exit_code": 0
+    },
+    {
+      "case": "model4_low_np2",
+      "elapsed_seconds": 1.8922867,
+      "exit_code": 0
+    },
+    {
+      "case": "model1_low_np4",
+      "elapsed_seconds": 1.6652473,
+      "exit_code": 0
+    },
+    {
+      "case": "model4_low_np4",
+      "elapsed_seconds": 1.4904158,
+      "exit_code": 0
+    },
+    {
+      "case": "model1_high_np1",
+      "elapsed_seconds": 1.2884733,
+      "exit_code": 0
+    },
+    {
+      "case": "model4_high_np1",
+      "elapsed_seconds": 1.5362947,
+      "exit_code": 0
+    },
+    {
+      "case": "model1_high_np4",
+      "elapsed_seconds": 2.5398907,
+      "exit_code": 0
+    },
+    {
+      "case": "model4_high_np4",
+      "elapsed_seconds": 1.557861,
+      "exit_code": 0
+    },
+    {
+      "case": "model4_adiabatic_np1",
+      "elapsed_seconds": 1.3369679,
+      "exit_code": 0
+    },
+    {
+      "case": "model1_first_order_np1",
+      "elapsed_seconds": 1.219144,
+      "exit_code": 0
+    },
+    {
+      "case": "model4_first_order_np1",
+      "elapsed_seconds": 1.2311463,
+      "exit_code": 0
+    }
+  ]
+}

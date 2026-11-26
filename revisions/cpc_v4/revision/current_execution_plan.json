@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-26",
-  "first_priority": "cylinder grid convergence",
+  "date": "2026-11-27",
+  "first_priority": "coarse/fine concurrent cylinder continuation; retain medium",
   "folder": "Long_Calculation_Cases/Optimized_20261126",
   "cylinder_grids": [
     [
@@ -19,11 +19,12 @@
       20
     ]
   ],
-  "initial_state": "interpolated/repartitioned archived converged medium field; continue under current operator",
+  "initial_state": "Both grids originate from interpolation of retained medium; preserve completed continuation and exactly repartition to four ranks.",
   "queue": [
-    "A01_cylinder_G1",
-    "A02_cylinder_G2",
-    "A03_cylinder_G3",
+    [
+      "A01_cylinder_G1",
+      "A03_cylinder_G3"
+    ],
     "R1.8 cylinder cold timing and fixed-work scaling",
     "HIFiRE common baseflow and three NS amplitudes plus one LNS"
   ],
@@ -49,5 +50,20 @@
   "production_converged": false,
   "progress": "results/cylinder_grid_convergence_20261126/progress.json",
   "external_research_job_paused_with_permission": true,
-  "frequency_frames_fft_modified": false
+  "frequency_frames_fft_modified": false,
+  "active_code": "code/LASTFit_projected_implicit_repair",
+  "active_master": "revision/run_cylinder_parallel_study.py",
+  "medium_new_iterations": 0,
+  "medium_status": "Retain author-designated published native field; provenance verified for temperature/heat flux, no newly recertified fixed point under repaired operator.",
+  "concurrency": {
+    "coarse_MPI_ranks": 4,
+    "fine_MPI_ranks": 4,
+    "threads_per_rank": 1,
+    "disjoint_physical_cores": true
+  },
+  "GMRES": {
+    "dimension": 40,
+    "restarts": 4,
+    "relative_tolerance": 0.1
+  }
 }

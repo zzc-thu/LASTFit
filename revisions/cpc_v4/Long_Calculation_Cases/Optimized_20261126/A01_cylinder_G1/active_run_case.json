@@ -1,0 +1,15 @@
+{
+  "case_directory": "parallel_np04",
+  "ranks": 4,
+  "grid": [
+    51,
+    31,
+    20
+  ],
+  "parallel_with_other_grid": true,
+  "initial_lineage": "published medium -> original coarse interpolation -> saved coarse continuation -> exact repartition; no prior result is overwritten",
+  "GMRES_Dimension": 40,
+  "GMRES_Restarts": 4,
+  "relative_linear_tolerance": 0.1,
+  "production_activated": true
+}

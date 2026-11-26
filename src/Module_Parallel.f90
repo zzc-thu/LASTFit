@@ -8,7 +8,9 @@ MODULE MPI_GLOBAL
   logical :: If_parallel
   ! Define MPI Buffer Size
   ! Define the buffer layer for MPI sendrecv
-  INTEGER( kind = ik ), PARAMETER:: IBUFFER_SIZE = 100000000;
+  ! Only the guarded 2-D output gather uses buffered sends. Halo traffic uses
+  ! send/receive operations and does not need an 800-MB reserve on every rank.
+  INTEGER( kind = ik ), PARAMETER:: IBUFFER_SIZE = 8000000;
   ! Define the MPI Communicator
   INTEGER( kind = ik ):: MyId           ! My process ID           
   INTEGER( kind = ik ):: NumProcess     ! Number of processes

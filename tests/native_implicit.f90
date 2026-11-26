@@ -90,6 +90,7 @@ program native_implicit
  real(8)::local(12),total(12),counts(12),ncounts(12),nr(12),er0(12),er1(12),e0(12)
  real(8)::ycoord,zcoord,profile,equivalence(2)
  real(8)::diag_test(7)
+ real(8)::dense_test(3,3)
  integer::unit0
  character(100)::arg
  real(8),allocatable::q(:,:,:,:),h(:,:),vsh(:,:),force(:,:,:,:),qd(:,:,:,:),hd(:,:),vd(:,:)
@@ -264,7 +265,10 @@ program native_implicit
  do jj=1,ny-1
  do ii=1,nx_local
  do ll=1,5
-   idx=idx+1;expected(idx)=known(idx)/dt0-rdt(ll,ii,jj,kk)
+   idx=idx+1;expected(idx)=known(idx)/dt0
+   if(jj>1.and..not.(ModelType==1.and.npx==0.and.ii==1).and. &
+      .not.(Select_Scheme==1.and.npx==npx0-1.and.ii==nx_local)) &
+      expected(idx)=expected(idx)-rdt(ll,ii,jj,kk)
  enddo
  enddo
  enddo
@@ -323,8 +327,98 @@ program native_implicit
  cacheerr=maxval(abs(jaco-jsave));call require(cacheerr==0.d0,78)
  call record('DPLUR_step_geometry_cache_error',cacheerr,0.d0)
  call record('DPLUR_step_nonlinear_rhs_ratio',dplur_ratio,-1.d0)
+ call selected_system_contracts
  if(MyID==0)close(unit0)
  end subroutine run_implicit_checks
+ subroutine dense_action(n0,x0,y0)
+ integer,intent(in)::n0
+ real(8),intent(in)::x0(n0)
+ real(8),intent(out)::y0(n0)
+ y0=matmul(dense_test,x0)
+ end subroutine
+
+ subroutine reference_pack(rr,aa,vv,out)
+ real(8),intent(in)::rr(5,1-overlap:nx_local+overlap,ny,1-overlap:nz_local+overlap)
+ real(8),intent(in)::aa(1-overlap:nx_local+overlap,1-overlap:nz_local+overlap)
+ real(8),intent(in)::vv(1-overlap:nx_local+overlap,1-overlap:nz_local+overlap)
+ real(8),intent(out)::out(Nsize)
+ integer::ii,jj,kk,ll,idx
+ logical::algebraic
+ idx=0
+ do kk=1,nz_local
+ do jj=1,ny-1
+ do ii=1,nx_local
+  algebraic=jj==1
+  if(ModelType==1.and.npx==0.and.ii==1)algebraic=.true.
+  if(Select_Scheme==1.and.npx==npx0-1.and.ii==nx_local)algebraic=.true.
+  do ll=1,5
+   idx=idx+1;out(idx)=rr(ll,ii,jj,kk)
+   if(algebraic)out(idx)=0.d0
+  enddo
+ enddo
+ enddo
+ enddo
+ do kk=1,nz_local
+ do ii=1,nx_local
+  idx=idx+1;out(idx)=vv(ii,kk)
+  idx=idx+1;out(idx)=aa(ii,kk)
+ enddo
+ enddo
+ end subroutine
+
+ subroutine selected_system_contracts
+ real(8)::b3(3),s3(3),x3(3),value,eps,errors(3)
+ real(8),allocatable::direction(:),action(:),base(:),shifted(:),derivative(:)
+ integer::ii,jj,kk,ll,idx,ist,trial
+ dense_test=reshape([4.d0,2.d0,0.d0,1.d0,6.d0,-3.d0,-1.d0,1.d0,5.d0],[3,3])
+ dense_test(1,1)=dense_test(1,1)+.1d0*MyID
+ x3=[1.d0,-2.d0,3.d0]*(MyID+1);b3=matmul(dense_test,x3)
+ call gmres(3,b3,s3,12,1.d-12,2,0,dense_action,ist)
+ value=norm_vec(s3-x3)/norm_vec(x3)
+ call require(ist==0.and.value<1.d-12,81)
+ call record('dense_nonnormal_solution_error',value,1.d-12)
+ allocate(direction(Nsize),action(Nsize),base(Nsize),shifted(Nsize),derivative(Nsize))
+ ucons0=q;shockh=h;shockv=vsh;call Calculate_Flux
+ uconsOld=ucons0;shockh_old=shockh;shockv_old=shockv;dt0=.01d0
+ call evaluate(q,h,vsh,force,r0,a0,qb0)
+ call reference_pack(r0,a0,vsh,base)
+ call FormRHS(Nsize,shifted)
+ value=norm_vec(shifted-base)/max(1.d0,norm_vec(base))
+ call require(value<1.d-12,82)
+ call record('selected_rhs_reference_error',value,1.d-12)
+ idx=0;qd=0.d0;hd=0.d0;vd=0.d0
+ do kk=1,nz_local
+ do jj=1,ny-1
+ do ii=1,nx_local
+ do ll=1,5
+  idx=idx+1;direction(idx)=.001d0*(ll+.1d0*wallsx(ii,kk)+.02d0*wallsy(ii,kk)+.03d0*wallsz(ii,kk))
+  qd(ll,ii,jj,kk)=direction(idx)
+ enddo
+ enddo
+ enddo
+ enddo
+ do kk=1,nz_local
+ do ii=1,nx_local
+  idx=idx+1;direction(idx)=.0002d0*(1.d0+wallsy(ii,kk)**2);hd(ii,kk)=direction(idx)
+  idx=idx+1;direction(idx)=.0001d0*(1.d0+wallsx(ii,kk));vd(ii,kk)=direction(idx)
+ enddo
+ enddo
+ call LinearOperatorAX(Nsize,direction,action)
+ derivative=direction/dt0-action
+ do trial=1,3
+  eps=.1d0/2.d0**(trial-1)
+  call evaluate(q+eps*qd,h+eps*hd,vsh+eps*vd,force,rt,at,qbt)
+  call reference_pack(rt,at,vsh+eps*vd,shifted)
+  errors(trial)=norm_vec(shifted-base-eps*derivative)/max(1.d0,norm_vec(base))
+ enddo
+ call record('implicit_primal_taylor_error_eps1',errors(1),-1.d0)
+ call record('implicit_primal_taylor_error_eps2',errors(2),-1.d0)
+ call record('implicit_primal_taylor_error_eps3',errors(3),-1.d0)
+ call require(errors(1)>0.d0.and.errors(2)>0.d0,83)
+ call require(errors(2)/errors(1)<.35d0.and.errors(3)/errors(2)<.35d0,84)
+ call record('implicit_primal_taylor_ratio_21',errors(2)/errors(1),.35d0)
+ call record('implicit_primal_taylor_ratio_32',errors(3)/errors(2),.35d0)
+ end subroutine
  subroutine diagonal_action(n0,x0,y0)
  integer,intent(in)::n0
  real(8),intent(in)::x0(n0)

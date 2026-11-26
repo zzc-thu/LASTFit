@@ -1,0 +1,17 @@
+{
+  "compute_cases": [
+    "A01_cylinder_G1",
+    "A03_cylinder_G3"
+  ],
+  "concurrent": true,
+  "ranks_each": 4,
+  "medium": "retain existing published thermal field; no new medium time integration",
+  "after_coarse_fine_acceptance": [
+    "compare physical wall pressure, heat flux, shock H",
+    "update manuscript and Chinese pointwise replies with actual values",
+    "redline inserted and replaced words; preserve unchanged original words",
+    "compile and visually inspect PDFs",
+    "synchronize source and cases to Git"
+  ],
+  "historical_frequency_frames_fft_modified": false
+}

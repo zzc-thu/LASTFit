@@ -1,0 +1,20 @@
+﻿{
+    "baseline":  "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+    "generator":  "Tapenade 3.16 (develop), 20 Nov 2026 17:12",
+    "mode":  "forward tangent",
+    "head":  "sf_coupled_primal(r shockac shocknormalx shocknormaly shocknormalz shockxtau q_boundary)/(ucons_in shockh_in shockv_in rho_free u_free v_free w_free p_free rho_pert_tau u_pert_tau v_pert_tau w_pert_tau p_pert_tau)",
+    "local_generation":  true,
+    "source_uploads":  false,
+    "jar_sha256":  "8666c7903bc9e94751ca2e306c5f8d8b7af57d0ae15ec2262c39a8e3eaf92f58",
+    "files":  {
+                  "Unified_Primal_d.f90":  "908e33094e9f8fb6f845171a21b9108bd8dfcd74c404845152e5e63b36848c0d",
+                  "Shared_GCL_Maps.f90":  "b7a54788f792bd459ced609efd58619653491aed4237a28dd0f1d9ac590ef513",
+                  "Shared_Boundary_d.f90":  "1a9e90228597a7358cc423a0aba2334a0ee334eb111bef166749add8fc6dbb7d",
+                  "Shared_GCL_d.f90":  "cdf53c62a4b80fc58446727c1745f42114cdb20c1e7cfebf26448532d2d465b0",
+                  "Unified_Primal.f90":  "a0c6b6d707ac379964897d1802331503ec01e6a7fae3291ab23c60e434fdb543",
+                  "Shared_Boundary.f90":  "eb1b4a6f41d771ecce22e20be4475f2c827d00fbd64d5f5fd718a98558c8e7bc",
+                  "Shared_Linear_Maps.f90":  "4e68d7784e4848a6031b84f7df09160b7ba00d4dea35721de69808c7524bf33a",
+                  "Shared_GCL.f90":  "26cb6fb26be69a637db882ee60aa2f015434efac4922cb9c77fb8a5885aec1c4"
+              },
+    "manual_generated_algebra_edits":  false
+}

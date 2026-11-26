@@ -1,0 +1,30 @@
+{
+  "scope": "warm initial guess, not a steady acceptance certificate",
+  "source": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00049_cfl1300\\RESU",
+  "source_config_sha256": "feb65b1ece30f17fa8eeb5451366c8071366f8c7fabb20ca86cb03d1b6ad15b4",
+  "source_files": {
+    "SF_Results00000.flowsfg": "3622af8394f8e27947b8e0f3c5fd108f1a91ec3f5bac3aebc8d75a567835cde1",
+    "SF_Results00000.shksfg": "832b97abd358b59feeee260458b697c7cb2edcf8ddc680ae3962898a41e65df5",
+    "SF_Results00001.flowsfg": "4fdd7f92e56cad0e05f3ba285a2ff6117b51eefab32fb41c36c0654fbf8a4596",
+    "SF_Results00001.shksfg": "4a03591d1f7642c4dea10644d6498104869162449eacbf0b055c6d2da71eb3cb"
+  },
+  "target_config_sha256": "210b246515e6162271f2113e0c637208e38236da10c2639aa89927d536d4f6ff",
+  "physical_rho_min": 0.9288484376957329,
+  "physical_p_min": 0.10693821984970195,
+  "method": "Exact native-record repartition; physical Q, XYZ, H and V are bitwise identical",
+  "physical_values_bitwise_preserved": true,
+  "lineage": "published medium -> original coarse interpolation -> saved coarse continuation -> exact repartition; no prior result is overwritten",
+  "source_accepted": false,
+  "current_operator_acceptance_required": true,
+  "solver_executed": false,
+  "files": {
+    "SF_Results00000.flowsfg": "c237ac648100dba0880ef2793fc8dbae2e55b4eb203a94530a4658836e2af5a4",
+    "SF_Results00000.shksfg": "e512a7b64cae77fd8cc25fc61ea4a31919e6025d32480863a7d3275554b168a1",
+    "SF_Results00001.flowsfg": "9c00f54bdeb17817929642311f5e713902b708fdee0f6918353b75a77fa46241",
+    "SF_Results00001.shksfg": "cb4bef5831d57907ace5ff8a10148ed631971ae19a7288ab44b995f2e3e378fd",
+    "SF_Results00002.flowsfg": "d384049022ddf712a54e55f93568ed7a65a0d94f9c473dabf59e01f4c728d14a",
+    "SF_Results00002.shksfg": "10450882beb8bd89c5ed9e9825cd805dd54931884d5370050a0568e1b0e7915f",
+    "SF_Results00003.flowsfg": "496b26a3f65dc1dd3b0cfd016e908bd7a5b727d00c58c55304f7de3e2f239024",
+    "SF_Results00003.shksfg": "1e3a7dd8f5983542b65377c0c402d31b5cce5b04c6c34226004402fcaf09b6b4"
+  }
+}
