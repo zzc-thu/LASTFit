@@ -1,0 +1,24 @@
+{
+  "updated_ids": [
+    "R1.1b",
+    "R1.1c",
+    "R1.3",
+    "R1.4b",
+    "R1.7",
+    "R1.M01",
+    "R1.M02",
+    "R1.M03",
+    "R1.M04",
+    "R1.M05",
+    "R1.M06",
+    "R1.M07",
+    "R1.M08",
+    "R1.M09",
+    "R1.M10",
+    "R1.M11"
+  ],
+  "reviewer_quote_sha256": "60b55813e3b845a8d2de61ecdf6e8570c5541e28f524fd5282a2f9873eb7529c",
+  "reviewer_originals_unchanged": true,
+  "dimensional_reconstruction": "revision/parabola_dimensional_reconstruction.json",
+  "missing_data_not_fabricated": true
+}

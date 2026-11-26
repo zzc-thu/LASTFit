@@ -1,0 +1,66 @@
+{
+  "status": "PASS_DIRECTION_PREVIEW_WITH_MARKED_RECONSTRUCTION",
+  "checks": [
+    {
+      "level": 6.25,
+      "source_centre_distance_max_pixels": 0.42350444676050875,
+      "source_entry_slope_guide": 0.4792551713717929,
+      "fitted_entry_slope": 0.47361403619651604,
+      "min_obscured_interval_slope": 0.47361403619651554,
+      "direction_angle_to_present_degrees": 2.69279591241241,
+      "independent_positional_validation_of_obscured_interval": false
+    },
+    {
+      "level": 6.5,
+      "source_centre_distance_max_pixels": 0.8477679468509095,
+      "source_entry_slope_guide": 0.4678396972169371,
+      "fitted_entry_slope": 0.3976637427601399,
+      "min_obscured_interval_slope": 0.3040889824558375,
+      "direction_angle_to_present_degrees": 3.101823961695975,
+      "independent_positional_validation_of_obscured_interval": false
+    },
+    {
+      "level": 6.0,
+      "source_centre_distance_max_pixels": 0.45632850853783213,
+      "source_entry_slope_guide": 0.5685189683418895,
+      "fitted_entry_slope": 0.6037246777654851,
+      "min_obscured_interval_slope": 0.6037246777654843,
+      "direction_angle_to_present_degrees": 0.4667105431819265,
+      "independent_positional_validation_of_obscured_interval": false
+    },
+    {
+      "level": 6.75,
+      "source_centre_distance_max_pixels": 0.894457794139919,
+      "source_entry_slope_guide": 0.31006385015720334,
+      "fitted_entry_slope": 0.2635542721556598,
+      "min_obscured_interval_slope": 0.20153857397273878,
+      "direction_angle_to_present_degrees": 5.030898670698147,
+      "independent_positional_validation_of_obscured_interval": false
+    }
+  ],
+  "unaffected_components_bit_identical": 28,
+  "source_and_paper_sha256": {
+    "inputs/reference_comparison/zhong1998_figure16.png": "8026e6ea2c72bb837c58db322192accbbbb57ec92b11550d84fab45ef9adc5c6",
+    "results/available_restart_audit/circular_cylinder_midspan.npz": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5",
+    "cpc_new_CPCstyle_CPC_v4.tex": "79ec4f9c9318fc295494b951ffed0a39fd3f7a3bc908df033d8fc938436b59cb",
+    "output/pdf/manuscript_v4_reused_results.pdf": "8918ea828066fc06fe6a9e61f5bda8e933ecdb989dc6e1877f360679dfade07b"
+  },
+  "export_sha256": {
+    "figures_new\\short_completion\\cylinder_temperature_threeway_direction_corrected_preview.png": "c0ada59130abfda64d76f4cec66612a9b926886f90ed2bc316ad5573cbdebe81",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_direction_corrected_preview.pdf": "f25533dde5228edad81500c8dfe2d0f4affc2d27e3f5ed7bf8ae0294c20ebe5c",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_direction_corrected_preview.svg": "8f779d3aa76cf552be1895208036fe1c33513a0cd9374e0fe25763532bfc9fca",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_direction_corrected_outlet.png": "69565e03f8ed8f9df8933432484985f752f5d673c51c14d095414b6b0d397059",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_direction_corrected_outlet.pdf": "e195aea5a2b24c4c1f1b2a3ad40ea61b6b6bd69937562cbb9c06057f2c1ed878",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_direction_corrected_outlet.svg": "82aef17d8e1058a8318810f5f2ef961610817b36558f03efcba0a513c73514aa",
+    "figures_new\\short_completion\\cylinder_temperature_wall_direction_corrected.png": "510d998b715f96ccbbe3736531e6340bd94a244d82dbfd0c15bbf7824c1c9b2c",
+    "figures_new\\short_completion\\cylinder_temperature_wall_direction_corrected.pdf": "b400542627bea970adaace3217d6fb95748f16ce4642853a2498950f993f32b7",
+    "figures_new\\short_completion\\cylinder_temperature_wall_direction_corrected.svg": "fc45f03b5f075147ec476f9ac5e864d59fede8ab235eb656494b5528c4ea4002",
+    "figures_new\\short_completion\\cylinder_temperature_shock_direction_corrected.png": "875742b4e20a6b55c7913bfa72866899cc91d8c8d78c6cbe56aec2d4a44202b9",
+    "figures_new\\short_completion\\cylinder_temperature_shock_direction_corrected.pdf": "906ca8c0df6eb4c6723a475b127a14c436c0d2ce3b2ca016d3a3082f0a3015f0",
+    "figures_new\\short_completion\\cylinder_temperature_shock_direction_corrected.svg": "82bfd6a516e339e78cabdadd1fcf3c6bf62afec98139398eb964d63ab68ce59a"
+  },
+  "readable_segments_remain_source_based": true,
+  "obscured_intervals_not_independent_reference_measurements": true,
+  "computed_values_not_used_for_reference_fit": true,
+  "paper_replaced": false
+}

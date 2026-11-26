@@ -1,0 +1,257 @@
+[
+  {
+    "elapsed": 0.046999999962281436,
+    "rank_working_set": 0,
+    "rank_private_bytes": 0,
+    "processes": []
+  },
+  {
+    "elapsed": 2.0939999999827705,
+    "rank_working_set": 2064384,
+    "rank_private_bytes": 803094528,
+    "processes": [
+      {
+        "pid": 15180,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 2064384,
+        "private_bytes": 803094528,
+        "peak_working_set": 2064384
+      }
+    ]
+  },
+  {
+    "elapsed": 4.202999999979511,
+    "rank_working_set": 364994560,
+    "rank_private_bytes": 3766767616,
+    "processes": [
+      {
+        "pid": 15180,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 102387712,
+        "private_bytes": 951832576,
+        "peak_working_set": 102387712
+      },
+      {
+        "pid": 31180,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 58953728,
+        "private_bytes": 912130048,
+        "peak_working_set": 58953728
+      },
+      {
+        "pid": 28760,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 101888000,
+        "private_bytes": 951156736,
+        "peak_working_set": 101888000
+      },
+      {
+        "pid": 35880,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 101765120,
+        "private_bytes": 951648256,
+        "peak_working_set": 101765120
+      }
+    ]
+  },
+  {
+    "elapsed": 6.3439999999827705,
+    "rank_working_set": 440098816,
+    "rank_private_bytes": 3832836096,
+    "processes": [
+      {
+        "pid": 15180,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 111009792,
+        "private_bytes": 958586880,
+        "peak_working_set": 114900992
+      },
+      {
+        "pid": 31180,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 109498368,
+        "private_bytes": 957751296,
+        "peak_working_set": 113229824
+      },
+      {
+        "pid": 28760,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 110141440,
+        "private_bytes": 958230528,
+        "peak_working_set": 114024448
+      },
+      {
+        "pid": 35880,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 109449216,
+        "private_bytes": 958267392,
+        "peak_working_set": 113180672
+      }
+    ]
+  },
+  {
+    "elapsed": 8.921999999962281,
+    "rank_working_set": 440098816,
+    "rank_private_bytes": 3832836096,
+    "processes": [
+      {
+        "pid": 15180,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 111009792,
+        "private_bytes": 958586880,
+        "peak_working_set": 114900992
+      },
+      {
+        "pid": 31180,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 109498368,
+        "private_bytes": 957751296,
+        "peak_working_set": 113229824
+      },
+      {
+        "pid": 28760,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 110141440,
+        "private_bytes": 958230528,
+        "peak_working_set": 114024448
+      },
+      {
+        "pid": 35880,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 109449216,
+        "private_bytes": 958267392,
+        "peak_working_set": 113180672
+      }
+    ]
+  },
+  {
+    "elapsed": 11.21899999998277,
+    "rank_working_set": 440098816,
+    "rank_private_bytes": 3832836096,
+    "processes": [
+      {
+        "pid": 15180,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 111009792,
+        "private_bytes": 958586880,
+        "peak_working_set": 114900992
+      },
+      {
+        "pid": 31180,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 109498368,
+        "private_bytes": 957751296,
+        "peak_working_set": 113229824
+      },
+      {
+        "pid": 28760,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 110141440,
+        "private_bytes": 958230528,
+        "peak_working_set": 114024448
+      },
+      {
+        "pid": 35880,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 109449216,
+        "private_bytes": 958267392,
+        "peak_working_set": 113180672
+      }
+    ]
+  },
+  {
+    "elapsed": 13.59399999998277,
+    "rank_working_set": 440115200,
+    "rank_private_bytes": 3832836096,
+    "processes": [
+      {
+        "pid": 15180,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 111013888,
+        "private_bytes": 958586880,
+        "peak_working_set": 114900992
+      },
+      {
+        "pid": 31180,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 109502464,
+        "private_bytes": 957751296,
+        "peak_working_set": 113229824
+      },
+      {
+        "pid": 28760,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 110145536,
+        "private_bytes": 958230528,
+        "peak_working_set": 114024448
+      },
+      {
+        "pid": 35880,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 109453312,
+        "private_bytes": 958267392,
+        "peak_working_set": 113180672
+      }
+    ]
+  },
+  {
+    "elapsed": 16.06199999997625,
+    "rank_working_set": 440115200,
+    "rank_private_bytes": 3832836096,
+    "processes": [
+      {
+        "pid": 15180,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 111013888,
+        "private_bytes": 958586880,
+        "peak_working_set": 114900992
+      },
+      {
+        "pid": 31180,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 109502464,
+        "private_bytes": 957751296,
+        "peak_working_set": 113229824
+      },
+      {
+        "pid": 28760,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 110145536,
+        "private_bytes": 958230528,
+        "peak_working_set": 114024448
+      },
+      {
+        "pid": 35880,
+        "parent": 30076,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+        "working_set": 109453312,
+        "private_bytes": 958267392,
+        "peak_working_set": 113180672
+      }
+    ]
+  }
+]

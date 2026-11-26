@@ -1,0 +1,43 @@
+{
+  "status": "finished",
+  "action": "solver",
+  "case": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1",
+  "job": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\final_checkpoint_io_test_01",
+  "steps": 10,
+  "ranks": 2,
+  "cold": false,
+  "config_sha256": "889c30f7cd27f858620926ad5947256311badcad6ebc1219ac5dda211ee49fb3",
+  "exe_sha256": "ac8a69891cef696bdb438710cfb613204d0c82c9e527b8d30f55141ae011ec4f",
+  "source_exe": "code\\LASTFit_portability_repair\\build_optimized_R18\\SFSolver.exe",
+  "started_utc": "2026-11-26T15:27:38Z",
+  "sample_interval_seconds": 2,
+  "peak_total_MPI_rank_working_set": 827539456,
+  "peak_total_MPI_rank_private_bytes": 2535272448,
+  "production_acceptance": false,
+  "launcher_pid": 22016,
+  "elapsed_seconds": 27.125,
+  "first_rank_launch_seconds": 2.10999999998603,
+  "last_processes": [
+    {
+      "pid": 15252,
+      "parent": 30020,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\final_checkpoint_io_test_01\\SFSolver.exe",
+      "working_set": 419758080,
+      "private_bytes": 1271422976,
+      "peak_working_set": 419758080
+    },
+    {
+      "pid": 37140,
+      "parent": 30020,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\final_checkpoint_io_test_01\\SFSolver.exe",
+      "working_set": 407781376,
+      "private_bytes": 1263849472,
+      "peak_working_set": 407781376
+    }
+  ],
+  "exit_code": 0,
+  "first_rank_to_end_seconds": 25.01500000001397,
+  "finished_utc": "2026-11-26T15:28:05Z",
+  "native_iterations_completed": 10,
+  "native_steady_exit_marker_present": true
+}

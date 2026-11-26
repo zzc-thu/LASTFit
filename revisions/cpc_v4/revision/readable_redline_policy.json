@@ -1,0 +1,7 @@
+{
+  "tex_sha256": "d77e2c4528b927931d0cc798c47f9ecff085e7fa3a43559a2a1fc886dc1705ad",
+  "manuscript_additions_and_replacements": "red",
+  "retained_original": "black",
+  "deletions": "Red strikeout in revision/逐字修订对照.html; original deleted source also retained in revdel arguments.",
+  "reason": "Avoid duplicating replaced prose and long obsolete equations inside the readable manuscript."
+}

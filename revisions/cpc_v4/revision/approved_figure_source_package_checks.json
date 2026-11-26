@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "zip": "output/LASTFit_CPC_v4_Approved_Figure_LaTeX_Source_20261126.zip",
+  "zip_sha256": "7ba1d887eff4fac7171a2a00eca9a6c05b3e438bd4a42adcdf57b0e09354009d",
+  "files": 52,
+  "graphics": 25,
+  "pages": 45,
+  "extracted_compile_passes": 3,
+  "all_graphic_hashes_match": true,
+  "page_text_matches_current_manuscript": true,
+  "source_tex_sha256": "d1df9d69979602f3900a986d2f72f93d25d8e297e1a536592c93855dfedd5fc8"
+}

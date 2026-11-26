@@ -1,0 +1,172 @@
+[
+  {
+    "path": "I:/Result/SF_3D_singular_10deg/SF_3D/LNSResults",
+    "files": 44,
+    "samples": [
+      {
+        "name": "LNSResults_00000001.pvts",
+        "bytes": 1436
+      },
+      {
+        "name": "LNSResults_00000002.pvts",
+        "bytes": 1436
+      },
+      {
+        "name": "LNSResults_Part_00000001_00000.vts",
+        "bytes": 721408
+      },
+      {
+        "name": "LNSResults_Part_00000001_00001.vts",
+        "bytes": 721408
+      },
+      {
+        "name": "LNSResults_Part_00000001_00002.vts",
+        "bytes": 721408
+      },
+      {
+        "name": "LNSResults_Part_00000001_00003.vts",
+        "bytes": 688684
+      },
+      {
+        "name": "LNSResults_Part_00000002_00000.vts",
+        "bytes": 721408
+      }
+    ]
+  },
+  {
+    "path": "I:/Result/SF_3D_singular_10deg/SF_3D/RESU_STEADY",
+    "files": 8,
+    "samples": [
+      {
+        "name": "SF_Results00000.flowsfg",
+        "bytes": 1233824
+      },
+      {
+        "name": "SF_Results00000.shksfg",
+        "bytes": 6064
+      },
+      {
+        "name": "SF_Results00001.flowsfg",
+        "bytes": 1188128
+      },
+      {
+        "name": "SF_Results00001.shksfg",
+        "bytes": 5840
+      },
+      {
+        "name": "SF_Results00002.flowsfg",
+        "bytes": 1188128
+      },
+      {
+        "name": "SF_Results00002.shksfg",
+        "bytes": 5840
+      },
+      {
+        "name": "SF_Results00003.flowsfg",
+        "bytes": 1188128
+      }
+    ]
+  },
+  {
+    "path": "I:/Result/SF_3D_singular_10deg/SF_3D/RESU_unsteady",
+    "files": 1348,
+    "samples": [
+      {
+        "name": "Result_00000.pvts",
+        "bytes": 1200
+      },
+      {
+        "name": "Result_00001.pvts",
+        "bytes": 1200
+      },
+      {
+        "name": "Result_00002.pvts",
+        "bytes": 1200
+      },
+      {
+        "name": "Result_00003.pvts",
+        "bytes": 1200
+      },
+      {
+        "name": "Result_00004.pvts",
+        "bytes": 1200
+      },
+      {
+        "name": "Result_00005.pvts",
+        "bytes": 1200
+      },
+      {
+        "name": "Result_00006.pvts",
+        "bytes": 1200
+      }
+    ]
+  },
+  {
+    "path": "I:/Result/Hifire5b/RESU_new",
+    "files": 144,
+    "samples": [
+      {
+        "name": "SF_Results00000.flowsfg",
+        "bytes": 1327136
+      },
+      {
+        "name": "SF_Results00000.shksfg",
+        "bytes": 4112
+      },
+      {
+        "name": "SF_Results00001.flowsfg",
+        "bytes": 1327136
+      },
+      {
+        "name": "SF_Results00001.shksfg",
+        "bytes": 4112
+      },
+      {
+        "name": "SF_Results00002.flowsfg",
+        "bytes": 1327136
+      },
+      {
+        "name": "SF_Results00002.shksfg",
+        "bytes": 4112
+      },
+      {
+        "name": "SF_Results00003.flowsfg",
+        "bytes": 1327136
+      }
+    ]
+  },
+  {
+    "path": "I:/Result/Hi_36_non/RESU_new",
+    "files": 576,
+    "samples": [
+      {
+        "name": "SF_Results00000.flowsfg",
+        "bytes": 2319392
+      },
+      {
+        "name": "SF_Results00000.shksfg",
+        "bytes": 3856
+      },
+      {
+        "name": "SF_Results00001.flowsfg",
+        "bytes": 2319392
+      },
+      {
+        "name": "SF_Results00001.shksfg",
+        "bytes": 3856
+      },
+      {
+        "name": "SF_Results00002.flowsfg",
+        "bytes": 2319392
+      },
+      {
+        "name": "SF_Results00002.shksfg",
+        "bytes": 3856
+      },
+      {
+        "name": "SF_Results00003.flowsfg",
+        "bytes": 2319392
+      }
+    ]
+  }
+]

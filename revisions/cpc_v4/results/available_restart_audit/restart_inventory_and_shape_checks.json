@@ -1,0 +1,321 @@
+[
+  {
+    "case": "circular_cylinder",
+    "grid": [
+      101,
+      61,
+      20
+    ],
+    "partition": [
+      4,
+      2
+    ],
+    "native_files": 8,
+    "record_shape_matches_Config": true,
+    "records": [
+      {
+        "file": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\circular_cylinder\\restart\\SF_Results00000.flowsfg",
+        "sha256": "19a1ff2a82e0e3b20898966583367b4fe5e1ad81028fa4a356427cc8d8662be3",
+        "record_sizes": [
+          1249280,
+          249856,
+          249856,
+          249856
+        ],
+        "expected_first_bytes": 1249280
+      },
+      {
+        "file": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\circular_cylinder\\restart\\SF_Results00001.flowsfg",
+        "sha256": "8c4a2045e5b293447ebe907e95c5767218597cc5c299036105037a20508c108c",
+        "record_sizes": [
+          1210240,
+          242048,
+          242048,
+          242048
+        ],
+        "expected_first_bytes": 1210240
+      },
+      {
+        "file": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\circular_cylinder\\restart\\SF_Results00002.flowsfg",
+        "sha256": "bc21ff598f256825f096552b6d6d7700dd45e53499f66edf889b5e1e208042b9",
+        "record_sizes": [
+          1210240,
+          242048,
+          242048,
+          242048
+        ],
+        "expected_first_bytes": 1210240
+      },
+      {
+        "file": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\circular_cylinder\\restart\\SF_Results00003.flowsfg",
+        "sha256": "d684c755382105dda02532a232c27394e1310143573822f48a135d10538b9038",
+        "record_sizes": [
+          1210240,
+          242048,
+          242048,
+          242048
+        ],
+        "expected_first_bytes": 1210240
+      },
+      {
+        "file": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\circular_cylinder\\restart\\SF_Results00004.flowsfg",
+        "sha256": "091c1a966270e3fea4f82fdc2817c971e1c630b590d69d1b2b6aa35a184ed28b",
+        "record_sizes": [
+          1249280,
+          249856,
+          249856,
+          249856
+        ],
+        "expected_first_bytes": 1249280
+      },
+      {
+        "file": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\circular_cylinder\\restart\\SF_Results00005.flowsfg",
+        "sha256": "fe18fc184110b07fdfce7ff71f54d7ee51f171fcf448822ccddd54ee87d8e624",
+        "record_sizes": [
+          1210240,
+          242048,
+          242048,
+          242048
+        ],
+        "expected_first_bytes": 1210240
+      },
+      {
+        "file": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\circular_cylinder\\restart\\SF_Results00006.flowsfg",
+        "sha256": "485403735c0c5faf341b6140fba0c658b63aa087c0493b9ded98a72fb7ff4bba",
+        "record_sizes": [
+          1210240,
+          242048,
+          242048,
+          242048
+        ],
+        "expected_first_bytes": 1210240
+      },
+      {
+        "file": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\circular_cylinder\\restart\\SF_Results00007.flowsfg",
+        "sha256": "7bb9e8ebaa23a8e18d345c4f9a954ce711cfc2af8261779e7e9d1568f1eddba9",
+        "record_sizes": [
+          1210240,
+          242048,
+          242048,
+          242048
+        ],
+        "expected_first_bytes": 1210240
+      }
+    ],
+    "raw_wall_temperature_ratio": [
+      5.289999999999998,
+      5.290000000000002
+    ],
+    "expected_config_wall_ratio": 5.29,
+    "max_shock_velocity": 2.5599874353447218e-11,
+    "temperature_range": [
+      3.9791773750453197,
+      7.544920564295218
+    ],
+    "wall_coordinate_ranges": {
+      "X": [
+        0.0,
+        0.9999999999999994
+      ],
+      "Y": [
+        -0.9999999999999998,
+        0.9999999999999998
+      ],
+      "Z": [
+        2.3684210526315788,
+        2.3684210526315788
+      ]
+    },
+    "original_curve_match": {
+      "raw_curve_points": 81,
+      "native_positive_side_points": 51,
+      "max_abs_Cp_difference": 0.0025652608105158903
+    },
+    "stagnation_shock_height": 0.4854662948958266
+  },
+  {
+    "case": "blunt_cone_aoa1",
+    "grid": [
+      120,
+      151,
+      40
+    ],
+    "partition": [
+      4,
+      2
+    ],
+    "native_files": 8,
+    "record_shape_matches_Config": true,
+    "records": [
+      {
+        "file": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\restart\\SF_Results00000.flowsfg",
+        "sha256": "56877c7612416e61eb38cc664d6d513391b83ee2672614d6707f7f27db67f6d3",
+        "record_sizes": [
+          5653440,
+          1130688,
+          1130688,
+          1130688
+        ],
+        "expected_first_bytes": 5653440
+      },
+      {
+        "file": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\restart\\SF_Results00001.flowsfg",
+        "sha256": "b34f207205408d42e47d9e9aac197af8621db786d6f553efb98c977e37ddca75",
+        "record_sizes": [
+          5653440,
+          1130688,
+          1130688,
+          1130688
+        ],
+        "expected_first_bytes": 5653440
+      },
+      {
+        "file": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\restart\\SF_Results00002.flowsfg",
+        "sha256": "af2ac909331d2479b5749c8dc63aee91f157464c30570c8799548e40b13e5d3e",
+        "record_sizes": [
+          5653440,
+          1130688,
+          1130688,
+          1130688
+        ],
+        "expected_first_bytes": 5653440
+      },
+      {
+        "file": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\restart\\SF_Results00003.flowsfg",
+        "sha256": "4c875b0209cc08cdcaf0def619f47ab4ef813e4f6f94085632babfd63d16d237",
+        "record_sizes": [
+          5653440,
+          1130688,
+          1130688,
+          1130688
+        ],
+        "expected_first_bytes": 5653440
+      },
+      {
+        "file": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\restart\\SF_Results00004.flowsfg",
+        "sha256": "df7fa88a9569d1cc8b16fdcf44b6475e3eddc251339e60c608cd0dc56e07b155",
+        "record_sizes": [
+          5653440,
+          1130688,
+          1130688,
+          1130688
+        ],
+        "expected_first_bytes": 5653440
+      },
+      {
+        "file": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\restart\\SF_Results00005.flowsfg",
+        "sha256": "e4b5c7745cec99da291a4408648b096ea2ffe827efbc7beaa79822450698ec31",
+        "record_sizes": [
+          5653440,
+          1130688,
+          1130688,
+          1130688
+        ],
+        "expected_first_bytes": 5653440
+      },
+      {
+        "file": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\restart\\SF_Results00006.flowsfg",
+        "sha256": "e05ad4a8c88a2a03007f6ffdedf11382bb08ffcdc1d5985675eed6b1ba0bf0c0",
+        "record_sizes": [
+          5653440,
+          1130688,
+          1130688,
+          1130688
+        ],
+        "expected_first_bytes": 5653440
+      },
+      {
+        "file": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\restart\\SF_Results00007.flowsfg",
+        "sha256": "b78a8e4b10aa14f6e6c42ccb80ceff2872e49239a56615d59a2e7735a87c4098",
+        "record_sizes": [
+          5653440,
+          1130688,
+          1130688,
+          1130688
+        ],
+        "expected_first_bytes": 5653440
+      }
+    ],
+    "raw_wall_temperature_ratio": [
+      3.721499999999999,
+      3.721500000000001
+    ],
+    "expected_config_wall_ratio": 3.7215,
+    "max_shock_velocity": 0.010973950104946182,
+    "temperature_range": [
+      2.4136945472496136,
+      7.830452406263025
+    ]
+  },
+  {
+    "case": "parabolic_lns",
+    "grid": [
+      81,
+      51,
+      8
+    ],
+    "partition": [
+      1,
+      1
+    ],
+    "native_files": 1,
+    "record_shape_matches_Config": true,
+    "records": [
+      {
+        "file": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\parabolic_lns\\restart\\SF_Results00000.flowsfg",
+        "sha256": "58a784753a3ec952c6f76e04ba0e91741b78c58ac9b1dedbcd2db9fe509a4485",
+        "record_sizes": [
+          2484720,
+          496944,
+          496944,
+          496944
+        ],
+        "expected_first_bytes": 2484720
+      }
+    ],
+    "raw_wall_temperature_ratio": [
+      5.1815999999999995,
+      5.181600000000002
+    ],
+    "expected_config_wall_ratio": 5.1816,
+    "max_shock_velocity": 6.476489250993714e-13,
+    "temperature_range": [
+      5.1815999999999995,
+      45.41450300672547
+    ]
+  },
+  {
+    "case": "parabolic_nonlinear",
+    "grid": [
+      81,
+      51,
+      8
+    ],
+    "partition": [
+      1,
+      1
+    ],
+    "native_files": 1,
+    "record_shape_matches_Config": true,
+    "records": [
+      {
+        "file": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\parabolic_nonlinear\\restart\\SF_Results00000.flowsfg",
+        "sha256": "b40af5812ae84ee1a45f65142896beecbe6684094a197e24f341254ac305385d",
+        "record_sizes": [
+          2484720
+        ],
+        "expected_first_bytes": 2484720
+      }
+    ],
+    "raw_wall_temperature_ratio": [
+      5.1815999999999995,
+      5.181600000000002
+    ],
+    "expected_config_wall_ratio": 5.1816,
+    "max_shock_velocity": 6.480309786459194e-13,
+    "temperature_range": [
+      5.1815999999999995,
+      45.41450300672547
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "status": "PASS_THREEWAY_PREVIEW_CHECKS",
+  "panel_crossvalidation": "PASS_DIGITISATION_CROSSCHECK",
+  "both_reference_topologies_pass": true,
+  "common_temperature_levels": 14,
+  "independent_methods": 2,
+  "pdf_checks": {
+    "preview": {
+      "single_page": true,
+      "labels_present": true,
+      "no_text_outside_page": true,
+      "fonts": [
+        "BCQQUB+TimesNewRomanPS-ItalicMT",
+        "BGDLSM+TimesNewRomanPSMT",
+        "CHBTSN+TimesNewRomanPSMT"
+      ]
+    },
+    "outlet": {
+      "single_page": true,
+      "labels_present": true,
+      "no_text_outside_page": true,
+      "fonts": [
+        "BGPSTQ+TimesNewRomanPS-ItalicMT",
+        "CECFXM+TimesNewRomanPSMT",
+        "FKAJTO+TimesNewRomanPSMT"
+      ]
+    }
+  },
+  "svg_text_editable": true,
+  "native_sources_separate": true,
+  "computed_temperature_values_unchanged": true,
+  "main_tex_and_pdf_unchanged": true,
+  "source_curve_interpolation_is_documented": true,
+  "source_curves_not_averaged": true,
+  "production_runs_launched": false
+}

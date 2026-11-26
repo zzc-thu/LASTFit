@@ -1,0 +1,10 @@
+{
+  "baseline_tex_sha256": "f2b45f2af20939d1e39c42917f3f81fc187583fc98151e8e1c8d8d402acf89c5",
+  "revised_tex_sha256": "d77e2c4528b927931d0cc798c47f9ecff085e7fa3a43559a2a1fc886dc1705ad",
+  "change_groups": 38,
+  "rule": "All visible additions/replacements are red; deleted/replaced source is recorded in text_changes.json.",
+  "cfd_runs": 0,
+  "images_changed": 0,
+  "additional_audited_edits": 10,
+  "redline_style": "Readable manuscript: only inserted/replaced wording red. Original retained wording black. Deleted wording retained in revdel source arguments and displayed red-struck in full HTML comparison."
+}

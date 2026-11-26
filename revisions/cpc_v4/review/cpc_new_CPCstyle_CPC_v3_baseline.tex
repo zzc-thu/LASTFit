@@ -1,0 +1,1241 @@
+% !TEX program = xelatex
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{pdflscape}
+\usepackage{subfigure}
+\usepackage{xcolor}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{10pt plus 2pt minus 2pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.78}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\newcommand\Real{\mbox{Re}}
+\newcommand\Imag{\mbox{Im}}
+\newcommand\Rey{\mbox{\textit{Re}}}
+\newcommand\Ma{\mbox{\textit{Ma}}}
+\newcommand\Prd{\mbox{\textit{Pr}}}
+\newcommand\Ec{\mbox{\textit{Ec}}}
+\newcommand\Sc{\mbox{\textit{Sc}}}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{LASTFit Part I: A Three-Dimensional Shock-Fitting Solver for Perfect-Gas Hypersonic Base Flows and Receptivity}
+
+\author{Zhichao Zhu}
+\author{Youcheng Xi\corref{cor1}}
+\author{Song Fu}
+\cortext[cor1]{Corresponding author.}
+\affiliation{organization={School of Aerospace Engineering, Tsinghua University},
+            state={Beijing},
+            country={China}}
+
+\begin{abstract}
+Hypersonic stability and receptivity analyses require accurate resolution of near-wall disturbances and their interaction with a moving bow shock. This paper presents LASTFit, a three-dimensional Message Passing Interface (MPI)-parallel shock-fitting solver using high-order finite differences. Nonlinear time-domain acoustic forcing and linearized Navier--Stokes (LNS) evolution share a common discretization of the coupled flow and moving shock. The bow shock is represented as a sharp boundary satisfying the Rankine--Hugoniot relations. Its position, velocity, and acceleration are coupled to the flow residual and grid motion. LASTFit Part I treats a calorically perfect gas on body-fitted structured grids with no-slip isothermal or adiabatic walls. Circular-cylinder, parabolic-leading-edge, and inclined blunt-cone benchmarks assess steady-flow accuracy, derivative smoothness, acoustic response, and small-amplitude LNS/nonlinear consistency against published data. A Hypersonic International Flight Research Experimentation (HIFiRE)-5-type elliptic-cone calculation demonstrates nonlinear acoustic response on a non-axisymmetric three-dimensional geometry. The results support the integrated base-flow and disturbance-analysis framework within the tested parameter range.
+\end{abstract}
+
+\begin{keyword}
+shock-fitting \sep hypersonic flow \sep finite-difference method \sep MPI software \sep receptivity \sep linearized Navier-Stokes equations 
+\end{keyword}
+
+\end{frontmatter}
+
+\section*{Program Summary}
+\begin{description}[leftmargin=3.4cm,style=nextline]
+  \item[Program title:] LASTFit Part I
+
+  \item[Program version:] 0.1.0.
+  \item[Source revision:] \href{https://github.com/zzc-thu/LASTFit/tree/dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13}{\texttt{dd59ee8e59a3}}.
+  \item[Developer's repository link:] \url{https://github.com/zzc-thu/LASTFit.git}
+  \item[Licensing provisions:] BSD-3-Clause.
+  \item[Programming language:] Fortran 90.
+  \item[Operating system:] The documented target platform is Linux. The supplied \texttt{Makefile} uses an MPI Fortran compiler wrapper and supports command-line overrides for compiler and library settings.
+  \item[Hardware requirements:] Central processing unit (CPU)-based calculation with MPI domain decomposition.
+  \item[External routines/libraries:] MPI and external Basic Linear Algebra Subprograms (BLAS)/Linear Algebra Package (LAPACK) libraries. Intel Math Kernel Library (MKL) is an optional provider of the linear-algebra routines. Generated Fortran tangent routines are included; the differentiation tool is needed only for regeneration. Visualization Toolkit (VTK)-compatible output can be read with ParaView.
+  \item[Nature of problem:] Computation of smooth steady hypersonic base flows and acoustic-forcing unsteady fields in shock-fitting coordinates. These outputs are used for boundary-layer stability and receptivity analysis over canonical and three-dimensional configurations.
+  \item[Solution method:] A fitted moving shock satisfies the Rankine--Hugoniot relations. The post-shock equations use fifth-order upwind inviscid and sixth-order central viscous discretizations on body-fitted grids. Explicit or implicit advancement computes steady base flows. Nonlinear acoustic response and LNS evolution share the coupled discretization of flow variables, grid motion, and shock dynamics.
+  \item[Input and output:] The runtime namelist is \texttt{Config.cfg}. It specifies geometry, analysis mode, grid dimensions, flow and forcing parameters, temporal controls, spatial scheme, and MPI partitioning. Outputs include flow and perturbation fields, flow/shock restart records, diagnostics, and ParaView-compatible VTK datasets. Fourier amplitudes and phases are derived from the sampled fields during analysis.
+  \item[Restrictions:] The examples use perfect gas, Sutherland-law viscosity, structured shock-fitting grids, and no-slip isothermal or adiabatic walls.
+\end{description}
+
+\section{Introduction}
+The onset and evolution of laminar--turbulent transition govern surface skin friction and heat transfer in hypersonic flow \citep{Reed96}. For configurations with attached or detached shocks, accurate transition prediction depends on the numerical representation of both the bow shock and the near-wall disturbance field. Direct numerical simulation and linear stability or receptivity analysis consequently require discretizations that preserve the amplitudes and phases of acoustic, entropy, vorticity, and instability waves with limited numerical dissipation.
+
+The bow-shock treatment is a principal numerical source of uncertainty in this setting. High-order finite-difference methods on structured grids are widely used in hypersonic stability and transition calculations because they provide high resolution at moderate computational cost \citep{Lele92,Zingg95}. In shock-capturing calculations, a strong shock is represented over a finite numerical thickness, and the local discretization may involve nonlinear reconstruction, limiting, or added dissipation to suppress oscillations near the discontinuity \citep{Harten87,Zhong98}. These procedures are robust for many hypersonic-flow simulations, but they can alter the amplitudes and phases of weak acoustic, entropy, and vorticity disturbances transmitted through a shock \citep{Kovasznay53,McKenzieWestphal68}. Shock-fitting provides a complementary formulation in which the shock is treated as a sharp moving boundary constrained by the Rankine--Hugoniot relations. This formulation appeared in early time-dependent blunt-body calculations by \citet{Moretti66} and was subsequently adopted in high-order hypersonic transition computations by \citet{Zhong98}. The present work uses shock-fitting to retain an explicit coupling between the moving shock and the downstream disturbance field.
+
+LASTFit is positioned within this literature as a software framework for non-axisymmetric three-dimensional hypersonic shock-fitting calculations. Existing studies have established high-order shock-fitting methods for two-dimensional or axisymmetric configurations and have extended them to chemical or thermal nonequilibrium flows \citep{Prakash11}. Convergence acceleration for high-order shock-fitting methods has also been investigated \citep{Chen20}. More recently, \citet{Zhao25} reported a harmonic LNS shock-fitting formulation for hypersonic receptivity, with validation focused primarily on two-dimensional configurations. HYMOR provides a broader open-source environment for modal, non-modal, and receptivity analyses of high-enthalpy hypersonic flows, including automatic linearization and shock-fitting capabilities \citep{AntonAlvarez26}. The contribution of LASTFit is a three-dimensional MPI-parallel, high-order finite-difference framework in which nonlinear time-domain acoustic forcing and LNS evolution share a single moving-shock discretization.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Positioning of LASTFit relative to closely related shock-fitting and stability-analysis software or workflows.}
+\label{tab:software_positioning}
+\begin{tabular}{@{}C{0.18\textwidth}C{0.18\textwidth}C{0.24\textwidth}C{0.30\textwidth}@{}}
+\toprule
+Work or package & Geometry emphasis & Disturbance/linearization mode & Distinction relevant to LASTFit \\
+\midrule
+Zhao and Dong \citep{Zhao25} & Mainly two-dimensional receptivity setting & Harmonic shock-fitting LNS formulation & Recent reference for shock-fitting harmonic LNS; the present package focuses instead on a full three-dimensional MPI software workflow \\
+HYMOR \citep{AntonAlvarez26} & High-enthalpy hypersonic vehicles & Modal, non-modal, and receptivity analysis with automatic linearization and shock-fitting capability & Broader stability-analysis scope, complementary to the time-domain nonlinear/LNS coupling emphasized here \\
+LASTFit & Three-dimensional non-axisymmetric structured shock-fitting grids & Nonlinear time-domain acoustic forcing and LNS evolution on the same moving-shock discretization & Fortran/MPI high-order finite-difference implementation in which base flow, acoustic forcing, shock motion, and LNS tangent evolution share one discrete shock-fitting framework \\
+\bottomrule
+\end{tabular}
+\end{table}
+The resulting code base couples a nonlinear shock-fitting solver with a linearized Navier--Stokes solver. The nonlinear module computes smooth steady base flows and finite-amplitude unsteady fields under acoustic-wave forcing. The LNS module is formed by perturbing the complete shock-fitting system, including shock position, velocity, and acceleration, and is used to evolve small-amplitude disturbances about the computed base flow. The linearized equations retain the coupled perturbations of the flow residual, grid metrics, and shock dynamics.
+
+The remainder of the paper follows the solver workflow. Section 2 defines the software scope, code organization, and execution stages. Section 3 summarizes the shock-fitting Navier--Stokes formulation and its LNS extension, with lengthy characteristic matrices deferred to the appendices. Section 4 assesses steady shock-fitting accuracy, derivative smoothness, acoustic response, LNS consistency, and polar-axis treatment for a circular cylinder, a parabolic leading edge, and a blunt cone at $1^\circ$ angle of attack. Section 5 presents the steady and acoustically forced HIFiRE-5-type elliptic-cone calculations as a non-axisymmetric three-dimensional application. The final sections document the build environment, example organization, reproducibility records, and software availability.
+\section{Software Scope, Code Organization, and Workflow}
+\label{sec:platform}
+LASTFit computes smooth steady base flows and acoustic-forcing unsteady fields for hypersonic stability and receptivity analyses on body-fitted structured grids. The software implements a three-dimensional MPI-parallel, high-order finite-difference shock-fitting workflow in which nonlinear time-domain forcing and LNS evolution use the same moving-shock grid, metric terms, and Rankine--Hugoniot boundary coupling. The bow shock is retained as a moving grid boundary, leaving a smooth computational domain between the wall and the shock. This representation supports the evaluation of high-order derivatives, wall-normal disturbance profiles, and small-amplitude receptivity responses. Designated LASTFit Part I, the present implementation is restricted to a calorically perfect gas with Sutherland-law viscosity, structured shock-fitting grids, no-slip isothermal or adiabatic walls, and characteristic nonreflecting outlet treatment.
+
+The implementation is organized around the stages required to generate these outputs. Grid and geometry routines define the wall and bow-shock surfaces, the structured mesh, and the curvilinear metric terms. Nonlinear shock-fitting routines advance the conservative variables together with shock height and velocity, thereby updating the moving-shock boundary condition consistently with the interior residual. Once a smooth steady base flow has converged, the workflow separates into two disturbance-analysis modes. The nonlinear branch advances the complete flow and shock-motion system under finite-amplitude acoustic forcing. The LNS branch advances the perturbation system obtained by linearizing the complete shock-fitting equations about the base flow. Dedicated routines apply the shock, wall, outlet, polar-axis, and disturbance boundary conditions used by the benchmark and application cases.
+
+The computational workflow used in the present study can be summarized as follows:
+\begin{enumerate}[leftmargin=1.5em]
+  \item Select the geometry, flow parameters, grid size, wall condition, disturbance setting, time-advancement method, and MPI partition through the case-control file.
+  \item Generate or read a structured body-fitted mesh whose outer boundary coincides with the bow shock.
+  \item Evaluate the curvilinear metrics, initialize the conservative variables, and initialize the shock-related variables on the fitted outer boundary.
+  \item Compute a smooth steady shock-fitting base flow using explicit Runge-Kutta marching or implicit pseudo-time advancement.
+  \item For nonlinear unsteady shock-fitting calculations, impose free-stream acoustic disturbance waves upstream of the shock and advance the full coupled flow and shock-motion system.
+  \item For linearized Navier-Stokes shock-fitting calculations, use the converged smooth base flow and advance the coupled linearized flow and shock-motion equations for small-amplitude disturbances.
+  \item Output residual histories, flow fields, perturbation fields, wall-pressure histories, wall-normal profiles, Fourier amplitudes, phase distributions, and spectra for subsequent analysis.
+\end{enumerate}
+
+\begin{figure}[H]
+  \vspace{-0.4em}
+  \centering
+  \includegraphics[width=\textwidth]{Figure/lastfit_workflow.png}
+  \vspace{-0.8em}
+  \caption{Computational workflow of the LASTFit software package.}
+  \label{fig:workflow}
+  \vspace{-0.4em}
+\end{figure}
+
+Table \ref{tab:software_modules} summarizes the source-level modules used by this workflow. Build commands, release metadata, and repository information are reported separately in Section \ref{sec:availability}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Main software modules and their roles in the LASTFit workflow.}
+\label{tab:software_modules}
+\begin{tabular}{@{}C{0.18\textwidth}C{0.30\textwidth}C{0.22\textwidth}C{0.22\textwidth}@{}}
+\toprule
+Module & Workflow role & Main inputs & Main outputs \\
+\midrule
+Grid and geometry & Constructs the body-fitted grid, shock surface, wall-normal distribution, and metric terms & Grid files, geometry parameters, shock height & Coordinates and curvilinear metrics \\
+Steady shock-fitting solver & Converges the nonlinear flow and shock-motion system to a smooth base flow & Initial or restart field, flow parameters, wall condition & Base flow, shock state, residual histories \\
+Nonlinear unsteady solver & Computes finite-amplitude acoustic-forcing response on the moving shock-fitting grid & Base flow, disturbance parameters, time controls & Unsteady fields, shock histories, wall histories \\
+LNS solver & Advances the perturbation system linearized about the shock-fitting base flow & Base flow, tangent routines, disturbance variables & Perturbation fields, wall-normal profiles, harmonic amplitudes \\
+Boundary routines & Applies shock, wall, outlet, polar-axis, and disturbance-boundary treatments & Case options, local metric data & Boundary states and tangent boundary terms \\
+Output routines & Writes distributed solver fields and diagnostics for subsequent analysis & Flow fields, perturbations, and output cadence & VTK datasets, restart records, and diagnostic files \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The present version is aimed at single-domain structured-grid calculations with a shock-fitting outer boundary. A planned LASTFit Part II will extend the framework to five- and eleven-species gas models and multigrid acceleration; these capabilities are outside the scope of the present software release and validation. Section \ref{sec:validation} introduces the benchmark cases used for external validation, and Section \ref{sec:hifire} applies the Part I workflow to the HIFiRE-5-type elliptic cone.
+
+In the present manuscript, ``high-order'' refers to the finite-difference stencils used by the solver. Stencil order is therefore distinguished from the observed order of the complete coupled algorithm, which also depends on shock-surface evolution, metric updates, boundary closures, polar-axis treatment, and time integration.
+
+\section{Governing Equations and Numerical Method}
+\label{sec:method}
+\subsection{Navier-Stokes Equations}
+The nondimensional Navier-Stokes equations are written as
+\begin{equation}
+  \frac{\partial \bm{U}}{\partial t}
+  + \frac{\partial \bm{F}_j^{\rm inv}}{\partial x_j}
+  - \frac{\partial \bm{F}_j^{\rm vis}}{\partial x_j}=0,
+  \label{eq:ns}
+\end{equation}
+where
+\begin{equation}
+  \bm{U}=
+  \begin{bmatrix}
+  \rho\\ \rho u_i\\ \rho E
+  \end{bmatrix},\quad
+  \bm{F}_j^{\rm inv}=
+  \begin{bmatrix}
+  \rho u_j\\ \rho u_i u_j+p\delta_{ij}\\ (\rho E+p)u_j
+  \end{bmatrix},\quad
+  \bm{F}_j^{\rm vis}=\frac{1}{\Rey}
+  \begin{bmatrix}
+  0\\ \tau_{ij}\\ u_k\tau_{jk}+k_T\frac{\partial T}{\partial x_j}
+  \end{bmatrix}.
+  \label{eq:fluxes}
+\end{equation}
+Density, velocity, and temperature are nondimensionalized by their free-stream values, while pressure is scaled by $\rho_\infty^*U_\infty^{*2}$. The total energy and perfect-gas relation are
+\begin{equation}
+  E=\frac{1}{\gamma-1}\frac{p}{\rho}+\frac{1}{2}u_k u_k,\qquad
+  p=\frac{1}{\gamma \Ma^2}\rho T.
+\end{equation}
+The viscous stress tensor is
+\begin{equation}
+  \tau_{ij}=\mu\left(\frac{\partial u_i}{\partial x_j}+
+  \frac{\partial u_j}{\partial x_i}\right)
+  -\frac{2}{3}\mu\frac{\partial u_k}{\partial x_k}\delta_{ij}.
+\end{equation}
+The viscosity is evaluated using Sutherland's law,
+\begin{equation}
+  \mu^*=\mu_0\frac{T^{*3/2}}{T^*+S^*},\qquad
+  \mu=T^{3/2}\frac{1+S}{T+S},
+\end{equation}
+with $\mu_0=1.4584\times10^{-6}$ and $S^*=110.33~{\rm K}$. The heat-conductivity coefficient is
+\begin{equation}
+  k_T=\frac{\mu}{(\gamma-1)\Ma^2\Prd}.
+\end{equation}
+
+\subsection{Shock-Fitting Formulation}
+The governing equations are solved in curvilinear coordinates $(\xi,\eta,\zeta,\tau)$ on a mesh whose outer boundary coincides with the bow shock. The shock is not captured inside the domain; instead, it is represented by discrete shock-surface variables. At each tangential shock-surface index, the code stores the shock height $H$, shock velocity $V$, and shock acceleration $a_s$. The wall-normal grid line is reconstructed from
+\begin{equation}
+  \bm{x}(\xi,\eta,\zeta,\tau)
+  =\bm{x}_w(\xi,\zeta)
+  +\bm{n}_w(\xi,\zeta)H(\xi,\zeta,\tau)h(\eta),
+  \qquad h(0)=0,\quad h(1)=1,
+  \label{eq:grid-motion}
+\end{equation}
+where $\bm{x}_w$ is the wall point, $\bm{n}_w$ is the prescribed wall-normal grid-line direction, and $h(\eta)$ distributes points between the wall and the shock. The shock kinematics are
+\begin{equation}
+  V=\frac{\partial H}{\partial \tau},\qquad
+  a_s=\frac{\partial V}{\partial \tau}.
+  \label{eq:hva}
+\end{equation}
+Thus the grid velocity is $\bm{x}_\tau=\bm{n}_wVh$. The metric time derivative appearing in the transformed equations is obtained from
+\begin{equation}
+  \eta_t=-\bm{x}_\tau\cdot\nabla\eta .
+  \label{eq:eta-time}
+\end{equation}
+At the shock surface, the same grid velocity gives the shock normal velocity used in the shock-attached Rankine-Hugoniot relation,
+\begin{equation}
+  v_n^{\rm shk}=\bm{x}_\tau^s\cdot\bm{n}_s,\qquad
+  \delta_\infty=\bm{u}_\infty\cdot\bm{n}_s-v_n^{\rm shk},
+  \label{eq:normal-relative-velocity}
+\end{equation}
+where $\bm{n}_s=(n_x,n_y,n_z)$ is the unit normal to the shock and $\delta_\infty$ is the pre-shock normal velocity in the shock-attached frame. Consequently, $H$ affects the grid location and metrics, while $V$ affects the moving-grid flux through $\eta_t$,
+\begin{equation}
+  \hat{\bm{G}}
+  =\frac{1}{J}\left(\eta_x\bm{F}_1+\eta_y\bm{F}_2+\eta_z\bm{F}_3+\eta_t\bm{U}\right),
+  \qquad
+  \bm{R}=\bm{R}(\bm{U},H,V).
+  \label{eq:moving-grid-flux}
+\end{equation}
+
+The shock boundary state is constrained by the Rankine-Hugoniot condition along the $\eta$ grid line,
+\begin{equation}
+  \frac{\eta_x}{J}\left(\bm{F}_1^s-\bm{F}_1^\infty\right)
+  +\frac{\eta_y}{J}\left(\bm{F}_2^s-\bm{F}_2^\infty\right)
+  +\frac{\eta_z}{J}\left(\bm{F}_3^s-\bm{F}_3^\infty\right)
+  +\frac{\eta_t}{J}\left(\bm{U}^s-\bm{U}^\infty\right)=0,
+  \label{eq:rh}
+\end{equation}
+where superscripts $s$ and $\infty$ denote post-shock and pre-shock quantities. In the code, the pre-shock state is supplied by the free-stream and disturbance model, whereas the post-shock state is the first fluid state inside the fitted domain. Differentiating Eq. \eqref{eq:rh} in time and using the post-shock left eigenvector $\bm{L}^s$ associated with $\lambda^s=u^s n_x+v^s n_y+w^s n_z+c^s$ gives the shock acceleration $a_s$. The coupled semi-discrete state is therefore
+\begin{equation}
+  \frac{\partial \bm{U}}{\partial \tau}=\bm{R}(\bm{U},H,V),\qquad
+  \frac{\partial H}{\partial \tau}=V,\qquad
+  \frac{\partial V}{\partial \tau}=a_s(\bm{U},H,V).
+  \label{eq:sf-system}
+\end{equation}
+Equation \eqref{eq:sf-system} defines the coupling implemented in LASTFit: $H$ updates the shock-fitting grid and metric terms, $V$ determines the grid velocity and $v_n^{\rm shk}$, and $a_s$ closes the subsequent update of $V$ through the time-differentiated Rankine--Hugoniot condition. The detailed discrete relations, including the auxiliary variables $\bm{a}$, $b$, and $D_n$ and the expression for $a_s=H_{\tau\tau}$, are given in \ref{app:moving-shock}.
+
+\subsection{Spatial Discretization}
+\label{sec:spatial-discretization}
+The transformed Navier-Stokes equations are discretized on the structured shock-fitting grid in conservative form. The computational directions are aligned with the body-fitted surface coordinates and the wall-normal direction, with the outermost $\eta$ surface coinciding with the fitted bow shock. This arrangement allows high-order finite differences to be applied in the smooth post-shock region without introducing a numerical shock thickness. Inviscid terms use the fifth-order upwind finite-difference scheme of \citet{Zhong98}, while viscous terms use sixth-order central differences. The inviscid flux is split locally as
+\begin{equation}
+  \hat{\bm{F}}^\pm=\frac{1}{2}\left(\hat{\bm{F}}\pm\sigma_\xi \bm{U}\right),
+\end{equation}
+where $\sigma_\xi$ is the spectral radius in the corresponding computational direction. The same splitting is applied in the other computational directions with the appropriate contravariant velocities and metric coefficients. Interior derivatives use centered or upwind stencils according to the flux type, while one-sided high-order formulas are used at the wall, shock, outlet, and polar or symmetry boundaries. The metric terms are evaluated from the current shock-fitting grid; therefore, in unsteady calculations the spatial residual uses the instantaneous values of $H$ and $V$ through the moving-grid terms described in Section 3.2.
+
+The spatial discretization is shared by three solver modes. In steady base-flow calculations, the residual is advanced in pseudo-time until the flow field, shock height, and shock velocity converge. In nonlinear unsteady calculations, the residual is evaluated on the moving grid and the free-stream disturbance enters through the upstream or shock-side data. In the LNS solver, the tangent residual is generated from the nonlinear residual; the linearized operator therefore inherits the same finite-difference stencils, metric dependencies, and moving-shock boundary treatment. This common discretization provides a controlled basis for comparing nonlinear small-amplitude responses with LNS solutions.
+
+\subsection{Boundary Conditions}
+\label{sec:boundary-conditions}
+The shock boundary is updated by Eq. \eqref{eq:rh} together with the shock-motion variables $(H,V,a_s)$. The post-shock conservative variables are stored at the first grid line inside the computational domain, and the pre-shock state is supplied by the free stream and the prescribed disturbance. The Rankine--Hugoniot relation determines the shock boundary state, whereas its differentiated form determines the shock acceleration. Accordingly, the shock boundary constitutes a coupled component of the time-dependent state vector rather than an extrapolation boundary.
+
+At the wall, all velocity components satisfy the no-slip condition. The thermal boundary condition is either isothermal, with a prescribed wall temperature, or adiabatic, with zero normal heat flux. Wall-normal derivatives are evaluated with one-sided formulas so that pressure, temperature, vorticity, and perturbation profiles can be extracted consistently at the body surface.
+
+At a subsonic outlet, the code uses characteristic nonreflecting boundary conditions following \citet{poinsot92,kim2000generalized}. The transformed quasi-linear system is projected onto characteristic variables in the boundary-normal direction. For a typical subsonic exit plane, four characteristic waves leave the computational domain and are evaluated from interior one-sided derivatives, while one acoustic characteristic enters the domain. The incoming wave carries information about the far-field or prescribed mean exit pressure. Without appropriate control, weak reflected acoustic waves may re-enter the computational domain. The incoming acoustic characteristic is therefore adjusted through the static-pressure relaxation condition
+\begin{equation}
+  L_5=K_{\rm out}\left[(p-p_\infty)/\rho c\right],
+\end{equation}
+with $K_{\rm out}=0.25$ in the present calculations. Here $p_\infty$ is the target far-field static pressure, and the factor $(\rho c)^{-1}$ gives the acoustic scaling used in the characteristic relation. The other characteristic amplitudes are evaluated from interior information, and the corrected characteristic amplitudes are transformed back to obtain the boundary-normal flux derivative. The characteristic matrix and eigenvector relations used for this outlet treatment are given in \ref{app:characteristic}.
+
+For cone-like grids, a separate polar-axis treatment is used. To avoid the coordinate singularity, no physical grid point is placed exactly on the polar axis. Instead, the finite-difference stencil crossing the axis is completed by the overlapping coordinate line, as sketched in Figure \ref{fig:polar_axis_boundary}. The coordinate on the original side is denoted by $\xi$, and the coordinate on the overlapping side by $\tilde{\xi}$. When data are mapped from $\tilde{\xi}$ to $\xi$, scalar quantities are copied, whereas quantities whose local direction reverses across the axis are multiplied by $-1$:
+\begin{equation}
+  q(\xi)=q(\tilde{\xi}),\qquad
+  \chi(\xi)=-\chi(\tilde{\xi}) .
+  \label{eq:polar_parity}
+\end{equation}
+Here $H_s$ and $V_s$ denote the shock-surface height and shock velocity, corresponding to $H$ and $V$ in Eq. \eqref{eq:sf-system}. The even variable $q$ includes $\rho$, $p$, $T$, $H_s$, and $V_s$, while the signed quantity $\chi$ includes $U_\xi$, $\partial \bm{x}_w/\partial \xi$, $\partial \bm{n}_w/\partial \xi$, $\partial H_s/\partial \xi$, $\partial V_s/\partial \xi$, and $\partial(\rho,u,v,w,T)/\partial \xi$. This rule is also applied to the contravariant viscous-flux terms after the metric transformation,
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    \hat{\bm{F}}_{\xi}^{\rm vis}
+    &=\frac{\xi_x\bm{F}_1^{\rm vis}+\xi_y\bm{F}_2^{\rm vis}+\xi_z\bm{F}_3^{\rm vis}}{J},\\
+    \hat{\bm{F}}_{\eta}^{\rm vis}
+    &=\frac{\eta_x\bm{F}_1^{\rm vis}+\eta_y\bm{F}_2^{\rm vis}+\eta_z\bm{F}_3^{\rm vis}}{J},\\
+    \hat{\bm{F}}_{\zeta}^{\rm vis}
+    &=\frac{\zeta_x\bm{F}_1^{\rm vis}+\zeta_y\bm{F}_2^{\rm vis}+\zeta_z\bm{F}_3^{\rm vis}}{J}.
+  \end{aligned}
+  \right.
+  \label{eq:polar_vis_flux}
+\end{equation}
+For example, if the point $A$ is adjacent to the polar axis, the sixth-order stencil can be closed with the mirrored points $A'$, $B'$, and $C'$,
+\begin{equation}
+  \left.\frac{\partial f}{\partial \xi}\right|_{A}
+  =\frac{-f_{C'}+9f_{B'}-45f_{A'}+45f_B-9f_C+f_D}{60},
+  \qquad \Delta \xi=1 .
+  \label{eq:polar_stencil}
+\end{equation}
+The mapped values used in Eq. \eqref{eq:polar_stencil} already include the sign changes in Eq. \eqref{eq:polar_parity}. The same high-order interior stencil is therefore retained adjacent to the axis, while the shock-fitting variables remain coupled through $H_s$, $V_s$, $H_{s,\xi}$, and $V_{s,\xi}$. This treatment removes the coordinate singularity in cone-like grids without placing a physical grid point on the polar axis.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\textwidth]{Figure/polar_axis_coordinate.png}
+  \caption{Coordinate relation used in the polar-axis boundary treatment. The right panel illustrates how the stencil at $A$ is completed by the overlapping points $A'$, $B'$, and $C'$ after the corresponding parity transformation.}
+  \label{fig:polar_axis_boundary}
+\end{figure}
+
+Free-stream disturbance boundary data are prescribed consistently with the nonlinear unsteady or LNS calculation being performed. For acoustic-receptivity cases, the imposed disturbance fixes the pre-shock perturbation state used in the shock relation; for LNS calculations, the corresponding linearized disturbance variables are supplied to the perturbation equations.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Boundary-condition roles in the present software package.}
+\label{tab:bc_roles}
+\begin{tabular}{@{}C{0.18\textwidth}C{0.32\textwidth}C{0.40\textwidth}@{}}
+\toprule
+Boundary & Treatment & Use in examples \\
+\midrule
+Shock & Rankine-Hugoniot relation coupled with $H$, $V$, and $a_s$ & Outer boundary, post-shock state, and shock-motion update \\
+Wall & No slip with isothermal or adiabatic thermal condition & Surface quantities and wall-normal profiles for validation and receptivity analysis \\
+Outlet & Characteristic nonreflecting treatment with pressure relaxation & Outgoing disturbances with controlled mean exit pressure \\
+Polar axis & Overlapping or mirrored grid treatment with parity changes for oriented quantities & Coordinate-singularity removal in cone-like asymmetric grids \\
+Disturbance & Prescribed free-stream acoustic perturbation variables or their linearized form & Forcing for nonlinear receptivity and LNS calculations \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Temporal Evolution}
+The temporal evolution is applied to the coupled shock-fitting state rather than to the flow variables alone. Using Eq. \eqref{eq:sf-system}, the semi-discrete system can be written as
+\begin{equation}
+  \frac{\partial \bm{\varphi}}{\partial \tau}=\bm{\mathcal{F}}(\bm{\varphi}),
+  \qquad
+  \bm{\varphi}=[\bm{U},H,V]^T,\quad
+  \bm{\mathcal{F}}=[\bm{R},V,a_s]^T .
+  \label{eq:temporal_compact}
+\end{equation}
+Thus every temporal update advances the conservative variables, the shock height, and the shock velocity in a single coupled state vector. In explicit mode, Eq. \eqref{eq:temporal_compact} is marched with a fourth-order Runge-Kutta scheme,
+\begin{equation}
+  \bm{k}_s=\bm{\mathcal{F}}\left(\bm{\varphi}^n+\Delta \tau
+  \sum_{r=1}^{s-1}a_{sr}\bm{k}_r\right),\qquad
+  \bm{\varphi}^{n+1}=\bm{\varphi}^n+\Delta \tau\sum_{s=1}^{4}b_s\bm{k}_s .
+  \label{eq:explicit_rk}
+\end{equation}
+At each Runge-Kutta stage, the current values of $H$ and $V$ determine the shock-fitting grid metrics and the moving-grid fluxes, while the Rankine-Hugoniot relation and its differentiated form provide the stage value of $a_s$. This option is used for time-accurate nonlinear unsteady calculations and can also be used to converge steady base flows by pseudo-time marching. Its time step is restricted by the explicit stability limit, and the representative base-flow calculations in this paper use a CFL number not larger than one.
+
+For accelerated steady base-flow convergence, an implicit pseudo-time update is also implemented. Linearizing Eq. \eqref{eq:temporal_compact} at pseudo-time level $k$ gives
+\begin{equation}
+  \left(\frac{\bm{I}}{\Delta \tau}
+  -\left.\frac{\partial \bm{\mathcal{F}}}{\partial \bm{\varphi}}\right|^k\right)
+  \Delta \bm{\varphi}=\bm{\mathcal{F}}(\bm{\varphi}^k),\qquad
+  \bm{\varphi}^{k+1}=\bm{\varphi}^{k}+\Delta \bm{\varphi}.
+  \label{eq:implicit_update}
+\end{equation}
+The Jacobian in Eq. \eqref{eq:implicit_update} contains the flow residual derivatives and the shock-motion derivatives with respect to $\bm{U}$, $H$, and $V$. In the implemented line-relaxation form, the wall-normal unknowns at a fixed surface index are solved together with the local shock increments, producing a quasi-block tridiagonal system in the $\eta$ direction. The retained implicit couplings include the wall-normal residual terms and the local $H$- and $V$-dependent shock-fitting terms; the remaining directional couplings are treated on the right-hand side of the linearized update. The detailed line unknowns and the corresponding block structure are given in \ref{app:implicit-lns-details}.
+
+Figure \ref{fig:residual_history} compares explicit and implicit convergence histories for a representative base-flow calculation. Under the same grid and flow conditions, the implicit method allows a CFL number greater than 5, compared with a maximum of 1 for the explicit method. The implicit scheme reduces the residual in fewer iterations for this case. This comparison does not quantify wall-clock speedup.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\textwidth]{Figure/Res_Round3D.png}
+  \caption{Convergence history of base-flow calculations using the high-order shock-fitting method.}
+  \label{fig:residual_history}
+\end{figure}
+
+\subsection{Linearized Navier-Stokes Solver}
+After a converged shock-fitting steady state is obtained, the LNS solver computes small-amplitude disturbance evolution about that base flow. The base state comprises the conservative variables, the fitted shock position, and the associated shock-motion variables. The instantaneous variables are decomposed as
+\begin{equation}
+  \bm{U}=\bm{U}_0+\bm{u}',\qquad H=H_0+H',\qquad V=V_0+V'.
+  \label{eq:lns_decomposition}
+\end{equation}
+Here $\bm{U}_0$, $H_0$, and $V_0$ define the steady shock-fitting grid, while $\bm{u}'$, $H'$, and $V'$ describe the perturbation of the flow field, shock height, and shock velocity. Since the moving-grid metrics and the Rankine-Hugoniot boundary condition depend on $H$ and $V$, omitting $H'$ or $V'$ would break the consistency between the interior perturbation field and the moving shock boundary. Perturbing the full shock-fitting system gives
+\begin{equation}
+\begin{aligned}
+  \frac{\partial \bm{u}'}{\partial \tau}
+  &=\frac{\partial \bm{R}}{\partial \bm{U}_0}\bm{u}'
+  +\frac{\partial \bm{R}}{\partial H_0}H'
+  +\frac{\partial \bm{R}}{\partial V_0}V',\\
+  \frac{\partial H'}{\partial \tau}&=V',\\
+  \frac{\partial V'}{\partial \tau}
+  &=\frac{\partial a_s}{\partial \bm{U}_0}\bm{u}'
+  +\frac{\partial a_s}{\partial H_0}H'
+  +\frac{\partial a_s}{\partial V_0}V'.
+\end{aligned}
+\label{eq:lns}
+\end{equation}
+The first equation contains the tangent of the transformed Navier-Stokes residual, including the derivatives of the moving-grid fluxes and metric terms with respect to the shock height and shock velocity. The second equation is the kinematic relation $H'_\tau=V'$. The third equation is the tangent of the shock acceleration obtained from the time-differentiated Rankine-Hugoniot condition. Therefore, the LNS solver uses the same shock-fitting geometry, finite-difference stencils, outlet characteristic treatment, wall conditions, and polar-axis parity rules as the nonlinear solver, but keeps only first-order perturbation terms. The compact block-operator form and the linearization consistency criteria are collected in \ref{app:implicit-lns-details}.
+
+The linearized residual and shock-acceleration terms are evaluated as Jacobian actions, without assembling a dense global matrix. The required tangent routines are generated from the nonlinear implementation using TAPENADE automatic differentiation.
+
+The LNS boundary data are the linear counterparts of the nonlinear boundary data. At the fitted shock, the upstream perturbation is supplied by the prescribed free-stream disturbance and the downstream perturbation satisfies the tangent Rankine-Hugoniot relation. At the wall, velocity perturbations satisfy the linearized no-slip condition, and the thermal perturbation is set according to the selected isothermal or adiabatic wall model. At the outlet, the characteristic nonreflecting condition is applied to perturbation amplitudes about the base state. The same polar-axis parity treatment described in Eq. \eqref{eq:polar_parity} is applied to $\bm{u}'$, $H'$, $V'$, and their signed-axis derivatives.
+
+The perturbation system is advanced explicitly in physical time using a fourth-order Adams-Bashforth scheme with lower-order startup steps,
+\begin{equation}
+  \bm{Q}'^{\,n+1}=\bm{Q}'^{\,n}
+  +\Delta \tau
+  \left(
+  \frac{55}{24}\bm{\phi}^n
+  -\frac{59}{24}\bm{\phi}^{n-1}
+  +\frac{37}{24}\bm{\phi}^{n-2}
+  -\frac{9}{24}\bm{\phi}^{n-3}
+  \right),
+  \label{eq:lns_ab4}
+\end{equation}
+where $\bm{\phi}(\bm{Q}')=[\bm{R}',V',a_s']^T$ is the linearized right-hand side. The LNS module treats small-amplitude stability and receptivity problems in which nonlinear perturbation interactions are negligible. Section \ref{sec:validation} assesses response-level consistency through a small-amplitude nonlinear/LNS comparison.
+
+\section{Benchmark Validation}
+\label{sec:validation}
+The benchmark cases in this section provide the external comparisons summarized in Table \ref{tab:validation_matrix}. Each calculation is compared with published experimental or numerical data where suitable reference curves are available. Digitized reference data are evaluated by interpolating the present solution to the published sampling locations and applying a common set of integral error measures. The selected cases exercise distinct components of the solver.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Benchmark validation matrix used in the present study.}
+\label{tab:validation_matrix}
+\begin{tabular}{@{}C{0.22\textwidth}C{0.27\textwidth}C{0.39\textwidth}@{}}
+\toprule
+Case & Capability tested & Evidence or quantity \\
+\midrule
+Circular cylinder & Steady high-order shock-fitting solution & Wall pressure coefficient and temperature contours against \citet{Zhong98} \\
+Parabolic leading edge & Steady smoothness and unsteady receptivity & Pressure, vorticity, pressure derivatives, and temperature perturbation amplitudes against \citet{Zhong01} \\
+Parabolic leading edge with LNS & Linearized shock-fitting system & Temperature amplitudes against nonlinear unsteady shock-fitting results and \citet{Zhong01} \\
+Blunt cone at $1^\circ$ angle of attack & Three-dimensional asymmetric base flow and polar-axis treatment & Leeward and windward wall pressure against \citet{Li08} \\
+\bottomrule
+\end{tabular}
+\end{table}
+For a compared quantity $q$ sampled at $N$ common reference locations, the comparison uses the mean absolute error (MAE), root-mean-square error (RMS), and range-relative error (RRE),
+\begin{equation}
+\begin{alignedat}{2}
+  e_i &= q_i^{\rm pre}-q_i^{\rm ref}, \qquad&
+  {\rm MAE} &= \frac{1}{N}\sum_{i=1}^{N}|e_i|,\\
+  {\rm RMS} &= \left(\frac{1}{N}\sum_{i=1}^{N}e_i^2\right)^{1/2},\qquad&
+  {\rm RRE} &= \frac{{\rm RMS}}
+  {\max_i(q_i^{\rm ref})-\min_i(q_i^{\rm ref})}.
+\end{alignedat}
+\label{eq:validation_error_measures}
+\end{equation}
+Here $i$ denotes the sampling index, $N$ the number of common reference locations, $q_i^{\rm pre}$ and $q_i^{\rm ref}$ the present and reference values after interpolation, and $e_i$ the signed interpolation error. The MAE characterizes the mean curve offset with limited sensitivity to isolated points. The RMS is retained as the principal absolute error because it is more sensitive to localized curve mismatch or station offset. The RRE normalizes the RMS by the range of the reference curve and is reported as a percentage. This range-normalized quantity is used as the principal dimensionless measure when pressure, vorticity, and temperature-amplitude data have different scales.
+
+\subsection{Steady Hypersonic Viscous Flow over a Circular Cylinder}
+The first validation case is the steady hypersonic viscous flow over a circular cylinder. This case follows the canonical shock-fitting benchmark used by \citet{Zhong98} and is selected because it contains a strong detached bow shock, a curved no-slip wall, and a smooth subsonic region between the shock and the body. The cylinder radius $R$ is used as the reference length, and the nondimensional wall geometry is therefore $r/R=1$. Density, velocity, and temperature are nondimensionalized by their free-stream values. The Reynolds number $Re_\infty=2050$ is based on $R$ and the free-stream quantities. The free-stream Mach number is $M_\infty=5.73$, the free-stream and wall temperatures are $T_\infty=39.6698~{\rm K}$ and $T_w=210.02~{\rm K}$, and the gas parameters are $\gamma=1.4$ and $Pr=0.77$.
+
+Although the physical benchmark is two-dimensional, the present calculation is run with the three-dimensional code on a $101\times61\times20$ structured grid in the surface, wall-normal, and spanwise directions. The 20 spanwise points are not used to resolve a physical spanwise wavelength; rather, they exercise the three-dimensional storage, metric, boundary-condition, and output infrastructure while imposing a spanwise-periodic and spanwise-uniform solution. For the comparison with the two-dimensional reference data, the wall-pressure curve and temperature contours are extracted from the mid-span plane, $k=10$ in the present indexing. Other spanwise planes give the same result to plotting accuracy after convergence, confirming that no spurious spanwise variation is introduced.
+
+The residual history in Figure \ref{fig:residual_history} is obtained from the circular-cylinder benchmark. The density and total-energy residuals decrease by more than ten orders of magnitude before reaching a round-off plateau. For the same grid and flow conditions, implicit pseudo-time advancement accelerates residual reduction, whereas the explicit calculation provides an independent comparison of the converged steady state. The subsequent validation figures use the converged implicit solution.
+
+Figure \ref{fig:cylinder_compare} compares the present calculation with experimental data and the two-dimensional numerical results of \citet{Zhong98}. The wall pressure coefficient,
+\begin{equation}
+  C_p=\frac{p_w-p_\infty}{\frac{1}{2}\rho_\infty U_\infty^2},
+  \label{eq:cp}
+\end{equation}
+is plotted as a function of the surface angle $\theta$ measured from the stagnation line. The three-dimensional spanwise-periodic result agrees closely with the two-dimensional shock-fitting solution throughout the plotted range, including the stagnation region and the monotonic pressure decrease along the cylinder surface. Table \ref{tab:cylinder_cp_error} quantifies this comparison using Eq. \eqref{eq:validation_error_measures} with $q=C_p$ after interpolation to the reference sampling angles. The RRE of $0.147\%$ corresponds to a small fraction of the total pressure-coefficient variation. The experimental measurements provide an additional graphical reference, while the temperature contours assess the fitted shock location, thermal boundary layer, and high-temperature region near the nose. This case therefore verifies that the steady shock-fitting update, high-order upwind inviscid discretization, viscous wall treatment, shock-boundary coupling, and three-dimensional periodic infrastructure reproduce the established two-dimensional benchmark without measurable spanwise artifacts at the plotted resolution.
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Wall-pressure error measures for the circular-cylinder benchmark.}
+\label{tab:cylinder_cp_error}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Quantity & Section & Range & $N$ & MAE & RMS & RRE \\
+\midrule
+$C_p$ & Wall & $0^\circ\le\theta\le90^\circ$ & 47 & $1.76\times10^{-3}$ & $2.32\times10^{-3}$ & $0.147\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\vspace{-0.4em}
+\begin{figure}[!ht]
+  \centering
+  \subfigure[]{\label{fig:cylinder_cp}\includegraphics[width=0.47\textwidth]{Figure/Compare_Cp_round3D.png}}
+  \hfill
+  \subfigure[]{\label{fig:cylinder_t}\includegraphics[width=0.47\textwidth]{Figure/Compare_T_contour1.png}}
+  \caption{Steady hypersonic viscous flow over a circular cylinder: (a) wall pressure coefficient and (b) temperature contours compared with the reference data of \citet{Zhong98}.}
+  \label{fig:cylinder_compare}
+\end{figure}
+
+\subsection{Steady and Unsteady Flow over a Parabolic Leading Edge}
+\label{sec:parabolic-leading-edge}
+The parabolic leading-edge geometry is
+\begin{equation}
+  x^*=b^*{y^*}^2-d^*,
+\end{equation}
+with $b^*=40~{\rm m}^{-1}$ and $d^*=0.1~{\rm m}$. The reference length is $L_{\rm ref}=0.1~{\rm m}$, so that the nose radius $R_{\rm head}^*=1/(2b^*)=0.0125~{\rm m}$ corresponds to the nondimensional value $R_{\rm head}=0.125$. The free-stream Mach number is $M_\infty=15$, the unit Reynolds number is $Re_\infty=6026.6$, the free-stream temperature is $T_\infty=192.989~{\rm K}$, and the isothermal wall temperature is $T_w=1000~{\rm K}$. The gas parameters are $\gamma=1.4$ and $Pr=0.72$. A $181\times161\times8$ structured grid is used, with the outer boundary fitted to the bow shock. The spanwise direction is retained only to use the three-dimensional solver infrastructure; the steady comparison is extracted from a representative spanwise plane because the benchmark is two-dimensional.
+
+The steady base-flow solution is compared with the reference data of \citet{Zhong01} in Figure \ref{fig:para_steady_compare}. The plotted coordinate $x$ is nondimensionalized by $L_{\rm ref}$ and shifted consistently with the reference data, so that the nose is located near $x=-1$. Pressure and spanwise vorticity are sampled on two curves: the wall surface, denoted by the body-fitted line $\eta=0$, and the outer interior grid line adjacent to the fitted bow shock. These two curves correspond respectively to the near-wall viscous response and to the post-shock state supplied by the shock-fitting boundary update. The pressure and vorticity panels are compared directly with the available digitized reference curves. The first and second pressure derivatives are reconstructed from the same two-dimensional shock-fitting base flow by local polynomial fitting in physical coordinates and are evaluated over the same leading-edge interval. These derivatives serve as base-flow quality diagnostics for the subsequent receptivity calculation. Shock smearing or inconsistent metric evaluation near a fitted shock commonly appears first as oscillatory high-order derivatives. The smooth profiles in Figures \ref{fig:para_dp} and \ref{fig:para_d2p}, including the large but continuous variation near the nose, therefore provide evidence that the computed base flow retains the differentiability required for the nonlinear unsteady calculation.
+
+Table \ref{tab:para_pressure_error} applies the same interpolation procedure to pressure and vorticity. The present curves are transformed to the shifted $x$ coordinate used by the digitized data of \citet{Zhong01}, and the error norms are evaluated over the reliable single-valued overlap of the reference curves. Near-nose points for which the published curves are nearly vertical are excluded. The pressure comparisons yield sub-percent RRE values, and the wall-vorticity curve remains close to the reference data over the retained interval. The post-shock vorticity has a small absolute RMS error; its larger RRE arises from the narrow reference range behind the shock, where the vorticity remains close to zero over much of the comparison interval.
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Steady pressure and vorticity error measures for the parabolic leading-edge benchmark.}
+\label{tab:para_pressure_error}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Quantity & Section & $x$ range & $N$ & MAE & RMS & RRE \\
+\midrule
+$p$ & Wall & $[-0.931,\,1.423]$ & 35 & 0.559 & 0.858 & $0.602\%$ \\
+$p$ & Post-shock & $[-0.922,\,1.273]$ & 32 & 0.249 & 0.307 & $0.264\%$ \\
+$\omega$ & Wall & $[-0.938,\,1.477]$ & 22 & 0.554 & 0.731 & $1.293\%$ \\
+$\omega$ & Post-shock & $[-0.916,\,1.194]$ & 20 & 0.061 & 0.073 & $3.862\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \subfigure[]{\label{fig:para_p}\includegraphics[width=0.47\textwidth]{Figure/Compare_P.png}}
+  \hfill
+  \subfigure[]{\label{fig:para_w}\includegraphics[width=0.47\textwidth]{Figure/Compare_W.png}}
+  \vspace{0.05cm}
+  \subfigure[]{\label{fig:para_dp}\includegraphics[width=0.47\textwidth]{Figure/Compare_dpdx.png}}
+  \hfill
+  \subfigure[]{\label{fig:para_d2p}\includegraphics[width=0.47\textwidth]{Figure/dp2dx2.png}}
+  \caption{Parabolic leading-edge steady-flow validation focused on the nose region: (a) pressure and (b) vorticity compared with the reference data of \citet{Zhong01}, together with (c) first-order pressure-gradient and (d) second-order pressure-derivative diagnostics reconstructed from the present shock-fitting base flow. Panels (c) and (d) assess the smoothness of the reconstructed base-flow derivatives.}
+  \label{fig:para_steady_compare}
+\end{figure}
+
+Unsteady receptivity is examined by imposing a planar fast acoustic wave on the steady base flow. The wave is incident in the streamwise direction, with zero incidence angle relative to the free stream. The free-stream perturbation is written as
+\begin{equation}
+  q'_\infty(x,y,t)=|q'_\infty|\exp\left[{\rm i}k_\infty(x-c_\infty t)\right],
+\end{equation}
+with $k_\infty=15$. Here $k_\infty$ is the nondimensional wave number in the solver coordinates; equivalently, if a dimensional wavelength $\lambda_\infty^*$ is used, $k_\infty=2\pi L_{\rm ref}/\lambda_\infty^*$. The nondimensional angular frequency is $\omega=k_\infty c_\infty$, where $c_\infty$ is the phase speed of the imposed fast acoustic mode in the same nondimensional variables. For fast acoustic forcing, the perturbation amplitudes satisfy
+\begin{equation}
+  |\rho_\infty'|=|p_\infty'|/\gamma=|u_\infty'|M_\infty=\epsilon M_\infty,
+  \qquad |s_\infty'|=|v_\infty'|=0,
+\end{equation}
+where $\epsilon=5\times10^{-4}$.
+The forcing period is $T_f=2\pi/\omega$. The unsteady solution is analyzed only after the start-up transient has decayed and the monitored wall-pressure and shock-displacement histories have reached a periodic state. The periodic state is identified from the repeatability of the first-harmonic amplitude and phase at selected monitoring stations over successive forcing periods. The retained time window is then chosen to cover an integer number of forcing periods, and the sampling interval is selected so that the imposed frequency is represented by a discrete Fourier mode. For the case reported here, the stored perturbation fields are sampled with $\Delta t_s=0.03$, and the retained periodic window spans five forcing periods, so the imposed first harmonic is extracted from the corresponding discrete Fourier coefficient. In continuous notation, the Fourier coefficient used below is
+\begin{equation}
+  \hat{q}_1(x,y)=\frac{1}{N_fT_f}
+  \int_{t_0}^{t_0+N_fT_f}q'(x,y,t)\exp({\rm i}\omega t)\,{\rm d}t ,
+  \label{eq:fourier_sampling_para}
+\end{equation}
+where $t_0$ is chosen after the transient part of the signal has been discarded and $N_f$ is the number of forcing periods used in the sampling window. Equation \eqref{eq:fourier_sampling_para} is the continuous counterpart of the discrete Fourier extraction used in the post-processing.
+
+The periodic disturbance field is decomposed as
+\begin{equation}
+  q'(x,y,t)=\Real\left\{\sum_{n=0}^{N}|q_n'(x,y)|
+  \exp[{\rm i}(-n\omega t+\Phi_n(x,y))]\right\}.
+\end{equation}
+Figure \ref{fig:para_inst_pert} presents the instantaneous streamwise-velocity perturbation $u'$ after the solution reaches a time-periodic state. The contours resolve the interaction of the incident fast acoustic wave with the fitted bow shock and the resulting disturbance field in the smooth post-shock domain. Within the shock layer, the response reflects both boundary-layer evolution and acoustic reflection between the wall and the shock. The figure provides a qualitative representation of this process; the quantitative assessment is based on the first-harmonic temperature-amplitude profiles below.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{Figure/Pert_U_contour.png}
+  \caption{Instantaneous streamwise-velocity perturbation contours, $u'$, after the parabolic leading-edge receptivity calculation reaches a time-periodic state under incident fast-acoustic forcing. The contours are shown on several spanwise slices of the shock-fitting computational domain.}
+  \label{fig:para_inst_pert}
+\end{figure}
+
+The first-harmonic temperature amplitude is extracted along wall-normal grid lines at the two downstream stations shown in Figure \ref{fig:para_lns}. From the wall intercepts and the parabolic geometry, these stations correspond approximately to $y_w=0.27$ and $0.41$, or $x_w=-0.70$ and $-0.33$ in the coordinates of Figure \ref{fig:para_steady_compare}. The reported quantity is $A_T(\eta)=|\hat{T}_1(\eta)|/\epsilon$, where $\hat{T}_1$ is the first Fourier coefficient of the nondimensional temperature perturbation $T'=T^*/T_\infty^*-\bar{T}$ and $\epsilon=5\times10^{-4}$ is the imposed free-stream acoustic amplitude. This normalization permits direct comparison of the nonlinear response with the reference profiles. The Fourier-extracted nonlinear profiles reproduce the wall-normal variation, peak region, and amplitude level of the reference data at both stations. The remaining offsets may reflect differences in station placement, wall-normal grid lines, retained sampling windows, and discrete frequency resolution. The comparison therefore assesses the periodic temperature response produced by the nonlinear receptivity workflow.
+
+The same parabolic-leading-edge base flow and disturbance parameters are used for the LNS calculation. Its initial and boundary perturbations are the linear counterparts of those prescribed in the nonlinear unsteady calculation. Figure \ref{fig:para_lns} compares normalized temperature amplitudes from the LNS solver, the nonlinear shock-fitting solver, and the reference data of \citet{Zhong01}. At $\epsilon=5\times10^{-4}$, the LNS and nonlinear profiles agree closely at both wall-normal stations. Because the two calculations share the fitted shock, grid metrics, and disturbance definition, this agreement constitutes an initial response-level consistency check of the linearized shock-fitting system at one forcing amplitude.
+
+Table \ref{tab:para_lns_error} evaluates the internal LNS--nonlinear difference at a representative station using common wall-normal samples. This comparison avoids the station-placement and digitization differences associated with the external reference curves. The comparison uses the temperature amplitude at the prescribed forcing level and the wall station specified in the table.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{LNS--nonlinear consistency error for temperature-amplitude profiles.}
+\label{tab:para_lns_error}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Quantity & Comparison & Station & RMS & RRE \\
+\midrule
+$A_T=|\hat{T}_1|/\epsilon$ & LNS--nonlinear & $x_w\approx-0.70$ & $4.83\times10^{-3}$ & $3.90\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.58\textwidth]{Figure/Compare_T_LNS.png}
+  \caption{Normalized first-harmonic temperature amplitudes from the LNS solver, nonlinear shock-fitting solver, and reference data. The profiles are sampled along wall-normal grid lines at the approximate wall locations $x_w=-0.70$ and $x_w=-0.33$. The normalization is $A_T=|\hat{T}_1|/\epsilon$, with $\epsilon=5\times10^{-4}$.}
+  \label{fig:para_lns}
+\end{figure}
+
+\subsection[Blunt Cone at 1 degree Angle of Attack]{Blunt Cone at $1^\circ$ Angle of Attack}
+The blunt-cone case tests the three-dimensional polar-axis treatment under asymmetric flow conditions. The reference configuration follows \citet{Li08}: a spherical-nosed cone with nose radius $r_n$, half-cone angle $\theta_h=5^\circ$, and angle of attack $1^\circ$. Lengths in this subsection are nondimensionalized by $r_n$, so that the Reynolds number is $Re_n=\rho_\infty u_\infty r_n/\mu_\infty=10,000$. The other flow parameters are $M_\infty=6$, $T_\infty=79~{\rm K}$, $T_w=294~{\rm K}$, $\gamma=1.4$, and $Pr=0.72$.
+
+The present shock-fitting grid contains $30\times101\times40$ points, as shown together with the computed steady pressure field in Figure \ref{fig:cone_mesh}. The wall pressure is sampled at the wall-normal index $j=1$. The windward and leeward curves are taken from the two opposite meridian index lines in the angle-of-attack plane. If the windward wall line is denoted by circumferential index $k_w$, the leeward line is $k_l=k_w+N_\zeta/2$ modulo $N_\zeta$; for the present grid $N_\zeta=40$, so the two lines are separated by 20 circumferential intervals. The plotted coordinate $s$ is the surface distance measured from the nose and normalized by $r_n$, and the compared quantity is $P_w/P_\infty$.
+
+\begin{figure}[htbp]
+  \centering
+  \subfigure[]{\label{fig:cone_grid}\includegraphics[width=0.43\textwidth]{Figure/mesh_M6A1.png}}
+  \hfill
+  \subfigure[]{\label{fig:cone_contour}\includegraphics[width=0.41\textwidth,trim=55 40 250 40,clip]{Figure/Contour_M6A1.png}}
+  \caption{Blunt-cone benchmark at $1^\circ$ angle of attack: (a) shock-fitting computational grid and (b) steady wall-pressure distribution with velocity contours on the streamwise cross-section.}
+  \label{fig:cone_mesh}
+\end{figure}
+
+The pressure contours in Figure \ref{fig:cone_mesh}(b) show the asymmetry induced by the $1^\circ$ angle of attack and provide the flow-field context for the wall-pressure comparison. Figure \ref{fig:cone_pressure_compare} compares the leeward and windward wall pressure distributions with the digitized curves of \citet{Li08}. The pressure profiles are single-valued in the surface-distance coordinate $s$, so the quantitative comparison in Table \ref{tab:cone_pressure_error} is evaluated over the full common range after linearly interpolating the present curve to the reference sampling locations. Both meridians give range-relative errors below 1\%, confirming close agreement with the reference wall-pressure distributions. The slightly larger leeward discrepancy is associated with the stronger pressure variation near the nose and along the downstream expansion.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Wall-pressure error measures for the blunt-cone benchmark at $1^\circ$ angle of attack.}
+\label{tab:cone_pressure_error}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Quantity & Section & $s$ range & $N$ & MAE & RMS & RRE \\
+\midrule
+$P_w/P_\infty$ & Leeward & $[0.0133,\,3.1933]$ & 60 & 0.339 & 0.362 & $0.822\%$ \\
+$P_w/P_\infty$ & Windward & $[0.0533,\,3.0800]$ & 54 & 0.123 & 0.155 & $0.351\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \subfigure[]{\label{fig:cone_leeward}\includegraphics[width=0.47\textwidth]{Figure/Compare_P_M6A1_leeward.png}}
+  \hfill
+  \subfigure[]{\label{fig:cone_windward}\includegraphics[width=0.47\textwidth]{Figure/Compare_P_M6A1_windward.png}}
+  \caption{Steady wall pressure over the blunt cone at $1^\circ$ angle of attack: (a) leeward section and (b) windward section, compared with \citet{Li08}.}
+  \label{fig:cone_pressure_compare}
+\end{figure}
+
+\section{Three-Dimensional Application: HIFiRE-5-Type Elliptic Cone}
+\label{sec:hifire}
+The HIFiRE-5-type elliptic cone provides a non-axisymmetric three-dimensional application of the LASTFit framework. The calculation comprises a steady base flow and its response to prescribed fast-acoustic forcing. The same discretization couples the non-axisymmetric flow field, moving bow shock, and circumferentially varying wall-pressure response. The model is a 38.1\% scaled blunted elliptic cone with an axis ratio of 2:1, a short-axis nose radius of 0.95 mm, and a half-cone angle of $7^\circ$, consistent with the wind-tunnel model of \citet{JulianoBorg15} and previous elliptic-cone studies \citep{Zhong13,Zhang16}. The flow parameters are
+\begin{equation}
+\begin{aligned}
+  &M_\infty=6,\qquad T_\infty^*=52~{\rm K},\qquad T_w^*=300~{\rm K},\\
+  &\gamma=1.4,\qquad Pr=0.72,\qquad Re_\infty=10.2\times10^6/{\rm m}.
+\end{aligned}
+\end{equation}
+The body surface is no-slip and isothermal. The computational grid contains $160\times151\times160$ points (Figure \ref{fig:hifire_mesh}).
+The steady solution preserves the geometric symmetries and resolves differences between the long- and short-axis meridians. The unsteady calculation resolves the wall-pressure response to prescribed acoustic forcing.
+The nondimensional variables follow the convention of Eq. \eqref{eq:fluxes}: density, velocity, and temperature are scaled by the free-stream values, and pressure is scaled by $\rho_\infty^*U_\infty^{*2}$. With this scaling the free-stream pressure is $p_\infty=1/(\gamma M_\infty^2)$. Dimensional lengths are related to the solver coordinates by $x=x^*/L_{\rm ref}$; a dimensional surface distance is recovered as $s^*=L_{\rm ref}s$ when the reference length is specified. Coordinates and distances are nondimensional unless marked with an asterisk or explicitly labelled in millimetres. In the HIFiRE-5 figures, the labels $x$ (mm) and $s$ (mm) denote dimensional distances; the asterisks are omitted from the plot labels for readability.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.58\textwidth]{Figure/mesh_Hifire5b.png}
+  \caption{Computational grid for the HIFiRE-5-type elliptic cone.}
+  \label{fig:hifire_mesh}
+\end{figure}
+
+\subsection{Steady Base Flow}
+The steady calculation assesses the consistency of the shock-fitting grid, metric terms, wall treatment, and fitted bow-shock boundary on a non-axisymmetric body. The long axis of the elliptic cone is aligned with the $Z$ direction and corresponds to circumferential angles $\theta=90^\circ$ and $270^\circ$. The short axis is aligned with the $Y$ direction and corresponds to $\theta=0^\circ$ and $180^\circ$. The nearly identical distributions on the positive and negative sides of each axis indicate that the base-flow solution preserves the symmetries imposed by the geometry and boundary conditions.
+The base-flow profiles in Figure \ref{fig:hifire_profiles} are sampled at $x^*\approx0.224$, $0.834$, and $2.152$ mm. The pressure histories and spectra in Figures \ref{fig:hifire_response} and \ref{fig:hifire_spectra} are sampled at $x^*\approx0.236$, $0.851$, and $2.235$ mm. Here $x^*$ identifies the axial position of the wall point: it is the distance from the nose projected onto the free-stream $x$ direction, rather than a grid-point number or a distance along the curved wall. At each labelled $x$ position, the base-flow profile is taken along the local wall-normal grid line, whereas the pressure history and spectrum are evaluated at the wall point on the specified principal meridian. The profile stations and the pressure-monitoring stations are close but distinct; their actual wall coordinates are therefore reported separately.
+
+Figure \ref{fig:hifire_pressure}(a) illustrates the coordinates used in the wall maps on the three-dimensional pressure field. The streamwise surface coordinate $s$ is the cumulative physical distance along a wall meridian from the nose, computed by summing the distances between successive wall-grid points. Thus $s$ includes the transverse displacement of the curved surface and generally differs from the axial position $x^*$. The circumferential angle $\theta=\operatorname{atan2}(Z,Y)$ is measured from $+Y$ toward $+Z$ and unwrapped over $0^\circ$--$360^\circ$. The wall-pressure map in Figure \ref{fig:hifire_pressure}(b) and the harmonic maps in Figure \ref{fig:hifire_response}(b,c) use $s$ in millimetres and $\theta$ in degrees. Because the cone is elliptic, $s$ is evaluated separately on each meridian; the downstream edge therefore need not be a line of constant $s$.
+
+Figure \ref{fig:hifire_pressure} presents pressure contours and the wall-pressure map. Pressure is nondimensionalized using the free-stream density and velocity scales, consistent with Eq. \eqref{eq:fluxes}. The maximum pressure occurs near the nose and reaches approximately $P=0.93$. Downstream of the immediate nose region, the wall pressure differs between the long- and short-axis meridians, resolving the circumferential non-uniformity induced by the elliptic cross-section. The pressure field thus provides a qualitative consistency check of the shock-fitting grid, metric terms, and wall treatment on the non-axisymmetric body.
+
+\begin{figure}[htbp]
+  \centering
+  \subfigure[]{\label{fig:hifire_p_contour}\includegraphics[width=0.42\textwidth]{Figure/Contour_P_Hifire5b_coordinates.png}}
+  \hfill
+  \subfigure[]{\label{fig:hifire_p_map}\includegraphics[width=0.56\textwidth]{Figure/wall_pressure_map.png}}
+  \caption{Pressure distribution for the HIFiRE-5-type elliptic cone: (a) pressure contours with wall coordinates indicated in black; (b) wall-pressure map in $s$ (mm) and $\theta$ (degrees). The wall curve in (a) indicates the downstream surface distance $s$, with a leader identifying its origin ($s=0$). The short axis is $Y$ ($\theta=0^\circ,180^\circ$), and the long axis is $Z$ ($\theta=90^\circ,270^\circ$). The curved arrow shows the direction of increasing $\theta$ from $+Y$ toward $+Z$; the $\theta=0$ leader identifies the $+Y$ reference direction.}
+  \label{fig:hifire_pressure}
+\end{figure}
+
+Figure \ref{fig:hifire_profiles} compares the wall-normal base-flow distributions on the long- and short-axis meridians at three streamwise stations. Each profile is sampled along the local wall-normal grid line. The velocity increases smoothly from the no-slip value at the wall toward the outer inviscid level. The temperature decreases from the imposed isothermal wall value, approximately $T=5.77$ in nondimensional form, toward the colder outer flow. Together with the wall-pressure map in Figure \ref{fig:hifire_pressure}(b), these profiles indicate that the grid metrics, wall treatment, and fitted outer boundary produce smooth base-flow distributions on the elliptic cone.
+
+To give a compact measure of the geometric effect, a boundary-layer thickness is estimated from the local tangential speed,
+\begin{equation}
+  u_t(i,j,k)=\left\|\bm{u}_{i,j,k}
+  -\left(\bm{u}_{i,j,k}\cdot\bm{n}_{w,i,k}\right)\bm{n}_{w,i,k}\right\|,
+  \qquad
+  u_t(i,j_{99},k)=0.99\,u_e(i,k),
+  \label{eq:hifire_delta99}
+\end{equation}
+where $\bm{n}_{w,i,k}$ is the outward wall normal and $u_e$ is the tangential speed at the local boundary-layer edge on the same wall-normal grid line. The reported $\delta_{99}$ is a nondimensional wall-normal distance in the solver scaling; a dimensional thickness would be recovered as $\delta_{99}^*=L_{\rm ref}\delta_{99}$. The long-axis estimates are of order $2.4\times10^{-4}$, $4.5\times10^{-4}$, and $8.2\times10^{-4}$ at the three stations, while the corresponding short-axis values are about $1.3$--$1.7$ times larger. The estimated short-axis boundary layer is thicker than its long-axis counterpart at all three stations, and the difference increases downstream. This resolved circumferential variation establishes the steady field used as the base state for the subsequent acoustic-forcing calculation.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{Figure/hifire_normal_profiles.png}
+  \vspace{-0.8em}
+  \caption{Wall-normal distributions of steady velocity and temperature for the HIFiRE-5-type elliptic cone. Rows show velocity and temperature; columns correspond to wall locations $x^*\approx0.224$, $0.834$, and $2.152$ mm. The ordinate $h$ is the nondimensional wall-normal distance. In each panel, the long-axis and short-axis profiles are sampled along local wall-normal grid lines on the two principal meridians.}
+  \label{fig:hifire_profiles}
+\end{figure}
+
+\subsection{Fast-Acoustic Receptivity}
+The unsteady calculation evaluates the acoustic-forcing response on the same three-dimensional shock-fitting grid. The imposed disturbance has the planar fast-acoustic form and amplitude relation defined in Section \ref{sec:parabolic-leading-edge}. The HIFiRE-specific parameters are $k_\infty=3700$, $f_0=666.67$, $\omega=2\pi f_0$, and $\epsilon=5\times10^{-4}$ in the solver-coordinate and output-time conventions. The wave enters through the time-dependent upstream state used by the fitted-shock and inflow disturbance boundaries; no direct forcing is applied at the wall. Although the incident wave is planar, its interaction with the circumferentially non-uniform base flow produces a three-dimensional wall-pressure response. The case therefore exercises the nonlinear three-dimensional acoustic-forcing path of LASTFit. Dimensional quantities follow from $k_\infty=k_\infty^*L_{\rm ref}$ and $f_0=f_0^*L_{\rm ref}/U_\infty^*$. The wall-pressure histories are stored at $\Delta t_s=2.0\times10^{-4}$, corresponding to a sampling frequency of 5000 in the output-time convention. A late-time state is accepted when the monitored wall-pressure and shock-displacement histories repeat over consecutive forcing periods to plotting accuracy.
+
+Figure \ref{fig:hifire_response} summarizes the wall-pressure response in both the time domain and the first-harmonic representation. The $x$ labels in the time histories and spectra refer to the dimensional axial positions of the monitored wall points, $x^*\approx0.236$, $0.851$, and $2.235$ mm, on the long- and short-axis meridians. The time histories in Figure \ref{fig:hifire_response}(a) indicate downstream propagation of the wall signal: the response appears first at the upstream station, and the extrema shift to later times at downstream stations. The long-axis trace has a slightly larger peak level than the short-axis trace, while the phase separation between the two traces increases downstream.
+
+\begin{figure}[!htbp]
+  \centering
+  \subfigure[]{\label{fig:hifire_histories}\includegraphics[width=0.92\textwidth]{Figure/pressure_perturbation_time_histories.png}}
+  \vspace{0.4em}
+
+  \subfigure[]{\label{fig:hifire_amp}\includegraphics[width=0.485\textwidth]{Figure/late_wall_pressure_harmonic_amplitude_map.png}}
+  \hfill
+  \subfigure[]{\label{fig:hifire_phase}\includegraphics[width=0.485\textwidth]{Figure/late_wall_pressure_harmonic_phase_map.png}}
+  \caption{Wall-pressure response for the HIFiRE-5-type elliptic cone under $\epsilon=5\times10^{-4}$ fast acoustic forcing: (a) late-time perturbation histories at representative stations, (b) first-harmonic amplitude, and (c) first-harmonic phase. Panels (b) and (c) use the physical wall coordinates $s$ (mm) and $\theta$ (degrees).}
+  \label{fig:hifire_response}
+\end{figure}
+
+For the harmonic maps, $\hat p_1$ denotes the first-harmonic coefficient at $f_0$. The amplitude is reported as the unnormalized nondimensional value $|\hat p_1|$ in units of $10^{-3}$, and the phase is plotted relative to $\hat p_1^{\rm ref}$ at the upstream end of the $\theta=90^\circ$ long-axis meridian.
+
+The wall-resolved amplitude map provides the spatial distribution of the acoustic response. The maximum amplitude is approximately $4.64\times10^{-3}$, with the strongest response near the front part of the body and around the long-axis side. For a compact circumferential measure, the long-axis mean is computed from the two long-axis meridians $\theta=90^\circ$ and $270^\circ$, and the short-axis mean from $\theta=0^\circ$ and $180^\circ$, over $0.236\lesssim x^*\lesssim2.235$ mm. With this definition, the mean harmonic amplitude along the long axis is about 1.42 times that along the short axis. The phase map gives the corresponding spatial phase organization.
+
+The corresponding amplitude-dependent spectra are shown in Figure \ref{fig:hifire_spectra}.
+
+\begin{figure}[!hbtp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{Figure/fourier_station_spectra_by_axis.png}
+  \caption{Input-amplitude-normalized spectra of wall-pressure perturbations at representative wall stations for three fast-acoustic-disturbance amplitudes, E-4 ($\epsilon=5\times10^{-4}$), E-3 ($\epsilon=5\times10^{-3}$), and E-2 ($\epsilon=5\times10^{-2}$). Here $A=|\hat p(f)|/\epsilon$ denotes the spectral amplitude normalized by the imposed acoustic amplitude; the plotted peak is therefore not constrained to be unity.}
+  \label{fig:hifire_spectra}
+\end{figure}
+
+Three fast-acoustic forcing amplitudes are imposed, $\epsilon=5\times10^{-4}$, $5\times10^{-3}$, and $5\times10^{-2}$, corresponding to the E-4, E-3, and E-2 cases in Figure \ref{fig:hifire_spectra}. The spectra are not normalized by the maximum value at each station. Instead, the plotted quantity is
+\begin{equation}
+  A(f)=\frac{|\hat p(f)|}{\epsilon},
+  \label{eq:hifire_spectrum_norm}
+\end{equation}
+where $\hat p(f)$ is the discrete Fourier coefficient of the wall-pressure perturbation at frequency $f$ and $\epsilon$ is the imposed fast-acoustic amplitude. This normalization makes the three forcing levels comparable in input-amplitude units, so the largest spectral peak at a station is not expected to equal unity. In the long- and short-axis directions and at $x^*\approx0.236$, $0.851$, and $2.235$ mm, all cases retain the dominant peak near the imposed fundamental frequency $f_0\approx666.7$. The E-4 and E-3 cases give similar normalized spectra near this peak, consistent with a nearly linear response in the displayed measure. By contrast, the E-2 case shows a more visible component near $2f_0$ and broader high-frequency content, indicating that the finite-amplitude calculation has entered a nonlinear harmonic-response regime.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{HIFiRE-5 wall-pressure harmonic metrics used to check the spectrum normalization and amplitude dependence. The long- and short-axis amplitudes are averages over the two corresponding principal meridians.}
+\label{tab:hifire_harmonic_scaling}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Case & $\epsilon$ & Late frames & Dominant $f$ & Long $|\hat p_1|/\epsilon$ & Short $|\hat p_1|/\epsilon$ & Long/short \\
+\midrule
+E-4 & $5\times10^{-4}$ & 23--45 & 666.667 & 3.370 & 2.602 & 1.295 \\
+E-3 & $5\times10^{-3}$ & 62--123 & 691.057 & 3.128 & 2.450 & 1.277 \\
+E-2 & $5\times10^{-2}$ & 25--49 & 714.286 & 3.184 & 2.428 & 1.311 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table \ref{tab:hifire_harmonic_scaling} summarizes the harmonic quantities used to interpret Figure \ref{fig:hifire_spectra}. The sampling interval is $\Delta t_s=2.0\times10^{-4}$ in all three cases. The dominant discrete frequency differs slightly in E-2 and E-3 because the retained windows have different frequency resolutions. The second-harmonic-to-fundamental ratios are approximately 0.042 on both axes for E-4, 0.025--0.030 for E-3, and 0.238--0.278 for E-2. These values indicate stronger nonlinear harmonic content at the largest forcing amplitude, subject to the finite-window resolution of the spectra.
+
+\FloatBarrier
+
+\section{Reproducibility and Software Availability}
+\label{sec:availability}
+The source code and representative case data are available at \url{https://github.com/zzc-thu/LASTFit}. This paper refers to repository revision \href{https://github.com/zzc-thu/LASTFit/tree/dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13}{\texttt{dd59ee8e59a3}}, identified as version 0.1.0 in the citation metadata. The repository contains a BSD-3-Clause license, a build and execution guide, and case-specific documentation. This revision is an untagged research snapshot; no formal release or archival DOI is associated with it.
+
+\subsection{Build and Execution}
+Table \ref{tab:source_build_info} summarizes the implementation and dependencies. The supplied tangent sources are compiled with the nonlinear and LNS modules; their generation is not part of the build procedure.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Implementation and build information for LASTFit Part I.}
+\label{tab:source_build_info}
+\begin{tabular}{@{}C{0.22\textwidth}C{0.70\textwidth}@{}}
+\toprule
+Item & Description \\
+\midrule
+Language & Fortran modules for nonlinear flow, grid motion, shock fitting, temporal integration, and LNS evolution \\
+Parallel model & Distributed-memory MPI, with streamwise and circumferential partitioning specified in \texttt{Config.cfg} \\
+Build & GNU Make with an MPI Fortran wrapper and configurable compiler/linker options; executable \texttt{src/SFSolver} \\
+Linear algebra & External BLAS/LAPACK; Intel MKL is an optional implementation \\
+LNS implementation & Generated Fortran tangent sources included; differentiation tool required only for regeneration \\
+Input & Fortran namelist \texttt{Config.cfg}, containing geometry, flow, grid, forcing, temporal, and MPI controls \\
+Output & Flow and perturbation fields, flow/shock restart records, diagnostic files, and distributed \texttt{.vts}/\texttt{.pvts} datasets \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The documented target is Linux with GNU Make, an MPI Fortran compiler, and external linear-algebra libraries. From the repository root, the default build command is
+\begin{center}
+  \texttt{make -C src}
+\end{center}
+Each calculation runs in an isolated directory containing the executable, \texttt{Config.cfg}, and the required runtime subdirectories. The launch command is
+\begin{center}
+  \texttt{mpirun -np N ./SFSolver}
+\end{center}
+where $N=n_{\mathrm{px0}}n_{\mathrm{pz0}}$ is the MPI partition count specified by \texttt{npx0} and \texttt{npz0}. The supplied guides include complete staging commands for each primary example. Compiler and library settings are configurable through the supplied build system.
+
+Nonlinear continuation reads rank-matched flow and shock records from \texttt{RESU/}. The LNS solver reads its nonlinear base flow from \texttt{RESU\_STEADY/}, even when perturbation continuation is disabled. Grid dimensions and MPI partitioning are retained when restarting a calculation. The restart files use Fortran unformatted records; portability across compiler/runtime environments has not been established.
+
+\subsection{Example Data and Reproduction Scope}
+Each example uses the following reference-data layout:
+\begin{center}
+\begin{minipage}{0.74\textwidth}
+\ttfamily\small
+case/Config.cfg\\
+case/grid/\\
+case/restart/\\
+case/output/\\
+case/README.md\\
+case/SHA256SUMS
+\end{minipage}
+\end{center}
+The solver generates its mesh from the configuration; files in \texttt{grid/} are reference grids rather than runtime inputs. The \texttt{output/} directory contains representative solver fields and a README identifying runtime output locations. Postprocessed spectra, harmonic maps, and plotting datasets are not distributed. Table \ref{tab:repro_cases} distinguishes these examples from the production calculations used in the manuscript.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Repository examples and representative data. Example grids are distinguished from the manuscript production grids.}
+\label{tab:repro_cases}
+\begin{tabular}{@{}C{0.20\textwidth}C{0.18\textwidth}C{0.26\textwidth}C{0.28\textwidth}@{}}
+\toprule
+Example & Repository grid & Included data & Relation to manuscript \\
+\midrule
+Circular cylinder & $101\times61\times20$ & Configuration, grid, flow/shock restart, and steady field & Same grid size as the benchmark \\
+Parabolic leading edge, nonlinear and LNS & $81\times51\times8$ & Configurations, grids, restart/base-flow inputs, and representative fields & Compact examples; manuscript grid is $181\times161\times8$ \\
+Blunt cone at $1^\circ$ incidence & $120\times151\times40$ & Configuration, grid, flow/shock restart, and steady field & Separate example grid; manuscript grid is $30\times101\times40$ \\
+HIFiRE-5-type elliptic cone & $90\times41\times40$ (steady); $90\times81\times160$ (unsteady) & Compact configurations, grids, acoustic base-flow input, and compact steady field & Manuscript grid is $160\times151\times160$; full histories excluded \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each case includes SHA-256 checksums for its configuration and numerical files. PVTS datasets are supplied with the VTS pieces referenced by their headers. These checks establish file integrity and dataset completeness.
+
+The compact examples provide inputs for exercising the solver modes. They do not provide complete production-grid time histories or all figure-generation inputs. In particular, reproduction of Figure \ref{fig:para_lns} and Table \ref{tab:para_lns_error} requires the common base flow, forcing parameters, temporal controls, and retained Fourier sampling window. The complete comparison series are not distributed in Git.
+
+The HIFiRE example supplies compact grids, matching acoustic base-flow inputs, and a representative compact steady field. Production-grid fields, wall-harmonic maps, and complete time histories are not distributed. The compact example therefore does not reproduce the production-grid spectra.
+
+Reproduction records identify the source revision, compiler and MPI versions, grid and partition, advancement controls, and analysis window. The build, staging, and file-integrity procedures are documented in the repository.
+
+\FloatBarrier
+
+\section{Conclusions}
+\label{sec:conclusions}
+LASTFit Part I integrates nonlinear time-domain acoustic forcing and LNS evolution within a three-dimensional MPI-parallel shock-fitting solver. Both analysis modes share the high-order finite-difference discretization and the coupled treatment of flow variables, grid motion, and shock dynamics. The software complements harmonic shock-fitting LNS formulations and broader stability-analysis packages through this common time-domain framework for non-axisymmetric perfect-gas configurations.
+
+The benchmark cases assess individual components of this workflow against available external reference data. The circular-cylinder and parabolic-leading-edge calculations quantify canonical steady shock-fitting accuracy, base-flow smoothness, and acoustic response. The parabolic-leading-edge comparison provides an initial small-amplitude consistency check between the LNS operator and the nonlinear unsteady solver. The blunt cone at $1^\circ$ angle of attack assesses the asymmetric three-dimensional base flow and polar-axis treatment. The HIFiRE-5-type elliptic-cone calculation demonstrates that the same grid, metric, wall, moving-shock, and acoustic-forcing formulation can be applied to a non-axisymmetric three-dimensional body and can resolve its circumferentially varying wall-pressure response.
+
+\section*{Acknowledgements}
+This work received support from the NSFC grants 12388101, U2541235, 12202242 and 12172195.
+
+\appendix
+\section{Discrete Coupling of Moving-Shock Variables}
+\label{app:moving-shock}
+This appendix defines the discrete coupling of shock height, velocity, and acceleration to the moving grid and the Rankine--Hugoniot condition. At a shock-surface index $(i,k)$, the solver stores
+\begin{equation}
+  H_{i,k},\qquad V_{i,k}=\left(\frac{\partial H}{\partial \tau}\right)_{i,k},\qquad
+  a_{s,i,k}=\left(\frac{\partial V}{\partial \tau}\right)_{i,k}
+  =\left(\frac{\partial^2 H}{\partial \tau^2}\right)_{i,k}.
+  \label{eq:app-hva}
+\end{equation}
+Here $H$ is the distance from the wall to the fitted shock along the prescribed wall-normal grid line, $V$ is the shock-height velocity, and $a_s$ is the shock-height acceleration. For each wall-normal index $j$, the grid point is reconstructed as
+\begin{equation}
+  x=x_w+n_{wx}Hh,\qquad
+  y=y_w+n_{wy}Hh,\qquad
+  z=z_w+n_{wz}Hh .
+  \label{eq:app-grid-component}
+\end{equation}
+where $(x_w,y_w,z_w)$ is the wall point, $(n_{wx},n_{wy},n_{wz})$ is the prescribed grid-line direction, and $h(\eta)$ distributes points between the wall and shock. The limits are $h=0$ at the wall and $h=1$ at the shock. Suppressing the $z$ component recovers the two-dimensional form. For any tangential computational direction $\alpha\in\{\xi,\zeta\}$, the spatial derivatives are
+\begin{equation}
+\begin{aligned}
+  x_{\alpha}&=x_{w,\alpha}+\left(n_{wx,\alpha}H+n_{wx}H_{\alpha}\right)h,
+  & x_{\eta}&=n_{wx}Hh_{\eta},
+  & x_{\tau}&=n_{wx}Vh,\\
+  y_{\alpha}&=y_{w,\alpha}+\left(n_{wy,\alpha}H+n_{wy}H_{\alpha}\right)h,
+  & y_{\eta}&=n_{wy}Hh_{\eta},
+  & y_{\tau}&=n_{wy}Vh,\\
+  z_{\alpha}&=z_{w,\alpha}+\left(n_{wz,\alpha}H+n_{wz}H_{\alpha}\right)h,
+  & z_{\eta}&=n_{wz}Hh_{\eta},
+  & z_{\tau}&=n_{wz}Vh.
+\end{aligned}
+\label{eq:app-grid-derivatives}
+\end{equation}
+The time derivatives used by the moving-grid terms are, for example,
+\begin{equation}
+  x_{\alpha\tau}=\left(n_{wx,\alpha}V+n_{wx}V_{\alpha}\right)h,\qquad
+  x_{\eta\tau}=n_{wx}Vh_\eta,
+\end{equation}
+with analogous expressions for $y$ and $z$. These relations establish the dependence of the moving-grid residual on $H$, its tangential derivatives, and $V$. The metric time derivative follows from the inverse transformation,
+\begin{equation}
+  \eta_t=-(x_\tau\eta_x+y_\tau\eta_y+z_\tau\eta_z),
+  \label{eq:app-eta-time}
+\end{equation}
+so the contravariant $\eta$-flux contains the moving-grid contribution
+\begin{equation}
+  \hat{\bm{G}}
+  =\frac{1}{J}\left(\eta_x\bm{F}_1+\eta_y\bm{F}_2+\eta_z\bm{F}_3+\eta_t\bm{U}\right).
+\end{equation}
+
+At the shock surface, the Rankine-Hugoniot condition is
+\begin{equation}
+  \frac{\eta_x}{J}\left(\bm{F}_1^s-\bm{F}_1^\infty\right)
+  +\frac{\eta_y}{J}\left(\bm{F}_2^s-\bm{F}_2^\infty\right)
+  +\frac{\eta_z}{J}\left(\bm{F}_3^s-\bm{F}_3^\infty\right)
+  +\frac{\eta_t}{J}\left(\bm{U}^s-\bm{U}^{\infty}\right)=0.
+  \label{eq:app-rh}
+\end{equation}
+Define the auxiliary variables
+\begin{equation}
+  \bm{a}
+  =\frac{J}{|\nabla\eta|}
+  \left(\frac{\eta_x}{J},\frac{\eta_y}{J},\frac{\eta_z}{J}\right),
+  \qquad
+  b=\frac{J}{|\nabla\eta|}\left(\frac{\eta_t}{J}\right),
+  \label{eq:app-ab}
+\end{equation}
+where $\bm{a}$ is the normalized metric vector in the shock-normal direction and $b$ is the normalized metric time coefficient. The shock normal is therefore
+\begin{equation}
+  \bm{n}_s=(n_x,n_y,n_z)=\frac{\nabla\eta}{|\nabla\eta|},
+  \qquad
+  n_x=\frac{\eta_x}{|\nabla\eta|},\quad
+  n_y=\frac{\eta_y}{|\nabla\eta|},\quad
+  n_z=\frac{\eta_z}{|\nabla\eta|}.
+  \label{eq:app-shock-normal}
+\end{equation}
+The shock normal velocity and the relative upstream normal velocity are
+\begin{equation}
+  v_n^{\rm shk}=x_\tau^s n_x+y_\tau^s n_y+z_\tau^s n_z,
+  \qquad
+  \delta_\infty=u_\infty n_x+v_\infty n_y+w_\infty n_z-v_n^{\rm shk}.
+  \label{eq:app-relative-velocity}
+\end{equation}
+Here $v_n^{\rm shk}$ is the shock speed normal to the shock surface, and $\delta_\infty$ is the pre-shock normal velocity measured in the shock-attached frame. Differentiating Eq. \eqref{eq:app-rh} in time and multiplying by $J/|\nabla\eta|$ gives
+\begin{equation}
+  \bm{a}_{\tau}\cdot\left(\bm{F}^s-\bm{F}^{\infty}\right)
+  +\bm{a}\cdot\Delta\bm{F}_{\tau}
+  +b_{\tau}\left(\bm{U}^s-\bm{U}^{\infty}\right)
+  +b\Delta\bm{U}_{\tau}
+  =0,
+  \label{eq:app-rh-time}
+\end{equation}
+where $\Delta(\cdot)=(\cdot)^s-(\cdot)^{\infty}$ and $\Delta\bm{F}_{\tau}=\partial(\bm{F}^s-\bm{F}^{\infty})/\partial\tau$. The moving shock enters Eq. \eqref{eq:app-rh-time} through
+\begin{equation}
+  x_{\tau\tau}=n_{wx}a_sh,\qquad
+  y_{\tau\tau}=n_{wy}a_sh,\qquad
+  z_{\tau\tau}=n_{wz}a_sh ,
+  \label{eq:app-grid-acceleration}
+\end{equation}
+and at the shock surface $h=1$. The grid-geometry identity for $b_\tau$ is
+\begin{equation}
+  b_\tau
+  =
+  -\left(a_{x\tau}x_\tau+a_{y\tau}y_\tau+a_{z\tau}z_\tau\right)
+  -D_na_s,
+  \qquad
+  D_n=n_xn_{wx}+n_yn_{wy}+n_zn_{wz}.
+  \label{eq:app-btau}
+\end{equation}
+Here $a_{x\tau}$, $a_{y\tau}$, and $a_{z\tau}$ are the components of $\bm{a}_{\tau}$; $D_n$ is the projection of the grid-line direction $(n_{wx},n_{wy},n_{wz})$ onto the shock normal. The flow part is closed by projecting Eq. \eqref{eq:app-rh-time} with the left eigenvector associated with the largest post-shock characteristic speed,
+\begin{equation}
+  \lambda^s=u^s n_x+v^s n_y+w^s n_z+c^s,
+\end{equation}
+\begin{equation}
+  \bm{L}^s=
+  \begin{bmatrix}
+  \dfrac{\gamma-1}{2}\left({u^s}^2+{v^s}^2+{w^s}^2\right)
+  -(u^s n_x+v^s n_y+w^s n_z)c^s\\
+  n_x c^s-(\gamma-1)u^s\\
+  n_y c^s-(\gamma-1)v^s\\
+  n_z c^s-(\gamma-1)w^s\\
+  \gamma-1
+  \end{bmatrix}^{T}.
+  \label{eq:app-left-eigenvector}
+\end{equation}
+Projection with $\bm{L}^s$ yields the following expression for $b_\tau$:
+\begin{equation}
+  b_\tau
+  =
+  -\frac{\bm{L}^s}
+  {\bm{L}^s\cdot\left(\bm{U}^s-\bm{U}^{\infty}\right)}
+  \cdot
+  \left[
+  \left(\lambda^s-v_n^{\rm shk}\right)\frac{\partial\bm{U}^s}{\partial\tau}
+  +\bm{a}_{\tau}\cdot\left(\bm{F}^s-\bm{F}^{\infty}\right)
+  -\left(
+  \frac{\partial\bm{F}^{\infty}}{\partial\tau}
+  -v_n^{\rm shk}\frac{\partial\bm{U}^{\infty}}{\partial\tau}
+  \right)
+  \right].
+  \label{eq:app-btau-rh}
+\end{equation}
+Equating Eq. \eqref{eq:app-btau} and Eq. \eqref{eq:app-btau-rh} gives the shock acceleration used in the solver,
+\begin{equation}
+\begin{aligned}
+  a_s=\frac{\partial^2H}{\partial\tau^2}
+  &=
+  \frac{
+  \bm{L}^s\cdot
+  \left[
+  \left(\lambda^s-v_n^{\rm shk}\right)\dfrac{\partial\bm{U}^s}{\partial\tau}
+  +\bm{a}_{\tau}\cdot\left(\bm{F}^s-\bm{F}^{\infty}\right)
+  \right]}
+  {D_n\,\bm{L}^s\cdot\left(\bm{U}^s-\bm{U}^{\infty}\right)}
+  -\frac{a_{x\tau}x_\tau+a_{y\tau}y_\tau+a_{z\tau}z_\tau}{D_n} \\
+  &\quad
+  -\frac{
+  \bm{L}^s\cdot
+  \left(
+  \dfrac{\partial\bm{F}^{\infty}}{\partial\tau}
+  -v_n^{\rm shk}\dfrac{\partial\bm{U}^{\infty}}{\partial\tau}
+  \right)}
+  {D_n\,\bm{L}^s\cdot\left(\bm{U}^s-\bm{U}^{\infty}\right)} .
+\end{aligned}
+\label{eq:app-shock-acceleration}
+\end{equation}
+Equation \eqref{eq:app-shock-acceleration} defines the code-level coupling. The current value of $H$ determines the shock-fitting grid and metric terms; $V=H_\tau$ determines $x_\tau$, $y_\tau$, $z_\tau$, $\eta_t$, and $v_n^{\rm shk}$; and the time-differentiated Rankine--Hugoniot condition determines $a_s=H_{\tau\tau}$. The time integrator then advances $H$ and $V$ through Eq. \eqref{eq:app-hva}. The LNS formulation retains the first-order perturbations of this complete coupled operation.
+
+\begin{landscape}
+\section{Characteristic Matrices for Boundary Conditions}
+\label{app:characteristic}
+\begingroup
+\small
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+
+\begin{equation}
+\boldsymbol{A} =
+\begin{bmatrix}
+0 & \dfrac{K}{2}q^2\xi_x-uU_\xi & \dfrac{K}{2}q^2\xi_y-vU_\xi & \dfrac{K}{2}q^2\xi_z-wU_\xi & -U_\xi\left(H-\dfrac{K}{2}q^2\right)\\[4ex]
+\xi_x & U_\xi+(1-K)u\xi_x-\xi_t & -Ku\xi_y & -Ku\xi_z & \xi_xH-KuU_\xi\\[4ex]
+\xi_y & -Kv\xi_x & U_\xi+(1-K)v\xi_y-\xi_t & -Kv\xi_z & \xi_yH-KvU_\xi\\[4ex]
+\xi_z & -Kw\xi_x & -Kw\xi_y & U_\xi+(1-K)w\xi_z-\xi_t & \xi_zH-KwU_\xi\\[4ex]
+0 & K\xi_x & K\xi_y & K\xi_z & (K+1)U_\xi
+\end{bmatrix}.
+\end{equation}
+Here $U_\xi=u\xi_x+v\xi_y+w\xi_z+\xi_t$, $q^2=u^2+v^2+w^2$, $H=E+p/\rho=c^2/(\gamma-1)+q^2/2$, $c=\sqrt{\gamma p/\rho}$, and $K=\gamma-1$.
+\begin{equation}
+\bm{\Lambda}=\mathrm{diag}
+\begin{pmatrix}
+U_\xi-\xi_t,\,
+U_\xi-\xi_t,\,
+U_\xi-\xi_t,\,
+U_\xi-\xi_t+c|\nabla\xi|,\,
+U_\xi-\xi_t-c|\nabla\xi|
+\end{pmatrix}.
+\end{equation}
+
+\begin{equation}
+\boldsymbol{P}^{-1}=
+\begin{bmatrix}
+\boldsymbol{B}_o\cdot\boldsymbol{l}_x & \boldsymbol{B}_o\cdot\boldsymbol{l}_y & \boldsymbol{B}_o\cdot\boldsymbol{l}_z & \dfrac{c}{\rho}\left(\dfrac{\gamma-1}{2}M^2-\dfrac{\boldsymbol{v}\cdot\boldsymbol{l}_\xi}{c}\right) & \dfrac{c}{\rho}\left(\dfrac{\gamma-1}{2}M^2+\dfrac{\boldsymbol{v}\cdot\boldsymbol{l}_\xi}{c}\right)\\[2ex]
+(\gamma-1)\dfrac{u}{c^2}\tilde{\xi}_x & (\gamma-1)\dfrac{u}{c^2}\tilde{\xi}_y-\dfrac{\tilde{\xi}_z}{\rho} & (\gamma-1)\dfrac{u}{c^2}\tilde{\xi}_z+\dfrac{\tilde{\xi}_y}{\rho} & C_+\cdot\boldsymbol{l}_x & C_-\cdot\boldsymbol{l}_x\\[2ex]
+(\gamma-1)\dfrac{v}{c^2}\tilde{\xi}_x+\dfrac{\tilde{\xi}_z}{\rho} & (\gamma-1)\dfrac{v}{c^2}\tilde{\xi}_y & (\gamma-1)\dfrac{v}{c^2}\tilde{\xi}_z-\dfrac{\tilde{\xi}_x}{\rho} & C_+\cdot\boldsymbol{l}_y & C_-\cdot\boldsymbol{l}_y\\[2ex]
+(\gamma-1)\dfrac{w}{c^2}\tilde{\xi}_x-\dfrac{\tilde{\xi}_y}{\rho} & (\gamma-1)\dfrac{w}{c^2}\tilde{\xi}_y+\dfrac{\tilde{\xi}_x}{\rho} & (\gamma-1)\dfrac{w}{c^2}\tilde{\xi}_z & C_+\cdot\boldsymbol{l}_z & C_-\cdot\boldsymbol{l}_z\\[2ex]
+-\dfrac{\gamma-1}{c^2}\tilde{\xi}_x & -\dfrac{\gamma-1}{c^2}\tilde{\xi}_y & -\dfrac{\gamma-1}{c^2}\tilde{\xi}_z & \dfrac{\gamma-1}{\rho c} & \dfrac{\gamma-1}{\rho c}
+\end{bmatrix}.
+\end{equation}
+Here $\boldsymbol{B}_o=\left\{1-(\gamma-1)M^2/2\right\}\boldsymbol{l}_\xi-\rho^{-1}\boldsymbol{v}\times\boldsymbol{l}_\xi$ and $\boldsymbol{C}_\pm=\pm\rho^{-1}\boldsymbol{l}_\xi-(\gamma-1)(\rho c)^{-1}\boldsymbol{v}$.
+
+\endgroup
+\end{landscape}
+
+\section{Implicit Formulation and Linearized Shock-Fitting System}
+\label{app:implicit-lns-details}
+This appendix collects the auxiliary matrix and verification details that support the main temporal-evolution and LNS descriptions. In the implicit base-flow solver, the wall-normal unknowns at a fixed surface index are grouped together with the local shock increments,
+\begin{equation}
+  \Delta \bm{\varphi}_{i,k}
+  =
+  \left[
+  \Delta \bm{U}_{i,2,k},\ldots,\Delta \bm{U}_{i,N_y-1,k},
+  \Delta H_{i,k},\Delta V_{i,k}
+  \right]^T .
+  \label{eq:implicit_line_unknown}
+\end{equation}
+This grouping leads to a quasi-block tridiagonal system in the $\eta$ direction. The diagonal and wall-normal neighboring blocks contain the dominant residual derivatives with respect to the wall-normal flow variables, while the final block columns contain the local derivatives with respect to $H$ and $V$. The remaining streamwise and spanwise neighbor terms are evaluated on the right-hand side of the linearized update.
+
+For the LNS solver, the perturbation state and the linearized operator can be written as
+\begin{equation}
+  \frac{\partial \bm{Q}'}{\partial \tau}
+  =
+  \bm{\mathcal{L}}\bm{Q}',\qquad
+  \bm{Q}'=
+  \begin{bmatrix}
+  \bm{u}'\\ H'\\ V'
+  \end{bmatrix},
+  \label{eq:lns_compact}
+\end{equation}
+where
+\begin{equation}
+  \bm{\mathcal{L}}=
+  \begin{bmatrix}
+  \dfrac{\partial \bm{R}}{\partial \bm{U}_0}
+  & \dfrac{\partial \bm{R}}{\partial H_0}
+  & \dfrac{\partial \bm{R}}{\partial V_0}\\[2ex]
+  \bm{0} & 0 & \bm{I}\\[1ex]
+  \dfrac{\partial a_s}{\partial \bm{U}_0}
+  & \dfrac{\partial a_s}{\partial H_0}
+  & \dfrac{\partial a_s}{\partial V_0}
+  \end{bmatrix}.
+  \label{eq:lns_operator}
+\end{equation}
+Equivalently, the tangent residual and tangent shock acceleration are evaluated as
+\begin{equation}
+  \bm{\phi}(\bm{Q}')=
+  \begin{bmatrix}
+  \bm{R}'\\ V'\\ a_s'
+  \end{bmatrix}
+  =
+  \bm{\mathcal{L}}\bm{Q}' .
+  \label{eq:lns_phi}
+\end{equation}
+The block form in Eq. \eqref{eq:lns_operator} is used only to define the mathematical coupling. The production code evaluates the Jacobian action through tangent routines rather than by assembling a dense global matrix.
+
+\begin{thebibliography}{00}
+\bibitem[Reed et al.(1996)]{Reed96}
+H.L. Reed, W.S. Saric, D. Arnal,
+Linear stability theory applied to boundary layers,
+Annual Review of Fluid Mechanics 28 (1996) 389--428.
+\url{https://doi.org/10.1146/annurev.fl.28.010196.002133}.
+
+\bibitem[Lele(1992)]{Lele92}
+S.K. Lele,
+Compact finite difference schemes with spectral-like resolution,
+Journal of Computational Physics 103 (1992) 16--42.
+\url{https://doi.org/10.1016/0021-9991(92)90324-R}.
+
+\bibitem[Zingg et al.(1996)]{Zingg95}
+D.W. Zingg, H. Lomax, H. Jurgens,
+High-accuracy finite-difference schemes for linear wave propagation,
+SIAM Journal on Scientific Computing 17 (1996) 328--346.
+\url{https://doi.org/10.1137/S1064827594267173}.
+
+\bibitem[Harten et al.(1987)]{Harten87}
+A. Harten, B. Engquist, S. Osher, S.R. Chakravarthy,
+Uniformly high order accurate essentially non-oscillatory schemes, III,
+Journal of Computational Physics 71 (1987) 231--303.
+\url{https://doi.org/10.1016/0021-9991(87)90031-3}.
+
+\bibitem[Zhong(1998)]{Zhong98}
+X. Zhong,
+High-order finite-difference schemes for numerical simulation of hypersonic boundary-layer transition,
+Journal of Computational Physics 144 (1998) 662--709.
+\url{https://doi.org/10.1006/jcph.1998.6010}.
+
+\bibitem[Kovasznay(1953)]{Kovasznay53}
+L.S.G. Kovasznay,
+Turbulence in supersonic flow,
+Journal of the Aeronautical Sciences 20 (1953) 657--674.
+\url{https://doi.org/10.2514/8.2793}.
+
+\bibitem[McKenzie and Westphal(1968)]{McKenzieWestphal68}
+J.F. McKenzie, K.O. Westphal,
+Interaction of linear waves with oblique shock waves,
+Physics of Fluids 11 (1968) 2350--2362.
+\url{https://doi.org/10.1063/1.1691825}.
+
+\bibitem[Moretti and Abbett(1966)]{Moretti66}
+G. Moretti, M. Abbett,
+A time-dependent computational method for blunt body flows,
+AIAA Journal 4 (1966) 2136--2141.
+\url{https://doi.org/10.2514/3.3867}.
+
+\bibitem[Prakash et al.(2011)]{Prakash11}
+A. Prakash, N. Parsons, X. Wang, X. Zhong,
+High-order shock-fitting methods for direct numerical simulation of hypersonic flow with chemical and thermal nonequilibrium,
+Journal of Computational Physics 230 (2011) 8474--8507.
+\url{https://doi.org/10.1016/j.jcp.2011.08.001}.
+
+\bibitem[Chen and Fu(2020)]{Chen20}
+X. Chen, S. Fu,
+Convergence acceleration for high-order shock-fitting methods in hypersonic flow applications with efficient implicit time-stepping schemes,
+Computers \& Fluids 210 (2020) 104668.
+\url{https://doi.org/10.1016/j.compfluid.2020.104668}.
+
+\bibitem[Zhao and Dong(2025)]{Zhao25}
+L. Zhao, M. Dong,
+Excitation of non-modal perturbations in hypersonic boundary layers by free stream forcing: shock-fitting harmonic linearised Navier--Stokes approach,
+Journal of Fluid Mechanics 1013 (2025) A44.
+\url{https://doi.org/10.1017/jfm.2025.10231}.
+
+\bibitem[Antón-Álvarez and Lozano-Durán(2026)]{AntonAlvarez26}
+A. Antón-Álvarez, A. Lozano-Durán,
+HYMOR: An open-source package for modal, non-modal, and receptivity analysis in high-enthalpy hypersonic vehicles,
+Computer Physics Communications 328 (2026) 110340.
+\url{https://doi.org/10.1016/j.cpc.2026.110340}.
+
+\bibitem[Poinsot and Lele(1992)]{poinsot92}
+T.J. Poinsot, S.K. Lele,
+Boundary conditions for direct simulations of compressible viscous flows,
+Journal of Computational Physics 101 (1992) 104--129.
+\url{https://doi.org/10.1016/0021-9991(92)90046-2}.
+
+\bibitem[Kim and Lee(2000)]{kim2000generalized}
+J.W. Kim, D.J. Lee,
+Generalized characteristic boundary conditions for computational aeroacoustics,
+AIAA Journal 38 (2000) 2040--2049.
+\url{https://doi.org/10.2514/2.891}.
+
+\bibitem[Zhong(2001)]{Zhong01}
+X. Zhong,
+Leading-edge receptivity to free-stream disturbance waves for hypersonic flow over a parabola,
+Journal of Fluid Mechanics 441 (2001) 315--367.
+\url{https://doi.org/10.1017/S0022112001004918}.
+
+\bibitem[Li et al.(2008)]{Li08}
+X. Li, D. Fu, Y. Ma,
+Direct numerical simulation of hypersonic boundary layer transition over a blunt cone,
+AIAA Journal 46 (2008) 2899--2913.
+\url{https://doi.org/10.2514/1.37305}.
+
+\bibitem[Juliano et al.(2015)]{JulianoBorg15}
+T.J. Juliano, M.P. Borg, S.P. Schneider,
+Quiet tunnel measurements of HIFiRE-5 boundary-layer transition,
+AIAA Journal 53 (2015) 832--846.
+\url{https://doi.org/10.2514/1.J053189}.
+
+\bibitem[Zhong and Dong(1999)]{Zhong13}
+X. Zhong, H. Dong,
+Hypersonic boundary-layer receptivity to freestream disturbances over an elliptic cross-section cone,
+in: 37th Aerospace Sciences Meeting and Exhibit, Reno, NV, 1999,
+AIAA Paper 1999-0409.
+\url{https://doi.org/10.2514/6.1999-409}.
+
+\bibitem[Zhang(2016)]{Zhang16}
+S.L. Zhang,
+The instability and wave propagation in the hypersonic 2:1 elliptic cone boundary layer,
+Ph.D. thesis, Tianjin University, Tianjin, China, 2016 (in Chinese).
+\end{thebibliography}
+
+\end{document}
+
+
+
+
+
+
+
+
+
+

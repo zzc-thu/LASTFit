@@ -15,7 +15,7 @@ Subroutine Calculate_TimeSteps(Iteration)
   ! Local variables
   integer( kind = ik ) :: ic,jc,kc
   real( kind = rk ) :: Rds_Vis 
-  real( kind = rk ) :: Max_Values(2_ik)
+  real( kind = rk ) :: Max_Values(2_ik),lf_alpha(3)
   real( kind = rk ) :: LocalDT_PerThread
   
   
@@ -31,6 +31,7 @@ Subroutine Calculate_TimeSteps(Iteration)
     endif
     
     ! Calculate the Spectral Radius, take the viscous effect into account
+    call sf_global_lf_rates(lf_alpha)
     Rds_Vis = 0.0_rk
     DO kc = 1, nz_local
         DO jc = 1, Ny
@@ -39,12 +40,12 @@ Subroutine Calculate_TimeSteps(Iteration)
              Max_Values(2) = Gamma / Pr_Ref * Mu(ic,jc,kc);
              Rds_Vis = maxval(Max_Values) / Rho(ic,jc,kc);
              ! Obtaing the spectral radius along each directions
-               Rds_Xi(ic,jc,kc)=abs(  BigU_Xi(ic,jc,kc))+(Cs(ic,jc,kc)+2.d0*Rds_Vis*  nablaxi(ic,jc,kc))*  nablaxi(ic,jc,kc);
-              Rds_Eta(ic,jc,kc)=abs( BigU_Eta(ic,jc,kc))+(Cs(ic,jc,kc)+2.d0*Rds_Vis* nablaeta(ic,jc,kc))* nablaeta(ic,jc,kc);
-             Rds_Zeta(ic,jc,kc)=abs(BigU_Zeta(ic,jc,kc))+(Cs(ic,jc,kc)+2.d0*Rds_Vis*nablazeta(ic,jc,kc))*nablazeta(ic,jc,kc);
+               Rds_Xi(ic,jc,kc)=lf_alpha(1)*jaco(ic,jc,kc)+2.d0*Rds_Vis*nablaxi(ic,jc,kc)**2;
+              Rds_Eta(ic,jc,kc)=lf_alpha(2)*jaco(ic,jc,kc)+2.d0*Rds_Vis*nablaeta(ic,jc,kc)**2;
+             Rds_Zeta(ic,jc,kc)=lf_alpha(3)*jaco(ic,jc,kc)+2.d0*Rds_Vis*nablazeta(ic,jc,kc)**2;
              ! Here we have the dxi = deta = dzeta = 1
               Rds_Max(ic,jc,kc)=Rds_Xi(ic,jc,kc)+Rds_Zeta(ic,jc,kc)+&
-                                Rds_Eta(ic,jc,kc)+jaco(ic,jc,kc)*invJacodt(ic,jc,kc);
+                                Rds_Eta(ic,jc,kc)+abs(jaco(ic,jc,kc)*invJacodt(ic,jc,kc));
               LocalDT(ic,jc,kc)=CFL/Rds_Max(ic,jc,kc);
             END DO
         END DO
@@ -112,9 +113,10 @@ Subroutine Calculate_TimeSteps(Iteration)
   ! Local variables
   integer( kind = ik ) :: ic,jc,kc
   real( kind = rk ) :: Rds_Vis, Rds_max_global
-  real( kind = rk ) :: Max_Values(2_ik)
+  real( kind = rk ) :: Max_Values(2_ik),lf_alpha(3)
 
     ! Calculate the Spectral Radius, take the viscous effect into account
+    call sf_global_lf_rates(lf_alpha)
     Rds_Vis = 0.0_rk
     DO kc = 1, nz_local
         DO jc = 1, Ny
@@ -123,12 +125,12 @@ Subroutine Calculate_TimeSteps(Iteration)
              Max_Values(2) = Gamma / Pr_Ref * Mu(ic,jc,kc);
              Rds_Vis = maxval(Max_Values) / Rho(ic,jc,kc);
              ! Obtaing the spectral radius along each directions
-               Rds_Xi(ic,jc,kc)=abs(  BigU_Xi(ic,jc,kc))+(Cs(ic,jc,kc)+2.d0*Rds_Vis*  nablaxi(ic,jc,kc))*  nablaxi(ic,jc,kc);
-              Rds_Eta(ic,jc,kc)=abs( BigU_Eta(ic,jc,kc))+(Cs(ic,jc,kc)+2.d0*Rds_Vis* nablaeta(ic,jc,kc))* nablaeta(ic,jc,kc);
-             Rds_Zeta(ic,jc,kc)=abs(BigU_Zeta(ic,jc,kc))+(Cs(ic,jc,kc)+2.d0*Rds_Vis*nablazeta(ic,jc,kc))*nablazeta(ic,jc,kc);
+               Rds_Xi(ic,jc,kc)=lf_alpha(1)*jaco(ic,jc,kc)+2.d0*Rds_Vis*nablaxi(ic,jc,kc)**2;
+              Rds_Eta(ic,jc,kc)=lf_alpha(2)*jaco(ic,jc,kc)+2.d0*Rds_Vis*nablaeta(ic,jc,kc)**2;
+             Rds_Zeta(ic,jc,kc)=lf_alpha(3)*jaco(ic,jc,kc)+2.d0*Rds_Vis*nablazeta(ic,jc,kc)**2;
              ! Here we have the dxi = deta = dzeta = 1
               Rds_Max(ic,jc,kc)=Rds_Xi(ic,jc,kc)+Rds_Zeta(ic,jc,kc)+&
-                                Rds_Eta(ic,jc,kc)+jaco(ic,jc,kc)*invJacodt(ic,jc,kc);
+                                Rds_Eta(ic,jc,kc)+abs(jaco(ic,jc,kc)*invJacodt(ic,jc,kc));
             END DO
         END DO
     END DO

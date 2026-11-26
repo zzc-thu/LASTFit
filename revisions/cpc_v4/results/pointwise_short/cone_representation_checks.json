@@ -1,0 +1,19 @@
+{
+  "periodic_duplicate_max_error": 0.0,
+  "polar_ghost_half_turn_coordinate_error": 0.0,
+  "saved_shape": [
+    201,
+    151,
+    41
+  ],
+  "physical_shape": [
+    200,
+    151,
+    40
+  ],
+  "source": "Archived field; no solver rerun",
+  "pressure_range": [
+    2.3225341737270355,
+    46.944131183624265
+  ]
+}

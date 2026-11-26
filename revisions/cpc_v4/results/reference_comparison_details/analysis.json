@@ -1,0 +1,35 @@
+{
+  "cylinder": {
+    "N": 47,
+    "x_min": 0.0,
+    "x_max": 84.4161,
+    "MAE": 0.001758913951493633,
+    "RMS": 0.0023241856783466444,
+    "max_abs_difference": 0.006775574437695442,
+    "max_difference_coordinate": 74.3978,
+    "signed_max_difference": 0.006775574437695442,
+    "reference_range": 1.582314,
+    "RRE_percent": 0.14688523759169447,
+    "reference": "Existing 47-point numerical Zhong curve, NOT newly digitized experimental points"
+  },
+  "cone_asymmetry": {
+    "N": 54,
+    "x_min": 0.0533333,
+    "x_max": 3.08,
+    "MAE": 0.26727073667477275,
+    "RMS": 0.3323404810215463,
+    "max_abs_difference": 0.7299610283950013,
+    "max_difference_coordinate": 1.00667,
+    "signed_max_difference": -0.7299610283950013,
+    "reference_range": 1.8039299999999976,
+    "RRE_percent": 18.423136209362156,
+    "definition": "windward minus leeward, pressure scaled by p_infty",
+    "coordinate": "s/r_n",
+    "grid": "Common existing windward-reference stations inside overlap of all four source curves; no extrapolation",
+    "caveat": "Differencing digitized curves amplifies digitization/interpolation discrepancies; no experimental uncertainty is assigned."
+  },
+  "source_npz_sha256": "03fd7d82c5e45553b0c17024810f60ef7677989753cc2de4e1f1ff13d7b5c924",
+  "old_pressure_data_or_original_error_tables_modified": false,
+  "new_experimental_error_analysis": false,
+  "production_flows_recomputed": false
+}

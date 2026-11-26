@@ -1,0 +1,37 @@
+[
+  {
+    "source": "I:\\Result\\Un_Hifire_fine\\analyze_e4_late_periodic.m",
+    "copy": "inputs\\evidence\\historical_00_analyze_e4_late_periodic.m",
+    "sha256": "93a478d0e730b15e1749ba0abfb487ec63f8160ca64178073ad98a8645b2af07"
+  },
+  {
+    "source": "I:\\Result\\Un_Hifire_fine\\compare_e_amplitude_effects.m",
+    "copy": "inputs\\evidence\\historical_01_compare_e_amplitude_effects.m",
+    "sha256": "71fa672f765a0f881c88ee80ce2e267bc39dfe21d2fcf0bed112ea408d536c7a"
+  },
+  {
+    "source": "I:\\Result\\Un_Hifire_fine\\analysis_amplitude_comparison_E2_E3_E4\\amplitude_comparison_summary.md",
+    "copy": "inputs\\evidence\\historical_02_amplitude_comparison_summary.md",
+    "sha256": "c963204da7ebd32ff9109d1e6e380ead37b0d3a92a1998473dd913b3b1b6c023"
+  },
+  {
+    "source": "I:\\Result\\Un_Hifire_fine\\E-4\\export_e4_harmonic_3d_paraview.m",
+    "copy": "inputs\\evidence\\historical_03_export_e4_harmonic_3d_paraview.m",
+    "sha256": "084b1fa22399d78c8babbed374fb9d1556d464b70778dc419701461b8fc8b98f"
+  },
+  {
+    "source": "I:\\Result\\Un_Hifire_fine\\E-4\\paraview_harmonic_f0_3d\\harmonic_f0_3d_summary.txt",
+    "copy": "inputs\\evidence\\historical_04_harmonic_f0_3d_summary.txt",
+    "sha256": "664fd19f9547f12b6704ec52d220e4bc4252dcf6ebf987f31f5239c260fc6a5d"
+  },
+  {
+    "source": "I:\\Result\\Un_Hifire_fine\\E-4\\analysis_unsteady_late_periodic\\late_periodic_summary.txt",
+    "copy": "inputs\\evidence\\historical_05_late_periodic_summary.txt",
+    "sha256": "b3d65dcb7916e93b517b41bf46e6b76a0e2725926dbbf780041fbb08b7ab4dca"
+  },
+  {
+    "source": "I:\\Result\\Un_Hifire_fine\\E-4\\residuals-4.txt",
+    "copy": "inputs\\evidence\\historical_06_residuals-4.txt",
+    "sha256": "4636f34c01626dabc8c93fc948e9a367945b9f036e59b82b8a94b6b7996127d1"
+  }
+]

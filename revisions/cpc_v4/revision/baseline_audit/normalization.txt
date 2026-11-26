@@ -1,0 +1,75 @@
+## src/Read_Para.f90:157-184
+
+157:     T_inf = 1.d0;
+158:     P_inf = 1.d0 / (Gamma * Mach_Ref * Mach_Ref)
+159:     if (Pert_Type == 1) then
+160:     C_inf = U_inf + sqrt( Gamma * P_inf / Rho_inf );
+161:     else if (Pert_Type == 2) then
+162:     C_inf = U_inf - sqrt( Gamma * P_inf / Rho_inf );
+163:     else 
+164:     C_inf = U_inf;
+165:     endif
+166:    T0_INF = T_inf * (1.d0 + 0.5d0 * (Gamma - 1.d0) * Mach_Ref * Mach_Ref);
+167: 
+168:   Mach_Normal = Mach_Ref * U_inf;
+169:   
+170:   
+171:   ! The conservative variables
+172:   call     UtoCV_CPG(Rho_inf,U_inf,V_inf,W_inf,P_inf,CV_INF(1:NumVar))
+173:   ! The flux
+174:   ! Here we already initialize the flux at the infinity
+175:   call UtoFlux_CPG3D(Rho_inf,U_inf,V_inf,W_inf,P_inf,FINV_INF(1:NumVar),GINV_INF(1:NumVar),HINV_INF(1:NumVar))
+176:   
+177:   ! Surtherland Coefficient  
+178:   Csthlnd_Ref = Csutherland / Te_Ref;
+179: 
+180:   ! Initialize the Output File Number;
+181:   OutputFileNo = 0_ik;
+182: 
+183: end subroutine Read_Para
+## src/Module_RK4.f90:171-196
+
+171:      !read(113)Iteration
+172:      !close(113)
+173:      !write(*,*)Iteration
+174:      Time_old = (Iteration-1) * DT0;
+175:      
+176:      UconsOld = Ucons0;
+177:      ShockH_old= ShockH;
+178:      ShockV_old= ShockV;
+179:    
+180:    ! ================== 1st Step ==================
+181:     CALL Calculate_Flux
+182: 
+183:     jc = Ny;
+184:       do kc = 1,nz_local
+185:         do ic = 1,nx_local
+186: 
+187:     if (Pert_Type .EQ. 1)then !fast 
+188:           i_t(ic,jc,kc) = cos(k_infty*((x_grid(ic,jc,kc)-1.d0) - C_inf * Time_old));
+189:       i_t_tau(ic,jc,kc) = -k_infty*(shockXtau(ic,kc)-C_inf)*sin(k_infty*((x_grid(ic,jc,kc)-1.d0)-C_inf * Time_old));
+190:        
+191:           Rho_per(ic,jc,kc)    = epsilon * mach_ref * i_t(ic,jc,kc);
+192:             U_per(ic,jc,kc)    = epsilon * i_t(ic,jc,kc);
+193:             V_per(ic,jc,kc)    = 0.d0;
+194:             W_per(ic,jc,kc)    = 0.d0;
+195:             P_per(ic,jc,kc)    = epsilon * mach_ref * gamma* i_t(ic,jc,kc)/ ( gamma * mach_ref * mach_ref );
+196:            
+## src/Module_LNS.f90:926-941
+
+926:    !CALL MPI_Barrier(MPI_COMM_WORLD,ierr); 
+927:     
+928:      j = ny
+929:       do k = 1-overlap,nz_local+overlap
+930:         do i = 1-overlap,nx_local+overlap
+931: 
+932:     if (pert_type .eq. 1)then !fast 
+933:           i_t(i,j,k) = cos(k_infty*((x_grid(i,j,k)-1.d0) - C_inf * LNS_dt * Iter));
+934:       i_t_tau(i,j,k) = -k_infty*(shockxtau(i,k)-c_inf)*sin(k_infty*((x_grid(i,j,k)-1.d0) - C_inf * LNS_dt * Iter));
+935:        
+936:           rho_per(i,j,k)    = epsilon * mach_ref * i_t(i,j,k);  
+937:             u_per(i,j,k)    = epsilon * i_t(i,j,k);
+938:             v_per(i,j,k)    = 0.d0;
+939:             w_per(i,j,k)    = 0.d0;
+940:             p_per(i,j,k)    = epsilon * mach_ref * gamma* i_t(i,j,k)/ ( gamma * mach_ref * mach_ref );
+941:            

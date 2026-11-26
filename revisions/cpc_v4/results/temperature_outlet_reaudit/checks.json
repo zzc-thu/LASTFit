@@ -1,0 +1,145 @@
+{
+  "status": "PASS_NATIVE_INK_AND_FROZEN_INPUT_CHECKS",
+  "source_sha256": "8026e6ea2c72bb837c58db322192accbbbb57ec92b11550d84fab45ef9adc5c6",
+  "field_sha256": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5",
+  "manuscript_pdf_unchanged": true,
+  "computed_values_changed": false,
+  "production_runs_launched": false,
+  "source_only_global_registration": true,
+  "individual_curve_translations": false,
+  "native_ink_support_max_pixels": 1.1627570033352064,
+  "native_ink_support_rms_pixels": 0.41451878683010457,
+  "segments": [
+    {
+      "segment": "segment_000",
+      "points": 833,
+      "r_min": 1.0255777513823467,
+      "nearest_source_ink_max_pixels": 0.9344064657063256,
+      "nearest_source_ink_rms_pixels": 0.40807819096794024
+    },
+    {
+      "segment": "segment_001",
+      "points": 196,
+      "r_min": 2.2948082055111687,
+      "nearest_source_ink_max_pixels": 1.1627570033352064,
+      "nearest_source_ink_rms_pixels": 0.41620475613375757
+    },
+    {
+      "segment": "segment_002",
+      "points": 886,
+      "r_min": 1.0491797313916593,
+      "nearest_source_ink_max_pixels": 0.7417557358121777,
+      "nearest_source_ink_rms_pixels": 0.4071720238068254
+    },
+    {
+      "segment": "segment_003",
+      "points": 271,
+      "r_min": 2.069660207628621,
+      "nearest_source_ink_max_pixels": 0.9965510749003995,
+      "nearest_source_ink_rms_pixels": 0.4281763328374588
+    },
+    {
+      "segment": "segment_004",
+      "points": 744,
+      "r_min": 1.0168487596757028,
+      "nearest_source_ink_max_pixels": 1.1358358882200215,
+      "nearest_source_ink_rms_pixels": 0.43026338874931286
+    },
+    {
+      "segment": "segment_005",
+      "points": 300,
+      "r_min": 1.0865247423813924,
+      "nearest_source_ink_max_pixels": 0.6641043514300727,
+      "nearest_source_ink_rms_pixels": 0.4117001782165621
+    },
+    {
+      "segment": "segment_006",
+      "points": 105,
+      "r_min": 2.4860496119132103,
+      "nearest_source_ink_max_pixels": 1.098434179712611,
+      "nearest_source_ink_rms_pixels": 0.4317025301714028
+    },
+    {
+      "segment": "segment_007",
+      "points": 420,
+      "r_min": 1.0858409261339104,
+      "nearest_source_ink_max_pixels": 0.7469379265215024,
+      "nearest_source_ink_rms_pixels": 0.4098703581734888
+    },
+    {
+      "segment": "segment_008",
+      "points": 294,
+      "r_min": 1.1128008332045873,
+      "nearest_source_ink_max_pixels": 0.9251506509085687,
+      "nearest_source_ink_rms_pixels": 0.4098770320149206
+    },
+    {
+      "segment": "segment_009",
+      "points": 449,
+      "r_min": 1.0625476388404635,
+      "nearest_source_ink_max_pixels": 0.8441561330739891,
+      "nearest_source_ink_rms_pixels": 0.40835376676474616
+    },
+    {
+      "segment": "segment_010",
+      "points": 660,
+      "r_min": 1.0244056009447646,
+      "nearest_source_ink_max_pixels": 1.0790512901710294,
+      "nearest_source_ink_rms_pixels": 0.42945462273611307
+    },
+    {
+      "segment": "segment_011",
+      "points": 281,
+      "r_min": 1.0841956887134148,
+      "nearest_source_ink_max_pixels": 0.6896443538421466,
+      "nearest_source_ink_rms_pixels": 0.416088920841288
+    },
+    {
+      "segment": "segment_012",
+      "points": 75,
+      "r_min": 1.1075363102685054,
+      "nearest_source_ink_max_pixels": 0.6641173377056018,
+      "nearest_source_ink_rms_pixels": 0.3847270093249866
+    },
+    {
+      "segment": "segment_013",
+      "points": 285,
+      "r_min": 1.0896186477641834,
+      "nearest_source_ink_max_pixels": 0.941375855582829,
+      "nearest_source_ink_rms_pixels": 0.4144527985584339
+    },
+    {
+      "segment": "segment_014",
+      "points": 182,
+      "r_min": 1.0842299799704969,
+      "nearest_source_ink_max_pixels": 0.6956579899235048,
+      "nearest_source_ink_rms_pixels": 0.4126505173230683
+    },
+    {
+      "segment": "segment_015",
+      "points": 190,
+      "r_min": 1.0955787288881924,
+      "nearest_source_ink_max_pixels": 0.690472469381922,
+      "nearest_source_ink_rms_pixels": 0.37773698444998033
+    }
+  ],
+  "outlet_rays_withdrawn": true,
+  "reported_levels": [
+    4.25,
+    4.5,
+    4.75,
+    5.0,
+    5.25,
+    5.5,
+    5.75,
+    6.0,
+    6.25,
+    6.5,
+    6.75,
+    7.0,
+    7.25,
+    7.5
+  ],
+  "interpretation": "Image-support check verifies digitisation fidelity, not CFD/reference agreement. Residual local differences are retained.",
+  "preview": "figures_new/short_completion/cylinder_temperature_outlet_reaudit_preview.png"
+}

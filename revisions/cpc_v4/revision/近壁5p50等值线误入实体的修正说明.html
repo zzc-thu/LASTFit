@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>5.50级近壁线误入实体：核查与重建</title>
+<style>body{font-family:"Microsoft YaHei",sans-serif;max-width:1000px;margin:30px auto;line-height:1.8}img{max-width:100%;height:auto}td,th{border:1px solid #bbb;padding:8px}table{border-collapse:collapse}.note{background:#fff4de;padding:16px}</style>
+<h1>5.50级近壁参考线误入实体：核查与重建</h1>
+<p>2026-11-26。本轮在cpc_v4中只生成预览与来源记录，未替换论文，未改原始扫描图片、计算场、代码、输入或频率，也未启动计算算例。</p>
+<h2>具体错误</h2><p>上一轮检查了像素中心残差与等值线细分，却未检查每一条参考线是否处于流体域，近壁核查不完整。此次发现Kopriva的5.50级线最小r/R约为0.99676，进入圆柱实体。绘图时实体填色和壁面遮住这部分，使参考线看起来从壁面冒出，造成所指出的错位。Zhong同级线也从接近壁面的合并黑带开始，需一并核查。</p>
+<p>温度级别整体没有重排：两幅图的5.50级主体曲线及其激波侧对应关系保留。本轮修复的是近壁混并笔画下的接续，不是把整条曲线改成另一个温度级别。进入实体的坐标不能归为可信的数值结果差异。</p>
+<p>逐阶段回溯显示：原始交叉核对阶段Kopriva该线最小r/R约1.01285，近壁补段后约1.0028；temperature_whole_nearwall阶段的局部中心线位置修正才降为0.99676。进一步核对该拟合的直接中心观测，其最小r/R仍约1.00321，位于实体之外。具体失效是：靠壁合并黑带内的端点缺少有效观测，而拟合的端点外推没有实体边界约束，最终外推进实体。不能仅凭此断言整级等值线错配。阶段数值保存在nearwall_trace_history.json。</p>
+<p>现已在共同绘图入口增加检查：参考线只要进入实体便报错，不能再被壁面填色悄悄遮住。用上一轮的实际错误数据验证会被拒绝，当前修复数据通过；这项回归检查与源图位置残差检查分别保存。</p>
+<h2>重建方法和范围</h2><p class="note">原图中壁面与等值线合并的黑带无法直接给出独立中心线。因此修复段是明确标记的推断重建，不是新提取的独立测量，不能用重建后与红线接近来论证计算精度。</p>
+<p>每个原图半幅分别处理，只用自身的5.75级相邻曲线以及自身的清晰5.50级笔画。以距离壁面至少6源像素且能辨认独立笔画的位置作为清晰区，在其开始后的6源像素窗口中测量5.50与5.75的壁面法向间隙比，沿同一来源的5.75级形状向上游延续5.50级间隙。用五次过渡接回清晰的原5.50级曲线，保留接点以后的全部原坐标。没有使用红色计算曲线，也没有将另一半幅的形状作为模板。</p>
+<table><tr><th>来源</th><th>原最小r/R</th><th>修复后最小r/R</th><th>同源间隙比</th><th>清晰过渡段最大中心残差/像素</th></tr><tr><td>Kopriva</td><td>0.996762</td><td>1.006543</td><td>0.356630</td><td>0.910</td></tr><tr><td>Zhong</td><td>1.001313</td><td>1.008025</td><td>0.408800</td><td>1.105</td></tr></table><p>两条5.50级近壁段改变，其余30个参考分支逐点不变；两套原图几何标定和温度级别不变。全部32个参考分支均通过r/R&gt;1的流体域检查，并重新检查了自交和跨级相交。计算图仍使用原数据的16倍双线性单元细分，原始计算节点值和红色曲线的数据来源保持不变。</p>
+<img src="../figures_new/short_completion/temperature_T550_solid_intrusion_source_check.png">
+<h2>当前近壁预览</h2><img src="../figures_new/short_completion/cylinder_temperature_wall_wall_intrusion_repaired.png">
+<p>CSV中以same_source_adjacent_level_reconstruction和same_source_visible_transition区分不可分辨段与过渡段；其余已有推断段仍保持原支持标签。此预览的重建信息尚未写入论文图注，因此本轮不将其替换到投稿PDF中。</p>
+<p>复现：repair_temperature_nearwall_solid_intrusion.py；验收：audit_temperature_wall_intrusion_repair.py；数据：results/temperature_wall_intrusion_repaired。</p></html>

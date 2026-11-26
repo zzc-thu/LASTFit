@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "archive": "output/LASTFit_CPC_v4_Nose_Domain_LaTeX_Source_20261126.zip",
+  "sha256": "6c2805c9fc97db94cc7755f0e19268f3b00e1edaed2c56adbf78028f55a0ad5f",
+  "tex_sha256": "38f03efdadef06533183db23611c397600118adaef02c14d795eeafb129832bd",
+  "pages": 45,
+  "extracted_compile_passes": 3,
+  "page_text_matches": true,
+  "referenced_figures": 22,
+  "files": 58,
+  "planning_only_addendum": true,
+  "compiled_TeX_and_figures_unchanged": true
+}

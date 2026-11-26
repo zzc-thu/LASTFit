@@ -1,0 +1,316 @@
+{
+  "status": "PASS_DIGITISATION_CROSSCHECK",
+  "panels": {
+    "Kopriva": {
+      "source_folder": "results/temperature_kopriva_upper",
+      "registration_file": "results/temperature_kopriva_upper/registration.json",
+      "source_panel": "upper",
+      "levels": [
+        4.25,
+        4.5,
+        4.75,
+        5.0,
+        5.25,
+        5.5,
+        5.75,
+        6.0,
+        6.25,
+        6.5,
+        6.75,
+        7.0,
+        7.25,
+        7.5
+      ],
+      "source_components": 16,
+      "branch_assignment": {
+        "segment_003": {
+          "level": 7.5,
+          "branch": "axis_loop"
+        },
+        "segment_004": {
+          "level": 7.25,
+          "branch": "shock_facing"
+        },
+        "segment_000": {
+          "level": 7.0,
+          "branch": "shock_facing"
+        },
+        "segment_001": {
+          "level": 6.75,
+          "branch": "shock_facing"
+        },
+        "segment_013": {
+          "level": 6.5,
+          "branch": "shock_facing"
+        },
+        "segment_014": {
+          "level": 6.25,
+          "branch": "shock_facing"
+        },
+        "segment_007": {
+          "level": 6.0,
+          "branch": "shock_facing"
+        },
+        "segment_006": {
+          "level": 5.75,
+          "branch": "shock_facing"
+        },
+        "segment_005": {
+          "level": 5.5,
+          "branch": "shock_facing"
+        },
+        "segment_010": {
+          "level": 5.25,
+          "branch": "shock_facing"
+        },
+        "segment_012": {
+          "level": 5.0,
+          "branch": "shock_facing"
+        },
+        "segment_011": {
+          "level": 4.75,
+          "branch": "shock_facing"
+        },
+        "segment_015": {
+          "level": 4.5,
+          "branch": "shock_facing"
+        },
+        "segment_008": {
+          "level": 4.25,
+          "branch": "shock_facing"
+        },
+        "segment_009": {
+          "level": 4.75,
+          "branch": "inner_return"
+        },
+        "segment_002": {
+          "level": 4.5,
+          "branch": "inner_return"
+        }
+      },
+      "topology": {
+        "intersections": [],
+        "closed_paths": [],
+        "outlet_backtracks": [],
+        "passed": true
+      },
+      "independent_geometry_registration": {
+        "flow_axis_pixel_y": 640.1011794895073,
+        "flow_axis_pixel_x_reference": 50.0,
+        "flow_axis_slope": -0.00480687917135112,
+        "outlet_shear": 0.008026437658887449,
+        "outlet_intercept": 349.32211035670116,
+        "x_pixels_per_radius": 237.62311504801008,
+        "y_pixels_per_radius": 234.84453053513812
+      },
+      "local_source_repairs": [],
+      "native_source_file": "results\\temperature_crossvalidation\\kopriva_native_reference_segments.npz",
+      "base_source_vectors_sha256": "0767f3dd17f6b6267f8ae0181d9a7f02fdad668f67cd223be6f61ec183110af2",
+      "source_vectors_sha256": "0767f3dd17f6b6267f8ae0181d9a7f02fdad668f67cd223be6f61ec183110af2"
+    },
+    "Zhong": {
+      "source_folder": "results/temperature_outlet_recovery",
+      "registration_file": "inputs/reference_comparison/zhong1998_wall_centerline_registration.json",
+      "source_panel": "lower",
+      "levels": [
+        4.25,
+        4.5,
+        4.75,
+        5.0,
+        5.25,
+        5.5,
+        5.75,
+        6.0,
+        6.25,
+        6.5,
+        6.75,
+        7.0,
+        7.25,
+        7.5
+      ],
+      "source_components": 16,
+      "branch_assignment": {
+        "segment_015": {
+          "level": 7.5,
+          "branch": "axis_loop"
+        },
+        "segment_005": {
+          "level": 7.25,
+          "branch": "shock_facing"
+        },
+        "segment_011": {
+          "level": 7.0,
+          "branch": "shock_facing"
+        },
+        "segment_013": {
+          "level": 6.75,
+          "branch": "shock_facing"
+        },
+        "segment_008": {
+          "level": 6.5,
+          "branch": "shock_facing"
+        },
+        "segment_007": {
+          "level": 6.25,
+          "branch": "shock_facing"
+        },
+        "segment_009": {
+          "level": 6.0,
+          "branch": "shock_facing"
+        },
+        "segment_010": {
+          "level": 5.75,
+          "branch": "shock_facing"
+        },
+        "segment_004": {
+          "level": 5.5,
+          "branch": "shock_facing"
+        },
+        "segment_000": {
+          "level": 5.25,
+          "branch": "shock_facing"
+        },
+        "segment_002": {
+          "level": 5.0,
+          "branch": "shock_facing"
+        },
+        "segment_003": {
+          "level": 4.75,
+          "branch": "shock_facing"
+        },
+        "segment_001": {
+          "level": 4.5,
+          "branch": "shock_facing"
+        },
+        "segment_006": {
+          "level": 4.25,
+          "branch": "shock_facing"
+        },
+        "segment_014": {
+          "level": 4.75,
+          "branch": "inner_return"
+        },
+        "segment_012": {
+          "level": 4.5,
+          "branch": "inner_return"
+        }
+      },
+      "topology": {
+        "intersections": [],
+        "closed_paths": [],
+        "outlet_backtracks": [],
+        "passed": true
+      },
+      "independent_geometry_registration": {
+        "flow_axis_pixel_y": 639.9065523569701,
+        "flow_axis_pixel_x_reference": 50.0,
+        "flow_axis_slope": 0.006110811424830693,
+        "outlet_shear": -0.00939909327553388,
+        "outlet_intercept": 352.0941380403959,
+        "x_pixels_per_radius": 230.0843106057553,
+        "y_pixels_per_radius": 227.82934753591337,
+        "policy": "One source-only affine calibration from wall/outlet stroke centrelines and stagnation axis; no individual temperature contour alignment.",
+        "transform": "X=1+(px-outlet_shear*py-outlet_intercept)/rx;Y=(axis50+axis_slope*(px-50)-py)/ry"
+      },
+      "local_source_repairs": [
+        {
+          "component": "segment_002",
+          "source_interval": [
+            [
+              329.81734834782225,
+              1024.9107466588634
+            ],
+            [
+              325.3002162248186,
+              1045.1157690670198
+            ]
+          ],
+          "reason": "Small self-crossing introduced by the previous numeral-4 vector splice.",
+          "rule": "C1 Hermite interpolation from that same source curve on the two sides, verified against native ink.",
+          "max_native_ink_distance_pixels": 0.6864378699012595,
+          "CFD_used": false
+        },
+        {
+          "component": "segment_004",
+          "printed_label": "6",
+          "source_interval": [
+            [
+              250.47272480052152,
+              905.0526167114318
+            ],
+            [
+              256.0372776644599,
+              950.1328240807132
+            ]
+          ],
+          "rule": "C1 interpolation through the printed numeral interval from source-only end positions and tangents.",
+          "native_ink_distance_max_outside_font_pixels": 0.6686503099276796,
+          "CFD_used": false
+        },
+        {
+          "component": "segment_000",
+          "printed_label": "5",
+          "source_interval": [
+            [
+              287.7101176874303,
+              948.1079318787681
+            ],
+            [
+              289.39329553017967,
+              994.9006873931371
+            ]
+          ],
+          "rule": "C1 interpolation through the printed numeral interval from source-only end positions and tangents.",
+          "native_ink_distance_max_outside_font_pixels": 0.6423175482439449,
+          "CFD_used": false
+        },
+        {
+          "component": "segment_007",
+          "printed_label": "9",
+          "source_interval": [
+            [
+              181.02097659107102,
+              848.9714075026302
+            ],
+            [
+              166.09173960147132,
+              887.89938061343
+            ]
+          ],
+          "rule": "C1 interpolation through the printed numeral interval from source-only end positions and tangents.",
+          "native_ink_distance_max_outside_font_pixels": 0.6597931185513736,
+          "CFD_used": false
+        },
+        {
+          "component": "segment_010",
+          "printed_label": "7",
+          "source_interval": [
+            [
+              189.9548943409355,
+              968.6674985748373
+            ],
+            [
+              145.20871950275628,
+              971.3799733738572
+            ]
+          ],
+          "rule": "C1 interpolation through the printed numeral interval from source-only end positions and tangents.",
+          "native_ink_distance_max_outside_font_pixels": 0.636188486596372,
+          "CFD_used": false
+        }
+      ],
+      "native_source_file": "results\\temperature_crossvalidation\\zhong_native_reference_segments.npz",
+      "base_source_vectors_sha256": "0c55b8ec228e8a6905bc328a114f2c9b550a276930a503bddf9f1e6a8e0eca33",
+      "source_vectors_sha256": "90749a8605c300a4cae5ba848ce43f9f1c05d635e44997a8a8bb7c8531ef9094"
+    }
+  },
+  "same_sixteen_level_branch_identities": true,
+  "distinct_temperature_levels": 14,
+  "interpretation": "Cross-check of level/branch assignment and source-tracing topology between two published numerical methods; not independent experimental validation.",
+  "reference_curves_spliced": false,
+  "reference_curves_averaged": false,
+  "per_curve_alignment": false,
+  "CFD_field_loaded": false,
+  "production_runs_launched": false,
+  "paper_replaced": false
+}

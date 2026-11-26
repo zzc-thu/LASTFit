@@ -1,0 +1,292 @@
+{
+  "captured_utc": "2026-11-26T15:58:25.484988+00:00",
+  "live_monitoring": false,
+  "progress": {
+    "status": "running",
+    "priority": "cylinder_three_grid_first; cold-start performance postponed",
+    "code_baseline": "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+    "exe_sha256": "ac8a69891cef696bdb438710cfb613204d0c82c9e527b8d30f55141ae011ec4f",
+    "probe_sha256": "f59398b2d556bcef1dd7424554e42dc446e0ed721991430a75e51afbfcbf0991",
+    "controller_sha256": "5ac4b9e63fc6e3a0339546eb483abf5303d2b1a7f2f194ca5fa5352b7b4e30f7",
+    "grids": [
+      [
+        51,
+        31,
+        20
+      ],
+      [
+        101,
+        61,
+        20
+      ],
+      [
+        201,
+        121,
+        20
+      ]
+    ],
+    "source": "archived converged 101x61x20 cylinder, interpolated/repartitioned; current operator acceptance required",
+    "rhs_scope": "independent physical DOFs; raw algebraic-row RHS retained separately",
+    "rhs_tolerance": 1e-09,
+    "boundary_projection_tolerance": 1e-11,
+    "shock_velocity_tolerance": 1e-10,
+    "shock_acceleration_tolerance": 1e-10,
+    "extra_iteration_quantity_tolerance": 1e-08,
+    "cases": {
+      "A01_cylinder_G1": {
+        "status": "running",
+        "case": "A01_cylinder_G1",
+        "grid": [
+          51,
+          31,
+          20
+        ],
+        "source_interpolation": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\interpolated_initial_01",
+        "checkpoint": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00016_cfl1349\\RESU",
+        "next_batch": 18,
+        "next_cfl": 944.5049958399995,
+        "history": [
+          {
+            "batch": 1,
+            "cfl": 1.0,
+            "status": "continued_not_yet_accepted",
+            "run": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00001_cfl1",
+            "probe": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00001_cfl1_probe",
+            "rhs_max": 0.06213346200227751,
+            "shock_velocity": 2.536260607429626e-05,
+            "shock_acceleration": 0.014916968656248173,
+            "wall_seconds": 162.21900000004098,
+            "rhs_scope": "legacy_raw_all_owned_including_algebraic_rows"
+          },
+          {
+            "batch": 2,
+            "cfl": 1.0,
+            "status": "continued_not_yet_accepted",
+            "run": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00002_cfl1",
+            "probe": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00002_cfl1_probe",
+            "rhs_max": 0.06215520328835796,
+            "shock_velocity": 4.770225143426734e-05,
+            "shock_acceleration": 0.014786741618245655,
+            "wall_seconds": 158.75,
+            "rhs_scope": "legacy_raw_all_owned_including_algebraic_rows"
+          },
+          {
+            "batch": 3,
+            "cfl": 1.4,
+            "status": "continued_not_yet_accepted",
+            "run": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00003_cfl1.4",
+            "probe": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00003_cfl1.4_probe",
+            "rhs_max": 0.0621876773117658,
+            "shock_velocity": 7.865776660572956e-05,
+            "shock_acceleration": 0.014605393035305055,
+            "wall_seconds": 145.46899999998277,
+            "rhs_scope": "legacy_raw_all_owned_including_algebraic_rows"
+          },
+          {
+            "batch": 4,
+            "cfl": 1.9599999999999997,
+            "status": "continued_not_yet_accepted",
+            "run": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00004_cfl1.96",
+            "probe": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00004_cfl1.96_probe",
+            "rhs_max": 0.062233973067675356,
+            "shock_velocity": 0.00012135923723013352,
+            "shock_acceleration": 0.0143534758837101,
+            "wall_seconds": 146.82800000003772,
+            "rhs_scope": "legacy_raw_all_owned_including_algebraic_rows"
+          },
+          {
+            "batch": 5,
+            "status": "legacy_batch_completed",
+            "run": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00005_cfl2.744",
+            "rhs_scope": "not_used_for_independent_acceptance"
+          },
+          {
+            "batch": "verified_high_cfl_pilots",
+            "status": "continued_not_yet_accepted",
+            "run": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\high_cfl1024_pilot_01",
+            "rhs_scope": "independent_physical_DOF",
+            "rhs_max": 0.019379233683756703,
+            "shock_velocity": 0.0015895068992716832,
+            "shock_acceleration": 0.0029619019711295907,
+            "boundary_projection_change": 9.519705739871443e-16
+          },
+          {
+            "batch": 6,
+            "cfl": 1024.0,
+            "status": "native_step_failed",
+            "run": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00006_cfl1024",
+            "previous_checkpoint_preserved": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\high_cfl1024_pilot_01\\RESU"
+          },
+          {
+            "batch": 7,
+            "cfl": 512.0,
+            "status": "continued_not_yet_accepted",
+            "run": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00007_cfl512",
+            "probe": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00007_cfl512_probe",
+            "rhs_scope": "independent_physical_DOF",
+            "rhs_max": 0.016140563469427965,
+            "raw_rhs_max": 0.06671627411265675,
+            "boundary_projection_change": 1.4276123358397958e-15,
+            "shock_velocity": 0.0016388885832288877,
+            "shock_acceleration": 0.0018449567413989095,
+            "wall_seconds": 71.92199999996228,
+            "native_iterations": 20,
+            "exe_sha256": "ac8a69891cef696bdb438710cfb613204d0c82c9e527b8d30f55141ae011ec4f",
+            "probe_sha256": "f59398b2d556bcef1dd7424554e42dc446e0ed721991430a75e51afbfcbf0991"
+          },
+          {
+            "batch": 8,
+            "cfl": 716.8,
+            "status": "continued_not_yet_accepted",
+            "run": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00008_cfl716.8",
+            "probe": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00008_cfl716.8_probe",
+            "rhs_scope": "independent_physical_DOF",
+            "rhs_max": 0.015503150181097701,
+            "raw_rhs_max": 0.06845136852991093,
+            "boundary_projection_change": 1.333018378924603e-15,
+            "shock_velocity": 0.0009988969144062105,
+            "shock_acceleration": 0.003630698017509579,
+            "wall_seconds": 92.71900000004098,
+            "native_iterations": 20,
+            "exe_sha256": "ac8a69891cef696bdb438710cfb613204d0c82c9e527b8d30f55141ae011ec4f",
+            "probe_sha256": "f59398b2d556bcef1dd7424554e42dc446e0ed721991430a75e51afbfcbf0991"
+          },
+          {
+            "batch": 9,
+            "cfl": 1003.5199999999999,
+            "status": "native_step_failed",
+            "run": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00009_cfl1004",
+            "previous_checkpoint_preserved": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00008_cfl716.8\\RESU"
+          },
+          {
+            "batch": 10,
+            "cfl": 501.75999999999993,
+            "status": "continued_not_yet_accepted",
+            "run": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00010_cfl501.8",
+            "probe": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00010_cfl501.8_probe",
+            "rhs_scope": "independent_physical_DOF",
+            "rhs_max": 0.013567154951003964,
+            "raw_rhs_max": 0.06954590744103398,
+            "boundary_projection_change": 9.51849025925144e-16,
+            "shock_velocity": 0.0006504257528548813,
+            "shock_acceleration": 0.003124297257655056,
+            "wall_seconds": 93.76499999995576,
+            "native_iterations": 20,
+            "exe_sha256": "ac8a69891cef696bdb438710cfb613204d0c82c9e527b8d30f55141ae011ec4f",
+            "probe_sha256": "f59398b2d556bcef1dd7424554e42dc446e0ed721991430a75e51afbfcbf0991"
+          },
+          {
+            "batch": 11,
+            "cfl": 702.4639999999998,
+            "status": "continued_not_yet_accepted",
+            "run": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00011_cfl702.5",
+            "probe": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00011_cfl702.5_probe",
+            "rhs_scope": "independent_physical_DOF",
+            "rhs_max": 0.012834131687492964,
+            "raw_rhs_max": 0.0722482770554549,
+            "boundary_projection_change": 1.4252616705846101e-15,
+            "shock_velocity": 0.0007226952094584017,
+            "shock_acceleration": 0.0020482392359455815,
+            "wall_seconds": 95.34399999998277,
+            "native_iterations": 20,
+            "exe_sha256": "ac8a69891cef696bdb438710cfb613204d0c82c9e527b8d30f55141ae011ec4f",
+            "probe_sha256": "f59398b2d556bcef1dd7424554e42dc446e0ed721991430a75e51afbfcbf0991"
+          },
+          {
+            "batch": 12,
+            "cfl": 983.4495999999997,
+            "status": "continued_not_yet_accepted",
+            "run": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00012_cfl983.4",
+            "probe": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00012_cfl983.4_probe",
+            "rhs_scope": "independent_physical_DOF",
+            "rhs_max": 0.010032838612414403,
+            "raw_rhs_max": 0.0770003578834244,
+            "boundary_projection_change": 1.2346399982905716e-15,
+            "shock_velocity": 0.0011296581027762335,
+            "shock_acceleration": 0.0019130744215354587,
+            "wall_seconds": 120.26600000000326,
+            "native_iterations": 20,
+            "exe_sha256": "ac8a69891cef696bdb438710cfb613204d0c82c9e527b8d30f55141ae011ec4f",
+            "probe_sha256": "f59398b2d556bcef1dd7424554e42dc446e0ed721991430a75e51afbfcbf0991"
+          },
+          {
+            "batch": 13,
+            "cfl": 1376.8294399999995,
+            "status": "continued_not_yet_accepted",
+            "run": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00013_cfl1377",
+            "probe": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00013_cfl1377_probe",
+            "rhs_scope": "independent_physical_DOF",
+            "rhs_max": 0.008535413762236526,
+            "raw_rhs_max": 0.07922045011830871,
+            "boundary_projection_change": 1.4250633355643743e-15,
+            "shock_velocity": 0.001169056013492065,
+            "shock_acceleration": 0.0019095218691380993,
+            "wall_seconds": 140.78100000001723,
+            "native_iterations": 20,
+            "exe_sha256": "ac8a69891cef696bdb438710cfb613204d0c82c9e527b8d30f55141ae011ec4f",
+            "probe_sha256": "f59398b2d556bcef1dd7424554e42dc446e0ed721991430a75e51afbfcbf0991"
+          },
+          {
+            "batch": 14,
+            "cfl": 1927.5612159999991,
+            "status": "job_failed_not_accepted",
+            "job_record_status": "failed",
+            "native_exit_code": 92,
+            "run": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00014_cfl1928",
+            "previous_checkpoint_preserved": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00013_cfl1377\\RESU"
+          },
+          {
+            "batch": 15,
+            "cfl": 963.7806079999996,
+            "status": "continued_not_yet_accepted",
+            "run": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00015_cfl963.8",
+            "probe": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00015_cfl963.8_probe",
+            "rhs_scope": "independent_physical_DOF",
+            "rhs_max": 0.006712288974880339,
+            "raw_rhs_max": 0.08868084047750012,
+            "boundary_projection_change": 1.5198870697296852e-15,
+            "shock_velocity": 0.0016060782597246222,
+            "shock_acceleration": 0.0011530750486148918,
+            "wall_seconds": 117.25,
+            "native_iterations": 20,
+            "exe_sha256": "ac8a69891cef696bdb438710cfb613204d0c82c9e527b8d30f55141ae011ec4f",
+            "probe_sha256": "f59398b2d556bcef1dd7424554e42dc446e0ed721991430a75e51afbfcbf0991"
+          },
+          {
+            "batch": 16,
+            "cfl": 1349.2928511999994,
+            "status": "continued_not_yet_accepted",
+            "run": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00016_cfl1349",
+            "probe": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00016_cfl1349_probe",
+            "rhs_scope": "independent_physical_DOF",
+            "rhs_max": 0.00590361734799868,
+            "raw_rhs_max": 0.12434112539889987,
+            "boundary_projection_change": 1.092408951515593e-15,
+            "shock_velocity": 0.0016184039793203885,
+            "shock_acceleration": 0.001243708232896146,
+            "wall_seconds": 131.35999999998603,
+            "native_iterations": 20,
+            "exe_sha256": "ac8a69891cef696bdb438710cfb613204d0c82c9e527b8d30f55141ae011ec4f",
+            "probe_sha256": "f59398b2d556bcef1dd7424554e42dc446e0ed721991430a75e51afbfcbf0991"
+          },
+          {
+            "batch": 17,
+            "cfl": 1889.009991679999,
+            "status": "job_failed_not_accepted",
+            "job_record_status": "failed",
+            "native_exit_code": 92,
+            "run": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00017_cfl1889",
+            "previous_checkpoint_preserved": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00016_cfl1349\\RESU"
+          }
+        ],
+        "accepted": false,
+        "active_batch": 18,
+        "active_cfl": 944.5049958399995,
+        "diagnostic_transition": "Separate independent equations, raw checkpoint BC projection and shock H/V constraints; legacy raw norms retained separately.",
+        "completed_iterations_before_resume": 550,
+        "exe_sha256": "ac8a69891cef696bdb438710cfb613204d0c82c9e527b8d30f55141ae011ec4f",
+        "probe_sha256": "f59398b2d556bcef1dd7424554e42dc446e0ed721991430a75e51afbfcbf0991"
+      }
+    }
+  }
+}

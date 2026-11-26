@@ -1,0 +1,150 @@
+{
+  "status": "PASS",
+  "parabola": {
+    "p_wall": {
+      "N": 35,
+      "x_min": -0.931311,
+      "x_max": 1.42308,
+      "MAE": 0.5590932683817649,
+      "RMS": 0.8580740654846334,
+      "RRE_percent": 0.6020372539680746,
+      "present_points": 91,
+      "reference_points": 40,
+      "header_handling": "Text header skipped only if first row is nonnumeric; no first numerical row dropped."
+    },
+    "p_shock": {
+      "N": 32,
+      "x_min": -0.921615,
+      "x_max": 1.27348,
+      "MAE": 0.24910288460127394,
+      "RMS": 0.3070703430081835,
+      "RRE_percent": 0.26441037336885276,
+      "present_points": 91,
+      "reference_points": 41,
+      "header_handling": "Text header skipped only if first row is nonnumeric; no first numerical row dropped."
+    },
+    "w_wall": {
+      "N": 22,
+      "x_min": -0.937764,
+      "x_max": 1.47674,
+      "MAE": 0.5539156590365379,
+      "RMS": 0.730797448842629,
+      "RRE_percent": 1.2933955341286094,
+      "present_points": 91,
+      "reference_points": 40,
+      "header_handling": "Text header skipped only if first row is nonnumeric; no first numerical row dropped."
+    },
+    "w_shock": {
+      "N": 20,
+      "x_min": -0.916012,
+      "x_max": 1.19396,
+      "MAE": 0.061384627477781964,
+      "RMS": 0.07273880064901544,
+      "RRE_percent": 3.8620758840346903,
+      "present_points": 91,
+      "reference_points": 26,
+      "header_handling": "Text header skipped only if first row is nonnumeric; no first numerical row dropped."
+    }
+  },
+  "cone": {
+    "leeward": {
+      "N": 60,
+      "x_min": 0.0133333,
+      "x_max": 3.19333,
+      "MAE": 0.33914736976859355,
+      "RMS": 0.36243738098514117,
+      "RRE_percent": 0.8223112435270455
+    },
+    "leeward_s_ge_0p1": {
+      "N": 57,
+      "x_min": 0.126667,
+      "x_max": 3.19333,
+      "MAE": 0.33670242100185876,
+      "RMS": 0.36038557720396247,
+      "RRE_percent": 0.8348084999228919
+    },
+    "windward": {
+      "N": 54,
+      "x_min": 0.0533333,
+      "x_max": 3.08,
+      "MAE": 0.12332569634470987,
+      "RMS": 0.1551432733395758,
+      "RRE_percent": 0.3509194382502618
+    },
+    "windward_s_ge_0p1": {
+      "N": 53,
+      "x_min": 0.1,
+      "x_max": 3.08,
+      "MAE": 0.12461468518928871,
+      "RMS": 0.1564176486239679,
+      "RRE_percent": 0.3562248359170033
+    }
+  },
+  "cylinder": {
+    "1.dat": {
+      "points": 81,
+      "x_range": [
+        0.0,
+        90.0
+      ],
+      "y_range": [
+        0.194236652,
+        1.822190999
+      ]
+    },
+    "span.dat": {
+      "points": 81,
+      "x_range": [
+        0.0,
+        90.0
+      ],
+      "y_range": [
+        0.181522071,
+        1.823189936
+      ]
+    },
+    "Zhong.dat": {
+      "points": 47,
+      "x_range": [
+        0.0,
+        84.4161
+      ],
+      "y_range": [
+        0.240786,
+        1.8231
+      ]
+    },
+    "span_vs_1": {
+      "N": 81,
+      "x_min": 0.0,
+      "x_max": 90.0,
+      "MAE": 0.2773731099506173,
+      "RMS": 0.3410230677861317,
+      "RRE_percent": 20.947950316577995
+    },
+    "span_vs_Zhong": {
+      "N": 47,
+      "x_min": 0.0,
+      "x_max": 84.4161,
+      "MAE": 0.001758913951493633,
+      "RMS": 0.0023241856783466444,
+      "RRE_percent": 0.14688523759169447
+    }
+  },
+  "derivative_postprocessing": {
+    "wall": {
+      "degree": 5,
+      "points": 7,
+      "coordinate": "x shifted by Lref; pressure as in archived comparison files",
+      "note": "New, explicitly specified postprocessing of archived pressure points, not a new CFD solution."
+    },
+    "shock": {
+      "degree": 5,
+      "points": 7,
+      "coordinate": "x shifted by Lref; pressure as in archived comparison files",
+      "note": "New, explicitly specified postprocessing of archived pressure points, not a new CFD solution."
+    }
+  },
+  "scope": "Archived-data reanalysis only; repaired production flow convergence still pending",
+  "frequency_or_sampling_modified": false
+}

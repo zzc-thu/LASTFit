@@ -1,0 +1,236 @@
+[
+  {
+    "reference": "Kopriva",
+    "key": "segment_000",
+    "level": 7.0,
+    "endpoint": [
+      27.070207187089157,
+      776.5162430995393
+    ]
+  },
+  {
+    "reference": "Kopriva",
+    "key": "segment_001",
+    "level": 6.75,
+    "endpoint": [
+      39.88448075805494,
+      823.8815660744475
+    ]
+  },
+  {
+    "reference": "Kopriva",
+    "key": "segment_004",
+    "level": 7.25,
+    "endpoint": [
+      17.543402934135436,
+      712.3460817069954
+    ]
+  },
+  {
+    "reference": "Kopriva",
+    "key": "segment_005",
+    "level": 5.5,
+    "endpoint": [
+      134.9021676250021,
+      1009.90628782095
+    ]
+  },
+  {
+    "reference": "Kopriva",
+    "key": "segment_006",
+    "level": 5.75,
+    "endpoint": [
+      111.93043380150944,
+      972.9066523766056
+    ]
+  },
+  {
+    "reference": "Kopriva",
+    "key": "segment_007",
+    "level": 6.0,
+    "endpoint": [
+      91.9709200789318,
+      938.0333146794857
+    ]
+  },
+  {
+    "reference": "Kopriva",
+    "key": "segment_008",
+    "level": 4.25,
+    "endpoint": [
+      311.8692060761524,
+      1223.932389943019
+    ]
+  },
+  {
+    "reference": "Kopriva",
+    "key": "segment_010",
+    "level": 5.25,
+    "endpoint": [
+      158.9701549671888,
+      1046.836858440237
+    ]
+  },
+  {
+    "reference": "Kopriva",
+    "key": "segment_011",
+    "level": 4.75,
+    "endpoint": [
+      224.93712641034475,
+      1127.9420367144162
+    ]
+  },
+  {
+    "reference": "Kopriva",
+    "key": "segment_012",
+    "level": 5.0,
+    "endpoint": [
+      189.92177596869507,
+      1086.9369529980156
+    ]
+  },
+  {
+    "reference": "Kopriva",
+    "key": "segment_013",
+    "level": 6.5,
+    "endpoint": [
+      57.924248063148,
+      865.918919087727
+    ]
+  },
+  {
+    "reference": "Kopriva",
+    "key": "segment_014",
+    "level": 6.25,
+    "endpoint": [
+      75.93396950801375,
+      901.8010294103201
+    ]
+  },
+  {
+    "reference": "Kopriva",
+    "key": "segment_015",
+    "level": 4.5,
+    "endpoint": [
+      265.882925174378,
+      1173.8840017630735
+    ]
+  },
+  {
+    "reference": "Zhong",
+    "key": "segment_000",
+    "level": 5.25,
+    "endpoint": [
+      144.88367199610033,
+      1032.8303251615173
+    ]
+  },
+  {
+    "reference": "Zhong",
+    "key": "segment_001",
+    "level": 4.5,
+    "endpoint": [
+      241.09696902658723,
+      1157.3811355869673
+    ]
+  },
+  {
+    "reference": "Zhong",
+    "key": "segment_002",
+    "level": 5.0,
+    "endpoint": [
+      174.62289033955074,
+      1071.5134604132718
+    ]
+  },
+  {
+    "reference": "Zhong",
+    "key": "segment_003",
+    "level": 4.75,
+    "endpoint": [
+      205.1770163569516,
+      1112.7755543412898
+    ]
+  },
+  {
+    "reference": "Zhong",
+    "key": "segment_004",
+    "level": 5.5,
+    "endpoint": [
+      119.70466284252453,
+      996.954368515241
+    ]
+  },
+  {
+    "reference": "Zhong",
+    "key": "segment_005",
+    "level": 7.25,
+    "endpoint": [
+      7.898171623558115,
+      698.6457488480535
+    ]
+  },
+  {
+    "reference": "Zhong",
+    "key": "segment_006",
+    "level": 4.25,
+    "endpoint": [
+      285.78466579684516,
+      1206.1529898341084
+    ]
+  },
+  {
+    "reference": "Zhong",
+    "key": "segment_007",
+    "level": 6.25,
+    "endpoint": [
+      65.8578442142342,
+      891.3190498510252
+    ]
+  },
+  {
+    "reference": "Zhong",
+    "key": "segment_008",
+    "level": 6.5,
+    "endpoint": [
+      47.693125034741655,
+      854.3750415921082
+    ]
+  },
+  {
+    "reference": "Zhong",
+    "key": "segment_009",
+    "level": 6.0,
+    "endpoint": [
+      81.22286946559257,
+      926.552505301135
+    ]
+  },
+  {
+    "reference": "Zhong",
+    "key": "segment_010",
+    "level": 5.75,
+    "endpoint": [
+      99.22982096257691,
+      961.8593325367563
+    ]
+  },
+  {
+    "reference": "Zhong",
+    "key": "segment_011",
+    "level": 7.0,
+    "endpoint": [
+      22.857056699393095,
+      770.9939173108779
+    ]
+  },
+  {
+    "reference": "Zhong",
+    "key": "segment_013",
+    "level": 6.75,
+    "endpoint": [
+      33.83819915407197,
+      816.6113268421076
+    ]
+  }
+]

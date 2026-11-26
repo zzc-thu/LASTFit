@@ -1,0 +1,469 @@
+{
+  "status": "NEW_MATCHED_GEOMETRY_HISTORICAL_RESULT_RECOVERED_AWAITING_ASSESSMENT",
+  "source_directory": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D",
+  "configuration": {
+    "modeltype": 2.0,
+    "analysistype": 1.0,
+    "nx": 100.0,
+    "ny": 151.0,
+    "nz": 40.0,
+    "theta_p_deg": 5.0,
+    "aoa_deg": 1.0,
+    "re_ref": 10000.0,
+    "te_ref": 79.0,
+    "mach_ref": 6.0,
+    "pr_ref": 0.72,
+    "gamma": 1.4,
+    "twall": 3.7215
+  },
+  "geometry": {
+    "whole_extent": [
+      0,
+      100,
+      1,
+      151,
+      1,
+      41
+    ],
+    "pieces": 8,
+    "piece_files": [
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00000.vts",
+        "bytes": 4619091
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00004.vts",
+        "bytes": 4838947
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00001.vts",
+        "bytes": 4796667
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00005.vts",
+        "bytes": 5024979
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00002.vts",
+        "bytes": 4796667
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00006.vts",
+        "bytes": 5024979
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00003.vts",
+        "bytes": 4619091
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00007.vts",
+        "bytes": 4838947
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 4.999999829791876,
+        "max_radial_fit_error": 7.356082398768393e-08,
+        "x_range": [
+          0.00017631759692449123,
+          5.0
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 4.9999997090862225,
+        "max_radial_fit_error": 5.9529544960135183e-08,
+        "x_range": [
+          0.00017631759692449123,
+          5.0
+        ]
+      },
+      {
+        "k": 20,
+        "half_angle_deg": 4.999999829791876,
+        "max_radial_fit_error": 7.356082398768393e-08,
+        "x_range": [
+          0.00017631759692449123,
+          5.0
+        ]
+      },
+      {
+        "k": 21,
+        "half_angle_deg": 4.9999997090862225,
+        "max_radial_fit_error": 5.9529544960135183e-08,
+        "x_range": [
+          0.00017631759692449123,
+          5.0
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 4.999999769439049,
+    "cone_fit_residual": 7.356082398768393e-08,
+    "geometry_matches_5deg": true
+  },
+  "snapshots": [
+    {
+      "snapshot": 0,
+      "index": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\Result_00000000.pvts",
+      "index_sha256": "e1d9217cf405ffd7bea549873edc775c54c11cea010a67a1ce858d63543d5993",
+      "whole_extent": [
+        0,
+        100,
+        1,
+        151,
+        1,
+        41
+      ],
+      "source_files": [
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000000_00000.vts",
+          "sha256": "599c480e634502cdb721710064e60f6a31f15f91b928b811254f0617863b716a",
+          "bytes": 4619091
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000000_00004.vts",
+          "sha256": "633b88c17f8eb31f032c7b03d9382896698f316d62a77ee4820dacdb7842782f",
+          "bytes": 4838947
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000000_00001.vts",
+          "sha256": "fc2400159a3a2d34cb91d1911dac4e926f6cbb0ad574bca529ee315b44723129",
+          "bytes": 4796667
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000000_00005.vts",
+          "sha256": "3e169503fb4481b5b5491a67c0ec2b0102e817acad9c57492cea3af02108271a",
+          "bytes": 5024979
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000000_00002.vts",
+          "sha256": "22c25ca64609659a6ca91f5eafda0390959a5b84774deead6361098355b509d3",
+          "bytes": 4796667
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000000_00006.vts",
+          "sha256": "2a8351eaaf49041ace187ba5a18ff3d60a51105dd0924b687a1b18140b092431",
+          "bytes": 5024979
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000000_00003.vts",
+          "sha256": "6b7ab13faa547003101962cf360770fa94ceeb54557b41bbda899bcda80471a3",
+          "bytes": 4619091
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000000_00007.vts",
+          "sha256": "add1701be190a880d7c97abb764511753e631a8f1d4a6cea1b57df9d9d4a9f2b",
+          "bytes": 4838947
+        }
+      ],
+      "eos_rhoT_over_P_by_piece": [
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906
+      ],
+      "wall_temperature_range": [
+        3.7214999198913574,
+        3.7214999198913574
+      ]
+    },
+    {
+      "snapshot": 15,
+      "index": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\Result_00000015.pvts",
+      "index_sha256": "7bf58a72907beb036ed4aeeb81df30b70dd2b57b05cb31ca38c94b2f0007a042",
+      "whole_extent": [
+        0,
+        100,
+        1,
+        151,
+        1,
+        41
+      ],
+      "source_files": [
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000015_00000.vts",
+          "sha256": "95a8db2372889f5dcfb4d400b61cf7121375e125f9cca96464095c1d40f73086",
+          "bytes": 4619091
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000015_00004.vts",
+          "sha256": "83e67a0c6ba99d8f2a42bfb6be29ac75b74ad7c24a7c9efcf216856d7e467d38",
+          "bytes": 4838947
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000015_00001.vts",
+          "sha256": "187e57042c7abfe2096274cab999d78bee0395e66bab4ba71d5d88a3c7a28d26",
+          "bytes": 4796667
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000015_00005.vts",
+          "sha256": "d7738130a2de84f4a29a4ad234372983279976220243babe77fc635ab958b62a",
+          "bytes": 5024979
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000015_00002.vts",
+          "sha256": "2bc5337975587051f85eec1884e8d7cae125dc9829641868ff97bc808bb78acc",
+          "bytes": 4796667
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000015_00006.vts",
+          "sha256": "15a77f4a3743ed47376db8228f63158943ffc6d27748bcd53790ab583efe9049",
+          "bytes": 5024979
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000015_00003.vts",
+          "sha256": "3fc915a847ccace0f6dc917622f1255b6cce797d77e465b563995ef26ff83bcf",
+          "bytes": 4619091
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000015_00007.vts",
+          "sha256": "5032ad0a8f7c6f45b06b9fbd76bcab3545b977000c8dd9cec6e3a446a0552f1f",
+          "bytes": 4838947
+        }
+      ],
+      "eos_rhoT_over_P_by_piece": [
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906
+      ],
+      "wall_temperature_range": [
+        3.7214999198913574,
+        3.7214999198913574
+      ]
+    },
+    {
+      "snapshot": 16,
+      "index": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\Result_00000016.pvts",
+      "index_sha256": "d8192398b0356668d95fd757f34164b00daa3a89ad6f6bdd515c6f7061c15b9b",
+      "whole_extent": [
+        0,
+        100,
+        1,
+        151,
+        1,
+        41
+      ],
+      "source_files": [
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000016_00000.vts",
+          "sha256": "b1ff13bf1d2cbc296dc030b09acb585bf1ef3924f949bad4a58d1a8af5e7009e",
+          "bytes": 4619091
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000016_00004.vts",
+          "sha256": "59103525a8e91f01f42623a495bf857326671dfe5db4f5461ef50253db0eee5a",
+          "bytes": 4838947
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000016_00001.vts",
+          "sha256": "7dad1880ea06db9a5dcedcdc561087eb229b1559171c90c2adafea813230c0c3",
+          "bytes": 4796667
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000016_00005.vts",
+          "sha256": "616e39c5633b31b2c9fcbc87535cde241dcd5eed2aba80c9740c2ab62bf3fdff",
+          "bytes": 5024979
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000016_00002.vts",
+          "sha256": "36b2d64125050f74a0d476fd4fb7f55a719f70747fc80b467fb7462ba4b0493c",
+          "bytes": 4796667
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000016_00006.vts",
+          "sha256": "a7030db38bd7cc4e93a4818995fa46e265ea7a4c3da016427b11d48d29f8ec8c",
+          "bytes": 5024979
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000016_00003.vts",
+          "sha256": "1e70e85efc13b427d31aa6f1036c91cf87b63c514360715fd3a75045c74bf38f",
+          "bytes": 4619091
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000016_00007.vts",
+          "sha256": "1cae1dcfa57a9015d12977abfe016e69a66cd10615bf9f6bf6f7d3af6b57d516",
+          "bytes": 4838947
+        }
+      ],
+      "eos_rhoT_over_P_by_piece": [
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906
+      ],
+      "wall_temperature_range": [
+        3.7214999198913574,
+        3.7214999198913574
+      ]
+    },
+    {
+      "snapshot": 17,
+      "index": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\Result_00000017.pvts",
+      "index_sha256": "1bc90a13a469c135946907f7ac7a817b7674cc9adee9534a29e8bf70dac87ca3",
+      "whole_extent": [
+        0,
+        100,
+        1,
+        151,
+        1,
+        41
+      ],
+      "source_files": [
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00000.vts",
+          "sha256": "785c7d91b9449660a1dea129aad72e00c4d75f5d144c443ad5f07c5f4e1e1052",
+          "bytes": 4619091
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00004.vts",
+          "sha256": "7a6e1bafd6fd984dba1e687e2cc5c78649cd76a1a47ba70e3f59899f27f82596",
+          "bytes": 4838947
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00001.vts",
+          "sha256": "b07d229eb9a52e889333e9e6f6a8c009527b2d4fcc5fff6750ce26c1b336afe3",
+          "bytes": 4796667
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00005.vts",
+          "sha256": "cd813cd0b84b8fd262cacc32852066f2e4da2735c82457946f22bb0a2edec131",
+          "bytes": 5024979
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00002.vts",
+          "sha256": "68a20068d0f568d4862dfa376f9cc809207a120d1d1bef1991b33abbdafaff7b",
+          "bytes": 4796667
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00006.vts",
+          "sha256": "12f3c6d27d0a385e55605d168ea12c233e6d4b32865bab21c2428c26adb79be5",
+          "bytes": 5024979
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00003.vts",
+          "sha256": "32c1fe1adddf471724957cb4b22257fd1b02b06c4127ed519a4e0ee29e93c7e7",
+          "bytes": 4619091
+        },
+        {
+          "path": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00007.vts",
+          "sha256": "723cf1ec5bad26928c7092dbb0f7ad7516c7835ce341cd73494313e510bc16b9",
+          "bytes": 4838947
+        }
+      ],
+      "eos_rhoT_over_P_by_piece": [
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906,
+        50.400001525878906
+      ],
+      "wall_temperature_range": [
+        3.7214999198913574,
+        3.7214999198913574
+      ]
+    }
+  ],
+  "metrics": {
+    "leeward": {
+      "MAE": 1.093280170772209,
+      "RMS": 1.2430522039771301,
+      "range_relative_RMS_percent": 2.803246154882623,
+      "max_abs_difference": 2.2754489546809182
+    },
+    "windward": {
+      "MAE": 1.2466122858062965,
+      "RMS": 1.4024800795948027,
+      "range_relative_RMS_percent": 3.16559746077753,
+      "max_abs_difference": 2.4860855610498986
+    },
+    "asymmetry": {
+      "MAE": 0.15697978475192076,
+      "RMS": 0.1830897109197703,
+      "max_abs_difference": 0.3937935513230647
+    }
+  },
+  "peaks": {
+    "candidate": {
+      "value": 1.5996484279632561,
+      "s_over_rn": 0.657260071971678
+    },
+    "reference": {
+      "value": 1.5525601259723025,
+      "s_over_rn": 0.7119467037320357
+    }
+  },
+  "wall_pressure_drift": {
+    "15_to_17": {
+      "leeward": {
+        "max_pressure_change_full_domain": 1.7338148832321174,
+        "max_pressure_change_reference_window": 1.7338148832321174,
+        "relative_to_pressure_max_percent": 3.657812545651003
+      },
+      "windward": {
+        "max_pressure_change_full_domain": 1.7701221227645867,
+        "max_pressure_change_reference_window": 1.7701221227645867,
+        "relative_to_pressure_max_percent": 3.7241945655525055
+      },
+      "asymmetry_change_max_reference_window": 0.2600822210311904
+    },
+    "16_to_17": {
+      "leeward": {
+        "max_pressure_change_full_domain": 0.9504725217819203,
+        "max_pressure_change_reference_window": 0.9504725217819203,
+        "relative_to_pressure_max_percent": 2.0052027169067803
+      },
+      "windward": {
+        "max_pressure_change_full_domain": 0.9589094638824456,
+        "max_pressure_change_reference_window": 0.9589094638824456,
+        "relative_to_pressure_max_percent": 2.017468381599798
+      },
+      "asymmetry_change_max_reference_window": 0.16481702327728343
+    }
+  },
+  "residual_history": {
+    "first": [
+      20.0,
+      1.123e-05,
+      3.58e-06,
+      1.949e-07,
+      1.742e-06
+    ],
+    "last": [
+      87200.0,
+      4.038e-06,
+      1.243e-06,
+      1.645e-07,
+      7.613e-07
+    ],
+    "tail_85000": [
+      85000.0,
+      4.105e-06,
+      1.276e-06,
+      1.68e-07,
+      7.033e-07
+    ],
+    "recorded_stop": "mpiexec Ctrl-C appears in archived log, no completed acceptance marker",
+    "snapshot_step_mapping": "Output counter increments on writes; configuration interval is 5000, consistent with snapshot17 near85000. Exact restart/output-counter provenance not asserted as an acceptance certificate."
+  },
+  "actual_runnable_code_baseline_changed": false,
+  "solver_executed": false,
+  "production_runs_launched": false,
+  "limitation": "Historical snapshot with recorded iteration history; not acceptance of the repaired dd59 operator and not proof of complete spatial/temporal convergence."
+}

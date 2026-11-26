@@ -1,0 +1,187 @@
+{
+  "backend": "Python",
+  "assets": [
+    {
+      "stem": "figures_new/pointwise/parabola_p",
+      "source": "inputs/pointwise_sources/parabola",
+      "notes": "Original sampled present/reference curves; all comparison intervals visible.",
+      "printed_style": {
+        "paper_fraction": 0.47,
+        "canvas_width_in": 3.65,
+        "print_scale": 0.8111314852766692,
+        "final_points": {
+          "axis_pt": 11.062031880161323,
+          "tick_pt": 8.407144228922606,
+          "legend_pt": 8.407144228922606,
+          "title_pt": 10.177069329748416,
+          "line_pt": 0.9,
+          "axes_pt": 0.65,
+          "grid_pt": 0.35,
+          "marker_pt": 3.2
+        }
+      },
+      "png_sha256": "d0c75376ab82217eaf5ba9ae2060415393e20f273a2a4020a251e962e7dbe59a"
+    },
+    {
+      "stem": "figures_new/pointwise/parabola_w",
+      "source": "inputs/pointwise_sources/parabola",
+      "notes": "Original sampled present/reference curves; all comparison intervals visible.",
+      "printed_style": {
+        "paper_fraction": 0.47,
+        "canvas_width_in": 3.65,
+        "print_scale": 0.8111314852766692,
+        "final_points": {
+          "axis_pt": 11.062031880161323,
+          "tick_pt": 8.407144228922606,
+          "legend_pt": 8.407144228922606,
+          "title_pt": 10.177069329748416,
+          "line_pt": 0.9,
+          "axes_pt": 0.65,
+          "grid_pt": 0.35,
+          "marker_pt": 3.2
+        }
+      },
+      "png_sha256": "b602b6991a71667eb565e3ad3488abd4b8a9adc8f42d48d21dbd7786bf3a83ed"
+    },
+    {
+      "stem": "figures_new/pointwise/parabola_dp",
+      "source": "inputs/pointwise_sources/parabola",
+      "notes": "Full tabulated comparison domain; blue wall/red post-shock in every panel. Derivatives use explicit 7-point degree-5 local fits.",
+      "printed_style": {
+        "paper_fraction": 0.47,
+        "canvas_width_in": 3.65,
+        "print_scale": 0.8111314852766692,
+        "final_points": {
+          "axis_pt": 11.062031880161323,
+          "tick_pt": 8.407144228922606,
+          "legend_pt": 8.407144228922606,
+          "title_pt": 10.177069329748416,
+          "line_pt": 0.9,
+          "axes_pt": 0.65,
+          "grid_pt": 0.35,
+          "marker_pt": 3.2
+        }
+      },
+      "png_sha256": "1809d670631b5b88b6fc63eae2da9196e6cb7a3d3db1c0eadc63c921be07c05b"
+    },
+    {
+      "stem": "figures_new/pointwise/parabola_d2p",
+      "source": "inputs/pointwise_sources/parabola",
+      "notes": "Full tabulated comparison domain; blue wall/red post-shock in every panel. Derivatives use explicit 7-point degree-5 local fits.",
+      "printed_style": {
+        "paper_fraction": 0.47,
+        "canvas_width_in": 3.65,
+        "print_scale": 0.8111314852766692,
+        "final_points": {
+          "axis_pt": 11.062031880161323,
+          "tick_pt": 8.407144228922606,
+          "legend_pt": 8.407144228922606,
+          "title_pt": 10.177069329748416,
+          "line_pt": 0.9,
+          "axes_pt": 0.65,
+          "grid_pt": 0.35,
+          "marker_pt": 3.2
+        }
+      },
+      "png_sha256": "f3ad5c1132ea0486a4ee2cf6f33a62dce9ea185c83b559196a019f8d65b3cebc"
+    },
+    {
+      "stem": "figures_new/pointwise/parabola_composite",
+      "source": "results/pointwise_short/plot_curves.npz",
+      "notes": "Preview of four panels; manuscript uses individual vector panels.",
+      "printed_style": {
+        "paper_fraction": 1.0,
+        "canvas_width_in": 7.3,
+        "print_scale": 0.862905835400712,
+        "final_points": {
+          "axis_pt": 11.062031880161323,
+          "tick_pt": 8.407144228922606,
+          "legend_pt": 8.407144228922606,
+          "title_pt": 10.177069329748416,
+          "line_pt": 0.9,
+          "axes_pt": 0.65,
+          "grid_pt": 0.35,
+          "marker_pt": 3.2
+        }
+      },
+      "png_sha256": "8166c79cc5e8588a313cdbbcad746022ece270f0f5aa4485d7f1ba3a6654aafe"
+    },
+    {
+      "stem": "figures_new/pointwise/hifire_normal_profiles",
+      "source": "inputs/pointwise_sources/hifire_profiles/profiles.npz",
+      "notes": "Exact original profile points retained. T limits/ticks rounded; h plotted in 1e-3 nondimensional units. Same physical stations as original.",
+      "printed_style": {
+        "paper_fraction": 1.0,
+        "canvas_width_in": 7.35,
+        "print_scale": 0.8570357276768976,
+        "final_points": {
+          "axis_pt": 11.062031880161323,
+          "tick_pt": 8.407144228922606,
+          "legend_pt": 8.407144228922606,
+          "title_pt": 10.177069329748416,
+          "line_pt": 0.9,
+          "axes_pt": 0.65,
+          "grid_pt": 0.35,
+          "marker_pt": 3.2
+        }
+      },
+      "png_sha256": "8c87c27dbfdbaa265436514f9a8355653907b6c6f7d9cd9ce903682bed2eaf8f"
+    },
+    {
+      "stem": "figures_new/pointwise/cone_leeward",
+      "source": "inputs/pointwise_sources/cone",
+      "notes": "Upper axes retain original pressure data. Lower axes show present-minus-reference at reference stations by linear interpolation; no CFD rerun.",
+      "printed_style": {
+        "paper_fraction": 0.47,
+        "canvas_width_in": 3.6,
+        "print_scale": 0.8223972003499562,
+        "final_points": {
+          "axis_pt": 11.062031880161323,
+          "tick_pt": 8.407144228922606,
+          "legend_pt": 8.407144228922606,
+          "title_pt": 10.177069329748416,
+          "line_pt": 0.9,
+          "axes_pt": 0.65,
+          "grid_pt": 0.35,
+          "marker_pt": 3.2
+        }
+      },
+      "png_sha256": "f5c950254394b7725c57f5f4d23577986c929de702bccd58183f43e6f59c263c"
+    },
+    {
+      "stem": "figures_new/pointwise/cone_windward",
+      "source": "inputs/pointwise_sources/cone",
+      "notes": "Upper axes retain original pressure data. Lower axes show present-minus-reference at reference stations by linear interpolation; no CFD rerun.",
+      "printed_style": {
+        "paper_fraction": 0.47,
+        "canvas_width_in": 3.6,
+        "print_scale": 0.8223972003499562,
+        "final_points": {
+          "axis_pt": 11.062031880161323,
+          "tick_pt": 8.407144228922606,
+          "legend_pt": 8.407144228922606,
+          "title_pt": 10.177069329748416,
+          "line_pt": 0.9,
+          "axes_pt": 0.65,
+          "grid_pt": 0.35,
+          "marker_pt": 3.2
+        }
+      },
+      "png_sha256": "a6a89da18b6a3bdf21cb121285543d637b56f3c170932e714c5fd8ff7b9133e8"
+    },
+    {
+      "stem": "figures_new/pointwise/cone_grid",
+      "source": "inputs/pointwise_sources/cone/surface_geometry_pressure.npz",
+      "notes": "Subsampled actual wall/outer surfaces and selected straight normal lines, not all normal nodes.",
+      "png_sha256": "60f17472353720b7784d1fde5d994eeb6679df64e3b4e9301c3e9961e7a22e85"
+    },
+    {
+      "stem": "figures_new/pointwise/cone_pressure_surface",
+      "source": "inputs/pointwise_sources/cone/surface_geometry_pressure.npz",
+      "notes": "Numerical colorbar refers to this recovered field, not an inferred scale for the old screenshot. Velocity slice removed.",
+      "png_sha256": "242d6c747d2b1e24975f391879b41484351b2eb3b52eb76601082b57d40b442d"
+    }
+  ],
+  "original_Figure_files_modified": false,
+  "frequency_or_time_histories_modified": false
+}

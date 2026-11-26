@@ -1,0 +1,10 @@
+{
+  "baseline": "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+  "branch": "revision/cpc-v4-nose-20261126",
+  "parent_sources_checked": 58,
+  "case_files_preserved": 411,
+  "production_runs_launched": false,
+  "frequency_modified": false,
+  "tracked_copy_files": 3356,
+  "logical_bytes": 1372240921
+}

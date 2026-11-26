@@ -1,0 +1,48 @@
+\section{Discrete Conservative Metrics and Grid Motion}
+\label{app:gcl-metrics}
+Let $D_\xi,D_\eta,D_\zeta$ be the tensor-product central differences, including their endpoint closures and overlap continuation. Write $\nabla_h=(D_\xi,D_\eta,D_\zeta)^T$ and let $\bm w=\bm x_\tau$ denote the physical grid velocity. Conservative metric constructions address the compatibility of transformed spatial and temporal derivatives \citep{Abe14}. The present implementation uses the following nonsymmetric potential form:
+\begin{equation}
+\begin{aligned}
+ \bm A_x&=\nabla_h\times(y\nabla_h z),&
+ \bm A_y&=-\nabla_h\times(x\nabla_h z),\\
+ \bm A_z&=\nabla_h\times(x\nabla_h y),&
+ \mathcal V&=\nabla_h\cdot(x\bm A_x),\qquad J=\mathcal V^{-1}.
+\end{aligned}
+\label{eq:gcl-spatial}
+\end{equation}
+The three entries of $\bm A_x$ are $(\xi_x,\eta_x,\zeta_x)/J$; $\bm A_y$ and $\bm A_z$ are defined analogously. Here $\mathcal V$ is the discrete mapping volume, distinct from the shock velocity $V$. Its time derivative and the temporal cofactor vector are constructed together:
+\begin{equation}
+\begin{aligned}
+ \dot{\bm A}_x&=\nabla_h\times(w_y\nabla_h z+y\nabla_h w_z),\\
+ \dot{\mathcal V}&=\nabla_h\cdot(w_x\bm A_x+x\dot{\bm A}_x),\\
+ \bm T&=w_y\nabla_h z+y\nabla_h w_z-\nabla_h(yw_z),\\
+ \bm B&=-w_x\bm A_x-x\dot{\bm A}_x+\nabla_h\times(x\bm T).
+\end{aligned}
+\label{eq:gcl-temporal}
+\end{equation}
+The entries of $\bm B$ are $(\xi_t,\eta_t,\zeta_t)/J$. Commuting mixed tensor derivatives give
+\begin{equation}
+ \nabla_h\cdot\bm A_j=0\quad(j=x,y,z),\qquad
+ \dot{\mathcal V}+\nabla_h\cdot\bm B=0.
+ \label{eq:discrete-gcl}
+\end{equation}
+Thus $\dot{\mathcal V}$ is the derivative of the implemented discrete volume, rather than a separately assigned cancellation term. In the continuum limit, $B_\alpha=-\sum_j A_{j,\alpha}w_j$.
+
+For each computational direction $\alpha$, define
+\begin{equation}
+ \hat{\bm F}_\alpha=\sum_j A_{j,\alpha}\bm F_j^{\rm inv}+B_\alpha\bm U,
+ \qquad
+ \hat{\bm F}^{\rm vis}_\alpha=\sum_j A_{j,\alpha}\bm F_j^{\rm vis}.
+\end{equation}
+The flow update advances the physical conservative state:
+\begin{equation}
+ \bm R=J\left[-\sum_\alpha D^{\rm up}_\alpha\hat{\bm F}_\alpha
+ +\sum_\alpha D_\alpha\hat{\bm F}^{\rm vis}_\alpha
+ -\dot{\mathcal V}\bm U\right].
+ \label{eq:gcl-residual}
+\end{equation}
+Here $D^{\rm up}_\alpha$ denotes the split-flux derivative, whose central part is $D_\alpha$. For a uniform state, the spatially constant LF coefficient removes the dissipative contribution, and Eq.~\eqref{eq:discrete-gcl} cancels the remaining geometric terms.
+
+The same difference operators, MPI exchanges, and polar parity maps are used for these potentials and fluxes. The first coordinate derivatives retain the actual coordinate ghosts, including translational periodicity. Metric ghosts at physical radial endpoints use constant extension; the physical-node derivative rows are unchanged. Polar continuation retains the signs of oriented cofactors and the inverse Jacobian. Shock normals and their time derivatives are evaluated from the same cofactors and $\dot{\bm A}_x,\dot{\bm A}_y,\dot{\bm A}_z$.
+
+These identities establish a semi-discrete geometric compatibility condition. They do not constitute a proof of fully discrete global integral conservation or entropy stability for the existing endpoint closures and physical-state Runge--Kutta update. The present potential is nonsymmetric; it is not the full symmetric space--time construction studied by \citet{Abe14}.

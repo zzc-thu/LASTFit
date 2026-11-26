@@ -1,0 +1,4 @@
+{
+  "accepted": false,
+  "reason": "Link failed while prior native executable was still locked; no acceptance calculation started. Next run uses a distinct executable filename."
+}

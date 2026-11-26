@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "temperature_crossvalidation",
+    "reference": "Kopriva",
+    "level": 5.5,
+    "minimum_radius": 1.0128530079614864
+  },
+  {
+    "stage": "temperature_crossvalidation",
+    "reference": "Zhong",
+    "level": 5.5,
+    "minimum_radius": 1.0168487596757028
+  },
+  {
+    "stage": "temperature_local_review",
+    "reference": "Kopriva",
+    "level": 5.5,
+    "minimum_radius": 1.0185536561277793
+  },
+  {
+    "stage": "temperature_local_review",
+    "reference": "Zhong",
+    "level": 5.5,
+    "minimum_radius": 1.0168487596757028
+  },
+  {
+    "stage": "temperature_transition_review",
+    "reference": "Kopriva",
+    "level": 5.5,
+    "minimum_radius": 1.009012455356708
+  },
+  {
+    "stage": "temperature_transition_review",
+    "reference": "Zhong",
+    "level": 5.5,
+    "minimum_radius": 1.0168487596757028
+  },
+  {
+    "stage": "temperature_nearwall_complete",
+    "reference": "Kopriva",
+    "level": 5.5,
+    "minimum_radius": 1.0028000034042965
+  },
+  {
+    "stage": "temperature_nearwall_complete",
+    "reference": "Zhong",
+    "level": 5.5,
+    "minimum_radius": 1.0013131457327318
+  },
+  {
+    "stage": "temperature_nearwall_direction",
+    "reference": "Kopriva",
+    "level": 5.5,
+    "minimum_radius": 1.0028000034042965
+  },
+  {
+    "stage": "temperature_nearwall_direction",
+    "reference": "Zhong",
+    "level": 5.5,
+    "minimum_radius": 1.0013131457327318
+  },
+  {
+    "stage": "temperature_whole_nearwall",
+    "reference": "Kopriva",
+    "level": 5.5,
+    "minimum_radius": 0.9967619005545161
+  },
+  {
+    "stage": "temperature_whole_nearwall",
+    "reference": "Zhong",
+    "level": 5.5,
+    "minimum_radius": 1.0013131457327318
+  }
+]

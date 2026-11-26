@@ -9,7 +9,13 @@ LDFLAGS =
 LIBS = -llapack -lblas
 
 
-OBJS = util.o\
+OBJS = Shared_GCL.o Shared_GCL_d.o Shared_GCL_Maps.o Shared_Linear_Maps.o\
+		Shared_Boundary.o\
+		Unified_Primal.o\
+		Shared_Boundary_d.o\
+		Unified_Primal_d.o\
+		Shared_Production.o\
+		util.o\
 		Read_Para.o\
 		Initial_Grid.o\
 		Calculate_Jaco.o\
@@ -24,9 +30,6 @@ OBJS = util.o\
 		Calculate_UshkDeri_CV3.o\
 		Calculate_UshkDeri_CV4.o\
 		Calculate_UshkDeri_CV5.o\
-		Complete_Flux_un_d.o\
-		CompleteFlux_D_mpi.o\
-		LNS_shockBC_d.o\
         Calculate_Pert.o\
 		Singular_Initial_Grid.o\
         Singular_Initial_Fields.o\
@@ -159,20 +162,13 @@ Calculate_UshkDeri_CV4.o: Calculate_UshkDeri_CV4.f90
 Calculate_UshkDeri_CV5.o: Calculate_UshkDeri_CV5.f90
 	$(FC) $(FLFLAGS) -c Calculate_UshkDeri_CV5.f90
 
-Complete_Flux_un_d.o: Complete_Flux_un_d.f90 Module_Parallel.o
-	$(FC) $(FLFLAGS) -c Complete_Flux_un_d.f90
 
-CompleteFlux_D_mpi.o: CompleteFlux_D_mpi.f90 Module_Constant.o Module_Parallel.o
-	$(FC) $(FLFLAGS) -c CompleteFlux_D_mpi.f90
 
-LNS_shockBC_d.o: LNS_shockBC_d.f90 Module_Parallel.o
-	$(FC) $(FLFLAGS) -c LNS_shockBC_d.f90
 
 #TestCompleteFlux.o: TestCompleteFlux.f90 Module_Constant.o Module_CFD.o CompleteFlux_D_mpi.o
 #	$(FC) $(FLFLAGS) -c TestCompleteFlux.f90
 
-main.o: main.f90 Module_Constant.o Module_CFD.o Module_Parallel.o Module_RK4.o \
-Module_DPLUR.o Module_Krylov.o Module_Monitor.o Module_LNS.o
+main.o: main.f90 Module_Constant.o Module_CFD.o Module_Parallel.o Module_RK4.o  Module_DPLUR.o Module_Krylov.o Module_Monitor.o Module_LNS.o
 	$(FC) $(FLFLAGS) -c main.f90
 
 clean:
@@ -180,3 +176,28 @@ clean:
 
 clean-output:
 	rm -f INIT/* CheckFiles/* JACO/* RESU/* RESU_STEADY/* LNSResults/* Pert/*
+
+Shared_Linear_Maps.o: Shared_Linear_Maps.f90 Module_CFD.o Module_Parallel.o Module_FD_5th.o Module_FD_1st.o
+	$(FC) $(FLFLAGS) -c Shared_Linear_Maps.f90
+
+Shared_Boundary.o: Shared_Boundary.f90
+	$(FC) $(FLFLAGS) -c Shared_Boundary.f90
+
+Unified_Primal.o: Unified_Primal.f90
+	$(FC) $(FLFLAGS) -c Unified_Primal.f90
+
+Shared_Boundary_d.o: Shared_Boundary_d.f90
+	$(FC) $(FLFLAGS) -c Shared_Boundary_d.f90
+
+Unified_Primal_d.o: Unified_Primal_d.f90
+	$(FC) $(FLFLAGS) -c Unified_Primal_d.f90
+
+Shared_Production.o: Shared_Production.f90 Module_CFD.o Module_Parallel.o
+	$(FC) $(FLFLAGS) -c Shared_Production.f90
+
+Shared_GCL.o: Shared_GCL.f90
+	$(FC) $(FLFLAGS) -c Shared_GCL.f90
+Shared_GCL_d.o: Shared_GCL_d.f90
+	$(FC) $(FLFLAGS) -c Shared_GCL_d.f90
+Shared_GCL_Maps.o: Shared_GCL_Maps.f90 Module_CFD.o Module_Parallel.o
+	$(FC) $(FLFLAGS) -c Shared_GCL_Maps.f90

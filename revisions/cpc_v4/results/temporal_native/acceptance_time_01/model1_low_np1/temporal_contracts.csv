@@ -1,0 +1,26 @@
+check,value
+forcing_mode_error,  6.6536132072719800E-17
+forcing_mode_error,  7.6653093594725163E-17
+forcing_mode_error,  9.2760272119712939E-17
+forcing_mode_error,  3.4314998759166215E-17
+forcing_mode_error,  9.8689502750493041E-17
+forcing_mode_error,  4.4399773029175915E-17
+forcing_mode_error,  6.0024142774228739E-17
+forcing_mode_error,  5.0381519702685784E-17
+forcing_mode_error,  6.6610670972078179E-17
+forcing_mode_error,  6.0024142774228739E-17
+forcing_mode_error,  5.0381519702685784E-17
+forcing_mode_error,  6.6610670972078179E-17
+oscillator_error,  3.6208272424786969E-06
+oscillator_error,  2.4145414601051129E-07
+oscillator_order,  3.9064982029859214E+00
+oscillator_error,  1.5540286169013484E-08
+oscillator_order,  3.9576642604131975E+00
+oscillator_error,  9.8492192179833182E-10
+oscillator_order,  3.9798598988710472E+00
+zero_startup_error,  0.0000000000000000E+00
+XYZ_update_error,  2.7755575615628914E-17
+forced_startup_q_sum,  1.3563741273339253E-09
+forced_startup_h_sum,  8.4212282819952492E-18
+forced_startup_v_sum,  1.6842454983651773E-10
+checkpoint_guard_controls_pass,  1.0000000000000000E+00

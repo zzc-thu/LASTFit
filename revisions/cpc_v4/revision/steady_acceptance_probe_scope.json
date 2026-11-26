@@ -1,0 +1,8 @@
+{
+  "driver_sha256": "b89626af8360d52887cb35b552a7d710889de0e1f78b6c4160563bdc1fb02af5",
+  "production_math_modified": false,
+  "raw_all_owned_rhs_preserved": true,
+  "independent_equations": "j=2..Ny-1; omit prescribed model1 first-x row and first-order copied outlet row",
+  "constraint_test": "same-state projection change; shock V and acceleration separately",
+  "scope": "Diagnostic correction, not a relaxed threshold or changed discrete solver"
+}

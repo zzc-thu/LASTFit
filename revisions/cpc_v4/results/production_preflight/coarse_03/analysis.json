@@ -1,0 +1,567 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "cylinder_np1",
+      "grid": [
+        51,
+        31,
+        20
+      ],
+      "steps": 0,
+      "J_min": 13.03173064701543,
+      "rho_min": 1.1537976529756926,
+      "p_min": 0.1328902182841179,
+      "H_min": 0.4449993273946592,
+      "first_wall_spacing_min": 0.001400776235483107,
+      "first_wall_spacing_max": 0.005231810735130127,
+      "head_distribution_error": 3.3306690738754696e-16
+    },
+    {
+      "case": "cylinder_np4",
+      "grid": [
+        51,
+        31,
+        20
+      ],
+      "steps": 0,
+      "J_min": 13.03173064701543,
+      "rho_min": 1.1537976529756926,
+      "p_min": 0.1328902182841179,
+      "H_min": 0.4449993273946592,
+      "first_wall_spacing_min": 0.001400776235483107,
+      "first_wall_spacing_max": 0.005231810735130127,
+      "head_distribution_error": 3.3306690738754696e-16
+    },
+    {
+      "case": "cone_np1",
+      "grid": [
+        60,
+        76,
+        20
+      ],
+      "steps": 0,
+      "J_min": 14.387915674466733,
+      "rho_min": 0.8681568179804071,
+      "p_min": 0.06410440639095834,
+      "H_min": 0.15650546213470684,
+      "first_wall_spacing_min": 8.582366680938272e-05,
+      "first_wall_spacing_max": 0.0009027125236455037,
+      "head_distribution_error": 3.3306690738754696e-16
+    },
+    {
+      "case": "cone_np4",
+      "grid": [
+        60,
+        76,
+        20
+      ],
+      "steps": 0,
+      "J_min": 14.387915674466733,
+      "rho_min": 0.8681568179804071,
+      "p_min": 0.06410440639095834,
+      "H_min": 0.15650546213470684,
+      "first_wall_spacing_min": 8.582366680938272e-05,
+      "first_wall_spacing_max": 0.0009027125236455037,
+      "head_distribution_error": 3.3306690738754696e-16
+    },
+    {
+      "case": "parabola_np1",
+      "grid": [
+        81,
+        51,
+        8
+      ],
+      "steps": 0,
+      "J_min": 146.57679357225615,
+      "rho_min": 4.032383382948252,
+      "p_min": 0.037422279685803334,
+      "H_min": 0.049261921676724836,
+      "first_wall_spacing_min": 9.174447866997275e-05,
+      "first_wall_spacing_max": 0.0005236449743605386,
+      "head_distribution_error": 3.3306690738754696e-16
+    },
+    {
+      "case": "parabola_np4",
+      "grid": [
+        81,
+        51,
+        8
+      ],
+      "steps": 0,
+      "J_min": 146.57679357225615,
+      "rho_min": 4.032383382948252,
+      "p_min": 0.037422279685803334,
+      "H_min": 0.049261921676724836,
+      "first_wall_spacing_min": 9.174447866997275e-05,
+      "first_wall_spacing_max": 0.0005236449743605386,
+      "head_distribution_error": 3.3306690738754696e-16
+    },
+    {
+      "case": "hifire_compact_np1",
+      "grid": [
+        90,
+        41,
+        40
+      ],
+      "steps": 0,
+      "J_min": 3463530826.890501,
+      "rho_min": 0.767144233255169,
+      "p_min": 0.08781411755600634,
+      "H_min": 0.00014865116284813696,
+      "first_wall_spacing_min": 1.5481182192765458e-07,
+      "first_wall_spacing_max": 2.277253203877734e-06,
+      "head_distribution_error": 3.3306690738754696e-16
+    },
+    {
+      "case": "hifire_compact_np4",
+      "grid": [
+        90,
+        41,
+        40
+      ],
+      "steps": 0,
+      "J_min": 3463530826.890501,
+      "rho_min": 0.767144233255169,
+      "p_min": 0.08781411755600634,
+      "H_min": 0.00014865116284813696,
+      "first_wall_spacing_min": 1.5481182192765458e-07,
+      "first_wall_spacing_max": 2.277253203877734e-06,
+      "head_distribution_error": 3.3306690738754696e-16
+    }
+  ],
+  "MPI_field_comparisons": [
+    {
+      "case": "cylinder",
+      "fields": [
+        {
+          "field": 0,
+          "max_abs": 0.0,
+          "scale": 1.0,
+          "relative": 0.0
+        },
+        {
+          "field": 1,
+          "max_abs": 0.0,
+          "scale": 2.662044371695166,
+          "relative": 0.0
+        },
+        {
+          "field": 2,
+          "max_abs": 0.0,
+          "scale": 5.0,
+          "relative": 0.0
+        },
+        {
+          "field": 3,
+          "max_abs": 0.0,
+          "scale": 8.072543106530887,
+          "relative": 0.0
+        },
+        {
+          "field": 4,
+          "max_abs": 0.0,
+          "scale": 2.8689698580126928,
+          "relative": 0.0
+        },
+        {
+          "field": 5,
+          "max_abs": 0.0,
+          "scale": 1.8460544389663358,
+          "relative": 0.0
+        },
+        {
+          "field": 6,
+          "max_abs": 0.0,
+          "scale": 1.0,
+          "relative": 0.0
+        },
+        {
+          "field": 7,
+          "max_abs": 0.0,
+          "scale": 2.324415405006551,
+          "relative": 0.0
+        },
+        {
+          "field": 8,
+          "max_abs": 0.0,
+          "scale": 175650.01168289263,
+          "relative": 0.0
+        },
+        {
+          "field": 9,
+          "max_abs": 2.3779200830631453e-11,
+          "scale": 40.35008153331434,
+          "relative": 5.893222498447388e-13
+        },
+        {
+          "field": 10,
+          "max_abs": 6.074585279236544e-13,
+          "scale": 1.1069691412245886,
+          "relative": 5.487583215297684e-13
+        },
+        {
+          "field": 11,
+          "max_abs": 1.6853185513809876e-13,
+          "scale": 1.1179042026650847,
+          "relative": 1.5075697428842172e-13
+        },
+        {
+          "field": 12,
+          "max_abs": 1.7165613297609217e-27,
+          "scale": 1.0,
+          "relative": 1.7165613297609217e-27
+        },
+        {
+          "field": 13,
+          "max_abs": 6.176836819804521e-12,
+          "scale": 86.23370649694851,
+          "relative": 7.162903081317855e-14
+        },
+        {
+          "field": 14,
+          "max_abs": 0.0,
+          "scale": 1.662044371695166,
+          "relative": 0.0
+        },
+        {
+          "field": 15,
+          "max_abs": 0.0,
+          "scale": 1.0,
+          "relative": 0.0
+        },
+        {
+          "field": 16,
+          "max_abs": 1.0449974219284286e-14,
+          "scale": 1.0,
+          "relative": 1.0449974219284286e-14
+        }
+      ]
+    },
+    {
+      "case": "cone",
+      "fields": [
+        {
+          "field": 0,
+          "max_abs": 0.0,
+          "scale": 3.0,
+          "relative": 0.0
+        },
+        {
+          "field": 1,
+          "max_abs": 0.0,
+          "scale": 2.8186924871204417,
+          "relative": 0.0
+        },
+        {
+          "field": 2,
+          "max_abs": 0.0,
+          "scale": 2.8186924871204417,
+          "relative": 0.0
+        },
+        {
+          "field": 3,
+          "max_abs": 0.0,
+          "scale": 12.57459111017168,
+          "relative": 0.0
+        },
+        {
+          "field": 4,
+          "max_abs": 0.0,
+          "scale": 3.1951374785866804,
+          "relative": 0.0
+        },
+        {
+          "field": 5,
+          "max_abs": 0.0,
+          "scale": 1.9416028103489038,
+          "relative": 0.0
+        },
+        {
+          "field": 6,
+          "max_abs": 0.0,
+          "scale": 1.8961218301463858,
+          "relative": 0.0
+        },
+        {
+          "field": 7,
+          "max_abs": 0.0,
+          "scale": 2.321258907468401,
+          "relative": 0.0
+        },
+        {
+          "field": 8,
+          "max_abs": 0.0,
+          "scale": 20536185.080285076,
+          "relative": 0.0
+        },
+        {
+          "field": 9,
+          "max_abs": 1.417538442183286e-08,
+          "scale": 8793.517625613824,
+          "relative": 1.6120266115738136e-12
+        },
+        {
+          "field": 10,
+          "max_abs": 1.376001534936222e-10,
+          "scale": 56.064389706284054,
+          "relative": 2.454323577131512e-12
+        },
+        {
+          "field": 11,
+          "max_abs": 6.095757232316146e-11,
+          "scale": 13.205150752636033,
+          "relative": 4.616196623956982e-12
+        },
+        {
+          "field": 12,
+          "max_abs": 4.836431255483831e-11,
+          "scale": 12.361131195865882,
+          "relative": 3.912612186416524e-12
+        },
+        {
+          "field": 13,
+          "max_abs": 3.371781076566549e-09,
+          "scale": 3277.188132274276,
+          "relative": 1.0288640567688826e-12
+        },
+        {
+          "field": 14,
+          "max_abs": 0.0,
+          "scale": 1.646159456245388,
+          "relative": 0.0
+        },
+        {
+          "field": 15,
+          "max_abs": 0.0,
+          "scale": 1.0,
+          "relative": 0.0
+        },
+        {
+          "field": 16,
+          "max_abs": 8.532063944244328e-13,
+          "scale": 1.0,
+          "relative": 8.532063944244328e-13
+        }
+      ]
+    },
+    {
+      "case": "parabola",
+      "fields": [
+        {
+          "field": 0,
+          "max_abs": 0.0,
+          "scale": 2.5000000000000004,
+          "relative": 0.0
+        },
+        {
+          "field": 1,
+          "max_abs": 0.0,
+          "scale": 1.0682889435724525,
+          "relative": 0.0
+        },
+        {
+          "field": 2,
+          "max_abs": 0.0,
+          "scale": 5.0,
+          "relative": 0.0
+        },
+        {
+          "field": 3,
+          "max_abs": 0.0,
+          "scale": 55.99839716290275,
+          "relative": 0.0
+        },
+        {
+          "field": 4,
+          "max_abs": 0.0,
+          "scale": 6.909164490857326,
+          "relative": 0.0
+        },
+        {
+          "field": 5,
+          "max_abs": 0.0,
+          "scale": 2.4989907900690422,
+          "relative": 0.0
+        },
+        {
+          "field": 6,
+          "max_abs": 0.0,
+          "scale": 1.0,
+          "relative": 0.0
+        },
+        {
+          "field": 7,
+          "max_abs": 0.0,
+          "scale": 2.959744430663442,
+          "relative": 0.0
+        },
+        {
+          "field": 8,
+          "max_abs": 0.0,
+          "scale": 1176560.1409392848,
+          "relative": 0.0
+        },
+        {
+          "field": 9,
+          "max_abs": 2.1023360829985904e-10,
+          "scale": 4348.403638527488,
+          "relative": 4.834730760437204e-14
+        },
+        {
+          "field": 10,
+          "max_abs": 1.7852386235972517e-12,
+          "scale": 19.508686478644293,
+          "relative": 9.150993458998437e-14
+        },
+        {
+          "field": 11,
+          "max_abs": 2.2950530365051236e-12,
+          "scale": 20.21656290730975,
+          "relative": 1.1352340390538373e-13
+        },
+        {
+          "field": 12,
+          "max_abs": 2.0194839173657902e-28,
+          "scale": 1.0,
+          "relative": 2.0194839173657902e-28
+        },
+        {
+          "field": 13,
+          "max_abs": 1.6370904631912708e-11,
+          "scale": 4575.798312393781,
+          "relative": 3.577715518529583e-15
+        },
+        {
+          "field": 14,
+          "max_abs": 0.0,
+          "scale": 1.0,
+          "relative": 0.0
+        },
+        {
+          "field": 15,
+          "max_abs": 0.0,
+          "scale": 1.0,
+          "relative": 0.0
+        },
+        {
+          "field": 16,
+          "max_abs": 7.302491944471967e-14,
+          "scale": 1.0,
+          "relative": 7.302491944471967e-14
+        }
+      ]
+    },
+    {
+      "case": "hifire_compact",
+      "fields": [
+        {
+          "field": 0,
+          "max_abs": 0.0,
+          "scale": 1.0,
+          "relative": 0.0
+        },
+        {
+          "field": 1,
+          "max_abs": 0.0,
+          "scale": 1.0,
+          "relative": 0.0
+        },
+        {
+          "field": 2,
+          "max_abs": 0.0,
+          "scale": 1.0,
+          "relative": 0.0
+        },
+        {
+          "field": 3,
+          "max_abs": 0.0,
+          "scale": 8.113987096661313,
+          "relative": 0.0
+        },
+        {
+          "field": 4,
+          "max_abs": 0.0,
+          "scale": 3.1710035566959887,
+          "relative": 0.0
+        },
+        {
+          "field": 5,
+          "max_abs": 0.0,
+          "scale": 1.8968431643931167,
+          "relative": 0.0
+        },
+        {
+          "field": 6,
+          "max_abs": 0.0,
+          "scale": 1.896876003071919,
+          "relative": 0.0
+        },
+        {
+          "field": 7,
+          "max_abs": 0.0,
+          "scale": 2.3219969135749685,
+          "relative": 0.0
+        },
+        {
+          "field": 8,
+          "max_abs": 0.0,
+          "scale": 5.467764986956722e+16,
+          "relative": 0.0
+        },
+        {
+          "field": 9,
+          "max_abs": 0.0,
+          "scale": 10139737.293470409,
+          "relative": 0.0
+        },
+        {
+          "field": 10,
+          "max_abs": 0.0,
+          "scale": 421867.3916728497,
+          "relative": 0.0
+        },
+        {
+          "field": 11,
+          "max_abs": 0.0,
+          "scale": 55229.19352501221,
+          "relative": 0.0
+        },
+        {
+          "field": 12,
+          "max_abs": 0.0,
+          "scale": 60166.66858246812,
+          "relative": 0.0
+        },
+        {
+          "field": 13,
+          "max_abs": 0.0,
+          "scale": 1388688.6226543607,
+          "relative": 0.0
+        },
+        {
+          "field": 14,
+          "max_abs": 0.0,
+          "scale": 1.0,
+          "relative": 0.0
+        },
+        {
+          "field": 15,
+          "max_abs": 0.0,
+          "scale": 1.0,
+          "relative": 0.0
+        },
+        {
+          "field": 16,
+          "max_abs": 0.0,
+          "scale": 4064.0447496021984,
+          "relative": 0.0
+        }
+      ]
+    }
+  ],
+  "maximum_scaled_MPI_difference": 4.616196623956982e-12,
+  "failures": [],
+  "manuscript_sentence": "All eight configurations give finite positive physical Jacobians and admissible projected states. The maximum field-scaled one/four-rank difference is $4.616\\times10^{-12}$; no time advancement or convergence claim is made.",
+  "scope": "Eight zero-step initialization/residual preflights and 17-field MPI comparisons; not production convergence."
+}

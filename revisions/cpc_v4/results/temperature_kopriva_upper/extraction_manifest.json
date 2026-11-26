@@ -1,0 +1,1497 @@
+{
+  "status": "AWAITING_NATIVE_SOURCE_QA",
+  "source_sha256": "8026e6ea2c72bb837c58db322192accbbbb57ec92b11550d84fab45ef9adc5c6",
+  "source": "Upper spectral panel from Kopriva [50], reproduced in Zhong (1998), Figure16, printed page694.",
+  "attribution_verified_in_caption": true,
+  "source_panel": "upper",
+  "label": "Kopriva (spectral)",
+  "levels": [
+    4.25,
+    4.5,
+    4.75,
+    5.0,
+    5.25,
+    5.5,
+    5.75,
+    6.0,
+    6.25,
+    6.5,
+    6.75,
+    7.0,
+    7.25,
+    7.5
+  ],
+  "source_annotations_excluded": [
+    [
+      64,
+      785,
+      106,
+      812
+    ],
+    [
+      126,
+      932,
+      165,
+      958
+    ],
+    [
+      240,
+      1080,
+      280,
+      1110
+    ]
+  ],
+  "annotation_bridges": [
+    {
+      "kind": "printed_numeral",
+      "source_box": [
+        64,
+        785,
+        106,
+        812
+      ],
+      "endpoints": [
+        [
+          107.99050827037821,
+          796.1139124695443
+        ],
+        [
+          62.9893108596408,
+          796.0740983941799
+        ]
+      ],
+      "length_pixels": 45.00121502316084,
+      "computed_field_used": false
+    },
+    {
+      "kind": "printed_numeral",
+      "source_box": [
+        126,
+        932,
+        165,
+        958
+      ],
+      "endpoints": [
+        [
+          121.94410419222696,
+          945.1345579902872
+        ],
+        [
+          166.88221267865484,
+          945.7645962181643
+        ]
+      ],
+      "length_pixels": 44.94252487907803,
+      "computed_field_used": false
+    },
+    {
+      "kind": "printed_numeral",
+      "source_box": [
+        240,
+        1080,
+        280,
+        1110
+      ],
+      "endpoints": [
+        [
+          282.03519822821266,
+          1093.1252561048434
+        ],
+        [
+          236.9306881235285,
+          1094.1996654203308
+        ]
+      ],
+      "length_pixels": 45.11730474175913,
+      "computed_field_used": false
+    },
+    {
+      "kind": "short_scan_gap",
+      "source_box": null,
+      "endpoints": [
+        [
+          344.03730978893657,
+          997.9500505631663
+        ],
+        [
+          343.94215591813713,
+          993.0335774038026
+        ]
+      ],
+      "length_pixels": 4.917393881505919,
+      "computed_field_used": false
+    },
+    {
+      "kind": "short_scan_gap",
+      "source_box": null,
+      "endpoints": [
+        [
+          236.96878964525555,
+          915.0493073909088
+        ],
+        [
+          236.93046665036093,
+          923.8990817721119
+        ]
+      ],
+      "length_pixels": 8.849857357615262,
+      "computed_field_used": false
+    }
+  ],
+  "recovered_outlet_tails": [
+    {
+      "name": "first_upper_return",
+      "start": 300,
+      "end": 350,
+      "edge": "bottom",
+      "anchors": [
+        [
+          300,
+          873
+        ],
+        [
+          304,
+          874
+        ],
+        [
+          332,
+          876.5
+        ],
+        [
+          348,
+          876.5
+        ]
+      ],
+      "source_readings": [
+        {
+          "x": 300,
+          "y": 873.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 871,
+          "run_y1": 875,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 301,
+          "y": 873.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 871,
+          "run_y1": 875,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 302,
+          "y": 873.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 871,
+          "run_y1": 875,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 303,
+          "y": 873.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 871,
+          "run_y1": 876,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 304,
+          "y": 874.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 872,
+          "run_y1": 876,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 305,
+          "y": 874.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 872,
+          "run_y1": 876,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 306,
+          "y": 874.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 872,
+          "run_y1": 876,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 307,
+          "y": 874.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 872,
+          "run_y1": 876,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 308,
+          "y": 874.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 867,
+          "run_y1": 876,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 309,
+          "y": 874.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 867,
+          "run_y1": 876,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 310,
+          "y": 874.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 873,
+          "run_y1": 876,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 311,
+          "y": 874.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 867,
+          "run_y1": 876,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 312,
+          "y": 875.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 868,
+          "run_y1": 877,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 313,
+          "y": 875.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 868,
+          "run_y1": 877,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 314,
+          "y": 875.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 868,
+          "run_y1": 877,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 315,
+          "y": 875.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 868,
+          "run_y1": 877,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 316,
+          "y": 875.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 868,
+          "run_y1": 877,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 317,
+          "y": 875.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 874,
+          "run_y1": 877,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 318,
+          "y": 875.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 874,
+          "run_y1": 877,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 319,
+          "y": 875.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 869,
+          "run_y1": 877,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 320,
+          "y": 875.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 869,
+          "run_y1": 877,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 321,
+          "y": 875.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 869,
+          "run_y1": 877,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 322,
+          "y": 875.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 869,
+          "run_y1": 877,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 323,
+          "y": 875.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 869,
+          "run_y1": 877,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 324,
+          "y": 875.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 870,
+          "run_y1": 877,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 325,
+          "y": 876.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 870,
+          "run_y1": 878,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 326,
+          "y": 876.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 870,
+          "run_y1": 878,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 327,
+          "y": 876.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 870,
+          "run_y1": 878,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 328,
+          "y": 876.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 870,
+          "run_y1": 878,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 329,
+          "y": 876.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 870,
+          "run_y1": 878,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 330,
+          "y": 876.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 870,
+          "run_y1": 878,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 331,
+          "y": 876.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 870,
+          "run_y1": 878,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 332,
+          "y": 876.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 870,
+          "run_y1": 878,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 333,
+          "y": 876.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 870,
+          "run_y1": 878,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 334,
+          "y": 876.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 870,
+          "run_y1": 878,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 335,
+          "y": 877.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 871,
+          "run_y1": 879,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 336,
+          "y": 877.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 871,
+          "run_y1": 879,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 337,
+          "y": 877.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 871,
+          "run_y1": 879,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 338,
+          "y": 876.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 871,
+          "run_y1": 878,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 339,
+          "y": 877.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 871,
+          "run_y1": 879,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 340,
+          "y": 877.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 871,
+          "run_y1": 879,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 341,
+          "y": 877.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 871,
+          "run_y1": 879,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 342,
+          "y": 876.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 871,
+          "run_y1": 878,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 343,
+          "y": null,
+          "kind": "unresolved_merged_ink"
+        },
+        {
+          "x": 344,
+          "y": 876.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 871,
+          "run_y1": 878,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 345,
+          "y": null,
+          "kind": "unresolved_merged_ink"
+        },
+        {
+          "x": 346,
+          "y": 876.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 871,
+          "run_y1": 878,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 347,
+          "y": 876.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 871,
+          "run_y1": 878,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 348,
+          "y": 876.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 871,
+          "run_y1": 878,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 349,
+          "y": 876.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 871,
+          "run_y1": 878,
+          "half_stroke": 2.0
+        },
+        {
+          "x": 350,
+          "y": 876.0,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 871,
+          "run_y1": 878,
+          "half_stroke": 2.0
+        }
+      ],
+      "source_fit_max_pixels": 1.230088964202423,
+      "rule": "Recover isolated native centres or visible-edge centres; fit a local linear source trend for the nearly horizontal tail and use a C1 join to the traced U turn."
+    },
+    {
+      "name": "second_upper_return",
+      "start": 320,
+      "end": 350,
+      "edge": "top",
+      "anchors": [
+        [
+          320,
+          882
+        ],
+        [
+          332,
+          882.5
+        ],
+        [
+          344,
+          882
+        ],
+        [
+          348,
+          881.5
+        ]
+      ],
+      "source_readings": [
+        {
+          "x": 320,
+          "y": 882.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 880,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 321,
+          "y": 882.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 880,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 322,
+          "y": 882.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 880,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 323,
+          "y": 882.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 880,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 324,
+          "y": 882.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 880,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 325,
+          "y": 882.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 880,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 326,
+          "y": 882.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 880,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 327,
+          "y": 882.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 881,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 328,
+          "y": 882.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 881,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 329,
+          "y": 882.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 881,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 330,
+          "y": 882.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 881,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 331,
+          "y": 882.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 881,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 332,
+          "y": 882.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 881,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 333,
+          "y": 882.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 881,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 334,
+          "y": 882.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 881,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 335,
+          "y": 882.75,
+          "kind": "visible_native_top_edge_plus_measured_half_stroke",
+          "run_y0": 881,
+          "run_y1": 890,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 336,
+          "y": 882.75,
+          "kind": "visible_native_top_edge_plus_measured_half_stroke",
+          "run_y0": 881,
+          "run_y1": 890,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 337,
+          "y": 882.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 881,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 338,
+          "y": 882.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 881,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 339,
+          "y": 882.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 881,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 340,
+          "y": 882.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 881,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 341,
+          "y": 882.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 881,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 342,
+          "y": 882.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 880,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 343,
+          "y": null,
+          "kind": "unresolved_merged_ink"
+        },
+        {
+          "x": 344,
+          "y": 882.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 880,
+          "run_y1": 884,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 345,
+          "y": null,
+          "kind": "unresolved_merged_ink"
+        },
+        {
+          "x": 346,
+          "y": 881.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 880,
+          "run_y1": 883,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 347,
+          "y": 881.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 880,
+          "run_y1": 883,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 348,
+          "y": 881.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 880,
+          "run_y1": 883,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 349,
+          "y": 881.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 880,
+          "run_y1": 883,
+          "half_stroke": 1.75
+        },
+        {
+          "x": 350,
+          "y": 881.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 880,
+          "run_y1": 883,
+          "half_stroke": 1.75
+        }
+      ],
+      "source_fit_max_pixels": 0.6181761648826978,
+      "rule": "Recover isolated native centres or visible-edge centres; fit a local linear source trend for the nearly horizontal tail and use a C1 join to the traced U turn."
+    },
+    {
+      "name": "third_upper_return",
+      "start": 320,
+      "end": 350,
+      "edge": "bottom",
+      "anchors": [
+        [
+          320,
+          889.5
+        ],
+        [
+          332,
+          888.5
+        ],
+        [
+          340,
+          887.5
+        ],
+        [
+          348,
+          887.5
+        ]
+      ],
+      "source_readings": [
+        {
+          "x": 320,
+          "y": 889.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 888,
+          "run_y1": 891,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 321,
+          "y": 889.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 887,
+          "run_y1": 891,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 322,
+          "y": 889.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 887,
+          "run_y1": 891,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 323,
+          "y": 888.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 887,
+          "run_y1": 890,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 324,
+          "y": 888.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 887,
+          "run_y1": 890,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 325,
+          "y": 888.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 887,
+          "run_y1": 890,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 326,
+          "y": 888.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 887,
+          "run_y1": 890,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 327,
+          "y": 888.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 887,
+          "run_y1": 890,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 328,
+          "y": 888.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 887,
+          "run_y1": 890,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 329,
+          "y": 888.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 887,
+          "run_y1": 890,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 330,
+          "y": 888.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 887,
+          "run_y1": 890,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 331,
+          "y": 888.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 887,
+          "run_y1": 890,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 332,
+          "y": 888.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 887,
+          "run_y1": 890,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 333,
+          "y": 888.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 887,
+          "run_y1": 890,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 334,
+          "y": 888.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 887,
+          "run_y1": 890,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 335,
+          "y": 888.5,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 881,
+          "run_y1": 890,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 336,
+          "y": 888.5,
+          "kind": "visible_native_bottom_edge_plus_measured_half_stroke",
+          "run_y0": 881,
+          "run_y1": 890,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 337,
+          "y": 888.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 886,
+          "run_y1": 890,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 338,
+          "y": 888.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 886,
+          "run_y1": 890,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 339,
+          "y": 888.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 886,
+          "run_y1": 890,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 340,
+          "y": 887.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 886,
+          "run_y1": 889,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 341,
+          "y": 887.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 886,
+          "run_y1": 889,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 342,
+          "y": 887.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 886,
+          "run_y1": 889,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 343,
+          "y": 887.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 886,
+          "run_y1": 889,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 344,
+          "y": 887.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 886,
+          "run_y1": 889,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 345,
+          "y": 887.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 886,
+          "run_y1": 889,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 346,
+          "y": 887.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 886,
+          "run_y1": 889,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 347,
+          "y": 887.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 886,
+          "run_y1": 889,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 348,
+          "y": 887.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 886,
+          "run_y1": 889,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 349,
+          "y": 886.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 885,
+          "run_y1": 888,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 350,
+          "y": 886.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 885,
+          "run_y1": 888,
+          "half_stroke": 1.5
+        }
+      ],
+      "source_fit_max_pixels": 0.6014406121362299,
+      "rule": "Recover isolated native centres or visible-edge centres; fit a local linear source trend for the nearly horizontal tail and use a C1 join to the traced U turn."
+    },
+    {
+      "name": "fourth_upper_return",
+      "start": 342,
+      "end": 352,
+      "edge": "centre",
+      "anchors": [
+        [
+          342,
+          896
+        ],
+        [
+          346,
+          895.5
+        ],
+        [
+          350,
+          894.5
+        ],
+        [
+          352,
+          894.5
+        ]
+      ],
+      "source_readings": [
+        {
+          "x": 342,
+          "y": 896.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 894,
+          "run_y1": 898,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 343,
+          "y": 895.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 894,
+          "run_y1": 897,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 344,
+          "y": 895.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 894,
+          "run_y1": 897,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 345,
+          "y": 895.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 894,
+          "run_y1": 897,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 346,
+          "y": 895.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 894,
+          "run_y1": 897,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 347,
+          "y": 895.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 894,
+          "run_y1": 897,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 348,
+          "y": 895.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 894,
+          "run_y1": 897,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 349,
+          "y": 895.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 894,
+          "run_y1": 897,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 350,
+          "y": 894.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 893,
+          "run_y1": 896,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 351,
+          "y": 895.0,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 893,
+          "run_y1": 897,
+          "half_stroke": 1.5
+        },
+        {
+          "x": 352,
+          "y": 894.5,
+          "kind": "isolated_native_run_centre",
+          "run_y0": 893,
+          "run_y1": 896,
+          "half_stroke": 1.5
+        }
+      ],
+      "source_fit_max_pixels": 0.47727272727263426,
+      "rule": "Recover isolated native centres or visible-edge centres; fit a local linear source trend for the nearly horizontal tail and use a C1 join to the traced U turn."
+    }
+  ],
+  "boundary_continuations": [
+    {
+      "segment": 2,
+      "boundary": "source outlet",
+      "start": [
+        352.0,
+        894.75
+      ],
+      "end": [
+        356.49965536391306,
+        894.237931227731
+      ],
+      "rule": "Short continuation from the local source tangent to its independently calibrated boundary.",
+      "computed_field_used": false
+    },
+    {
+      "segment": 2,
+      "boundary": "source outlet",
+      "start": [
+        348.9741652884953,
+        924.1148527206831
+      ],
+      "end": [
+        356.8188499043673,
+        934.0058275248973
+      ],
+      "rule": "Short continuation from the local source tangent to its independently calibrated boundary.",
+      "computed_field_used": false
+    },
+    {
+      "segment": 3,
+      "boundary": "source symmetry axis",
+      "start": [
+        94.01007982107627,
+        645.9755917302155
+      ],
+      "end": [
+        93.98744398040502,
+        639.889737161237
+      ],
+      "rule": "Short continuation from the local source tangent to its independently calibrated boundary.",
+      "computed_field_used": false
+    },
+    {
+      "segment": 3,
+      "boundary": "source symmetry axis",
+      "start": [
+        60.127977918839434,
+        645.9127811312311
+      ],
+      "end": [
+        58.432284698559606,
+        640.0606465158229
+      ],
+      "rule": "Short continuation from the local source tangent to its independently calibrated boundary.",
+      "computed_field_used": false
+    },
+    {
+      "segment": 8,
+      "boundary": "source outlet",
+      "start": [
+        346.0352326666408,
+        1226.9615478232508
+      ],
+      "end": [
+        359.1890179790126,
+        1229.300972815268
+      ],
+      "rule": "Short continuation from the local source tangent to its independently calibrated boundary.",
+      "computed_field_used": false
+    },
+    {
+      "segment": 9,
+      "boundary": "source outlet",
+      "start": [
+        350.0,
+        887.0319360757206
+      ],
+      "end": [
+        356.43822517572727,
+        886.584450219542
+      ],
+      "rule": "Short continuation from the local source tangent to its independently calibrated boundary.",
+      "computed_field_used": false
+    },
+    {
+      "segment": 9,
+      "boundary": "source outlet",
+      "start": [
+        349.046955223776,
+        949.0591071010579
+      ],
+      "end": [
+        357.02347684959284,
+        959.4999450801358
+      ],
+      "rule": "Short continuation from the local source tangent to its independently calibrated boundary.",
+      "computed_field_used": false
+    },
+    {
+      "segment": 10,
+      "boundary": "source outlet",
+      "start": [
+        350.0,
+        877.2300889642024
+      ],
+      "end": [
+        356.36693435860474,
+        877.7024504891131
+      ],
+      "rule": "Short continuation from the local source tangent to its independently calibrated boundary.",
+      "computed_field_used": false
+    },
+    {
+      "segment": 11,
+      "boundary": "source outlet",
+      "start": [
+        348.0618378599612,
+        1127.0953255680197
+      ],
+      "end": [
+        358.3346306900968,
+        1122.8543366827607
+      ],
+      "rule": "Short continuation from the local source tangent to its independently calibrated boundary.",
+      "computed_field_used": false
+    },
+    {
+      "segment": 12,
+      "boundary": "source outlet",
+      "start": [
+        350.0,
+        881.9048438679872
+      ],
+      "end": [
+        356.39983178757115,
+        881.8010843245031
+      ],
+      "rule": "Short continuation from the local source tangent to its independently calibrated boundary.",
+      "computed_field_used": false
+    },
+    {
+      "segment": 15,
+      "boundary": "source outlet",
+      "start": [
+        347.0000302852759,
+        1181.0375204996303
+      ],
+      "end": [
+        358.80085454120547,
+        1180.9403607600098
+      ],
+      "rule": "Short continuation from the local source tangent to its independently calibrated boundary.",
+      "computed_field_used": false
+    }
+  ],
+  "source_components": 16,
+  "skeleton_iterations": 4,
+  "source_fit_checks": [
+    {
+      "source_rms_pixels": 0.14670722773402425,
+      "source_max_pixels": 0.5791844454887,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.0872833684231611,
+      "source_max_pixels": 0.2361134224791217,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.21086124083243712,
+      "source_max_pixels": 0.5647964276705422,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.2998747995919744,
+      "source_max_pixels": 0.7987331525447142,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.15927467967130848,
+      "source_max_pixels": 0.4549590581005975,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.17605565971384268,
+      "source_max_pixels": 0.4753551205458753,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.13415141703740596,
+      "source_max_pixels": 0.49014523302374374,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.14260930845248046,
+      "source_max_pixels": 0.7539857131723084,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.05773859411063389,
+      "source_max_pixels": 0.18434748467723308,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.24962914234488454,
+      "source_max_pixels": 0.7066860779447716,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.1829912339985129,
+      "source_max_pixels": 1.0975106932583214,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.07437269701083828,
+      "source_max_pixels": 0.17376298867864903,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.1774821732202384,
+      "source_max_pixels": 0.6687151336073247,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.07762096348276647,
+      "source_max_pixels": 0.26884646684462754,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.1288232734729795,
+      "source_max_pixels": 0.37524796042916714,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.07814072987676048,
+      "source_max_pixels": 0.2310977652165079,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    }
+  ],
+  "reference_registration": "registration.json",
+  "computed_field_used": false,
+  "per_contour_alignment": false,
+  "local_interpolation_from_source_only": true,
+  "production_runs_launched": false,
+  "paper_replaced": false
+}

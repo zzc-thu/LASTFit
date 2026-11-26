@@ -1,0 +1,43 @@
+{
+  "manuscript_v4_nose_domain_revision": {
+    "pdf": "tmp/nose_domain_revision_20261126/manuscript_v4_nose_domain_revision/manuscript_v4_nose_domain_revision.pdf",
+    "sha256": "14f43e8329c19abc0cb48622a6ae5d3bb06d8f73ce72865526a1a95081cd7059",
+    "pages": 45,
+    "offpage_blocks": [],
+    "critical_latex_warnings": [],
+    "visual_review_status": "PASS",
+    "contact_folder": "tmp/nose_domain_revision_20261126/qa/manuscript_v4_nose_domain_revision",
+    "visual_notes": "Rendered all-page contact sheets plus changed Figure9/table pages checked: labels legible, no clipping or overlapping text."
+  },
+  "responses_nose_domain_cn": {
+    "pdf": "tmp/nose_domain_revision_20261126/responses_nose_domain_cn/responses_nose_domain_cn.pdf",
+    "sha256": "94dcc244791a362011c9c78b234e8ddc88c1a1ff26b8c4e700719e909d379881",
+    "pages": 12,
+    "offpage_blocks": [],
+    "critical_latex_warnings": [],
+    "visual_review_status": "PASS",
+    "contact_folder": "tmp/nose_domain_revision_20261126/qa/responses_nose_domain_cn",
+    "visual_notes": "Rendered all-page contact sheets plus changed Figure9/table pages checked: labels legible, no clipping or overlapping text."
+  },
+  "completed_responses_cn": {
+    "pdf": "tmp/nose_domain_revision_20261126/completed_responses_cn/completed_responses_cn.pdf",
+    "sha256": "f3c379ddc733157f60baaa6c96957de3024501cff4bf885ddf659991f06fd85a",
+    "pages": 7,
+    "offpage_blocks": [],
+    "critical_latex_warnings": [],
+    "visual_review_status": "PASS",
+    "contact_folder": "tmp/nose_domain_revision_20261126/qa/completed_responses_cn",
+    "visual_notes": "Rendered all-page contact sheets plus changed Figure9/table pages checked: labels legible, no clipping or overlapping text."
+  },
+  "reviewer_progress": {
+    "pdf": "tmp/nose_domain_revision_20261126/reviewer_progress/reviewer_progress.pdf",
+    "sha256": "be4a359190e2cbdea167624ecc7181ebb19dfeca678bdf447ee892cef32743c7",
+    "pages": 10,
+    "offpage_blocks": [],
+    "critical_latex_warnings": [],
+    "visual_review_status": "PASS",
+    "contact_folder": "tmp/nose_domain_revision_20261126/qa/reviewer_progress",
+    "visual_notes": "Rendered all-page contact sheets plus changed Figure9/table pages checked: labels legible, no clipping or overlapping text."
+  },
+  "manuscript_tex_sha256": "38f03efdadef06533183db23611c397600118adaef02c14d795eeafb129832bd"
+}

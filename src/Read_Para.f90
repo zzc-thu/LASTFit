@@ -8,12 +8,13 @@ subroutine Read_Para
                           IF_FixedDeltaTime,FixedDeltaTime
 
   use SF_CFD_Global,only: IF_Continue_Calculate,Select_Kind_Solver,Select_Kind_Precon_Solver,OutputFileNo
-  use MPI_Global,   only: MyId,npx0,npz0,MPI_INTEGER,MPI_COMM_WORLD,IERR,MPI_DOUBLE_PRECISION
+  use MPI_Global,   only: MyId,npx0,npz0,IERR
   ! Arrays and matrix
   use SF_CFD_Global,only: Csthlnd_Ref,U_inf,V_inf,W_inf,P_inf,Rho_inf,T_inf,&
                           AoA,AoS,CV_INF,FINV_INF,GINV_INF,HINV_INF,C_inf
   use SF_CFD_Global,only: k_infty,epsilon,LNS_dt,LNS_STEPS_MAX,IF_Continue_LNS,Pert_Type,Geometry_Type
   ! funs and subs
+  use mpi
   implicit none
   integer( kind = ik )::  Int_parameters(1:50)                             
   real(    kind = rk ):: Real_parameters(1:50)
@@ -29,6 +30,9 @@ subroutine Read_Para
 
   ! Read Parameters Using Namelist, only the main process MyId = 0 read the information
   ! and then transfer it to all processes
+
+  Int_parameters=0_ik
+  Real_parameters=0.0_rk
 
   if( MyId == 0 ) then
     write(*,*)" Reading the input parameters "

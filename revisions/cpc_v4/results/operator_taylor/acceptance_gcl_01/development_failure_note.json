@@ -1,0 +1,5 @@
+{
+  "accepted": false,
+  "reason": "Interrupted: independent NS E0 mismatch due to missing H/V halo refresh in global geometry adapter; not accepted. Rerun with corrected adapter.",
+  "old_results_preserved": true
+}

@@ -1,0 +1,46 @@
+{
+  "Zhong.dat": {
+    "source": "inputs\\pointwise_sources\\cylinder\\Zhong.dat",
+    "sha256": "21072391a52e299b26c68847b0ace683a55a4d57b0bcc72e5eb0dda6cdaabec0"
+  },
+  "span.dat": {
+    "source": "inputs\\pointwise_sources\\cylinder\\span.dat",
+    "sha256": "a1f2334c4f9d0f12635873538732c2220daf8dce8c70bc37f4c12a3754e7094b"
+  },
+  "tewfik1960_crossref.json": {
+    "source": "review\\citation_sources\\tewfik1960_crossref.json",
+    "sha256": "7b89453f57e2e0efcea28289bd572ca59cadcc24e3b9db7571265e272f674bb4"
+  },
+  "zhong1998_figure16.png": {
+    "source": "inputs\\reference_comparison\\zhong1998_figure16.png",
+    "sha256": "8026e6ea2c72bb837c58db322192accbbbb57ec92b11550d84fab45ef9adc5c6"
+  },
+  "zhong1998_figure16_provenance.json": {
+    "source": "inputs\\reference_comparison\\zhong1998_figure16_provenance.json",
+    "sha256": "d35875cf15360a267dd15246fe1e6a2709392661e0b095865df784e6f2965756"
+  },
+  "kopriva_cylinder_heatflux.npz": {
+    "source": "inputs\\reference_reextraction\\kopriva_cylinder_heatflux.npz",
+    "sha256": "4e7a5fba4410dcb2bd4b99342ccf66b3c53468138a86152469ece8a7239d9bd1"
+  },
+  "kopriva_fig8_extraction_manifest.json": {
+    "source": "inputs\\reference_reextraction\\kopriva_fig8_extraction_manifest.json",
+    "sha256": "90609fb57158fda42b59728363bce0c9cfe193412962d56a850deadf79217f87"
+  },
+  "kopriva1994_page21.png": {
+    "source": "inputs\\reference_reextraction\\kopriva1994_page21.png",
+    "sha256": "5bbfb570ea280fb3b345d5bc3a67cdfcecf0f2b646a96f28071d1deaba5c5eb8"
+  },
+  "manifest.json": {
+    "source": "results\\temperature_comparison_full\\manifest.json",
+    "sha256": "7161af42fbeff1beb939060514adef063220d1994efeba58ea38a6f8f9e63558"
+  },
+  "extraction_manifest.json": {
+    "source": "results\\temperature_comparison_full\\extraction_manifest.json",
+    "sha256": "08e59c6fbb65d577162b3598d1de3192b8131f2f6e1526be83a4752127c0d2e0"
+  },
+  "reference_vector_segments.npz": {
+    "source": "results\\temperature_comparison_full\\reference_vector_segments.npz",
+    "sha256": "0f8add9fd03594f73087426bb313c1f0c1671452573c499cf1831ea6bb2ee675"
+  }
+}

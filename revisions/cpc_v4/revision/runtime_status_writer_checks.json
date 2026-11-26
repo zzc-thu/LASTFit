@@ -1,0 +1,4 @@
+{
+  "status": "PASS",
+  "scope": "Native runner and controller atomic status writers recover after an actual transient Windows deny-delete reader; Python syntax checked. No CFD convergence claimed."
+}

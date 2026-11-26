@@ -1,0 +1,55 @@
+{
+  "convention": "x=x*/L_ref; t=t* U_inf*/L_ref; rho=rho*/rho_inf*; u=u*/U_inf*; T=T*/T_inf*; p=p*/(rho_inf* U_inf*^2)",
+  "pressure_plot_ratio": "p/p_inf = gamma M_inf^2 p_solver",
+  "acoustic_peak": "|u_prime|=epsilon; |rho_prime|=epsilon M; |p_prime|=epsilon/M",
+  "sutherland_K": 110.4,
+  "config_Twall": "Twall=Twall*/Te_Ref, not Kelvin",
+  "Re_ref": "rho_inf* U_inf* L_ref / mu_inf*",
+  "unit_Re": "Re_ref/L_ref [1/m]",
+  "coordinate_metadata": "L_ref is absent from baseline namelist; physical embedding belongs in explicit sidecar metadata, not an unsupported namelist key.",
+  "cases": [
+    {
+      "case": "circular cylinder",
+      "L_ref": "physical cylinder radius R, dimensional R unspecified",
+      "Re_ref": 2050
+    },
+    {
+      "case": "parabolic leading edge",
+      "L_ref_m": 0.1,
+      "Re_ref": 6026.6,
+      "unit_Re_per_m": 60266,
+      "nondimensional_radius": 0.125,
+      "dimensional_radius_m": 0.0125
+    },
+    {
+      "case": "blunt cone",
+      "L_ref": "physical nose radius r_n, dimensional radius unspecified",
+      "Re_ref": 10000
+    },
+    {
+      "case": "HIFiRE",
+      "L_ref_m": 1.0,
+      "basis": "R_head=0.00095 is interpreted as dimensional nose radius 0.95 mm / L_ref; this is the explicit consistent embedding, not a namelist parameter.",
+      "Re_ref": 10200000.0,
+      "unit_Re_per_m": 10200000.0,
+      "k": 3700,
+      "M": 6,
+      "c_phase": 1.1666666666666667,
+      "omega": 4316.666666666667,
+      "f0": 687.0188376800149,
+      "Tf": 0.0014555641638253868,
+      "old_666p67_is_forcing": false
+    }
+  ],
+  "Fourier_convention": {
+    "coefficient": "C_n = mean(q_prime exp(-i n omega t))",
+    "complex_peak_amplitude": "qhat_n = 2 C_n for n>=1; C_0 is mean",
+    "reconstruction": "q_prime=C_0+Re(sum(qhat_n exp(+i n omega t)))",
+    "legacy_HIFiRE_export": "2/N sum after subtracting sample mean, evaluated at legacy 666.666666667; not recomputed in this audit."
+  },
+  "HIFiRE_amplitudes_author_confirmed": {
+    "E-2": 0.05,
+    "E-3": 0.005,
+    "E-4": 0.0005
+  }
+}

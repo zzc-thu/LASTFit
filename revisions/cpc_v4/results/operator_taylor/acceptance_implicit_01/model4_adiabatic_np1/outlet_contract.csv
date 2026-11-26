@@ -1,0 +1,2 @@
+equilibrium_max_abs,relaxation_max_error,supersonic_pass_through_max_error,baseline_equilibrium_violation,ALE_relaxation_max_error,ALE_supersonic_pass_through_max_error
+  0.0000000000000000E+00,  6.9388939039072284E-18,  0.0000000000000000E+00,  2.9109229158846178E-01,  1.3877787807814457E-17,  0.0000000000000000E+00

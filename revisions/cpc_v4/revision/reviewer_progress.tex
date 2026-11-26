@@ -1,0 +1,254 @@
+\documentclass[UTF8,a4paper,10pt]{ctexart}
+\usepackage[margin=20mm]{geometry}
+\usepackage{fontspec,xcolor,hyperref,longtable,array,needspace}
+\setmainfont{Times New Roman}
+\setCJKmainfont[AutoFakeBold=2]{SimSun}
+\setCJKmonofont{SimSun}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\done}[1]{\textcolor[rgb]{0.75,0,0}{#1}}
+\begin{document}
+
+\begin{center}\Large\bfseries 审稿意见完成进度（红字版）\end{center}
+本中文修订稿逐条对应31项审稿意见：18项完整完成、11项部分完成、2项主要待补算。红字表示已落实的回复或修订内容；未完成要求单独保留黑色。图9只比较找回圆头场的实际范围，原配置及完整收敛来源仍待核实，不能将本稿视为全部审稿要求已经完成。历史频率、采样帧和FFT不变，11个待长算case均未启动。\par
+\begin{longtable}{p{1.2cm}p{10.1cm}p{2.6cm}}编号 & 审稿关注 & 状态 \\\hline
+R1.1a & 两站位LNS—NS差异及原3.90\%误差来源 & 主要待补算\\
+\done{R1.1b} & \done{LNS是否为实际非线性残差的切线及AD可再生成性} & \done{已完整完成}\\
+R1.1c & RK4/AB4积分步长与傅里叶窗口未给出 & 部分完成\\
+\done{R1.1d} & \done{附录C没有正文承诺的一致性判据} & \done{已完整完成}\\
+R1.1e & 缺少两类Taylor测试及至少三幅值标度 & 部分完成\\
+\done{R1.1f} & \done{LLF绝对值不可微及耗散系数切线处理不明} & \done{已完整完成}\\
+R1.1g & 缺少真正三维及极轴相关LNS验证 & 部分完成\\
+R1.2 & 缺少网格收敛或精度阶研究 & 主要待补算\\
+\done{R1.2a} & \done{移动三维网格自由流保持及离散GCL未说明} & \done{已完整完成}\\
+R1.2b & 论文钝锥30\ensuremath{\times}101\ensuremath{\times}40与示例120\ensuremath{\times}151\ensuremath{\times}40不一致 & 部分完成\\
+R1.3 & HIFiRE采样、非整周期窗口及谐波标度有问题 & 部分完成\\
+\done{R1.4a} & \done{HIFiRE参考长度缺失} & \done{已完整完成}\\
+\done{R1.4b} & \done{k=3700与f0=666.67及输出时间约定不一致} & \done{已完整完成}\\
+R1.4c & 下游谐波图是否已达到周期状态 & 部分完成\\
+\done{R1.5} & \done{压力归一化和快声波振幅关系混用} & \done{已完整完成}\\
+R1.6 & 出口目标压力可能多乘\ensuremath{\gamma}M\ensuremath{\infty}\textsuperscript{2} & 部分完成\\
+\done{R1.7} & \done{差分系数、参数、边界阶数及附录矩阵定义不足} & \done{已完整完成}\\
+R1.8 & 缺性能证据、LNS成本/用途不清及Linux构建失败 & 部分完成\\
+R1.9a & 钝锥迎背风差异在现图不明显 & 部分完成\\
+R1.9b & 圆柱实验引用缺失及温度云图验证仅定性 & 部分完成\\
+\done{R1.M01} & \done{前人三维激波装配与隐式线松弛贡献表述不准确} & \done{已完整完成}\\
+\done{R1.M02} & \done{Ma、M\ensuremath{\infty}及附录M混用} & \done{已完整完成}\\
+\done{R1.M03} & \done{Sutherland系数单位及110.33/110.4 K不一致} & \done{已完整完成}\\
+\done{R1.M04} & \done{H与h分别存在符号冲突} & \done{已完整完成}\\
+\done{R1.M05} & \done{残差范数未定义} & \done{已完整完成}\\
+\done{R1.M06} & \done{抛物线雷诺数类型及量纲来流状态不完整} & \done{已完整完成}\\
+\done{R1.M07} & \done{表6比较区间超出图5所示范围} & \done{已完整完成}\\
+\done{R1.M08} & \done{图5(c)曲线配色与(a/b)不一致} & \done{已完整完成}\\
+R1.M09 & 部分云图缺色条或等值线数值 & 部分完成\\
+\done{R1.M10} & \done{图12温度刻度不便阅读} & \done{已完整完成}\\
+\done{R1.M11} & \done{图13(a)标为晚时但从t=0显示} & \done{已完整完成}\\
+\end{longtable}
+\clearpage
+\Needspace{7\baselineskip}
+\subsection*{R1.1a：两站位LNS—NS差异及原3.90\%误差来源}
+主要待补算\par
+\begin{quote}\small The only test is the spanwise-uniform parabola at ϵ = 5 \ensuremath{\times} 10\ensuremath{-}4 , which the authors themselves describe on p. 19 as “an initial response-level consistency check”. Table 7 reports an LNS–nonlinear RRE of 3.90\%. With |p′\ensuremath{\infty} |/p\ensuremath{\infty} \ensuremath{\approx} 10\ensuremath{-}2 , the nonlinear correc- tion to the first harmonic should be far below that value. Moreover, Table 7 gives only the station xw \ensuremath{\approx} \ensuremath{-}0.70, whereas the right panel of Fig. 7, at xw \ensuremath{\approx} \ensuremath{-}0.33, shows visibly larger differences between the LNS and UnSF curves. Please report both stations and identify the origin of the discrepancy.\end{quote}
+未完成：两站位定量响应和原3.90\%差异定位：待同基流、时间步与幅值长算。\par
+{\small 证据：\texttt{results/\allowbreak{}operator\_\allowbreak{}taylor/\allowbreak{}acceptance\_\allowbreak{}implicit\_\allowbreak{}01/\allowbreak{}analysis.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.1b：LNS是否为实际非线性残差的切线及AD可再生成性}
+已完整完成\par
+\begin{quote}\small \done{The manuscript states on p. 8 that “the tangent residual is generated from the nonlinear residual; the linearized operator therefore inherits the same finite-difference stencils, metric dependencies, and moving-shock boundary treatment”, and on p. 13 that “At the outlet, the characteristic nonreflecting condition is applied to perturbation amplitudes”. The distributed code does not seem to follow this: the LNS solver relies on the tangent of a separate implementation of the residual, Complete\_Flux\_un.f90, which appears to differ from the one used by the nonlinear solver, Calculate\_Flux.f90, for instance in the outlet and polar-axis treatments. Moreover, AutoDiff/README.md states that “a complete, validated regeneration command is not supplied”. If this is confirmed, the LNS operator is not, strictly speaking, the linearization of the nonlinear operator used in the paper. Please clarify this point.}\end{quote}
+\done{已完成：统一实际NS原函数与AD切线、出口/极轴；提供可再生成命令；13配置Taylor验证通过。}\par
+{\small 证据：\texttt{code/\allowbreak{}LASTFit\_\allowbreak{}implicit\_\allowbreak{}repair/\allowbreak{}repair\_\allowbreak{}manifest.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.1c：RK4/AB4积分步长与傅里叶窗口未给出}
+部分完成\par
+\begin{quote}\small The two solvers use different integrators, RK4 in Eq. (20) and AB4 in Eq. (24), and neither time step is given. With explicit time steps the temporal error should be neg- ligible, so the 3.9\% presumably originates elsewhere, e.g. in the sampling windows or in the forcing implementation. Please give the time steps and the Fourier windows of both runs.\end{quote}
+\done{已完成：RK4起步、AB4历史强迫与H′推进已修正；4组时间短测通过，正文给出算法。}\par
+未完成：原生产步长/窗口溯源与物理时间步独立性仍待补。\par
+{\small 证据：\texttt{revision/\allowbreak{}LNS时间推进修复与短验证.md}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.1d：附录C没有正文承诺的一致性判据}
+已完整完成\par
+\begin{quote}\small \done{The text announces on p. 12 that “the linearization consistency criteria are collected in Appendix C”, but Appendix C seems not to contain such criteria.}\end{quote}
+\done{已完成：正文和附录补了NS/AD差、Taylor余项及基态差的实际判据和验收结果。}\par
+{\small 证据：\texttt{revision/\allowbreak{}implicit\_\allowbreak{}manuscript\_\allowbreak{}changes.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.1e：缺少两类Taylor测试及至少三幅值标度}
+部分完成\par
+\begin{quote}\small The standard verification of an AD tangent model is missing. Please provide i) a Taylor test of the tangent residual and of the tangent shock acceleration, and ii) the scaling of the nonlinear–LNS difference with the forcing amplitude, over at least three values of ϵ.\end{quote}
+\done{已完成：残差和激波加速度的Taylor余项已验证：13配置、780项。}\par
+未完成：至少三幅值的实际NS\ensuremath{-}LNS误差标度未算。\par
+{\small 证据：\texttt{results/\allowbreak{}operator\_\allowbreak{}taylor/\allowbreak{}acceptance\_\allowbreak{}implicit\_\allowbreak{}01/\allowbreak{}analysis.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.1f：LLF绝对值不可微及耗散系数切线处理不明}
+已完整完成\par
+\begin{quote}\small \done{The local Lax–Friedrichs splitting of Eq. (14) involves |un |+c, which is not differentiable where the contravariant velocity vanishes, i.e. along the stagnation line present in every test case here. How is this handled in the tangent model? Is a smoothing used? If so, it should be documented, together with whether the dissipation coeﬀicient is linearized or frozen.}\end{quote}
+\done{已完成：明确并统一平滑LF谱半径、全局上界及其生成切线；原生检查通过。}\par
+{\small 证据：\texttt{code/\allowbreak{}LASTFit\_\allowbreak{}implicit\_\allowbreak{}repair/\allowbreak{}src/\allowbreak{}Shared\_\allowbreak{}Linear\_\allowbreak{}Maps.f90}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.1g：缺少真正三维及极轴相关LNS验证}
+部分完成\par
+\begin{quote}\small Has the LNS module been applied to a three-dimensional flow, or with the polar-axis treatment? The title, the abstract and Table 1 emphasise the three-dimensional cou- pling, but the only LNS test is spanwise-uniform. Could the authors show at least one three-dimensional LNS computation, e.g. the HIFiRE-5 case at ϵ = 5 \ensuremath{\times} 10\ensuremath{-}4 compared with the nonlinear E-4 run?\end{quote}
+\done{已完成：三维非轴对称极轴/MPI局部算子验证已做。}\par
+未完成：真正三维非轴对称物理LNS\ensuremath{-}NS响应仍待长算；当前采用已有匹配重启的攻角钝锥成对算例，不自动再加HIFiRE长算，也不以局部测试替代。\par
+{\small 证据：\texttt{results/\allowbreak{}operator\_\allowbreak{}taylor/\allowbreak{}acceptance\_\allowbreak{}implicit\_\allowbreak{}01/\allowbreak{}analysis.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.2：缺少网格收敛或精度阶研究}
+主要待补算\par
+\begin{quote}\small No grid-convergence or order-of-accuracy study is given, neither in the manuscript nor in the repository. For a software paper, I consider it important to provide a convergence study on at least one steady (and/or unsteady) case. In addition:\end{quote}
+未完成：真实粘性流场三网格收敛仍待长算；几何细化和零步初始化不计作完成此要求。\par
+{\small 证据：\texttt{inputs/\allowbreak{}production\_\allowbreak{}designs\_\allowbreak{}v4/\allowbreak{}manifest.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.2a：移动三维网格自由流保持及离散GCL未说明}
+已完整完成\par
+\begin{quote}\small \done{How is free-stream preservation ensured on the moving 3D grid? With high-order finite differences on curvilinear moving grids, it requires a conservative evaluation of the metrics and of the Jacobian and a discrete geometric conservation law, which are never mentioned in the paper.}\end{quote}
+\done{已完成：修复保守时空度量和自由来流保持；25曲线网格、直角对照及相关短测试通过，正文已同步。}\par
+{\small 证据：\texttt{results/\allowbreak{}C02\_\allowbreak{}repair/\allowbreak{}runs/\allowbreak{}acceptance\_\allowbreak{}03/\allowbreak{}analysis.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.2b：论文钝锥30\ensuremath{\times}101\ensuremath{\times}40与示例120\ensuremath{\times}151\ensuremath{\times}40不一致}
+部分完成\par
+\begin{quote}\small According to Table 11 and p. 19, the blunt-cone results of the manuscript were obtained with 30\ensuremath{\times}101\ensuremath{\times}40 points, whereas the repository example uses a finer grid of 120\ensuremath{\times}151\ensuremath{\times}40 points (contrary to the other cases for which the examples are compact versions of the production grids). Are 30 points suﬀicient to resolve the nose region and the wall- pressure distribution? Why the larger grid in the repository?\end{quote}
+\done{已完成：已找回与原稿网格记录一致的30\ensuremath{\times}101\ensuremath{\times}40圆头场，明确31\ensuremath{\times}101\ensuremath{\times}41保存节点中的极轴ghost及周期重复；图9只比较s/r\_n\ensuremath{\le}1.48353，120\ensuremath{\times}151\ensuremath{\times}40示例单独说明。}\par
+未完成：原生产配置、源码版本及完整收敛历史仍待核实；30点的空间解析度仍需独立网格收敛证据。\par
+{\small 证据：\texttt{results/\allowbreak{}five\_\allowbreak{}degree\_\allowbreak{}deep\_\allowbreak{}search/\allowbreak{}recovered\_\allowbreak{}nose5\_\allowbreak{}30x101x40/\allowbreak{}comparison\_\allowbreak{}report.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.3：HIFiRE采样、非整周期窗口及谐波标度有问题}
+部分完成\par
+\begin{quote}\small The spectral analysis of the HIFiRE-5 case in Table 9 and Fig. 14 and the conclusions drawn from it about linear and nonlinear regimes should be revised. With ∆ts = 2 \ensuremath{\times} 10\ensuremath{-}4 , there are only about 7.5 samples per forcing period, and the late windows of Table 9 do not contain an integer number of periods. The dominant frequencies reported for E-3 and E-2 differ from f0 = 666.67 by 4 and 7\%, which suggests that the amplitudes are read at the nearest bin of a coarse DFT, away from the forcing frequency, and are affected by spectral leakage. Moreover, the second-harmonic ratio quoted on pp. 25 and 27 is larger for E-4 than for E-3, whereas harmonics generated by nonlinearity should scale with ϵ; for these two amplitudes, the ratios are of the order of the leakage itself. The authors should use windows containing an integer number of periods, well after the transient, evaluate the harmonics exactly at f0 and 2f0 , and check that the harmonic ratio scales with ϵ.\end{quote}
+\done{已完成：谱幅归一化、有限帧窗口和线性/非线性判据的表述已收紧。}\par
+未完成：按作者要求，频率、旧采样及旧后处理保持冻结；未重提旧谱。\par
+{\small 证据：\texttt{revision/\allowbreak{}manuscript\_\allowbreak{}implicit\_\allowbreak{}clean.tex}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.4a：HIFiRE参考长度缺失}
+已完整完成\par
+\begin{quote}\small \done{The reference length Lref is never given, although the solver Reynolds number, the time scale and the conversion of k\ensuremath{\infty} and f0 depend on it. The repository example implies Lref = 1 m; this should be stated in the paper.}\end{quote}
+\done{已完成：补Lref=1 m及长度、时间、压力/坐标的量纲换算约定。}\par
+{\small 证据：\texttt{revision/\allowbreak{}出口极轴及生产输入量纲核查.md}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.4b：k=3700与f0=666.67及输出时间约定不一致}
+已完整完成\par
+\begin{quote}\small \done{With the fast-acoustic phase speed c\ensuremath{\infty} = 1 + 1/M\ensuremath{\infty} used in the code, k\ensuremath{\infty} = 3700 gives f = k\ensuremath{\infty} c\ensuremath{\infty} /2π = 687.0 at M\ensuremath{\infty} = 6, not f0 = 666.67. Please clarify the “output-time convention” mentioned on p. 24.}\end{quote}
+\done{已完成：正文给出排序帧序号时间t\_m=m\ensuremath{\Delta}t\_s及共享计数器双递增原因；明确不存在687.01884到666.66667的已确认时间单位转换。输入频率、旧帧和FFT均未修改。}\par
+{\small 证据：\texttt{revision/\allowbreak{}reused\_\allowbreak{}results\_\allowbreak{}manuscript\_\allowbreak{}changes.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.4c：下游谐波图是否已达到周期状态}
+部分完成\par
+\begin{quote}\small According to Fig. 13(a), the E-4 record ends at t \ensuremath{\approx} 9 \ensuremath{\times} 10\ensuremath{-}3 . If the forcing is switched on at t = 0, the start-up transient convected from the nose at about U\ensuremath{\infty} has travelled at most 9 mm by then, whereas the domain extends to s \ensuremath{\approx} 11 mm according to Figs. 11(b) and 13(b,c). The downstream part of the harmonic maps of Fig. 13(b,c) may therefore not correspond to a time-periodic state. Please state the total simulated time and the time window used for the maps.\end{quote}
+\done{已完成：补明E-4为45帧、相对时间0至0.0088，最后23帧窗口0.0044至0.0088；不冒称下游已周期化。}\par
+未完成：绝对强迫起点和达到下游周期状态的证据仍未恢复；现有窗口不能自动证明周期化。\par
+{\small 证据：\texttt{inputs/\allowbreak{}historical\_\allowbreak{}hifire\_\allowbreak{}series.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.5：压力归一化和快声波振幅关系混用}
+已完整完成\par
+\begin{quote}\small \done{The nondimensionalization of pressure is unclear. With pressure scaled by \ensuremath{\rho}\ensuremath{\ast}\ensuremath{\infty} U\ensuremath{\infty} \ensuremath{\ast}2 , as stated ′ ′ in Section 3.1, a fast acoustic wave with |u\ensuremath{\infty} | = ϵ has |p\ensuremath{\infty} | = ϵ/M\ensuremath{\infty} , whereas Eq. (29), |p′\ensuremath{\infty} | = \ensuremath{\gamma}ϵM\ensuremath{\infty} , holds for pressure scaled by p\ensuremath{\infty} , as in Zhong (2001). Likewise, Fig. 5(a) appears to be scaled by p\ensuremath{\infty} , whereas the pressure values on p. 23 are scaled by \ensuremath{\rho}\ensuremath{\infty} U\ensuremath{\infty} . Please state the scaling used in each figure and correct the text and the figures accordingly.}\end{quote}
+\done{已完成：压力、快声波振幅和峰值系数定义已统一；重新核实抛物前缘图用p/p\ensuremath{\infty}，换算因子315有原CSV对照。}\par
+{\small 证据：\texttt{results/\allowbreak{}pointwise\_\allowbreak{}short/\allowbreak{}pressure\_\allowbreak{}normalization\_\allowbreak{}check.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.6：出口目标压力可能多乘\ensuremath{\gamma}M\ensuremath{\infty}\textsuperscript{2}}
+部分完成\par
+\begin{quote}\small The outlet treatment of Section 3.4 relaxes the incoming characteristic towards the far-field pressure p\ensuremath{\infty} through Eq. (15), but in the code the target pressure seems to be p\ensuremath{\infty} \ensuremath{\gamma}M\ensuremath{\infty} , which is 50.4 p\ensuremath{\infty} at Mach 6. The effect of this discrepancy may be limited because the relaxation only acts on the subsonic part of the boundary layer at the outlet, but the authors should check it, assess its effect on the results, and make Eq. (15) consistent with the implementation.\end{quote}
+\done{已完成：共享NS/AD的出口尺度与ALE分支修复及短测已通过。}\par
+\done{已完成：已单列只恢复旧出口目标的控制代码；原函数与重新生成切线的4配置/240项附加短测通过，物理影响仍待长算。}\par
+未完成：先检查已有场实际出口分支和旧/新目标项；若影响不能忽略，再单列旧目标长对照，复用新目标结果。\par
+{\small 证据：\texttt{revision/\allowbreak{}重新定位\_\allowbreak{}必要补算与结果复用.md}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.7：差分系数、参数、边界阶数及附录矩阵定义不足}
+已完整完成\par
+\begin{quote}\small \done{Please give the coeﬀicients of the fifth-order upwind stencil and the value of Zhong’s upwind parameter, the order of the boundary closures, and the treatment of the second derivatives in the viscous terms. Also, concerning Appendix B, matrix (B.1) seems to be the transpose of the usual flux Jacobian, and some off-diagonal entries seem incomplete, and in (B.3) several symbols are not defined (e.g. l\ensuremath{\xi} and \ensuremath{\xi}˜x,y,z ).}\end{quote}
+\done{已完成：补齐差分系数、闭合和黏性构造，修正特征矩阵、隐式结构及其适用范围。}\par
+{\small 证据：\texttt{revision/\allowbreak{}manuscript\_\allowbreak{}implicit\_\allowbreak{}clean.tex}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.8：缺性能证据、LNS成本/用途不清及Linux构建失败}
+部分完成\par
+\begin{quote}\small An important missing point is the documentation of performance; no timing, memory figure or parallel scaling is given even if abstract and conclusions emphasise MPI parallelism. For the implicit scheme, Fig. 3 shows only about four times fewer iterations, and the authors acknowledge that “This comparison does not quantify wall-clock speedup”. The benefit of the time-domain LNS module should also be proven: running the compact parabola examples of the repository, I found a similar cost per step for the nonlinear and LNS solvers, but a ten times smaller time step for the latter, so that one forcing period costs about 10-11 times more with the LNS solver. What can be done with the LNS module that cannot be done with the nonlinear solver at ϵ \ensuremath{\ll} 1? Please provide wall-clock times, memory requirements and a small scaling test if possible. On a side note, the Linux build fails as distributed, because line 175 of the Makefile is an orphan continuation line and the MPI calls in Read\_Para.f90 require -fallow-argument-mismatch. After these two fixes, I was able to compile the code on Linux with gfortran 15.2 and Open MPI and to run the compact parabola examples.\end{quote}
+\done{已完成：保留原隐式/GMRES短验收；新增独立输入接口修复及39个原生输入短检查，覆盖33配置/55量；1/4-rank及父版本数值完全一致。}\par
+\done{已完成：GNU Make 4.4.1干运行解析基准和规范化Makefile通过，未在指定基准复现孤立续行错误。}\par
+未完成：Linux目标环境原生构建仍未验收。\par
+未完成：墙钟/总MPI作业内存/每周期成本及小规模扩展性仍待实测；先短基准并随核心算例记录，不默认另起重复长算。\par
+{\small 证据：\texttt{results/\allowbreak{}portability\_\allowbreak{}short\_\allowbreak{}02/\allowbreak{}analysis.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.9a：钝锥迎背风差异在现图不明显}
+部分完成\par
+\begin{quote}\small For the blunt cone, the windward and leeward wall pressures are almost indistinguish- able in Fig. 9, so the test is not very sensitive to the asymmetry it is meant to verify. Plotting their difference against that of Li et al. (2008) would be more informative.\end{quote}
+\done{已完成：图9采用找回的30\ensuremath{\times}101\ensuremath{\times}40圆头场，对比两面压力及迎风减背风压差，范围限定实际圆头域；0.05至1.45的61评价站位上，两面范围归一化RMS差异约0.158\%和0.145\%，压差RMS差异0.01498；旧0.481\%/0.552\%及全域2.6\%比较退出当前稿。}\par
+未完成：对应圆头场的准确原生产配置和完整收敛历史仍待核实；不将有限圆头段比较写成全长或修复后求解器生产验收。\par
+{\small 证据：\texttt{results/\allowbreak{}five\_\allowbreak{}degree\_\allowbreak{}deep\_\allowbreak{}search/\allowbreak{}recovered\_\allowbreak{}nose5\_\allowbreak{}30x101x40/\allowbreak{}comparison\_\allowbreak{}report.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.9b：圆柱实验引用缺失及温度云图验证仅定性}
+部分完成\par
+\begin{quote}\small For the cylinder, the experimental data of Fig. 4(a) are not referenced, and the tem- perature comparison of Fig. 4(b) is purely qualitative; the shock stand-off distance or the stagnation-line temperature profile would be more informative.\end{quote}
+\done{已完成：已补实验原始文献；原压力曲线及0.147\%数值参考误差表不变；追加47个既有数值参考点的最大差值及位置。}\par
+\done{已完成：撤下无参照温度三联图。图4(b)补入Kopriva图8的谱方法归一化壁面热流及8个可辨认实验点，数值热流形状RRE约0.8\%，不声称绝对热流误差或实验吻合。}\par
+\done{已完成：图4(c)更新为作者确认的三组对比：本文、上半幅Kopriva谱方法及下半幅Zhong五阶结果；各源图分别按自身壁面/出口中心和驻点轴标定，共用4.25至7.50的14级温度及统一空间范围。近壁5.50级端点外推越界已修正，全部32参考分支通过流体域检查。正文及图注明确遮挡重建段仅作示意，不作独立定量验证；红色计算节点、原壁压和0.147\%结果未改。}\par
+\done{已完成：补正两幅参考图最低4.25级的激波侧描线；用16倍双线性单元细分改进计算等值线显示，原101\ensuremath{\times}61平面节点值逐值不变。}\par
+未完成：审稿明确建议的温度剖面或脱体距外部定量标量仍缺独立可核实参考值；新热流比较作为补充，尚不计整条完成。\par
+{\small 证据：\texttt{results/\allowbreak{}temperature\_\allowbreak{}wall\_\allowbreak{}intrusion\_\allowbreak{}repaired/\allowbreak{}checks.json; results/\allowbreak{}temperature\_\allowbreak{}two\_\allowbreak{}local\_\allowbreak{}regions/\allowbreak{}checks.json; results/\allowbreak{}primary\_\allowbreak{}reference\_\allowbreak{}comparisons/\allowbreak{}analysis.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.M01：前人三维激波装配与隐式线松弛贡献表述不准确}
+已完整完成\par
+\begin{quote}\small \done{p. 3: the sentence “Existing studies have established high-order shock-fitting methods for two-dimensional or axisymmetric configurations” should be corrected, since Ref. [18], by Zhong and Dong (1999), already used a “3-D fifth-order shock fitting scheme” on a blunt 2:1 elliptical cone. Likewise, the implicit line-relaxation approach for high-order shock fitting originates from Ref. [10], which is cited only as having “also been investigated”}\end{quote}
+\done{已完成：明确Zhong/Dong三维五阶椭圆锥先例与Chen/Fu隐式线松弛贡献。}\par
+{\small 证据：\texttt{revision/\allowbreak{}final\_\allowbreak{}text\_\allowbreak{}audit.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.M02：Ma、M\ensuremath{\infty}及附录M混用}
+已完整完成\par
+\begin{quote}\small \done{p. 6, Eqs. (3) and (6): M a is used here, M\ensuremath{\infty} elsewhere and M in Appendix B}\end{quote}
+\done{已完成：统一M\ensuremath{\infty}及局部/相对Mach记号。}\par
+{\small 证据：\texttt{revision/\allowbreak{}final\_\allowbreak{}text\_\allowbreak{}audit.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.M03：Sutherland系数单位及110.33/110.4 K不一致}
+已完整完成\par
+\begin{quote}\small \done{p. 7, Eq. (5): µ0 needs units. The code uses S \ensuremath{\ast} = 110.4 K in Module\_Constant.f90, not 110.33 K as stated}\end{quote}
+\done{已完成：补黏度系数单位；S*=110.4 K与基准代码一致。}\par
+{\small 证据：\texttt{revision/\allowbreak{}final\_\allowbreak{}text\_\allowbreak{}audit.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.M04：H与h分别存在符号冲突}
+已完整完成\par
+\begin{quote}\small \done{Notation clashes: H denotes the shock height and, in Appendix B, the total enthalpy; h denotes the grid-distribution function of Eq. (7) and the wall-normal distance in Fig. 12}\end{quote}
+\done{已完成：区分激波H、总焓Htot、分布函数g(\ensuremath{\eta})和壁距h。}\par
+{\small 证据：\texttt{revision/\allowbreak{}final\_\allowbreak{}text\_\allowbreak{}audit.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.M05：残差范数未定义}
+已完整完成\par
+\begin{quote}\small \done{p. 11 and Fig. 3: please define the residual norm}\end{quote}
+\done{已完成：按实际代码定义MPI局部平均绝对更新范数、采样范围及归一化，并说明它不是真实RHS范数。}\par
+{\small 证据：\texttt{revision/\allowbreak{}final\_\allowbreak{}text\_\allowbreak{}audit.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.M06：抛物线雷诺数类型及量纲来流状态不完整}
+已完整完成\par
+\begin{quote}\small \done{p. 15: Is Re\ensuremath{\infty} = 6026.6 really a unit Reynolds number, or the Reynolds number based on Lref = 0.1 m, as in Zhong (2001)? Please also give p\ensuremath{\infty} or \ensuremath{\rho}\ensuremath{\infty} , so that the dimensional state is fully defined}\end{quote}
+\done{已完成：明确6026.6为Lref=0.1 m上的Re；给出明确气体常数下可重建的\ensuremath{\rho}\ensuremath{\infty}、p\ensuremath{\infty}，不冒称找回历史配置。}\par
+{\small 证据：\texttt{revision/\allowbreak{}parabola\_\allowbreak{}dimensional\_\allowbreak{}reconstruction.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.M07：表6比较区间超出图5所示范围}
+已完整完成\par
+\begin{quote}\small \done{Table 6: the x ranges extend to x \ensuremath{\approx} 1.4, whereas Fig. 5 stops at x = \ensuremath{-}0.5. Please show the whole comparison range (possibly in an Appendix)}\end{quote}
+\done{已完成：已找到原曲线、复算原表，重绘覆盖所有表列比较区间。}\par
+{\small 证据：\texttt{results/\allowbreak{}pointwise\_\allowbreak{}short/\allowbreak{}parabola\_\allowbreak{}errors.csv}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.M08：图5(c)曲线配色与(a/b)不一致}
+已完整完成\par
+\begin{quote}\small \done{Fig. 5(c): the colours of the on-surface and behind-shock curves are swapped with respect to panels (a) and (b), please correct}\end{quote}
+\done{已完成：墙面蓝实线、激波后红虚线，在四个抛物前缘面板保持一致。}\par
+{\small 证据：\texttt{revision/\allowbreak{}pointwise\_\allowbreak{}figure\_\allowbreak{}assets.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.M09：部分云图缺色条或等值线数值}
+部分完成\par
+\begin{quote}\small Figs. 4(b), 6 and 8(b): no contour levels or colour bars are given\end{quote}
+\done{已完成：图8恢复原网格/云图并保留U、P的完整数值色标；图4(c)保留14级温度等值线及重建说明。}\par
+未完成：图6的181\ensuremath{\times}161\ensuremath{\times}8原始扰动场及其等值线设置仍待匹配。\par
+{\small 证据：\texttt{results/\allowbreak{}five\_\allowbreak{}degree\_\allowbreak{}deep\_\allowbreak{}search/\allowbreak{}recovered\_\allowbreak{}nose5\_\allowbreak{}30x101x40/\allowbreak{}comparison\_\allowbreak{}report.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.M10：图12温度刻度不便阅读}
+已完整完成\par
+\begin{quote}\small \done{Fig. 12: please use round tick values instead of 5.66, 3.76 and 2.19 for T}\end{quote}
+\done{已完成：从原VTS保留六条剖面的所有采样值，温度轴改为圆整刻度。}\par
+{\small 证据：\texttt{inputs/\allowbreak{}pointwise\_\allowbreak{}sources/\allowbreak{}hifire\_\allowbreak{}profiles/\allowbreak{}profiles\_\allowbreak{}metadata.json}}\par
+\Needspace{7\baselineskip}
+\subsection*{R1.M11：图13(a)标为晚时但从t=0显示}
+已完整完成\par
+\begin{quote}\small \done{Fig. 13(a): the caption speaks of “late-time” histories, but the record is shown from t = 0}\end{quote}
+\done{已完成：图13(a)图注已明确包含启动阶段，不再把从t=0起的记录称作晚时历史。}\par
+{\small 证据：\texttt{revision/\allowbreak{}final\_\allowbreak{}text\_\allowbreak{}audit.json}}\par
+\end{document}

@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "case_count": 11,
+  "source_and_binary_hashes_verified": true,
+  "baseflow_grid_physics_partition_contracts": "PASS",
+  "paired_steps_and_export_times": "PASS",
+  "warm_starts_are_not_accepted_baseflows": true,
+  "all_run_gates_blocked": true,
+  "no_MPI_or_solver_or_pilot_launched": true,
+  "frequency_and_historical_FFT_changed": false,
+  "details": [
+    {
+      "case": "A01_cylinder_G1",
+      "static_integrity": "PASS",
+      "launch": "BLOCKED",
+      "baseflow": null,
+      "ranks": 4
+    },
+    {
+      "case": "A02_cylinder_G2",
+      "static_integrity": "PASS",
+      "launch": "BLOCKED",
+      "baseflow": null,
+      "ranks": 8
+    },
+    {
+      "case": "A03_cylinder_G3",
+      "static_integrity": "PASS",
+      "launch": "BLOCKED",
+      "baseflow": null,
+      "ranks": 4
+    },
+    {
+      "case": "B01_parabola_baseflow",
+      "static_integrity": "PASS",
+      "launch": "BLOCKED",
+      "baseflow": null,
+      "ranks": 1
+    },
+    {
+      "case": "B02_parabola_NS_eps5.00e-04",
+      "static_integrity": "PASS",
+      "launch": "BLOCKED",
+      "baseflow": "B01_parabola_baseflow",
+      "ranks": 1
+    },
+    {
+      "case": "B03_parabola_NS_eps2.50e-04",
+      "static_integrity": "PASS",
+      "launch": "BLOCKED",
+      "baseflow": "B01_parabola_baseflow",
+      "ranks": 1
+    },
+    {
+      "case": "B04_parabola_NS_eps1.25e-04",
+      "static_integrity": "PASS",
+      "launch": "BLOCKED",
+      "baseflow": "B01_parabola_baseflow",
+      "ranks": 1
+    },
+    {
+      "case": "B05_parabola_LNS",
+      "static_integrity": "PASS",
+      "launch": "BLOCKED",
+      "baseflow": "B01_parabola_baseflow",
+      "ranks": 1
+    },
+    {
+      "case": "C01_cone3D_baseflow",
+      "static_integrity": "PASS",
+      "launch": "BLOCKED",
+      "baseflow": null,
+      "ranks": 8
+    },
+    {
+      "case": "C02_cone3D_NS",
+      "static_integrity": "PASS",
+      "launch": "BLOCKED",
+      "baseflow": "C01_cone3D_baseflow",
+      "ranks": 8
+    },
+    {
+      "case": "C03_cone3D_LNS",
+      "static_integrity": "PASS",
+      "launch": "BLOCKED",
+      "baseflow": "C01_cone3D_baseflow",
+      "ranks": 8
+    }
+  ]
+}

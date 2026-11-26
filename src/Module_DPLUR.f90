@@ -1521,6 +1521,13 @@ subroutine DPLUR_Solver
     ShockH_old= ShockH;
     ShockV_old= ShockV;
 
+  ! Legacy analytic derivatives are approximate line-matrix coefficients only.
+  ! Populate them, then restore conservative geometry and physical caches.
+  if(ModelType == 1)then
+    call Calculate_Jaco_Implicit
+  else
+    call Singular_Calculate_Jaco_Implicit
+  endif
   ! The first step for a DPLUR iteration is to calculate the flux 
   call Calculate_Flux                 ! Calculate the dUcons0
   call Calculate_ShockAC3D_Implicit   ! Calculate the ShockAC
@@ -1536,16 +1543,9 @@ subroutine DPLUR_Solver
   ShockH = ShockH_old + dShockH;
   ShockV = ShockV_old + dShockV;
 
-  ! Here we recalculate the Jacobian matrix again
-  if(ModelType == 1) then
-    call Calculate_Jaco_Implicit  
-  else    
-    call Singular_Calculate_Jaco_Implicit
-  endif
-  
-  
-  call Update_Variables
-   
+  ! Never leave legacy analytic metrics active at the accepted state.
+  call Calculate_Flux
+
 end subroutine DPLUR_Solver
 
 END Module DPLUR

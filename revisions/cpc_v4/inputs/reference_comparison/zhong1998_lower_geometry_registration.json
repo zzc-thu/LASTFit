@@ -1,0 +1,16 @@
+{
+  "registration": {
+    "flow_axis_pixel_y": 640.0,
+    "outlet_shear": -0.009424607257225041,
+    "outlet_intercept": 353.84281204893824,
+    "x_pixels_per_radius": 229.64327436222945,
+    "y_pixels_per_radius": 227.12615849219048,
+    "wall_radial_rms_source_pixels": 0.4997330667632253,
+    "wall_radial_max_source_pixels": 2.1086774517564137,
+    "transform": "X=1+(pixel_x-outlet_shear*pixel_y-outlet_intercept)/sx;Y=(axis_y-pixel_y)/sy",
+    "policy": "One affine scan calibration from lower-half geometry only. No per-isotherm shifts, no alignment to present contours."
+  },
+  "source_sha256": "8026e6ea2c72bb837c58db322192accbbbb57ec92b11550d84fab45ef9adc5c6",
+  "source": "Zhong1998Figure16 lower numerical half only",
+  "note": "Frozen source-only wall,stagnation-axis,outlet calibration. The present field is not used in this calibration."
+}

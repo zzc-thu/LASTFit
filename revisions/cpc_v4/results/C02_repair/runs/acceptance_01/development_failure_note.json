@@ -1,0 +1,5 @@
+{
+  "accepted": false,
+  "reason": "Interrupted: independent NS reference exposed missing H/V halo refresh before global coordinate construction. The shared primal already refreshed H/V. Rerun required after global adapter repair.",
+  "old_results_preserved": true
+}

@@ -1,0 +1,21 @@
+{
+  "backend": "Python",
+  "archetype": "image plate + quantitative diagnostic",
+  "claim": "Restore original visual context and expose the 7-degree archive versus 5-degree reference mismatch.",
+  "panels": {
+    "original": "Unmodified grid and complete contour screenshot including both original numerical colour scales.",
+    "a_b": "Native archived pressure distributions and independently digitized Li Figure 3 solid lines.",
+    "c": "Windward-minus-leeward differences from each source separately; different cone geometry explicitly labelled."
+  },
+  "exports": [
+    "PDF",
+    "editable SVG",
+    "PNG"
+  ],
+  "font": "Times New Roman",
+  "risks": [
+    "Different cone half-angles preclude a numerical validation-error claim.",
+    "Pixel reading precision is not experimental uncertainty."
+  ],
+  "preview_only": true
+}

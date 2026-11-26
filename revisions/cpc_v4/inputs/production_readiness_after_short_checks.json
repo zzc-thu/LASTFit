@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-25",
+  "code": "code/LASTFit_implicit_repair",
+  "native_implicit": "PASS",
+  "Taylor": "PASS",
+  "zero_step_physical_grids": "PASS (8 cases; 68 field comparisons)",
+  "ready_for_production": false,
+  "design_configs": 6,
+  "production_flows_started": false,
+  "frequency_sampling_changed": false,
+  "remaining": [
+    "Production convergence and accuracy",
+    "3D NS/LNS response",
+    "Outlet reflection",
+    "Optimized performance",
+    "Historical input/data provenance",
+    "Linux build"
+  ],
+  "long_run_list": "revision/长时间计算任务清单.md",
+  "temporal_native": "PASS: 4 configurations",
+  "current_build_Taylor_spot": "PASS: 2 configurations; 120 checks",
+  "new_LNS_histories_required": true
+}

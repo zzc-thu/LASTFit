@@ -1,0 +1,71 @@
+{
+  "status": "PASS_SOURCE_TOPOLOGY_AND_PREVIEW_VISUAL_QA",
+  "reference_methods": [
+    "Kopriva spectral",
+    "Zhong fifth-order"
+  ],
+  "common_levels": [
+    4.25,
+    4.5,
+    4.75,
+    5.0,
+    5.25,
+    5.5,
+    5.75,
+    6.0,
+    6.25,
+    6.5,
+    6.75,
+    7.0,
+    7.25,
+    7.5
+  ],
+  "common_limits": {
+    "x": [
+      -0.54,
+      1.0
+    ],
+    "y": [
+      -2.7,
+      0.0
+    ]
+  },
+  "equal_axes": true,
+  "reference_sources_separate": true,
+  "source_data": "reference_curves_common_coordinates.csv",
+  "source_comparison_is_digitisation_crosscheck": true,
+  "source_curves_are_not_averaged": true,
+  "computed_field_sha256": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5",
+  "CFD_values_modified": false,
+  "per_curve_alignment": false,
+  "production_runs_launched": false,
+  "paper_replaced": false,
+  "style": {
+    "paper_fraction": 0.44,
+    "canvas_width_in": 3.7,
+    "print_scale": 0.7490955522451584,
+    "final_points": {
+      "axis_pt": 11.062031880161323,
+      "tick_pt": 8.407144228922606,
+      "legend_pt": 8.407144228922606,
+      "title_pt": 10.177069329748416,
+      "line_pt": 0.9,
+      "axes_pt": 0.65,
+      "grid_pt": 0.35,
+      "marker_pt": 3.2
+    }
+  },
+  "files_sha256": {
+    "figures_new\\short_completion\\cylinder_temperature_threeway_preview.png": "bb1d90403003334db5362f4bbbfc69d76c609a671107c27a24c0ce61eaee7b7b",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_preview.pdf": "d47a7acb9a58f5f919140ea14d157922a6007e2728746af16ee679586ed9d26f",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_preview.svg": "d18126fd59c4db61263e1706ac87326dfe6422cac90c02c9e61fd2fcb33ab8b7",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_outlet.png": "fbd8c5850ef6e7415ff52e919b8939df469ce5ee401696d306923c026acf029d",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_outlet.pdf": "f5b55d48fd04418ca6bfeed86b1b0dc162d04dea95c783c903b44986df6f2584",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_outlet.svg": "7ae6f5015659fa68feb5ab2ecf2e29ee072d118b3da90d7436ed583bde8ea1aa"
+  },
+  "visual_qa": {
+    "fullfield": true,
+    "outlet_zoom": true,
+    "source_overlay": true
+  }
+}

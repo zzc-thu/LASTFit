@@ -1,0 +1,61 @@
+{
+  "status": "AWAITING_VISUAL_QA",
+  "registration": {
+    "flow_axis_pixel_y": 640.1011794895073,
+    "flow_axis_pixel_x_reference": 50.0,
+    "flow_axis_slope": -0.00480687917135112,
+    "outlet_shear": 0.008026437658887449,
+    "outlet_intercept": 349.32211035670116,
+    "x_pixels_per_radius": 237.62311504801008,
+    "y_pixels_per_radius": 234.84453053513812
+  },
+  "source_extraction": "extraction_manifest.json",
+  "source_field_sha256": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5",
+  "common_display_limits": {
+    "x": [
+      -0.54,
+      1.0
+    ],
+    "y": [
+      -2.7,
+      0.0
+    ]
+  },
+  "reference_and_present_levels": [
+    4.25,
+    4.5,
+    4.75,
+    5.0,
+    5.25,
+    5.5,
+    5.75,
+    6.0,
+    6.25,
+    6.5,
+    6.75,
+    7.0,
+    7.25,
+    7.5
+  ],
+  "source_components": 16,
+  "interpretation": "Fourteen-level spectral reference from the upper half of Zhong Figure16, attributed there to Kopriva. Native-source interpolation under numerals and brief scan gaps; source-only tangent continuation at the fixed outlet. No present-field prior.",
+  "identical_spatial_window_and_aspect_for_both": true,
+  "computed_values_modified": false,
+  "style": {
+    "paper_fraction": 0.44,
+    "canvas_width_in": 3.7,
+    "print_scale": 0.7490955522451584,
+    "final_points": {
+      "axis_pt": 11.062031880161323,
+      "tick_pt": 8.407144228922606,
+      "legend_pt": 8.407144228922606,
+      "title_pt": 10.177069329748416,
+      "line_pt": 0.9,
+      "axes_pt": 0.65,
+      "grid_pt": 0.35,
+      "marker_pt": 3.2
+    }
+  },
+  "production_runs_launched": false,
+  "paper_replaced": false
+}

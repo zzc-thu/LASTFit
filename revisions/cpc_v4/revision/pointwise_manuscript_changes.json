@@ -1,0 +1,122 @@
+[
+  {
+    "IDs": "R1.9a/9b/M07/M08/M10",
+    "old": "Figure/Compare_P.png",
+    "new": "figures_new/pointwise/parabola_p.pdf"
+  },
+  {
+    "IDs": "R1.9a/9b/M07/M08/M10",
+    "old": "Figure/Compare_W.png",
+    "new": "figures_new/pointwise/parabola_w.pdf"
+  },
+  {
+    "IDs": "R1.9a/9b/M07/M08/M10",
+    "old": "Figure/Compare_dpdx.png",
+    "new": "figures_new/pointwise/parabola_dp.pdf"
+  },
+  {
+    "IDs": "R1.9a/9b/M07/M08/M10",
+    "old": "Figure/dp2dx2.png",
+    "new": "figures_new/pointwise/parabola_d2p.pdf"
+  },
+  {
+    "IDs": "R1.9a/9b/M07/M08/M10",
+    "old": "Figure/Compare_P_M6A1_leeward.png",
+    "new": "figures_new/pointwise/cone_leeward.pdf"
+  },
+  {
+    "IDs": "R1.9a/9b/M07/M08/M10",
+    "old": "Figure/Compare_P_M6A1_windward.png",
+    "new": "figures_new/pointwise/cone_windward.pdf"
+  },
+  {
+    "IDs": "R1.9a/9b/M07/M08/M10",
+    "old": "Figure/hifire_normal_profiles.png",
+    "new": "figures_new/pointwise/hifire_normal_profiles.pdf"
+  },
+  {
+    "IDs": "R1.2b/M09",
+    "old": "\\includegraphics[width=0.43\\textwidth]{Figure/mesh_M6A1.png}",
+    "new": "\\includegraphics[width=0.48\\textwidth]{figures_new/pointwise/cone_grid.pdf}"
+  },
+  {
+    "IDs": "R1.2b/M09",
+    "old": "\\includegraphics[width=0.41\\textwidth,trim=55 40 250 40,clip]{Figure/Contour_M6A1.png}",
+    "new": "\\includegraphics[width=0.48\\textwidth]{figures_new/pointwise/cone_pressure_surface.pdf}"
+  },
+  {
+    "IDs": "R1.9b: experimental source citation only; original comparison and table retained",
+    "old": "The experimental measurements provide an additional graphical reference,",
+    "new": "The experimental measurements, reported in the circular-cylinder literature by \\citet{Tewfik60} and reproduced by \\citet{Zhong98}, provide an additional graphical reference,"
+  },
+  {
+    "IDs": "R1.5/M07/M08",
+    "old": "The first and second pressure derivatives are reconstructed from the same two-dimensional shock-fitting base flow by local polynomial fitting in physical coordinates and are evaluated over the same leading-edge interval.",
+    "new": "In these steady comparison plots, $\\bar p=p/p_\\infty$; with the solver pressure convention, $\\bar p=\\gamma M_\\infty^2p$. This factor is 315 for the stated Mach-15 case. The first and second derivatives of $\\bar p$ are reconstructed from the archived pressure samples by degree-five least-squares fits to seven neighboring points in the shifted physical coordinate $x$, scaled locally for conditioning. One-sided neighbor sets are used at the endpoints. All four panels display $-1\\le x\\le1.5$, covering the tabulated comparison intervals. Blue denotes the wall and red the post-shock line in every panel."
+  },
+  {
+    "IDs": "R1.M08/2",
+    "old": "The smooth profiles in Figures \\ref{fig:para_dp} and \\ref{fig:para_d2p}, including the large but continuous variation near the nose, therefore provide evidence that the computed base flow retains the differentiability required for the nonlinear unsteady calculation.",
+    "new": "Figures \\ref{fig:para_dp} and \\ref{fig:para_d2p} are postprocessing diagnostics of these archived pressure curves. Their local fits do not independently verify the discrete viscous operator or establish its global convergence order."
+  },
+  {
+    "IDs": "R1.5",
+    "old": "$p$ & Wall & $[-0.931,",
+    "new": "$\\bar p$ & Wall & $[-0.931,"
+  },
+  {
+    "IDs": "R1.5",
+    "old": "$p$ & Post-shock & $[-0.922,",
+    "new": "$\\bar p$ & Post-shock & $[-0.922,"
+  },
+  {
+    "IDs": "R1.M07/M08/5",
+    "old": "  \\caption{Parabolic leading-edge steady-flow validation focused on the nose region: (a) pressure and (b) vorticity compared with the reference data of \\citet{Zhong01}, together with (c) first-order pressure-gradient and (d) second-order pressure-derivative diagnostics reconstructed from the present shock-fitting base flow. Panels (c) and (d) assess the smoothness of the reconstructed base-flow derivatives.}",
+    "new": "  \\caption{Parabolic-leading-edge comparison with \\citet{Zhong01} over the complete tabulated interval: (a) $\\bar p=p/p_\\infty$, (b) spanwise vorticity, (c) $\\mathrm d\\bar p/\\mathrm dx$, and (d) $\\mathrm d^2\\bar p/\\mathrm dx^2$. The wall is blue and the post-shock line red in every panel. Curves are reprocessed from archived data; derivatives use the stated seven-point local fits.}"
+  },
+  {
+    "IDs": "R1.2b/M09",
+    "old": "The present shock-fitting grid contains $30\\times101\\times40$ points, as shown together with the computed steady pressure field in Figure \\ref{fig:cone_mesh}.",
+    "new": "Figure \\ref{fig:cone_mesh} is redrawn from a recovered archive with $201\\times151\\times41$ saved nodes. Direct coordinate checks identify one polar ghost row and one periodic duplicate, leaving $200\\times151\\times40$ physical nodes. The $120\\times151\\times40$ input distributed with the baseline is a separate compact example, not this archived visualization. The source-field and curve records are distinguished in Section~\\ref{sec:reproducibility}."
+  },
+  {
+    "IDs": "R1.2b/M09",
+    "old": "Blunt-cone benchmark at $1^\\circ$ angle of attack: (a) shock-fitting computational grid and (b) steady wall-pressure distribution with velocity contours on the streamwise cross-section.",
+    "new": "Blunt-cone archive at $1^\\circ$ angle of attack: (a) subsampled wall/shock grid lines and selected normal lines from the recovered grid; (b) wall pressure $p_w/p_\\infty$ with its numerical color scale. The visualizations use the recovered field rather than an inferred scale for the earlier image."
+  },
+  {
+    "IDs": "R1.9a",
+    "old": "The slightly larger leeward discrepancy is associated with the stronger pressure variation near the nose and along the downstream expansion.",
+    "new": "The lower axes of Figure \\ref{fig:cone_pressure_compare} expose the signed discrepancies at the reference stations. These differences include reference digitization and interpolation; the figure alone does not identify their physical or discretization origin."
+  },
+  {
+    "IDs": "R1.9a",
+    "old": "  \\caption{Steady wall pressure over the blunt cone at $1^\\circ$ angle of attack: (a) leeward section and (b) windward section, compared with \\citet{Li08}.}",
+    "new": "  \\caption{Blunt-cone wall-pressure comparison: (a) leeward and (b) windward meridians. Upper axes compare the archived present curves with \\citet{Li08}; lower axes show present-minus-reference values after linear interpolation to the reference stations. Differences include digitization and interpolation effects.}"
+  },
+  {
+    "IDs": "R1.M10/M04",
+    "old": "The ordinate $h$ is the nondimensional wall-normal distance.",
+    "new": "The ordinate $h$ is the nondimensional wall-normal distance, shown in units of $10^{-3}$."
+  },
+  {
+    "IDs": "R1.2b",
+    "old": "Separate example grid; manuscript grid is $30\\times101\\times40$",
+    "new": "Separate example; recovered visualization has $200\\times151\\times40$ physical nodes"
+  },
+  {
+    "IDs": "R1.2b/reproducibility",
+    "old": "\\section{Reproducibility and Software Availability}",
+    "new": "\\section{Reproducibility and Software Availability}\n\\label{sec:reproducibility}"
+  },
+  {
+    "IDs": "R1.2b/M09/reproducibility",
+    "old": "Each case includes SHA-256 checksums for its configuration and numerical files.",
+    "new": "The source-based figure revisions additionally provide their extracted curves, source-file hashes, and plotting scripts. The recovered cone field has 100 pieces and saved extents $201\\times151\\times41$; polar half-turn and periodic-duplicate coordinate checks have zero discrepancy. Its principal-meridian pressures differ from the separately archived one-dimensional exports by at most $3.95\\times10^{-5}$ of the maximum pressure. They are therefore recorded as closely corresponding archive products, not certified identical iteration snapshots. The original production configuration for these exports has not been recovered. A separate parabolic perturbation field with $181\\times241\\times8$ nodes is not substituted for the reported $181\\times161\\times8$ response dataset.\n\nEach case includes SHA-256 checksums for its configuration and numerical files."
+  },
+  {
+    "IDs": "R1.9b",
+    "old": "\\end{thebibliography}",
+    "new": "\\bibitem[Tewfik and Giedt(1960)]{Tewfik60}\nO. K. Tewfik, W. H. Giedt,\nHeat transfer, recovery factor, and pressure distributions around a circular cylinder, normal to a supersonic rarefied-air stream,\nJournal of the Aerospace Sciences 27 (10) (1960) 721--729.\n\\url{https://doi.org/10.2514/8.8737}.\n\n\\end{thebibliography}"
+  }
+]

@@ -1,0 +1,82 @@
+## src/Calculate_Flux.f90:430-450
+
+430:    
+431:   !write(*,*),'Fpdxi(:,nx_local,1,1)+Fmdxi(:,nx_local,1,1)',invFlux(:,nx_local,Ny-1,1)
+432:   
+433:   call SOLVE_LD_outflow
+434: 
+435:   
+436:   if(npx == npx0 - 1)then
+437:     ic = nx_local 
+438:      do kc = 1, nz_local
+439:         do jc = 2, Ny-1
+440:             do iVar = 1, NumVar
+441:              invFlux(iVar,ic,jc,kc) = invFhatdxi_new(iVar,ic,jc,kc) + Gpdeta(iVar,ic,jc,kc) + Gmdeta(iVar,ic,jc,kc) + Hpdzeta(iVar,ic,jc,kc) + Hmdzeta(iVar,ic,jc,kc);
+442:             enddo
+443:         enddo
+444:      enddo
+445:   endif
+446: 
+447:   !if (npx == npx0 - 1) then
+448:   !    write(*,*),'Fpdxi(:,nx_local,1,1)+Fmdxi(:,nx_local,1,1)',Fpdxi(1,nx_local,:,1)+Fmdxi(1,nx_local,:,1)
+449:   !    write(*,*),'Fpdxi(:,nx_local,1,1)+Fmdxi(:,nx_local,1,1)',invFlux(:,nx_local,Ny-1,1)
+450:   !endif
+## src/Calculate_Flux.f90:531-570
+
+531:         dxidz_J(ic,jc,kc) = dxidz(ic,jc,kc) / Jaco(ic,jc,kc)
+532:         dxidt_J(ic,jc,kc) = dxidt(ic,jc,kc) / Jaco(ic,jc,kc)
+533:         
+534:      enddo
+535:     enddo
+536:    enddo
+537:   endif 
+538: 
+539:   
+540:   if(npx == npx0 - 1) then   
+541:   ic = nx_local 
+542:   do kc = 1, nz_local
+543:    do jc = 1, Ny
+544: 
+545:       l_xi_abs(ic,jc,kc) = 1.0_rk/sqrt(dxidx(ic,jc,kc)*dxidx(ic,jc,kc) + &
+546:                                       &dxidy(ic,jc,kc)*dxidy(ic,jc,kc) + &
+547:                                       &dxidz(ic,jc,kc)*dxidz(ic,jc,kc))
+548:       
+549:       l_xi1(ic,jc,kc) = l_xi_abs(ic,jc,kc)*dxidx(ic,jc,kc)
+550:       l_xi2(ic,jc,kc) = l_xi_abs(ic,jc,kc)*dxidy(ic,jc,kc)
+551:       l_xi3(ic,jc,kc) = l_xi_abs(ic,jc,kc)*dxidz(ic,jc,kc)
+552:       
+553:       v_cdot_I(ic,jc,kc)   = U(ic,jc,kc)*l_xi1(ic,jc,kc) + &
+554:                             &V(ic,jc,kc)*l_xi2(ic,jc,kc) + &
+555:                             &W(ic,jc,kc)*l_xi3(ic,jc,kc) + dxidt(ic,jc,kc)
+556:        
+557:       Mach_local(ic,jc,kc) = v_cdot_I(ic,jc,kc) / Cs(ic,jc,kc)
+558:       
+559:       Mach2_local(ic,jc,kc) = (U(ic,jc,kc)**2 + V(ic,jc,kc)**2 + W(ic,jc,kc)**2) / (Cs(ic,jc,kc)**2)
+560: 
+561:       enddo
+562:   enddo
+563:   ! 
+564:   !  !maxMach2 = maxval(Mach2_local)
+565:   
+566:   ic = nx_local 
+567:   do kc = 1, nz_local
+568:    do jc = 1, Ny
+569:       
+570:      if (Mach_local(ic,jc,kc) < 1.0_rk )then
+## src/Calculate_Flux.f90:640-654
+
+640:        enddo
+641:        
+642:            
+643:           do m = 1, 4
+644:                LODI_L(m,ic,jc,kc) = 0.0_rk
+645:             do l = 1, NumVar 
+646:                LODI_L(m,ic,jc,kc) = LODI_L(m,ic,jc,kc) + P_Jinv(m,l) * Jaco(ic,jc,kc) * V_temp(l)
+647:             enddo
+648:           enddo
+649:           
+650:                LODI_L(5,ic,jc,kc) = sigma_out*(1.d0 - Mach_local(ic,jc,kc)**2)*(P(ic,jc,kc)-P_inf*(Gamma * Mach_Ref * Mach_Ref))/Rho(ic,jc,kc)
+651: 
+652:          
+653:                
+654:                

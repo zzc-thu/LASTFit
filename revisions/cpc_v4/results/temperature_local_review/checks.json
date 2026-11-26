@@ -1,0 +1,34 @@
+{
+  "status": "PASS_LOCAL_SOURCE_END_REVIEW",
+  "components": 32,
+  "trimmed_wall_ends": 3,
+  "completed_shock_junctions": 22,
+  "completely_unchanged_components": 10,
+  "retained_original_points_bit_identical": 14877,
+  "max_extension_source_ink_distance_pixels": 1.0009912855601735,
+  "common_coordinate_export_verified": true,
+  "reference_registration_unchanged": true,
+  "source_and_paper_sha256": {
+    "inputs/reference_comparison/zhong1998_figure16.png": "8026e6ea2c72bb837c58db322192accbbbb57ec92b11550d84fab45ef9adc5c6",
+    "results/available_restart_audit/circular_cylinder_midspan.npz": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5",
+    "cpc_new_CPCstyle_CPC_v4.tex": "79ec4f9c9318fc295494b951ffed0a39fd3f7a3bc908df033d8fc938436b59cb",
+    "output/pdf/manuscript_v4_reused_results.pdf": "8918ea828066fc06fe6a9e61f5bda8e933ecdb989dc6e1877f360679dfade07b"
+  },
+  "export_sha256": {
+    "figures_new\\short_completion\\cylinder_temperature_threeway_local_corrected_preview.png": "10c5f93139d9dccf5e58e729ff3b348a020f88a404c30bc4f384f7fd5ed64258",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_local_corrected_preview.pdf": "657d91e26d541f1afd515efedee28df91fd7e95884f235862655c4a8879789cd",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_local_corrected_preview.svg": "bd562e61b12e69394c045dd449645e9934e7d132cfb5ebab91a20faaea160cba",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_local_corrected_outlet.png": "4c9f8c8134e7d15b12c8dfd38f22851d2564eb745302280254f784290776ae10",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_local_corrected_outlet.pdf": "255a14e5708536943b4b245cc8c6b281756b93ab6a16005d3877fdcc68a31fa4",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_local_corrected_outlet.svg": "126d2b950830897847a6133964f38bcc4481fbb175f96e7db2d7f328e8d2c1f3",
+    "figures_new\\short_completion\\cylinder_temperature_wall_local_corrected.png": "f7d734c5b458237a7a1ed9cd3e0119b276f629947a602202b96d169e5d3c538e",
+    "figures_new\\short_completion\\cylinder_temperature_wall_local_corrected.pdf": "055994dc6f10d88af9d406410250169e103ad4a76929c44c65b41abb92198724",
+    "figures_new\\short_completion\\cylinder_temperature_wall_local_corrected.svg": "2f86b960482063a2ec400522b0e15f3423743d6c0d4ab9045f25d5d348f24b0f",
+    "figures_new\\short_completion\\cylinder_temperature_shock_local_corrected.png": "9e79347a2dce17b6dd5e2af521388b820ec9a16231331761ef0b780bd2009ac2",
+    "figures_new\\short_completion\\cylinder_temperature_shock_local_corrected.pdf": "05f8015fb6a9d4e643f444e8e5d3a53f94ed77c23a3c76eceba825578e90f437",
+    "figures_new\\short_completion\\cylinder_temperature_shock_local_corrected.svg": "f492bb052bc04fe018bd9e346d923037613e03b401ba52d744c695aaf62fe273"
+  },
+  "source_digitation_check_only": true,
+  "CFD_values_modified": false,
+  "paper_replaced": false
+}

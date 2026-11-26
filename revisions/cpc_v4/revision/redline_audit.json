@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "retained_tokens_without_baseline_provenance": {},
+  "original_baseline_sha256": "f2b45f2af20939d1e39c42917f3f81fc187583fc98151e8e1c8d8d402acf89c5",
+  "tex_sha256": "c34f1c0f59547344909ded2639031b955243238c5e40cd670bd78e044cc14e93",
+  "matches_generated_revision_hash": true,
+  "rule": "Per-change lexical diff constructs black text from equal original tokens. Independent retained-token multiplicity check plus exact generated-source hash. Deletions retained in source and red-struck in full comparison. This provenance check is not a claim of unique global diff alignment. Non-rendering preamble excluded."
+}

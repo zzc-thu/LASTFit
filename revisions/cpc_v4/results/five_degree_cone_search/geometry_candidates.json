@@ -1,0 +1,1719 @@
+[
+  {
+    "path": "F:\\3D_SF\\SF_3D_singular_10deg\\SF_3D\\INIT\\Initial_grid.pvts",
+    "snapshots_in_directory": 1,
+    "kind": "grid",
+    "related_configurations": [],
+    "status": "UNREADABLE_WITH_CURRENT_READER",
+    "error": "operands could not be broadcast together with shapes (12,40,3) (12,41,3) (12,40,3) "
+  },
+  {
+    "path": "F:\\3D_SF\\SF_3D_singular_10deg\\SF_3D\\RESU\\Result_00000081.pvts",
+    "snapshots_in_directory": 82,
+    "kind": "field",
+    "related_configurations": [],
+    "whole_extent": [
+      0,
+      41,
+      1,
+      51,
+      1,
+      41
+    ],
+    "pieces": 4,
+    "piece_files": [
+      {
+        "file": "F:\\3D_SF\\SF_3D_singular_10deg\\SF_3D\\RESU\\RESU_Part_00000081_00000.vts",
+        "bytes": 1524363
+      },
+      {
+        "file": "F:\\3D_SF\\SF_3D_singular_10deg\\SF_3D\\RESU\\RESU_Part_00000081_00001.vts",
+        "bytes": 1407267
+      },
+      {
+        "file": "F:\\3D_SF\\SF_3D_singular_10deg\\SF_3D\\RESU\\RESU_Part_00000081_00002.vts",
+        "bytes": 1407267
+      },
+      {
+        "file": "F:\\3D_SF\\SF_3D_singular_10deg\\SF_3D\\RESU\\RESU_Part_00000081_00003.vts",
+        "bytes": 1290171
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 10.065398371661683,
+        "max_radial_fit_error": 0.0018405386175428529,
+        "x_range": [
+          0.0001400072214892134,
+          1.0
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 10.065399090592122,
+        "max_radial_fit_error": 0.0018405253880455774,
+        "x_range": [
+          0.0001400072214892134,
+          1.0
+        ]
+      },
+      {
+        "k": 20,
+        "half_angle_deg": 10.065398371661683,
+        "max_radial_fit_error": 0.0018405386175428529,
+        "x_range": [
+          0.0001400072214892134,
+          1.0
+        ]
+      },
+      {
+        "k": 21,
+        "half_angle_deg": 10.065399090592122,
+        "max_radial_fit_error": 0.0018405253880455774,
+        "x_range": [
+          0.0001400072214892134,
+          1.0
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 10.065398731126901,
+    "cone_fit_residual": 0.0018405386175428529,
+    "geometry_matches_5deg": false,
+    "status": "GEOMETRY_MEASURED"
+  },
+  {
+    "path": "F:\\3D_SF\\SF_3D_singular_10deg\\SF_3D\\RESU_unsteady\\Result_00672.pvts",
+    "snapshots_in_directory": 673,
+    "kind": "field",
+    "related_configurations": [],
+    "whole_extent": [
+      1,
+      81,
+      1,
+      51,
+      1,
+      8
+    ],
+    "pieces": 1,
+    "piece_files": [
+      {
+        "file": "F:\\3D_SF\\SF_3D_singular_10deg\\SF_3D\\RESU_unsteady\\RESU_Part_00672_00000.vts",
+        "bytes": 1852803
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 11.397852476966378,
+        "max_radial_fit_error": 0.015486425355994482,
+        "x_range": [
+          0.0,
+          2.5
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 7.486040830827428,
+        "max_radial_fit_error": 0.004641231053711725,
+        "x_range": [
+          0.0,
+          2.5
+        ]
+      },
+      {
+        "k": 4,
+        "half_angle_deg": 2.44574720545042,
+        "max_radial_fit_error": 0.0001694739651045829,
+        "x_range": [
+          0.0,
+          2.5
+        ]
+      },
+      {
+        "k": 5,
+        "half_angle_deg": 1.9737159432130191,
+        "max_radial_fit_error": 8.92523215472174e-05,
+        "x_range": [
+          0.0,
+          2.5
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 4.965894018138924,
+    "cone_fit_residual": 0.015486425355994482,
+    "geometry_matches_5deg": false,
+    "status": "GEOMETRY_MEASURED"
+  },
+  {
+    "path": "F:\\3D_SF\\SF_3D_singular_qwen\\SF_3D\\RESU_unsteady\\Result_00672.pvts",
+    "snapshots_in_directory": 673,
+    "kind": "field",
+    "related_configurations": [],
+    "whole_extent": [
+      1,
+      81,
+      1,
+      51,
+      1,
+      8
+    ],
+    "pieces": 1,
+    "piece_files": [
+      {
+        "file": "F:\\3D_SF\\SF_3D_singular_qwen\\SF_3D\\RESU_unsteady\\RESU_Part_00672_00000.vts",
+        "bytes": 1852803
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 11.397852476966378,
+        "max_radial_fit_error": 0.015486425355994482,
+        "x_range": [
+          0.0,
+          2.5
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 7.486040830827428,
+        "max_radial_fit_error": 0.004641231053711725,
+        "x_range": [
+          0.0,
+          2.5
+        ]
+      },
+      {
+        "k": 4,
+        "half_angle_deg": 2.44574720545042,
+        "max_radial_fit_error": 0.0001694739651045829,
+        "x_range": [
+          0.0,
+          2.5
+        ]
+      },
+      {
+        "k": 5,
+        "half_angle_deg": 1.9737159432130191,
+        "max_radial_fit_error": 8.92523215472174e-05,
+        "x_range": [
+          0.0,
+          2.5
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 4.965894018138924,
+    "cone_fit_residual": 0.015486425355994482,
+    "geometry_matches_5deg": false,
+    "status": "GEOMETRY_MEASURED"
+  },
+  {
+    "path": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\Result_00000500.pvts",
+    "snapshots_in_directory": 1,
+    "kind": "field",
+    "related_configurations": [],
+    "whole_extent": [
+      0,
+      200,
+      1,
+      151,
+      1,
+      41
+    ],
+    "pieces": 100,
+    "piece_files": [
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00000.vts",
+        "bytes": 839259
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00025.vts",
+        "bytes": 915363
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00050.vts",
+        "bytes": 915363
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00075.vts",
+        "bytes": 915363
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00001.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00026.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00051.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00076.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00002.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00027.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00052.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00077.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00003.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00028.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00053.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00078.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00004.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00029.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00054.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00079.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00005.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00030.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00055.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00080.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00006.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00031.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00056.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00081.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00007.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00032.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00057.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00082.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00008.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00033.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00058.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00083.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00009.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00034.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00059.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00084.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00010.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00035.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00060.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00085.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00011.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00036.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00061.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00086.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00012.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00037.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00062.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00087.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00013.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00038.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00063.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00088.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00014.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00039.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00064.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00089.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00015.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00040.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00065.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00090.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00016.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00041.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00066.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00091.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00017.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00042.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00067.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00092.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00018.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00043.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00068.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00093.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00019.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00044.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00069.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00094.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00020.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00045.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00070.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00095.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00021.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00046.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00071.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00096.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00022.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00047.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00072.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00097.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00023.vts",
+        "bytes": 932275
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00048.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00073.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00098.vts",
+        "bytes": 1016835
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00024.vts",
+        "bytes": 839259
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00049.vts",
+        "bytes": 915363
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00074.vts",
+        "bytes": 915363
+      },
+      {
+        "file": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\RESU_Part_00000500_00099.vts",
+        "bytes": 915363
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 7.000000999625161,
+        "max_radial_fit_error": 6.85588227300471e-08,
+        "x_range": [
+          4.150340100750327e-05,
+          3.0
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 6.999999755116475,
+        "max_radial_fit_error": 6.454865864036208e-08,
+        "x_range": [
+          4.150340100750327e-05,
+          3.0
+        ]
+      },
+      {
+        "k": 20,
+        "half_angle_deg": 7.000000999625161,
+        "max_radial_fit_error": 6.85588227300471e-08,
+        "x_range": [
+          4.150340100750327e-05,
+          3.0
+        ]
+      },
+      {
+        "k": 21,
+        "half_angle_deg": 6.999999755116475,
+        "max_radial_fit_error": 6.454865864036208e-08,
+        "x_range": [
+          4.150340100750327e-05,
+          3.0
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 7.000000377370818,
+    "cone_fit_residual": 6.85588227300471e-08,
+    "geometry_matches_5deg": false,
+    "status": "GEOMETRY_MEASURED"
+  },
+  {
+    "path": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\INIT\\Initial_grid.pvts",
+    "snapshots_in_directory": 1,
+    "kind": "grid",
+    "related_configurations": [],
+    "whole_extent": [
+      1,
+      120,
+      1,
+      151,
+      1,
+      40
+    ],
+    "pieces": 8,
+    "piece_files": [
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\INIT\\INIT_GridPart00000.vts",
+        "bytes": 1180238
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\INIT\\INIT_GridPart00004.vts",
+        "bytes": 1180238
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\INIT\\INIT_GridPart00001.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\INIT\\INIT_GridPart00005.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\INIT\\INIT_GridPart00002.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\INIT\\INIT_GridPart00006.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\INIT\\INIT_GridPart00003.vts",
+        "bytes": 1180238
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\INIT\\INIT_GridPart00007.vts",
+        "bytes": 1180238
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      },
+      {
+        "k": 20,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      },
+      {
+        "k": 21,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 5.000000572641294,
+    "cone_fit_residual": 6.882601122359944e-08,
+    "geometry_matches_5deg": true,
+    "status": "GEOMETRY_MEASURED"
+  },
+  {
+    "path": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\RESU\\Result_00000000.pvts",
+    "snapshots_in_directory": 1,
+    "kind": "field",
+    "related_configurations": [],
+    "whole_extent": [
+      0,
+      120,
+      1,
+      151,
+      1,
+      41
+    ],
+    "pieces": 8,
+    "piece_files": [
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\RESU\\RESU_Part_00000000_00000.vts",
+        "bytes": 5506971
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\RESU\\RESU_Part_00000000_00004.vts",
+        "bytes": 5769107
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\RESU\\RESU_Part_00000000_00001.vts",
+        "bytes": 5684547
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\RESU\\RESU_Part_00000000_00005.vts",
+        "bytes": 5955139
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\RESU\\RESU_Part_00000000_00002.vts",
+        "bytes": 5684547
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\RESU\\RESU_Part_00000000_00006.vts",
+        "bytes": 5955139
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\RESU\\RESU_Part_00000000_00003.vts",
+        "bytes": 5506971
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\RESU\\RESU_Part_00000000_00007.vts",
+        "bytes": 5769107
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 20,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 21,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 5.000000572641294,
+    "cone_fit_residual": 6.882601122359944e-08,
+    "geometry_matches_5deg": true,
+    "status": "GEOMETRY_MEASURED"
+  },
+  {
+    "path": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\INIT\\Initial_grid.pvts",
+    "snapshots_in_directory": 1,
+    "kind": "grid",
+    "related_configurations": [],
+    "whole_extent": [
+      1,
+      120,
+      1,
+      151,
+      1,
+      40
+    ],
+    "pieces": 8,
+    "piece_files": [
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\INIT\\INIT_GridPart00000.vts",
+        "bytes": 1180238
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\INIT\\INIT_GridPart00004.vts",
+        "bytes": 1180238
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\INIT\\INIT_GridPart00001.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\INIT\\INIT_GridPart00005.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\INIT\\INIT_GridPart00002.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\INIT\\INIT_GridPart00006.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\INIT\\INIT_GridPart00003.vts",
+        "bytes": 1180238
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\INIT\\INIT_GridPart00007.vts",
+        "bytes": 1180238
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      },
+      {
+        "k": 20,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      },
+      {
+        "k": 21,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 5.000000572641294,
+    "cone_fit_residual": 6.882601122359944e-08,
+    "geometry_matches_5deg": true,
+    "status": "GEOMETRY_MEASURED"
+  },
+  {
+    "path": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\RESU\\Result_00000001.pvts",
+    "snapshots_in_directory": 2,
+    "kind": "field",
+    "related_configurations": [],
+    "whole_extent": [
+      0,
+      120,
+      1,
+      151,
+      1,
+      41
+    ],
+    "pieces": 8,
+    "piece_files": [
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\RESU\\RESU_Part_00000001_00000.vts",
+        "bytes": 5506971
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\RESU\\RESU_Part_00000001_00004.vts",
+        "bytes": 5769107
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\RESU\\RESU_Part_00000001_00001.vts",
+        "bytes": 5684547
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\RESU\\RESU_Part_00000001_00005.vts",
+        "bytes": 5955139
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\RESU\\RESU_Part_00000001_00002.vts",
+        "bytes": 5684547
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\RESU\\RESU_Part_00000001_00006.vts",
+        "bytes": 5955139
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\RESU\\RESU_Part_00000001_00003.vts",
+        "bytes": 5506971
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\RESU\\RESU_Part_00000001_00007.vts",
+        "bytes": 5769107
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 20,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 21,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 5.000000572641294,
+    "cone_fit_residual": 6.882601122359944e-08,
+    "geometry_matches_5deg": true,
+    "status": "GEOMETRY_MEASURED"
+  },
+  {
+    "path": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\grid\\Initial_grid.pvts",
+    "snapshots_in_directory": 1,
+    "kind": "grid",
+    "related_configurations": [
+      {
+        "path": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\Config.cfg",
+        "parameters": {
+          "modeltype": 2.0,
+          "analysistype": 1.0,
+          "nx": 120.0,
+          "ny": 151.0,
+          "nz": 40.0,
+          "theta_p_deg": 5.0,
+          "aoa_deg": 1.0,
+          "re_ref": 10000.0,
+          "te_ref": 79.0,
+          "mach_ref": 6.0,
+          "pr_ref": 0.72,
+          "gamma": 1.4,
+          "twall": 3.7215
+        }
+      }
+    ],
+    "whole_extent": [
+      1,
+      120,
+      1,
+      151,
+      1,
+      40
+    ],
+    "pieces": 8,
+    "piece_files": [
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00000.vts",
+        "bytes": 1180238
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00004.vts",
+        "bytes": 1180238
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00001.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00005.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00002.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00006.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00003.vts",
+        "bytes": 1180238
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00007.vts",
+        "bytes": 1180238
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      },
+      {
+        "k": 20,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      },
+      {
+        "k": 21,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 5.000000572641294,
+    "cone_fit_residual": 6.882601122359944e-08,
+    "geometry_matches_5deg": true,
+    "status": "GEOMETRY_MEASURED"
+  },
+  {
+    "path": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\output\\Result_00000002.pvts",
+    "snapshots_in_directory": 1,
+    "kind": "field",
+    "related_configurations": [
+      {
+        "path": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\Config.cfg",
+        "parameters": {
+          "modeltype": 2.0,
+          "analysistype": 1.0,
+          "nx": 120.0,
+          "ny": 151.0,
+          "nz": 40.0,
+          "theta_p_deg": 5.0,
+          "aoa_deg": 1.0,
+          "re_ref": 10000.0,
+          "te_ref": 79.0,
+          "mach_ref": 6.0,
+          "pr_ref": 0.72,
+          "gamma": 1.4,
+          "twall": 3.7215
+        }
+      }
+    ],
+    "whole_extent": [
+      0,
+      120,
+      1,
+      151,
+      1,
+      41
+    ],
+    "pieces": 8,
+    "piece_files": [
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00000.vts",
+        "bytes": 5506971
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00004.vts",
+        "bytes": 5769107
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00001.vts",
+        "bytes": 5684547
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00005.vts",
+        "bytes": 5955139
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00002.vts",
+        "bytes": 5684547
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00006.vts",
+        "bytes": 5955139
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00003.vts",
+        "bytes": 5506971
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00007.vts",
+        "bytes": 5769107
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 20,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 21,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 5.000000572641294,
+    "cone_fit_residual": 6.882601122359944e-08,
+    "geometry_matches_5deg": true,
+    "status": "GEOMETRY_MEASURED"
+  },
+  {
+    "path": "E:\\LastFit2\\example\\blunt_cone_aoa1\\grid\\Initial_grid.pvts",
+    "snapshots_in_directory": 1,
+    "kind": "grid",
+    "related_configurations": [
+      {
+        "path": "E:\\LastFit2\\example\\blunt_cone_aoa1\\Config.cfg",
+        "parameters": {
+          "modeltype": 2.0,
+          "analysistype": 1.0,
+          "nx": 120.0,
+          "ny": 151.0,
+          "nz": 40.0,
+          "theta_p_deg": 5.0,
+          "aoa_deg": 1.0,
+          "re_ref": 10000.0,
+          "te_ref": 79.0,
+          "mach_ref": 6.0,
+          "pr_ref": 0.72,
+          "gamma": 1.4,
+          "twall": 3.7215
+        }
+      }
+    ],
+    "whole_extent": [
+      1,
+      120,
+      1,
+      151,
+      1,
+      40
+    ],
+    "pieces": 8,
+    "piece_files": [
+      {
+        "file": "E:\\LastFit2\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00000.vts",
+        "bytes": 1180238
+      },
+      {
+        "file": "E:\\LastFit2\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00004.vts",
+        "bytes": 1180238
+      },
+      {
+        "file": "E:\\LastFit2\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00001.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "E:\\LastFit2\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00005.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "E:\\LastFit2\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00002.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "E:\\LastFit2\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00006.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "E:\\LastFit2\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00003.vts",
+        "bytes": 1180238
+      },
+      {
+        "file": "E:\\LastFit2\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00007.vts",
+        "bytes": 1180238
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      },
+      {
+        "k": 20,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      },
+      {
+        "k": 21,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 5.000000572641294,
+    "cone_fit_residual": 6.882601122359944e-08,
+    "geometry_matches_5deg": true,
+    "status": "GEOMETRY_MEASURED"
+  },
+  {
+    "path": "E:\\LastFit2\\example\\blunt_cone_aoa1\\output\\Result_00000002.pvts",
+    "snapshots_in_directory": 1,
+    "kind": "field",
+    "related_configurations": [
+      {
+        "path": "E:\\LastFit2\\example\\blunt_cone_aoa1\\Config.cfg",
+        "parameters": {
+          "modeltype": 2.0,
+          "analysistype": 1.0,
+          "nx": 120.0,
+          "ny": 151.0,
+          "nz": 40.0,
+          "theta_p_deg": 5.0,
+          "aoa_deg": 1.0,
+          "re_ref": 10000.0,
+          "te_ref": 79.0,
+          "mach_ref": 6.0,
+          "pr_ref": 0.72,
+          "gamma": 1.4,
+          "twall": 3.7215
+        }
+      }
+    ],
+    "whole_extent": [
+      0,
+      120,
+      1,
+      151,
+      1,
+      41
+    ],
+    "pieces": 8,
+    "piece_files": [
+      {
+        "file": "E:\\LastFit2\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00000.vts",
+        "bytes": 5506971
+      },
+      {
+        "file": "E:\\LastFit2\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00004.vts",
+        "bytes": 5769107
+      },
+      {
+        "file": "E:\\LastFit2\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00001.vts",
+        "bytes": 5684547
+      },
+      {
+        "file": "E:\\LastFit2\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00005.vts",
+        "bytes": 5955139
+      },
+      {
+        "file": "E:\\LastFit2\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00002.vts",
+        "bytes": 5684547
+      },
+      {
+        "file": "E:\\LastFit2\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00006.vts",
+        "bytes": 5955139
+      },
+      {
+        "file": "E:\\LastFit2\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00003.vts",
+        "bytes": 5506971
+      },
+      {
+        "file": "E:\\LastFit2\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00007.vts",
+        "bytes": 5769107
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 20,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 21,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 5.000000572641294,
+    "cone_fit_residual": 6.882601122359944e-08,
+    "geometry_matches_5deg": true,
+    "status": "GEOMETRY_MEASURED"
+  },
+  {
+    "path": "I:\\Result\\SF_3D_singular_10deg\\SF_3D\\RESU_unsteady\\Result_00672.pvts",
+    "snapshots_in_directory": 673,
+    "kind": "field",
+    "related_configurations": [],
+    "whole_extent": [
+      1,
+      81,
+      1,
+      51,
+      1,
+      8
+    ],
+    "pieces": 1,
+    "piece_files": [
+      {
+        "file": "I:\\Result\\SF_3D_singular_10deg\\SF_3D\\RESU_unsteady\\RESU_Part_00672_00000.vts",
+        "bytes": 1852803
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 11.397852476966378,
+        "max_radial_fit_error": 0.015486425355994482,
+        "x_range": [
+          0.0,
+          2.5
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 7.486040830827428,
+        "max_radial_fit_error": 0.004641231053711725,
+        "x_range": [
+          0.0,
+          2.5
+        ]
+      },
+      {
+        "k": 4,
+        "half_angle_deg": 2.44574720545042,
+        "max_radial_fit_error": 0.0001694739651045829,
+        "x_range": [
+          0.0,
+          2.5
+        ]
+      },
+      {
+        "k": 5,
+        "half_angle_deg": 1.9737159432130191,
+        "max_radial_fit_error": 8.92523215472174e-05,
+        "x_range": [
+          0.0,
+          2.5
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 4.965894018138924,
+    "cone_fit_residual": 0.015486425355994482,
+    "geometry_matches_5deg": false,
+    "status": "GEOMETRY_MEASURED"
+  },
+  {
+    "path": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\grid\\Initial_grid.pvts",
+    "snapshots_in_directory": 1,
+    "kind": "grid",
+    "related_configurations": [],
+    "whole_extent": [
+      1,
+      120,
+      1,
+      151,
+      1,
+      40
+    ],
+    "pieces": 8,
+    "piece_files": [
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00000.vts",
+        "bytes": 1180238
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00004.vts",
+        "bytes": 1180238
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00001.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00005.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00002.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00006.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00003.vts",
+        "bytes": 1180238
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00007.vts",
+        "bytes": 1180238
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      },
+      {
+        "k": 20,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      },
+      {
+        "k": 21,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 5.000000572641294,
+    "cone_fit_residual": 6.882601122359944e-08,
+    "geometry_matches_5deg": true,
+    "status": "GEOMETRY_MEASURED"
+  },
+  {
+    "path": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\output\\Result_00000002.pvts",
+    "snapshots_in_directory": 1,
+    "kind": "field",
+    "related_configurations": [],
+    "whole_extent": [
+      0,
+      120,
+      1,
+      151,
+      1,
+      41
+    ],
+    "pieces": 8,
+    "piece_files": [
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00000.vts",
+        "bytes": 5506971
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00004.vts",
+        "bytes": 5769107
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00001.vts",
+        "bytes": 5684547
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00005.vts",
+        "bytes": 5955139
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00002.vts",
+        "bytes": 5684547
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00006.vts",
+        "bytes": 5955139
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00003.vts",
+        "bytes": 5506971
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\cpc_v4\\code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00007.vts",
+        "bytes": 5769107
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 20,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 21,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 5.000000572641294,
+    "cone_fit_residual": 6.882601122359944e-08,
+    "geometry_matches_5deg": true,
+    "status": "GEOMETRY_MEASURED"
+  }
+]

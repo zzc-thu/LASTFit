@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "scope": "Namelist keys, parameter equality, staged native record lengths/checksums and scale identities only; no solver/MPI/Taylor/CFD run.",
+  "namelists_checked": 9,
+  "common_baseflow_byte_identical": true,
+  "flow_record_count": 4,
+  "shock_record_count": 2,
+  "only_parabola_branch_differences": {
+    "analysistype": [
+      2.0,
+      3.0
+    ],
+    "if_continue_calculate": [
+      1.0,
+      0.0
+    ]
+  },
+  "hifire_families_epsilon_only": [
+    "legacy_record",
+    "dd59_migration_draft"
+  ],
+  "hifire_f0": 687.0188376800149,
+  "all_cases_ready_for_production": false
+}

@@ -1,0 +1,106 @@
+﻿[
+    {
+        "exit_code":  0,
+        "source_config":  "inputs/production_designs_v4/C03_cylinder/L1/Config.cfg",
+        "ranks":  1,
+        "grid":  [
+                     51,
+                     31,
+                     20
+                 ],
+        "case":  "cylinder_np1",
+        "time_steps":  0,
+        "seconds":  11.1008087
+    },
+    {
+        "exit_code":  0,
+        "source_config":  "inputs/production_designs_v4/C03_cylinder/L1/Config.cfg",
+        "ranks":  4,
+        "grid":  [
+                     51,
+                     31,
+                     20
+                 ],
+        "case":  "cylinder_np4",
+        "time_steps":  0,
+        "seconds":  6.2034661999999994
+    },
+    {
+        "exit_code":  0,
+        "source_config":  "inputs/production_designs_v4/C04_cone/L1/Config.cfg",
+        "ranks":  1,
+        "grid":  [
+                     60,
+                     76,
+                     20
+                 ],
+        "case":  "cone_np1",
+        "time_steps":  0,
+        "seconds":  21.6754335
+    },
+    {
+        "exit_code":  0,
+        "source_config":  "inputs/production_designs_v4/C04_cone/L1/Config.cfg",
+        "ranks":  4,
+        "grid":  [
+                     60,
+                     76,
+                     20
+                 ],
+        "case":  "cone_np4",
+        "time_steps":  0,
+        "seconds":  13.1442079
+    },
+    {
+        "exit_code":  0,
+        "source_config":  "code/LASTFit_dd59ee8e59a3_baseline/example/parabolic_nonlinear/Config.cfg",
+        "ranks":  1,
+        "grid":  [
+                     81,
+                     51,
+                     8
+                 ],
+        "case":  "parabola_np1",
+        "time_steps":  0,
+        "seconds":  8.6719622999999988
+    },
+    {
+        "exit_code":  0,
+        "source_config":  "code/LASTFit_dd59ee8e59a3_baseline/example/parabolic_nonlinear/Config.cfg",
+        "ranks":  4,
+        "grid":  [
+                     81,
+                     51,
+                     8
+                 ],
+        "case":  "parabola_np4",
+        "time_steps":  0,
+        "seconds":  7.6400163
+    },
+    {
+        "exit_code":  0,
+        "source_config":  "code/LASTFit_dd59ee8e59a3_baseline/example/hifire5_acoustic/Config.cfg",
+        "ranks":  1,
+        "grid":  [
+                     90,
+                     41,
+                     40
+                 ],
+        "case":  "hifire_compact_np1",
+        "time_steps":  0,
+        "seconds":  31.752782999999997
+    },
+    {
+        "exit_code":  0,
+        "source_config":  "code/LASTFit_dd59ee8e59a3_baseline/example/hifire5_acoustic/Config.cfg",
+        "ranks":  4,
+        "grid":  [
+                     90,
+                     41,
+                     40
+                 ],
+        "case":  "hifire_compact_np4",
+        "time_steps":  0,
+        "seconds":  11.5115976
+    }
+]

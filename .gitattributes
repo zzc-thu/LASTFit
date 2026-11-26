@@ -16,3 +16,12 @@ SHA256SUMS text eol=lf
 *.flowsfg binary
 *.shksfg binary
 *.png binary
+
+# Pinned CPC v4 source/case/provenance hashes require exact stored bytes.
+src/** -text
+tests/** -text
+tools/** -text
+verification/** -text
+revisions/** -text
+
+docs/** -text

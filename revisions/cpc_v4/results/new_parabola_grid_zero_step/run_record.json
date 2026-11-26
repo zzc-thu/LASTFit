@@ -1,0 +1,12 @@
+﻿{
+    "scope":  "Fresh initial geometry/state, not converged production baseflow",
+    "exit_code":  0,
+    "time_steps":  0,
+    "grid":  [
+                 181,
+                 161,
+                 8
+             ],
+    "ranks":  1,
+    "seconds":  70.2447674
+}

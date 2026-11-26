@@ -1,0 +1,7 @@
+{
+  "source": "native_gcl.f90",
+  "only_change": "Select_Scheme=1 instead of 5",
+  "scope": "Both geometries, moving coarse mesh, ranks 1 and 4; same geometry and inviscid primal flux kernel.",
+  "driver_sha256": "749a93bf0c4e95875d97f1ca2322ee06586eb47d3acb1477f3dcdabf891cc3e6",
+  "comparison_to_main": "Exact canonical-text equality except Select_Scheme=1"
+}

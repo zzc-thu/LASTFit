@@ -1,0 +1,82 @@
+{
+  "source": "Li2008 Fig3 native3425x1174 bitmap, xref293, PDFpage4/printed2902",
+  "source_image_sha256": "f4c9f789d33f2b1bfd1fb25db83009e716535d310e7c7526135d132a15461470",
+  "axis_calibration": {
+    "leeward": {
+      "s_ticks": [
+        1,
+        2,
+        3
+      ],
+      "source_x_ticks": [
+        596.3072625698323,
+        1012.5335968379446,
+        1429.9477911646586
+      ],
+      "pressure_ticks": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "source_y_ticks": [
+        953.8314606741573,
+        769.9473684210526,
+        584.9473684210526,
+        400.94736842105266,
+        216.0,
+        33.09316770186335
+      ],
+      "x_origin": 179.28902159598636,
+      "pixels_per_s": 416.8202642974129,
+      "pressure_per_pixel": -0.05426738003338261,
+      "pressure_intercept": 51.760753127421246
+    },
+    "windward": {
+      "s_ticks": [
+        1,
+        2,
+        3
+      ],
+      "source_x_ticks": [
+        2323.700534759358,
+        2739.811475409836,
+        3157.6039215686274
+      ],
+      "pressure_ticks": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "source_y_ticks": [
+        954.6451612903226,
+        770.5,
+        585.5,
+        401.0,
+        216.02247191011236,
+        33.28235294117647
+      ],
+      "x_origin": 1906.4685904366731,
+      "pixels_per_s": 416.9516934046341,
+      "pressure_per_pixel": -0.05422350861100855,
+      "pressure_intercept": 51.75884951171924
+    }
+  },
+  "axis_note": "Calibrated each panel independently from its labeled ticks, not an assumed right-frame value. The image extends to abouts=3.6, not3.5.",
+  "curve_identity": "Solid current numerical simulation=Li; open circles=other shock-fitting code, not Li solid curve",
+  "algorithm": "Monotone source-pixel path (no present-solution prior), dark-run centre, degree3 local coordinate fit over31 source columns;21/41-column sensitivity retained",
+  "max_trace_window_sensitivity": {
+    "leeward": 0.11719598971167587,
+    "windward": 0.09845807988472446
+  },
+  "peak_reference_difference": 1.603129897911387,
+  "peak_difference_s": 0.7314457831325303,
+  "status": "PASS_NATIVE_IMAGE_OVERLAY_REVIEW",
+  "not_experimental_uncertainty": true,
+  "current_status": "PASS_NATIVE_IMAGE_OVERLAY_REVIEW"
+}

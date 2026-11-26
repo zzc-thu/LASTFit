@@ -1,0 +1,16 @@
+{
+  "pages": 46,
+  "figure_and_geometry_note_pages": [
+    27
+  ],
+  "pdf": "tmp/cone_original_restoration_20261126/manuscript_v4_original_cone_restored.pdf",
+  "sha256": "085869983a602f0cec6286b13ad831bd9c43e7f302f9d77bb6d2a550dd402308",
+  "red_characters": 49132,
+  "black_characters": 57920,
+  "missing_glyphs": false,
+  "undefined_references": false,
+  "off_page_text": false,
+  "visual_review_status": "PASS",
+  "production_runs_launched": false,
+  "visual_review_scope": "All 46 pages contact sheet plus original Figure 8 and adjacent geometry/pressure paragraphs on pages 27/28; complete U/P colour bars retained."
+}

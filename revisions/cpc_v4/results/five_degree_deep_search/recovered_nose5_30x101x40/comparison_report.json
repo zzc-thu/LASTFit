@@ -1,0 +1,137 @@
+{
+  "status": "RECOVERED_NOSE_REGION_CANDIDATE_WITH_CLOSE_REFERENCE_COMPARISON",
+  "source_index": "E:\\code\\SF_3D\\singular_M6A1\\Result_00000240.pvts",
+  "index_sha256": "5f4433a22420150b026a02a181ade196272cfa7595b8428bc9cf868332c5f40f",
+  "source_files": [
+    {
+      "path": "E:\\code\\SF_3D\\singular_M6A1\\RESU_Part_00000240_00000.vts",
+      "sha256": "bdbcc3eb0b2112ffb28d4e561189300774bd05bbf0e2ea12296c6f15e31a3547",
+      "bytes": 1902531
+    },
+    {
+      "path": "E:\\code\\SF_3D\\singular_M6A1\\RESU_Part_00000240_00002.vts",
+      "sha256": "8950c03d9783122306a2007a9502eeab295968c5a314d6985cb2b1cc631916dc",
+      "bytes": 1993027
+    },
+    {
+      "path": "E:\\code\\SF_3D\\singular_M6A1\\RESU_Part_00000240_00001.vts",
+      "sha256": "4a6f289b5a1264b1b2489428f087de49baac20f718c6b37ec00eff28f74f573e",
+      "bytes": 1902531
+    },
+    {
+      "path": "E:\\code\\SF_3D\\singular_M6A1\\RESU_Part_00000240_00003.vts",
+      "sha256": "63e937cc79eedeb2a730d46cc453d64eade27c24886510ec623121a5c95c794f",
+      "bytes": 1993027
+    }
+  ],
+  "physical_grid": [
+    30,
+    101,
+    40
+  ],
+  "saved_extent": [
+    0,
+    30,
+    1,
+    101,
+    1,
+    41
+  ],
+  "wall_sphere_defect": 6.911417926858121e-08,
+  "domain_s": [
+    0.02514457380268607,
+    1.4835298475449148
+  ],
+  "domain_end_tangent_angle_deg": 5.000000953989925,
+  "straight_cone_present": false,
+  "pressure_factor": 50.4,
+  "eos_rhoT_over_P_median": 50.39999931441929,
+  "wall_temperature_ratio_range": [
+    3.721519947052002,
+    3.721519947052002
+  ],
+  "metrics": {
+    "leeward": {
+      "N": 61,
+      "range": [
+        0.05,
+        1.45
+      ],
+      "MAE": 0.05734986972510407,
+      "RMS": 0.06756597230612306,
+      "range_relative_RMS_percent": 0.15830409593772635,
+      "max_abs_difference": 0.13281598319496624
+    },
+    "windward": {
+      "N": 61,
+      "range": [
+        0.05,
+        1.45
+      ],
+      "MAE": 0.05021468455529228,
+      "RMS": 0.06169298083611208,
+      "range_relative_RMS_percent": 0.1453887215572923,
+      "max_abs_difference": 0.12168372677794537
+    },
+    "asymmetry": {
+      "RMS": 0.014984560949508922,
+      "max_abs_difference": 0.032471638533789315
+    }
+  },
+  "peaks": {
+    "candidate_value": 1.5433100223541274,
+    "candidate_s": 0.6789035025270928,
+    "reference_value": 1.552559248787997,
+    "reference_s": 0.7120247946609439
+  },
+  "stored_dU_by_piece": [
+    {
+      "dU1": 6.482679393293722e-10,
+      "dU2": 1.5614434745181427e-10,
+      "dU3": 3.276861004763987e-10,
+      "dU4": 3.274644722051079e-10,
+      "dU5": 2.0728271876713222e-10
+    },
+    {
+      "dU1": 6.482679393293722e-10,
+      "dU2": 1.5614433357402646e-10,
+      "dU3": 3.276861004763987e-10,
+      "dU4": 3.274644722051079e-10,
+      "dU5": 2.0728271876713222e-10
+    },
+    {
+      "dU1": 1.029313523304154e-09,
+      "dU2": 5.360795141129415e-10,
+      "dU3": 3.2797253801675197e-10,
+      "dU4": 3.294675365861366e-10,
+      "dU5": 2.98548907817775e-10
+    },
+    {
+      "dU1": 1.029313523304154e-09,
+      "dU2": 5.360795141129415e-10,
+      "dU3": 3.2797253801675197e-10,
+      "dU4": 3.294675365861366e-10,
+      "dU5": 2.98548907817775e-10
+    }
+  ],
+  "stored_dU_max": 1.029313523304154e-09,
+  "data_use": "Suitable candidate for a restricted nose-region Figure9 comparison; no full downstream/straight-cone claim.",
+  "unresolved": [
+    "Exact production Config/source revision and full convergence history not recovered.",
+    "This is not a new acceptance test of the repaired dd59 solver."
+  ],
+  "manuscript_modified": false,
+  "solver_executed": false,
+  "production_runs_launched": false,
+  "exports_sha256": {
+    "figures_new/five_degree_deep_search/recovered_nose5_vs_Li2008.pdf": "e6da08ec8ff63dbaaca91943b478d5699897c071310cda1c60d91dcb595e7e68",
+    "figures_new/five_degree_deep_search/recovered_nose5_vs_Li2008.svg": "8f12479a5686089eb14989653c1c69e9f99924d1bcbaaaab2c33dc2899fcaa44",
+    "figures_new/five_degree_deep_search/recovered_nose5_vs_Li2008.png": "49b74586b4dc8141c073b20edcbae450e30c99ab641f962cae54a5540f034bc7"
+  },
+  "protected_manuscript_sha256": {
+    "cpc_new_CPCstyle_CPC_v4.tex": "6508f33f61436bc51e314e3eb51be4ee37e14f30ab8e8e2188ae4dd153496211",
+    "output\\pdf\\manuscript_v4_original_cone_restored.pdf": "085869983a602f0cec6286b13ad831bd9c43e7f302f9d77bb6d2a550dd402308"
+  },
+  "visual_review_status": "PASS",
+  "visual_review_scope": "Full three-panel PNG inspected; true shared nose domain declared, no cropping of native data or extrapolation of missing downstream field, labels and legend readable."
+}

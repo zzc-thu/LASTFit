@@ -1,0 +1,22 @@
+:: initializing oneAPI environment...
+   Initializing Visual Studio command-line environment...
+   Visual Studio version 17.14.45 environment configured.
+   "C:\Program Files\Microsoft Visual Studio\2022\Community\"
+   Visual Studio command-line environment initialized for: 'x64'
+:  advisor -- latest
+:  compiler -- latest
+:  dal -- latest
+:  debugger -- latest
+:  dev-utilities -- latest
+:  dnnl -- latest
+:  dpcpp-ct -- latest
+:  dpl -- latest
+:  inspector -- latest
+:  ipp -- latest
+:  ippcp -- latest
+:  itac -- latest
+:  mkl -- latest
+:  mpi -- latest
+:  tbb -- latest
+:  vtune -- latest
+:: oneAPI environment initialized ::

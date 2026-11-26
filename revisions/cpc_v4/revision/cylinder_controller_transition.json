@@ -1,0 +1,8 @@
+{
+  "reason": "Separate independent RHS from algebraic boundary constraints",
+  "pid": 29448,
+  "scope": "Only controller temporarily suspended; current native batch and job recorder continue to completion; preserve last checkpoint before controller update",
+  "start_utc": "2026-11-26T14:58:19.9668011Z",
+  "status": "controller_stopped_after_native_batch_finished; checkpoint preserved",
+  "preserved_checkpoint": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/convergence_b00005_cfl2.744/RESU"
+}

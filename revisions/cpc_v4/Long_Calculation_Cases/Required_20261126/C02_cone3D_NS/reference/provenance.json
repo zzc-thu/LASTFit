@@ -1,0 +1,38 @@
+{
+  "Lee_P_S_Zhu.dat": {
+    "source": "inputs\\pointwise_sources\\cone\\Lee_P_S_Zhu.dat",
+    "sha256": "31ebbb7d315777615258c6cf5c03e928c33849215d342d036c88fdb74e89dc74"
+  },
+  "Wind_P_S_Zhu.dat": {
+    "source": "inputs\\pointwise_sources\\cone\\Wind_P_S_Zhu.dat",
+    "sha256": "0af9a0e01d5d5edf0cecb47b22069b3a78d871bd37cf0904737e75423c496441"
+  },
+  "li2008_figure3.png": {
+    "source": "inputs\\reference_reextraction\\li2008_figure3.png",
+    "sha256": "f4c9f789d33f2b1bfd1fb25db83009e716535d310e7c7526135d132a15461470"
+  },
+  "li2008_reextraction_manifest.json": {
+    "source": "inputs\\reference_reextraction\\li2008_reextraction_manifest.json",
+    "sha256": "8d06995c899af03f769aefd60ae096c4224a66bbf567266cf83d169a21f7a229"
+  },
+  "li2008_resolution_fit_manifest.json": {
+    "source": "inputs\\reference_reextraction\\li2008_resolution_fit_manifest.json",
+    "sha256": "bc47293154faa9d437e635ae6818a42e1adfdfab18fdfdfe454b72647a37970e"
+  },
+  "li2008_resolution_curves.npz": {
+    "source": "inputs\\reference_reextraction\\li2008_resolution_curves.npz",
+    "sha256": "3dddcdd4850c8ef9913af05d864adff037283babdf2a7c675aa5120d702142c5"
+  },
+  "Li2008_fig3_leeward_resolution_fit.csv": {
+    "source": "inputs\\reference_reextraction\\Li2008_fig3_leeward_resolution_fit.csv",
+    "sha256": "a2d995247646eb7982317ae630247883e00fd68366f1d17b32f08ef62f98af1c"
+  },
+  "Li2008_fig3_windward_resolution_fit.csv": {
+    "source": "inputs\\reference_reextraction\\Li2008_fig3_windward_resolution_fit.csv",
+    "sha256": "98e5810c9bc5187aca11ef5757a123411cd3d88cc370bdaec76f6a607bb78a30"
+  },
+  "cone_primary_pressure_comparison.csv": {
+    "source": "results\\primary_reference_comparisons\\cone_primary_pressure_comparison.csv",
+    "sha256": "c783af4481aa771cb0000ad67e1d9d56801af973eb8c1d49945bbd620eb0726e"
+  }
+}

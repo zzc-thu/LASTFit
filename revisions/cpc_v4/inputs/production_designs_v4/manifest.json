@@ -1,0 +1,200 @@
+{
+  "baseline": "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+  "cases": [
+    {
+      "id": "C03_cylinder/L1",
+      "grid": [
+        51,
+        31,
+        20
+      ],
+      "Nx_head": 51,
+      "physical_points": 31620,
+      "ranks": 4,
+      "config": "inputs/production_designs_v4/C03_cylinder/L1/Config.cfg",
+      "source": "code/LASTFit_dd59ee8e59a3_baseline/example/circular_cylinder/Config.cfg",
+      "sha256": "2867bc403b6f04946b397ada915e8d5db1a6c7e068b1fe1e2e0a510f2a6c0af3",
+      "ready_for_production": false,
+      "executed": false,
+      "purpose": "New同族细化设计，非历史生产配置",
+      "parameter_changes": {
+        "Nx": 51,
+        "Ny": 31,
+        "Nz": 20,
+        "Nx_head": 51,
+        "npx0": 2,
+        "npz0": 2,
+        "IF_Continue_Calculate": 0,
+        "Select_Kind_Solver": 3,
+        "Select_Kind_Precon_Solver": 0,
+        "Te_Ref": "39.669800000000002",
+        "TWall": "5.2942036511401618"
+      },
+      "pressure_target": 0.02175518197557067,
+      "dimensional_Twall": 210.02
+    },
+    {
+      "id": "C03_cylinder/L2",
+      "grid": [
+        101,
+        61,
+        20
+      ],
+      "Nx_head": 101,
+      "physical_points": 123220,
+      "ranks": 4,
+      "config": "inputs/production_designs_v4/C03_cylinder/L2/Config.cfg",
+      "source": "code/LASTFit_dd59ee8e59a3_baseline/example/circular_cylinder/Config.cfg",
+      "sha256": "13cfa8772d189a521d8b6b3f76d827cb17732e7349ede09b8a452ebc562eb576",
+      "ready_for_production": false,
+      "executed": false,
+      "purpose": "New同族细化设计，非历史生产配置",
+      "parameter_changes": {
+        "Nx": 101,
+        "Ny": 61,
+        "Nz": 20,
+        "Nx_head": 101,
+        "npx0": 2,
+        "npz0": 2,
+        "IF_Continue_Calculate": 0,
+        "Select_Kind_Solver": 3,
+        "Select_Kind_Precon_Solver": 0,
+        "Te_Ref": "39.669800000000002",
+        "TWall": "5.2942036511401618"
+      },
+      "pressure_target": 0.02175518197557067,
+      "dimensional_Twall": 210.02
+    },
+    {
+      "id": "C03_cylinder/L3",
+      "grid": [
+        201,
+        121,
+        20
+      ],
+      "Nx_head": 201,
+      "physical_points": 486420,
+      "ranks": 4,
+      "config": "inputs/production_designs_v4/C03_cylinder/L3/Config.cfg",
+      "source": "code/LASTFit_dd59ee8e59a3_baseline/example/circular_cylinder/Config.cfg",
+      "sha256": "41b680e0c16b6de537c88de45730a60dffc9d5c634bb60082e6402fb2bfb2b37",
+      "ready_for_production": false,
+      "executed": false,
+      "purpose": "New同族细化设计，非历史生产配置",
+      "parameter_changes": {
+        "Nx": 201,
+        "Ny": 121,
+        "Nz": 20,
+        "Nx_head": 201,
+        "npx0": 2,
+        "npz0": 2,
+        "IF_Continue_Calculate": 0,
+        "Select_Kind_Solver": 3,
+        "Select_Kind_Precon_Solver": 0,
+        "Te_Ref": "39.669800000000002",
+        "TWall": "5.2942036511401618"
+      },
+      "pressure_target": 0.02175518197557067,
+      "dimensional_Twall": 210.02
+    },
+    {
+      "id": "C04_cone/L1",
+      "grid": [
+        60,
+        76,
+        20
+      ],
+      "Nx_head": 25,
+      "physical_points": 91200,
+      "ranks": 4,
+      "config": "inputs/production_designs_v4/C04_cone/L1/Config.cfg",
+      "source": "code/LASTFit_dd59ee8e59a3_baseline/example/blunt_cone_aoa1/Config.cfg",
+      "sha256": "a2de5577d142550644665b42d880d07fb33956d5241a7f060f31368ea389d4c7",
+      "ready_for_production": false,
+      "executed": false,
+      "purpose": "New同族细化设计，非历史生产配置",
+      "parameter_changes": {
+        "Nx": 60,
+        "Ny": 76,
+        "Nz": 20,
+        "Nx_head": 25,
+        "npx0": 2,
+        "npz0": 2,
+        "IF_Continue_Calculate": 0,
+        "Select_Kind_Solver": 3,
+        "Select_Kind_Precon_Solver": 0,
+        "Te_Ref": "79.d0",
+        "TWall": "3.721518987341772"
+      },
+      "pressure_target": 0.01984126984126984,
+      "dimensional_Twall": 294.0
+    },
+    {
+      "id": "C04_cone/L2",
+      "grid": [
+        120,
+        151,
+        40
+      ],
+      "Nx_head": 50,
+      "physical_points": 724800,
+      "ranks": 4,
+      "config": "inputs/production_designs_v4/C04_cone/L2/Config.cfg",
+      "source": "code/LASTFit_dd59ee8e59a3_baseline/example/blunt_cone_aoa1/Config.cfg",
+      "sha256": "356c837f8c17162431595a439aa1375d720a6875634fc5092fb58f90b529a1f6",
+      "ready_for_production": false,
+      "executed": false,
+      "purpose": "New同族细化设计，非历史生产配置",
+      "parameter_changes": {
+        "Nx": 120,
+        "Ny": 151,
+        "Nz": 40,
+        "Nx_head": 50,
+        "npx0": 2,
+        "npz0": 2,
+        "IF_Continue_Calculate": 0,
+        "Select_Kind_Solver": 3,
+        "Select_Kind_Precon_Solver": 0,
+        "Te_Ref": "79.d0",
+        "TWall": "3.721518987341772"
+      },
+      "pressure_target": 0.01984126984126984,
+      "dimensional_Twall": 294.0
+    },
+    {
+      "id": "C04_cone/L3",
+      "grid": [
+        240,
+        301,
+        80
+      ],
+      "Nx_head": 100,
+      "physical_points": 5779200,
+      "ranks": 4,
+      "config": "inputs/production_designs_v4/C04_cone/L3/Config.cfg",
+      "source": "code/LASTFit_dd59ee8e59a3_baseline/example/blunt_cone_aoa1/Config.cfg",
+      "sha256": "b2f3381ad08fdaa944c460171f7104c065c3b3d22f743317dc34a8126b12d0d9",
+      "ready_for_production": false,
+      "executed": false,
+      "purpose": "New同族细化设计，非历史生产配置",
+      "parameter_changes": {
+        "Nx": 240,
+        "Ny": 301,
+        "Nz": 80,
+        "Nx_head": 100,
+        "npx0": 2,
+        "npz0": 2,
+        "IF_Continue_Calculate": 0,
+        "Select_Kind_Solver": 3,
+        "Select_Kind_Precon_Solver": 0,
+        "Te_Ref": "79.d0",
+        "TWall": "3.721518987341772"
+      },
+      "pressure_target": 0.01984126984126984,
+      "dimensional_Twall": 294.0
+    }
+  ],
+  "frequency_sampling_postprocessing_changed": false,
+  "physical_parameters": "Temperature precision now matches stated manuscript values; old files preserved.",
+  "status": "Design staged; preflight/steady convergence/accuracy/performance still required"
+}

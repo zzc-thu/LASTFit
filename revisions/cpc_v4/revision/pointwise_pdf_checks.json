@@ -1,0 +1,359 @@
+{
+  "pages": 43,
+  "pdf_sha256": "da16eaf62ec3b5b78ca6c04f46ae148a508d424e092a1d1a660a2f0927b27feb",
+  "tex_sha256": "15448107647ee96aea688eeab1571709cb80fbb7e9bb1f52f7fb3319cb465ddc",
+  "undefined_or_unstable_references": [],
+  "off_page_text": [],
+  "original_figures_unchanged": 23,
+  "source_patch_files_verified": 22,
+  "production_flows_regenerated": false,
+  "frequency_sampling_changed": false,
+  "selected_pages": {
+    "The DPLUR line matrices": 13,
+    "Implicit actions and production-grid initialization": 19,
+    "Temporal integration checks": 19,
+    "For a dimensional ideal-air interpretation": 21,
+    "687.01884": 29,
+    "Reproducibility and Software Availability": 33,
+    "The native verification": 34,
+    "Conclusions": 35,
+    "Discrete Conservative Metrics": 41
+  },
+  "page_info": [
+    {
+      "page": 1,
+      "colors": {
+        "0": 1138,
+        "16711680": 947,
+        "255": 50
+      }
+    },
+    {
+      "page": 2,
+      "colors": {
+        "0": 1705,
+        "16711680": 336
+      }
+    },
+    {
+      "page": 3,
+      "colors": {
+        "0": 3056,
+        "255": 17,
+        "16711680": 516
+      }
+    },
+    {
+      "page": 4,
+      "colors": {
+        "16711680": 1394,
+        "0": 1548
+      }
+    },
+    {
+      "page": 5,
+      "colors": {
+        "0": 1863,
+        "255": 4
+      }
+    },
+    {
+      "page": 6,
+      "colors": {
+        "0": 2008,
+        "16711680": 455,
+        "255": 4
+      }
+    },
+    {
+      "page": 7,
+      "colors": {
+        "16711680": 393,
+        "0": 1376
+      }
+    },
+    {
+      "page": 8,
+      "colors": {
+        "0": 1197,
+        "255": 15,
+        "16711680": 1025
+      }
+    },
+    {
+      "page": 9,
+      "colors": {
+        "16711680": 2158,
+        "0": 455,
+        "255": 2
+      }
+    },
+    {
+      "page": 10,
+      "colors": {
+        "0": 2185,
+        "255": 8,
+        "16711680": 775
+      }
+    },
+    {
+      "page": 11,
+      "colors": {
+        "0": 1363,
+        "255": 4,
+        "16711680": 341
+      }
+    },
+    {
+      "page": 12,
+      "colors": {
+        "0": 2435,
+        "255": 8
+      }
+    },
+    {
+      "page": 13,
+      "colors": {
+        "0": 184,
+        "255": 11,
+        "16711680": 1866
+      }
+    },
+    {
+      "page": 14,
+      "colors": {
+        "16711680": 548,
+        "0": 1053,
+        "255": 11
+      }
+    },
+    {
+      "page": 15,
+      "colors": {
+        "0": 1381,
+        "16711680": 1565,
+        "255": 4
+      }
+    },
+    {
+      "page": 16,
+      "colors": {
+        "0": 1151,
+        "255": 7,
+        "16711680": 1887
+      }
+    },
+    {
+      "page": 17,
+      "colors": {
+        "16711680": 3279,
+        "0": 8
+      }
+    },
+    {
+      "page": 18,
+      "colors": {
+        "16711680": 2872,
+        "0": 2
+      }
+    },
+    {
+      "page": 19,
+      "colors": {
+        "16711680": 3454,
+        "0": 8
+      }
+    },
+    {
+      "page": 20,
+      "colors": {
+        "0": 3177,
+        "255": 10,
+        "16711680": 258
+      }
+    },
+    {
+      "page": 21,
+      "colors": {
+        "0": 1632,
+        "255": 4,
+        "16711680": 595
+      }
+    },
+    {
+      "page": 22,
+      "colors": {
+        "0": 1778,
+        "16711680": 1287,
+        "255": 14
+      }
+    },
+    {
+      "page": 23,
+      "colors": {
+        "0": 673,
+        "16711680": 859,
+        "255": 2
+      }
+    },
+    {
+      "page": 24,
+      "colors": {
+        "0": 756,
+        "16711680": 1090,
+        "255": 11
+      }
+    },
+    {
+      "page": 25,
+      "colors": {
+        "0": 1810,
+        "255": 6,
+        "16711680": 363
+      }
+    },
+    {
+      "page": 26,
+      "colors": {
+        "0": 1429,
+        "16711680": 500,
+        "255": 5
+      }
+    },
+    {
+      "page": 27,
+      "colors": {
+        "0": 1692,
+        "16711680": 494,
+        "255": 11
+      }
+    },
+    {
+      "page": 28,
+      "colors": {
+        "0": 2233,
+        "255": 22
+      }
+    },
+    {
+      "page": 29,
+      "colors": {
+        "0": 2093,
+        "255": 6,
+        "16711680": 409
+      }
+    },
+    {
+      "page": 30,
+      "colors": {
+        "0": 1191,
+        "16711680": 1046,
+        "255": 6
+      }
+    },
+    {
+      "page": 31,
+      "colors": {
+        "0": 241,
+        "16711680": 452
+      }
+    },
+    {
+      "page": 32,
+      "colors": {
+        "0": 1532,
+        "255": 6,
+        "16711680": 399
+      }
+    },
+    {
+      "page": 33,
+      "colors": {
+        "16711680": 1166,
+        "0": 1400,
+        "255": 51
+      }
+    },
+    {
+      "page": 34,
+      "colors": {
+        "0": 1773,
+        "16711680": 867,
+        "255": 3
+      }
+    },
+    {
+      "page": 35,
+      "colors": {
+        "16711680": 1679,
+        "0": 1194,
+        "255": 5
+      }
+    },
+    {
+      "page": 36,
+      "colors": {
+        "16711680": 1147,
+        "0": 1245
+      }
+    },
+    {
+      "page": 37,
+      "colors": {
+        "0": 1736,
+        "255": 11,
+        "16711680": 6
+      }
+    },
+    {
+      "page": 38,
+      "colors": {
+        "0": 894,
+        "255": 15,
+        "16711680": 970
+      }
+    },
+    {
+      "page": 39,
+      "colors": {
+        "16711680": 677,
+        "0": 927
+      }
+    },
+    {
+      "page": 40,
+      "colors": {
+        "0": 387,
+        "255": 3,
+        "16711680": 2101
+      }
+    },
+    {
+      "page": 41,
+      "colors": {
+        "0": 13,
+        "16711680": 2410
+      }
+    },
+    {
+      "page": 42,
+      "colors": {
+        "0": 1996,
+        "255": 489
+      }
+    },
+    {
+      "page": 43,
+      "colors": {
+        "0": 1138,
+        "255": 218,
+        "16711680": 691
+      }
+    }
+  ],
+  "red_text_characters": 43277,
+  "black_text_characters": 57056,
+  "visual_review_status": "PASS",
+  "visual_review_scope": "All 43 pages in contact sheets; full-size new Figure5/8/9/12 and unchanged original Figure4 checked; no clipping, no extra experimental-error table, identical shared line style.",
+  "extra_experimental_digitization_in_manuscript": false
+}

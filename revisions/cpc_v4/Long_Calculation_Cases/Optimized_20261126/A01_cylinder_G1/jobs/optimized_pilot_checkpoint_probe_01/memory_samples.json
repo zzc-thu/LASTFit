@@ -1,0 +1,31 @@
+[
+  {
+    "elapsed": 0.046999999962281436,
+    "rank_working_set": 0,
+    "rank_private_bytes": 0,
+    "processes": []
+  },
+  {
+    "elapsed": 2.0939999999827705,
+    "rank_working_set": 496295936,
+    "rank_private_bytes": 2196770816,
+    "processes": [
+      {
+        "pid": 28716,
+        "parent": 37412,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\optimized_pilot_checkpoint_probe_01\\operator_test.exe",
+        "working_set": 251969536,
+        "private_bytes": 1102032896,
+        "peak_working_set": 253046784
+      },
+      {
+        "pid": 37292,
+        "parent": 37412,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\optimized_pilot_checkpoint_probe_01\\operator_test.exe",
+        "working_set": 244326400,
+        "private_bytes": 1094737920,
+        "peak_working_set": 245420032
+      }
+    ]
+  }
+]

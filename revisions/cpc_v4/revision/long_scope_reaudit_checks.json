@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "updated": "2026-11-26T00:35:12+08:00",
+  "case_decisions": 33,
+  "all_old_cases_accounted_for": true,
+  "selected_for_launch": 0,
+  "production_runs_launched": false,
+  "preserved_reviewer_quote_sha256": "60b55813e3b845a8d2de61ecdf6e8570c5541e28f524fd5282a2f9873eb7529c",
+  "report_exists": true,
+  "evidence_sha256": {
+    "results/remaining_archive_probe/archive_geometry_and_wall_T.json": "f18af0a8519af981f988240d131d8cfd386204105f028c797690f8531957c733",
+    "results/remaining_archive_probe/F3D_and_local_LASTFit_outputs.json": "dd538a8a2301ded652379dba32f860b09b958287756df3bc181ec132d8936a0d",
+    "results/remaining_archive_probe/F3D_master_extent_checks.json": "b6ece3fa3a7d51c2af6c85ec67a3679e238ccc1e7803d88143244c0812b22cdc",
+    "results/remaining_archive_probe/local_result_topology.json": "84732b1224e1e29a1e56d48e14e9045fbe4f554614276deced249427579fa334",
+    "results/remaining_archive_probe/native_checkpoint_candidates.json": "861a4c7c138544e023b4764a67dd554aa58455c32f2934bee4ce0676a7dc6947",
+    "results/remaining_archive_probe/relevant_config_records.json": "daacfa273d6c8f20db6c53775355cafbc7b7b520625792945b630f4b29d2d479",
+    "results/remaining_archive_probe/targeted_existing_results.json": "9ccc2b024c5cfdbde7205369193f92786e1909a288fda994f9528bcc8ba44b0a",
+    "results/available_restart_audit/restart_inventory_and_shape_checks.json": "b5c724ef2f3acf64663eff52f51ab0cd1b9fc6ca5dd1846aee022cec717eb224",
+    "results/available_restart_audit/cylinder_temperature_diagnostics.json": "22adf37c643b607feac47f6e8312be11dfef6353b703279f964e1325284854b3",
+    "results/existing_cylinder_native_probe_owned_02/probe_metrics.csv": "0e49af3b3a92e27d02007399344e52ed2ac8b64d55208a0c169ab88bd5ac4ce6",
+    "inputs/historical_hifire_series.json": "60dc8dea933b0f7a6068928041fb859118c4c5c885fc441c740c03688106324a"
+  }
+}

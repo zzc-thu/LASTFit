@@ -1,0 +1,9 @@
+{
+  "accepted": false,
+  "passed_direction_region_checks": 777,
+  "underresolved_checks": 3,
+  "reason": "Pole wall upstream-direction E2 at the first decade endpoint is below the predefined roundoff allowance. No threshold changed. A separate fixture increases upstream and material-time seed amplitudes by factor 10 and reruns all 13 cases.",
+  "production_source_changed": false,
+  "frequency_changed": false,
+  "superseded_by": "acceptance_gcl_04"
+}

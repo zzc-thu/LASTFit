@@ -1,0 +1,8 @@
+{
+  "status": "UNREVIEWED",
+  "config_sha256": "2aec802fdfa4c2d9f19bc66c65dc6c1bb1d1ecfb4f888563984e7f91c7da6d3e",
+  "stability_reviewed": false,
+  "resources_reviewed": false,
+  "evidence_file": "checks/pilot/run_record.json",
+  "evidence_sha256": "NOT_RUN"
+}

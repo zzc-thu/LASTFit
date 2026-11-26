@@ -1,0 +1,37 @@
+{
+  "case_id": "C03_cone3D_LNS",
+  "title": "有攻角钝锥三维 LNS",
+  "baseline": "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+  "review_ids": [
+    "R1.1g"
+  ],
+  "task_ids": [
+    "R1.1g"
+  ],
+  "grid": [
+    120,
+    151,
+    40
+  ],
+  "ranks": 8,
+  "baseflow_case": "C01_cone3D_baseflow",
+  "optional": false,
+  "status": "not_run",
+  "production_result_exists": false,
+  "requires_pilot": true,
+  "hard_holds": [
+    "长算按作者要求未启动；先核验本case网格/资源和真实RHS，完成短先导后再解除运行门槛。",
+    "共同基流须按真实RHS/激波速度及加速度和迭代误差预算验收；旧场不能直接作已接受基流。",
+    "候选dt/4周期窗口尚未作本基流生产验收；需成对冻结步长、采样和相同物理窗口；不预设已周期化。"
+  ],
+  "notes": "只做一组真实三维成对响应；不新增E-2/E-3、不另起HIFiRE三档步长。候选dt/窗口仍需验收。",
+  "config_source": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\blunt_cone_aoa1\\Config.cfg",
+  "source_config_sha256": "b62ad1849a1a6664d699f10b763320b148142967f1165610a11486bbc7e1db77",
+  "source_zip_sha256": "0c4a979c43c99d112913714b702a7c3ca72f30228222ce7176dc3c285dd9af88",
+  "solver_sha256": "f4d07fd5f080e68258711f17183ef85b92acf344b70a4a1c02e1202d64b26337",
+  "probe_sha256": "81d8b01d92f63c4618ba666c31a370712be09dda03463a9038a7af63c0f4c0d2",
+  "math_parent": "LASTFit_implicit_repair; only Read_Para and Makefile differ in production sources",
+  "checked_build_not_performance": true,
+  "frequency_policy": "Historical forcing inputs, archived frames and FFT remain unchanged.",
+  "owned_domain_probe_scope": "Physical Q/RHS/J/shock quantities; unused exterior Q nonfinite count is reported separately"
+}

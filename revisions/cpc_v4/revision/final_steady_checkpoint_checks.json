@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "scope": "Final steady save only: identical ten-step physical state with old/new executable; save verified when periodic export never occurs. No convergence implied.",
+  "physical_state_max_absolute_difference": {
+    "Q": 0.0,
+    "XYZ": 0.0,
+    "H": 0.0,
+    "V": 0.0
+  },
+  "physical_Q_change_from_initial": 0.005507676639013748,
+  "new_executable_sha256": "ac8a69891cef696bdb438710cfb613204d0c82c9e527b8d30f55141ae011ec4f",
+  "new_run": "F:\\article\\\u535a\u58eb\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\final_checkpoint_io_test_01",
+  "old_run": "F:\\article\\\u535a\u58eb\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\high_cfl128_pilot_01"
+}

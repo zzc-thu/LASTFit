@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-25",
+  "status": "Verified manuscript revision preview; production evidence still pending",
+  "tex": "cpc_new_CPCstyle_CPC_v4.tex",
+  "pdf": "output/pdf/manuscript_v4_gcl_revision.pdf",
+  "latex_archive": "output/LASTFit_CPC_v4_GCL_LaTeX_Source.zip",
+  "pages": 41,
+  "sha256": {
+    "cpc_new_CPCstyle_CPC_v4.tex": "01e63980bc2d19376a6de03a1b937f2b7c9207006f8a2d8c10e3ad08b4f7df3a",
+    "output/pdf/manuscript_v4_gcl_revision.pdf": "4d5120310f5b4157056d2b22c746a420baa10e3a95933e91ea50a04e3b98ea7a",
+    "output/LASTFit_CPC_v4_GCL_LaTeX_Source.zip": "c9273f7c7a110b64d75a7f422be2e76a213dc5c9338da1b3250ad450ae1513f2"
+  },
+  "evidence": {
+    "Taylor_configurations": 13,
+    "Taylor_perturbations": 520,
+    "direction_region_checks": 780,
+    "curved_grid_cases": 25,
+    "Cartesian_controls": 2,
+    "first_order_controls": 4,
+    "CFL_entry_checks": 4
+  },
+  "frequency_changed": false,
+  "original_figures_changed": false,
+  "solver_sources_changed_this_step": false,
+  "production_flows_regenerated": false,
+  "implicit_production_convergence_verified": false,
+  "redline": "Lexical against v3; deletions in companion HTML",
+  "visual_review": "PASS"
+}

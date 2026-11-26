@@ -1,0 +1,357 @@
+{
+  "status": "PASS_SOURCE_VISIBLE_TRANSITIONS_REVIEW",
+  "fit_checks": [
+    {
+      "reference": "Kopriva",
+      "level": 5.5,
+      "kind": "wall_visible_edge_and_centre_refit",
+      "max_centre_pixels": 1.2129457984962908,
+      "edge_estimate_points": 34,
+      "max_edge_estimate_pixels": 1.1042155196086783,
+      "min_native_parametric_speed": 0.998637523268333
+    },
+    {
+      "reference": "Kopriva",
+      "level": 5.75,
+      "kind": "wall_visible_edge_and_centre_refit",
+      "max_centre_pixels": 0.7300345494074373,
+      "edge_estimate_points": 3,
+      "max_edge_estimate_pixels": 0.46739485096706196,
+      "min_native_parametric_speed": 0.9976959526115834
+    },
+    {
+      "reference": "Kopriva",
+      "level": 6.0,
+      "kind": "wall_visible_edge_and_centre_refit",
+      "max_centre_pixels": 0.6779565265888441,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9987235658256813
+    },
+    {
+      "reference": "Kopriva",
+      "level": 7.0,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 0.828618874823649,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9882083122656947
+    },
+    {
+      "reference": "Kopriva",
+      "level": 6.75,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 0.6604871350835806,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9907073876408301
+    },
+    {
+      "reference": "Kopriva",
+      "level": 6.5,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 0.8906919860736496,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9936268395833762
+    },
+    {
+      "reference": "Kopriva",
+      "level": 6.25,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 0.7499588479399475,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9920286501250541
+    },
+    {
+      "reference": "Kopriva",
+      "level": 6.0,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 0.7340549458901192,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9949625294761832
+    },
+    {
+      "reference": "Kopriva",
+      "level": 5.75,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 1.0284310876173315,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9937840913005266
+    },
+    {
+      "reference": "Kopriva",
+      "level": 5.5,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 0.9453564159272988,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9931989617284371
+    },
+    {
+      "reference": "Kopriva",
+      "level": 5.25,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 0.9428615701719301,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9910808505026191
+    },
+    {
+      "reference": "Kopriva",
+      "level": 5.0,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 0.8138158370276266,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9935369000552441
+    },
+    {
+      "reference": "Kopriva",
+      "level": 4.75,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 0.9113171714697438,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9939416306673895
+    },
+    {
+      "reference": "Kopriva",
+      "level": 4.5,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 0.7498865349148743,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9953882129489431
+    },
+    {
+      "reference": "Kopriva",
+      "level": 5.0,
+      "kind": "outlet_free_intersection_transition",
+      "max_centre_pixels": 0.880284794418423,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9996588380553092
+    },
+    {
+      "reference": "Kopriva",
+      "level": 4.75,
+      "kind": "outlet_free_intersection_transition",
+      "max_centre_pixels": 1.351537905664118,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.95378638608604
+    },
+    {
+      "reference": "Kopriva",
+      "level": 4.5,
+      "kind": "outlet_free_intersection_transition",
+      "max_centre_pixels": 1.4659150575780608,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9354312436953204
+    },
+    {
+      "reference": "Zhong",
+      "level": 7.0,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 0.9411787105495558,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.986804038204956
+    },
+    {
+      "reference": "Zhong",
+      "level": 6.75,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 0.9194684849987566,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9870232381407874
+    },
+    {
+      "reference": "Zhong",
+      "level": 6.5,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 1.245908995461647,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9882336994011787
+    },
+    {
+      "reference": "Zhong",
+      "level": 6.25,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 1.0164062308269868,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9914891866980433
+    },
+    {
+      "reference": "Zhong",
+      "level": 6.0,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 0.896498547599755,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.991856523588806
+    },
+    {
+      "reference": "Zhong",
+      "level": 5.75,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 0.9507049124778212,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9921228573512372
+    },
+    {
+      "reference": "Zhong",
+      "level": 5.5,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 0.9538393783202335,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9928144313383263
+    },
+    {
+      "reference": "Zhong",
+      "level": 5.25,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 0.842362758065254,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9913433775093675
+    },
+    {
+      "reference": "Zhong",
+      "level": 5.0,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 0.8500935263587387,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9917873604010976
+    },
+    {
+      "reference": "Zhong",
+      "level": 4.75,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 0.8945450398438826,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9951089130841794
+    },
+    {
+      "reference": "Zhong",
+      "level": 4.5,
+      "kind": "shock_single_spline_transition",
+      "max_centre_pixels": 0.6934897617082573,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9959290637647489
+    },
+    {
+      "reference": "Zhong",
+      "level": 5.25,
+      "kind": "outlet_free_intersection_transition",
+      "max_centre_pixels": 0.4637207288723918,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9993735494886173
+    },
+    {
+      "reference": "Zhong",
+      "level": 5.0,
+      "kind": "outlet_free_intersection_transition",
+      "max_centre_pixels": 0.6218308373083191,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.9998133829000272
+    },
+    {
+      "reference": "Zhong",
+      "level": 4.75,
+      "kind": "outlet_free_intersection_transition",
+      "max_centre_pixels": 1.5139020140842896,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.8988585236035522
+    },
+    {
+      "reference": "Zhong",
+      "level": 4.5,
+      "kind": "outlet_free_intersection_transition",
+      "max_centre_pixels": 1.08693559073889,
+      "edge_estimate_points": 0,
+      "max_edge_estimate_pixels": null,
+      "min_native_parametric_speed": 0.8960932661882036
+    }
+  ],
+  "restored_wall_ends": [
+    {
+      "level": 5.5,
+      "previous_end": [
+        210.19438783883297,
+        830.2667567069554
+      ],
+      "revised_end": [
+        197.9555705792676,
+        817.6837352047871
+      ],
+      "restored_native_y_span_pixels": 12.583021502168322
+    },
+    {
+      "level": 5.75,
+      "previous_end": [
+        179.20217144975078,
+        805.4784106815141
+      ],
+      "revised_end": [
+        178.04626479548847,
+        804.3894224887795
+      ],
+      "restored_native_y_span_pixels": 1.0889881927346323
+    },
+    {
+      "level": 6.0,
+      "previous_end": [
+        168.52553374124025,
+        798.818150532747
+      ],
+      "revised_end": [
+        166.24751829399884,
+        794.6749627447064
+      ],
+      "restored_native_y_span_pixels": 4.143187788040677
+    }
+  ],
+  "source_position_metrics_are_digitisation_only": true,
+  "source_edge_estimates_are_not_direct_centres": true,
+  "parent_source_and_paper_sha256": {
+    "inputs/reference_comparison/zhong1998_figure16.png": "8026e6ea2c72bb837c58db322192accbbbb57ec92b11550d84fab45ef9adc5c6",
+    "results/available_restart_audit/circular_cylinder_midspan.npz": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5",
+    "cpc_new_CPCstyle_CPC_v4.tex": "79ec4f9c9318fc295494b951ffed0a39fd3f7a3bc908df033d8fc938436b59cb",
+    "output/pdf/manuscript_v4_reused_results.pdf": "8918ea828066fc06fe6a9e61f5bda8e933ecdb989dc6e1877f360679dfade07b"
+  },
+  "export_sha256": {
+    "figures_new\\short_completion\\cylinder_temperature_threeway_source_refined_preview.png": "23921382ef896fa02f0a38ef2f3b4b792efa2470d11ed6f1dbd53cf985808e9f",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_source_refined_preview.pdf": "e1e866f609bb3b5f8c7d8a450d535db956a4eacf3c072f9499b3d2b0e588e5b4",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_source_refined_preview.svg": "b599204adf46d1660bf0ad60681e33f6c997a93222aa7b9fe83f84d0660bada0",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_source_refined_outlet.png": "69565e03f8ed8f9df8933432484985f752f5d673c51c14d095414b6b0d397059",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_source_refined_outlet.pdf": "745073a44fd9928c7d71cd9bbf1691321dacdbcf0a84045bb6d687dc2caf4748",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_source_refined_outlet.svg": "640ef071b372aaf1d194d82e187302507857179e5404f3eebc3746ef3df067c3",
+    "figures_new\\short_completion\\cylinder_temperature_wall_source_refined.png": "1aa9a74653e53638d46bfcecc83e4d486426da4e2bc3143a2afe5d5591cdc817",
+    "figures_new\\short_completion\\cylinder_temperature_wall_source_refined.pdf": "1f88a6c3e68ff56b19ddf4f96683eaacd9ccf9e83025c3546fad2194c9dfb4c0",
+    "figures_new\\short_completion\\cylinder_temperature_wall_source_refined.svg": "583bf964ca973b1ff6cd2d20e499085cb182e8cf7889a5079d5af57256b92004",
+    "figures_new\\short_completion\\cylinder_temperature_shock_source_refined.png": "875742b4e20a6b55c7913bfa72866899cc91d8c8d78c6cbe56aec2d4a44202b9",
+    "figures_new\\short_completion\\cylinder_temperature_shock_source_refined.pdf": "a900f199a2f4516d767cf32bcc39d50418c5b88e9e01cce33a6e6621589adca2",
+    "figures_new\\short_completion\\cylinder_temperature_shock_source_refined.svg": "46cd2f30f78e272c3b47491141bd54522dd579540d77ea5f700f5b766053ac38"
+  },
+  "source_registration_changed": false,
+  "CFD_values_modified": false,
+  "paper_replaced": false,
+  "production_runs_launched": false
+}

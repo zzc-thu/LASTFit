@@ -1,3 +1,7 @@
+# CPC v4 revision branch
+
+See [revision entry and validation scope](CPC_V4_REVISION.md). The original README follows.
+
 # LASTFit Part I
 
 ```text

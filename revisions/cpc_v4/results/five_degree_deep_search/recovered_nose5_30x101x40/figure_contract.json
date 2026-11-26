@@ -1,0 +1,28 @@
+{
+  "backend": "Python",
+  "archetype": "quantitative grid",
+  "claim": "The recovered spherical-nose domain agrees closely with the reference within its actual extent.",
+  "panels": [
+    "leeward pressure",
+    "windward pressure",
+    "windward minus leeward"
+  ],
+  "source": "30 physical streamwise by 101 normal by 40 circumferential nodes; four VTS pieces",
+  "domain": [
+    0.02514457380268607,
+    1.4835298475449148
+  ],
+  "reference": "Li2008 Figure3 solid curves independently digitized",
+  "integrity": "No smoothing of the recovered field, no alignment, no adjustment of pressure scale to match the reference, no downstream extrapolation.",
+  "caveats": [
+    "No straight-cone segment exists in this saved domain.",
+    "Exact production configuration and full iteration history not yet recovered.",
+    "Stored dU fields are not a fresh repaired-operator residual test."
+  ],
+  "exports": [
+    "PDF",
+    "SVG editable text",
+    "PNG"
+  ],
+  "font": "Times New Roman"
+}

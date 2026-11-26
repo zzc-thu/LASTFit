@@ -1,0 +1,66 @@
+{
+  "responses_approved_figure_cn": {
+    "pdf": "tmp\\approved_figure_20261126\\responses_approved_figure_cn\\responses_approved_figure_cn.pdf",
+    "pdf_sha256": "09401f01fd86ab4f3c2e06b56bce81fb4291bdf69d7c3e56b0de08a14225fdae",
+    "pages": 12,
+    "red_characters": 4447,
+    "black_characters": 15014,
+    "off_page_text": [],
+    "missing_glyphs": false,
+    "contact_sheet": "tmp\\approved_figure_20261126\\responses_approved_figure_cn_qa\\contact.png",
+    "warning_count": 2,
+    "overfull_hbox_count": 0,
+    "visual_review_status": "PASS",
+    "comment_count": 31,
+    "cylinder_and_figure_detail_pages": [
+      8,
+      11
+    ],
+    "visual_review_scope": "All-page contact sheet checked; full-reply cylinder detail, progress table and completed-reply detail checked; no clipping or orphan headings."
+  },
+  "completed_responses_cn": {
+    "pdf": "tmp\\approved_figure_20261126\\completed_responses_cn\\completed_responses_cn.pdf",
+    "pdf_sha256": "42e9bffded4f5972db98c062d34c430307826b185cfed706a1b18a357e64b8ee",
+    "pages": 7,
+    "red_characters": 2700,
+    "black_characters": 7901,
+    "off_page_text": [],
+    "missing_glyphs": false,
+    "contact_sheet": "tmp\\approved_figure_20261126\\completed_responses_cn_qa\\contact.png",
+    "warning_count": 2,
+    "overfull_hbox_count": 0,
+    "visual_review_status": "PASS",
+    "cylinder_and_figure_detail_pages": [
+      7
+    ],
+    "visual_review_scope": "All-page contact sheet checked; full-reply cylinder detail, progress table and completed-reply detail checked; no clipping or orphan headings."
+  },
+  "reviewer_progress": {
+    "pdf": "tmp\\approved_figure_20261126\\reviewer_progress\\reviewer_progress.pdf",
+    "pdf_sha256": "6c04c6bf0517d899d73de7305ef48f7d5108093daf872190a9c154470f9e40d2",
+    "pages": 10,
+    "red_characters": 7166,
+    "black_characters": 9022,
+    "off_page_text": [],
+    "missing_glyphs": false,
+    "contact_sheet": "tmp\\approved_figure_20261126\\reviewer_progress_qa\\contact.png",
+    "warning_count": 2,
+    "overfull_hbox_count": 0,
+    "visual_review_status": "PASS",
+    "cylinder_and_figure_detail_pages": [
+      1,
+      7,
+      9
+    ],
+    "visual_review_scope": "All-page contact sheet checked; full-reply cylinder detail, progress table and completed-reply detail checked; no clipping or orphan headings."
+  },
+  "original_quotes_preserved": true,
+  "all_31_comments_covered": true,
+  "readiness": "draft_with_placeholders",
+  "counts": {
+    "complete": 19,
+    "partial": 10,
+    "long_compute_hold": 2
+  },
+  "manuscript_tex_sha256": "d1df9d69979602f3900a986d2f72f93d25d8e297e1a536592c93855dfedd5fc8"
+}

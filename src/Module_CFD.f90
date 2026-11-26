@@ -448,7 +448,7 @@ SUBROUTINE Initilize_SFSolver
   nz_max = nz_local + overLap
   nz_total_max = Nz + overLap
 
-  Nsize = Nx * (Ny - 1) * Nz * NumVar             ! 除开激波边界外的变量个数
+  Nsize = nx_local * (Ny - 1) * nz_local * NumVar             ! 除开激波边界外的变量个数
   Nsize = Nsize + nx_local * nz_local             ! 激波高度的变量个数
   Nsize = Nsize + nx_local * nz_local             ! 激波速度的变量个数
   

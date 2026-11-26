@@ -1,0 +1,11 @@
+{
+  "control": "Cartesian affine mapping, uniform flow, same extracted production split-flux and native derivative/MPI maps",
+  "changed_only": [
+    "wall curvature and normal",
+    "eta grading removed",
+    "H spatial variation removed"
+  ],
+  "production_source_changed": false,
+  "original_driver_sha256": "eb3845092a11a9f5aedd2f87b9bd3302632235c9e7d44f8153171bd92368eabe",
+  "control_driver_sha256": "338e7ac2adb32ae296b0ca5a6f1b157743d9f70a4a878942e1a787730785d051"
+}

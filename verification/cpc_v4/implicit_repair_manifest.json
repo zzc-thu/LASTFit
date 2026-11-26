@@ -1,0 +1,414 @@
+{
+  "baseline": "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+  "baseline_files_verified": 389,
+  "parent_GCL_sources_unchanged": true,
+  "changes": [
+    {
+      "path": "src/Calculate_Flux.f90",
+      "status": "modified",
+      "sha256": "943f4112982a46f945d2ef7ba52e58dd24083ad2fc5b6c6afd51f02417f34aa2"
+    },
+    {
+      "path": "src/Calculate_Jaco.f90",
+      "status": "modified",
+      "sha256": "cfb954600b2915246a14fc2998b4858efc44e83444ac997bd3e1b0bf0d6098f9"
+    },
+    {
+      "path": "src/Calculate_TimeSteps.f90",
+      "status": "modified",
+      "sha256": "7d1c3841de6a11ce9f1d2eb7514fd163df3663f97f6c2ede49316b4c0fbe5b39"
+    },
+    {
+      "path": "src/Initial_Grid.f90",
+      "status": "modified",
+      "sha256": "667e5568ef2640d1c2ef60b267fb784cfe2ea8e5fa32deb67d6a257eba7a53de"
+    },
+    {
+      "path": "src/main.f90",
+      "status": "modified",
+      "sha256": "df67131cb94e53130206dec86c3ecc9d357d49299b653358dc255760ad234241"
+    },
+    {
+      "path": "src/Makefile",
+      "status": "modified",
+      "sha256": "f075932436f63c2e3cb63fd666b8d8ef9190cc1b9cc63f288026803cc09bda07"
+    },
+    {
+      "path": "src/Module_CFD.f90",
+      "status": "modified",
+      "sha256": "e125ebc033fa7db5ea730f00056aa1bfef87541d448317096aecacb19e376b03"
+    },
+    {
+      "path": "src/Module_DPLUR.f90",
+      "status": "modified",
+      "sha256": "43463a3423e49e930cdadf60916ef0b9401a82042c51bc8d9fce9bca2e2d9ef1"
+    },
+    {
+      "path": "src/Module_Krylov.f90",
+      "status": "modified",
+      "sha256": "349101a22e519257f8d0df0d15b5a5cde9dff5fbcf6a78b4b7dd807700804eaa"
+    },
+    {
+      "path": "src/Module_LNS.f90",
+      "status": "modified",
+      "sha256": "0b8510c23b5051e56a6cde7871b023ca6f755ab2ed4716b35f1824d56ce3859a"
+    },
+    {
+      "path": "src/Module_RK4.f90",
+      "status": "modified",
+      "sha256": "c6ab2d0a1dfedcd89195f986644085575fc649870aeca0d51a8a358656c6e15c"
+    },
+    {
+      "path": "src/Module_SFitting.f90",
+      "status": "modified",
+      "sha256": "6120c4bd655189fd774b49dc72ca2f3e04433057a79213fdb01fb5445fc328f2"
+    },
+    {
+      "path": "src/Shared_Boundary.f90",
+      "status": "added",
+      "sha256": "eb1b4a6f41d771ecce22e20be4475f2c827d00fbd64d5f5fd718a98558c8e7bc"
+    },
+    {
+      "path": "src/Shared_Boundary_d.f90",
+      "status": "added",
+      "sha256": "1a9e90228597a7358cc423a0aba2334a0ee334eb111bef166749add8fc6dbb7d"
+    },
+    {
+      "path": "src/Shared_GCL.f90",
+      "status": "added",
+      "sha256": "26cb6fb26be69a637db882ee60aa2f015434efac4922cb9c77fb8a5885aec1c4"
+    },
+    {
+      "path": "src/Shared_GCL_d.f90",
+      "status": "added",
+      "sha256": "cdf53c62a4b80fc58446727c1745f42114cdb20c1e7cfebf26448532d2d465b0"
+    },
+    {
+      "path": "src/Shared_GCL_Maps.f90",
+      "status": "added",
+      "sha256": "b7a54788f792bd459ced609efd58619653491aed4237a28dd0f1d9ac590ef513"
+    },
+    {
+      "path": "src/Shared_Linear_Maps.f90",
+      "status": "added",
+      "sha256": "4e68d7784e4848a6031b84f7df09160b7ba00d4dea35721de69808c7524bf33a"
+    },
+    {
+      "path": "src/Shared_Production.f90",
+      "status": "added",
+      "sha256": "c93e340262cff691023ded2bbeed53f2e47664c687ff308b4ceaa6d277e04f14"
+    },
+    {
+      "path": "src/Unified_Primal.f90",
+      "status": "added",
+      "sha256": "a0c6b6d707ac379964897d1802331503ec01e6a7fae3291ab23c60e434fdb543"
+    },
+    {
+      "path": "src/Unified_Primal_d.f90",
+      "status": "added",
+      "sha256": "908e33094e9f8fb6f845171a21b9108bd8dfcd74c404845152e5e63b36848c0d"
+    },
+    {
+      "path": "src/Update_Variables.f90",
+      "status": "modified",
+      "sha256": "28b61c773bcb98f707daf1282ad2ac221284db48cea04a602544e5914155c967"
+    }
+  ],
+  "production_exe": "build_clean/SFSolver.exe",
+  "production_exe_sha256": "07a3f09e927aa19ea8bcfb40d1c3f78600f0df424c134eac491de75489f94411",
+  "native_implicit": {
+    "status": "PASS",
+    "configurations": 13,
+    "diagnostic_records": 221,
+    "numeric_threshold_checks": 182,
+    "MPI_comparisons": 12
+  },
+  "Taylor": {
+    "status": "PASS",
+    "cases": 13,
+    "direction_region_checks": 780
+  },
+  "geometry_preflight": {
+    "status": "PASS",
+    "cases": 8,
+    "steps": 0,
+    "MPI_field_comparisons": 68
+  },
+  "runtime_option_guards": [
+    {
+      "expected_code": 94,
+      "exit_code": 94,
+      "passed": true,
+      "case": "multigrid",
+      "no_grid_allocation": true,
+      "message_found": true
+    },
+    {
+      "expected_code": 95,
+      "exit_code": 95,
+      "passed": true,
+      "case": "unknown_solver",
+      "no_grid_allocation": true,
+      "message_found": true
+    },
+    {
+      "expected_code": 96,
+      "exit_code": 96,
+      "passed": true,
+      "case": "unimplemented_pc",
+      "no_grid_allocation": true,
+      "message_found": true
+    }
+  ],
+  "initializer_repaired_after_Taylor": true,
+  "post_Taylor_source_exceptions": [
+    "tests/native_case_preflight.f90",
+    "src/Initial_Grid.f90",
+    "src/Module_LNS.f90"
+  ],
+  "shared_operator_hashes_unchanged": true,
+  "frequency_changed": false,
+  "original_figures_changed": false,
+  "production_baseflow_convergence_verified": false,
+  "production_performance_verified": false,
+  "temporal_native": {
+    "status": "PASS",
+    "configurations": 4,
+    "cases": [
+      {
+        "case": "model1_low_np1",
+        "values": {
+          "forcing_mode_error": [
+            6.65361320727198e-17,
+            7.665309359472516e-17,
+            9.276027211971294e-17,
+            3.4314998759166215e-17,
+            9.868950275049304e-17,
+            4.4399773029175915e-17,
+            6.002414277422874e-17,
+            5.0381519702685784e-17,
+            6.661067097207818e-17,
+            6.002414277422874e-17,
+            5.0381519702685784e-17,
+            6.661067097207818e-17
+          ],
+          "oscillator_error": [
+            3.620827242478697e-06,
+            2.414541460105113e-07,
+            1.5540286169013484e-08,
+            9.849219217983318e-10
+          ],
+          "oscillator_order": [
+            3.9064982029859214,
+            3.9576642604131975,
+            3.979859898871047
+          ],
+          "zero_startup_error": [
+            0.0
+          ],
+          "XYZ_update_error": [
+            2.7755575615628914e-17
+          ],
+          "forced_startup_q_sum": [
+            1.3563741273339253e-09
+          ],
+          "forced_startup_h_sum": [
+            8.421228281995249e-18
+          ],
+          "forced_startup_v_sum": [
+            1.6842454983651773e-10
+          ],
+          "checkpoint_guard_controls_pass": [
+            1.0
+          ]
+        }
+      },
+      {
+        "case": "model4_low_np1",
+        "values": {
+          "forcing_mode_error": [
+            6.65361320727198e-17,
+            7.665309359472516e-17,
+            9.276027211971294e-17,
+            3.4314998759166215e-17,
+            9.868950275049304e-17,
+            4.4399773029175915e-17,
+            6.002414277422874e-17,
+            5.0381519702685784e-17,
+            6.661067097207818e-17,
+            6.002414277422874e-17,
+            5.0381519702685784e-17,
+            6.661067097207818e-17
+          ],
+          "oscillator_error": [
+            3.620827242478697e-06,
+            2.414541460105113e-07,
+            1.5540286169013484e-08,
+            9.849219217983318e-10
+          ],
+          "oscillator_order": [
+            3.9064982029859214,
+            3.9576642604131975,
+            3.979859898871047
+          ],
+          "zero_startup_error": [
+            0.0
+          ],
+          "XYZ_update_error": [
+            1.1102230246251565e-16
+          ],
+          "forced_startup_q_sum": [
+            1.2658758373636876e-09
+          ],
+          "forced_startup_h_sum": [
+            6.612451260217193e-18
+          ],
+          "forced_startup_v_sum": [
+            1.3224901221333426e-10
+          ],
+          "checkpoint_guard_controls_pass": [
+            1.0
+          ]
+        }
+      },
+      {
+        "case": "model1_low_np4",
+        "values": {
+          "forcing_mode_error": [
+            6.65361320727198e-17,
+            7.665309359472516e-17,
+            9.276027211971294e-17,
+            3.4314998759166215e-17,
+            9.868950275049304e-17,
+            4.4399773029175915e-17,
+            6.002414277422874e-17,
+            5.0381519702685784e-17,
+            6.661067097207818e-17,
+            6.002414277422874e-17,
+            5.0381519702685784e-17,
+            6.661067097207818e-17
+          ],
+          "oscillator_error": [
+            3.620827242478697e-06,
+            2.414541460105113e-07,
+            1.5540286169013484e-08,
+            9.849219217983318e-10
+          ],
+          "oscillator_order": [
+            3.9064982029859214,
+            3.9576642604131975,
+            3.979859898871047
+          ],
+          "zero_startup_error": [
+            0.0
+          ],
+          "XYZ_update_error": [
+            2.7755575615628914e-17
+          ],
+          "forced_startup_q_sum": [
+            1.3563741273339222e-09
+          ],
+          "forced_startup_h_sum": [
+            8.421228281995248e-18
+          ],
+          "forced_startup_v_sum": [
+            1.684245498365178e-10
+          ],
+          "checkpoint_guard_controls_pass": [
+            1.0
+          ]
+        }
+      },
+      {
+        "case": "model4_low_np4",
+        "values": {
+          "forcing_mode_error": [
+            6.65361320727198e-17,
+            7.665309359472516e-17,
+            9.276027211971294e-17,
+            3.4314998759166215e-17,
+            9.868950275049304e-17,
+            4.4399773029175915e-17,
+            6.002414277422874e-17,
+            5.0381519702685784e-17,
+            6.661067097207818e-17,
+            6.002414277422874e-17,
+            5.0381519702685784e-17,
+            6.661067097207818e-17
+          ],
+          "oscillator_error": [
+            3.620827242478697e-06,
+            2.414541460105113e-07,
+            1.5540286169013484e-08,
+            9.849219217983318e-10
+          ],
+          "oscillator_order": [
+            3.9064982029859214,
+            3.9576642604131975,
+            3.979859898871047
+          ],
+          "zero_startup_error": [
+            0.0
+          ],
+          "XYZ_update_error": [
+            1.1102230246251565e-16
+          ],
+          "forced_startup_q_sum": [
+            1.2658758373636876e-09
+          ],
+          "forced_startup_h_sum": [
+            6.612451260217196e-18
+          ],
+          "forced_startup_v_sum": [
+            1.3224901221333418e-10
+          ],
+          "checkpoint_guard_controls_pass": [
+            1.0
+          ]
+        }
+      }
+    ],
+    "MPI_comparisons": [
+      {
+        "model": 1,
+        "quantity": "forced_startup_q_sum",
+        "relative": 2.286926029156107e-15
+      },
+      {
+        "model": 1,
+        "quantity": "forced_startup_h_sum",
+        "relative": 1.8295952845785328e-16
+      },
+      {
+        "model": 1,
+        "quantity": "forced_startup_v_sum",
+        "relative": 4.60432772432041e-16
+      },
+      {
+        "model": 4,
+        "quantity": "forced_startup_q_sum",
+        "relative": 0.0
+      },
+      {
+        "model": 4,
+        "quantity": "forced_startup_h_sum",
+        "relative": 4.660129488679756e-16
+      },
+      {
+        "model": 4,
+        "quantity": "forced_startup_v_sum",
+        "relative": 5.863800502475693e-16
+      }
+    ],
+    "source_snapshot": "run_manifest.json",
+    "frequency_inputs_changed": false,
+    "scope": "Analytic forcing and oscillator temporal order; real coupled tangent startup smoke only. Not physical flow temporal convergence."
+  },
+  "Taylor_after_time_fix": {
+    "status": "PASS",
+    "cases": 2,
+    "direction_region_checks": 120
+  },
+  "LNS_RHS_and_BC_adapter_bodies_unchanged": true,
+  "report": "revision/隐式路线修复与生产准备报告.md"
+}

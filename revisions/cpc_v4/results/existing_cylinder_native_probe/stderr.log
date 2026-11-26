@@ -1,0 +1,10 @@
+��Ŀ¼���ļ� RESU �Ѿ����ڡ�
+����: RESU ʱ�����
+Abort(82) on node 4 (rank 4 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 82) - process 4
+Abort(82) on node 5 (rank 5 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 82) - process 5
+Abort(82) on node 6 (rank 6 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 82) - process 6
+Abort(82) on node 7 (rank 7 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 82) - process 7
+Abort(82) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 82) - process 0
+Abort(82) on node 1 (rank 1 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 82) - process 1
+Abort(82) on node 2 (rank 2 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 82) - process 2
+Abort(82) on node 3 (rank 3 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 82) - process 3

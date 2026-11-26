@@ -1,0 +1,14 @@
+{
+  "tex_sha256": "942a293d1f4343d414e238d2a9f740ac8cc97f37f9817917afca1f4884f0017d",
+  "counts": {
+    "kept": 15713,
+    "inserted": 8799,
+    "deleted": 2719
+  },
+  "frozen_frequency_paragraphs": 12,
+  "original_figures_changed": false,
+  "production_flows_regenerated": false,
+  "implicit_native_status": "PASS",
+  "preflight_status": "PASS",
+  "Taylor_status": "PASS"
+}

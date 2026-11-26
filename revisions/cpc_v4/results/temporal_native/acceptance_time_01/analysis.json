@@ -1,0 +1,233 @@
+{
+  "status": "PASS",
+  "configurations": 4,
+  "cases": [
+    {
+      "case": "model1_low_np1",
+      "values": {
+        "forcing_mode_error": [
+          6.65361320727198e-17,
+          7.665309359472516e-17,
+          9.276027211971294e-17,
+          3.4314998759166215e-17,
+          9.868950275049304e-17,
+          4.4399773029175915e-17,
+          6.002414277422874e-17,
+          5.0381519702685784e-17,
+          6.661067097207818e-17,
+          6.002414277422874e-17,
+          5.0381519702685784e-17,
+          6.661067097207818e-17
+        ],
+        "oscillator_error": [
+          3.620827242478697e-06,
+          2.414541460105113e-07,
+          1.5540286169013484e-08,
+          9.849219217983318e-10
+        ],
+        "oscillator_order": [
+          3.9064982029859214,
+          3.9576642604131975,
+          3.979859898871047
+        ],
+        "zero_startup_error": [
+          0.0
+        ],
+        "XYZ_update_error": [
+          2.7755575615628914e-17
+        ],
+        "forced_startup_q_sum": [
+          1.3563741273339253e-09
+        ],
+        "forced_startup_h_sum": [
+          8.421228281995249e-18
+        ],
+        "forced_startup_v_sum": [
+          1.6842454983651773e-10
+        ],
+        "checkpoint_guard_controls_pass": [
+          1.0
+        ]
+      }
+    },
+    {
+      "case": "model4_low_np1",
+      "values": {
+        "forcing_mode_error": [
+          6.65361320727198e-17,
+          7.665309359472516e-17,
+          9.276027211971294e-17,
+          3.4314998759166215e-17,
+          9.868950275049304e-17,
+          4.4399773029175915e-17,
+          6.002414277422874e-17,
+          5.0381519702685784e-17,
+          6.661067097207818e-17,
+          6.002414277422874e-17,
+          5.0381519702685784e-17,
+          6.661067097207818e-17
+        ],
+        "oscillator_error": [
+          3.620827242478697e-06,
+          2.414541460105113e-07,
+          1.5540286169013484e-08,
+          9.849219217983318e-10
+        ],
+        "oscillator_order": [
+          3.9064982029859214,
+          3.9576642604131975,
+          3.979859898871047
+        ],
+        "zero_startup_error": [
+          0.0
+        ],
+        "XYZ_update_error": [
+          1.1102230246251565e-16
+        ],
+        "forced_startup_q_sum": [
+          1.2658758373636876e-09
+        ],
+        "forced_startup_h_sum": [
+          6.612451260217193e-18
+        ],
+        "forced_startup_v_sum": [
+          1.3224901221333426e-10
+        ],
+        "checkpoint_guard_controls_pass": [
+          1.0
+        ]
+      }
+    },
+    {
+      "case": "model1_low_np4",
+      "values": {
+        "forcing_mode_error": [
+          6.65361320727198e-17,
+          7.665309359472516e-17,
+          9.276027211971294e-17,
+          3.4314998759166215e-17,
+          9.868950275049304e-17,
+          4.4399773029175915e-17,
+          6.002414277422874e-17,
+          5.0381519702685784e-17,
+          6.661067097207818e-17,
+          6.002414277422874e-17,
+          5.0381519702685784e-17,
+          6.661067097207818e-17
+        ],
+        "oscillator_error": [
+          3.620827242478697e-06,
+          2.414541460105113e-07,
+          1.5540286169013484e-08,
+          9.849219217983318e-10
+        ],
+        "oscillator_order": [
+          3.9064982029859214,
+          3.9576642604131975,
+          3.979859898871047
+        ],
+        "zero_startup_error": [
+          0.0
+        ],
+        "XYZ_update_error": [
+          2.7755575615628914e-17
+        ],
+        "forced_startup_q_sum": [
+          1.3563741273339222e-09
+        ],
+        "forced_startup_h_sum": [
+          8.421228281995248e-18
+        ],
+        "forced_startup_v_sum": [
+          1.684245498365178e-10
+        ],
+        "checkpoint_guard_controls_pass": [
+          1.0
+        ]
+      }
+    },
+    {
+      "case": "model4_low_np4",
+      "values": {
+        "forcing_mode_error": [
+          6.65361320727198e-17,
+          7.665309359472516e-17,
+          9.276027211971294e-17,
+          3.4314998759166215e-17,
+          9.868950275049304e-17,
+          4.4399773029175915e-17,
+          6.002414277422874e-17,
+          5.0381519702685784e-17,
+          6.661067097207818e-17,
+          6.002414277422874e-17,
+          5.0381519702685784e-17,
+          6.661067097207818e-17
+        ],
+        "oscillator_error": [
+          3.620827242478697e-06,
+          2.414541460105113e-07,
+          1.5540286169013484e-08,
+          9.849219217983318e-10
+        ],
+        "oscillator_order": [
+          3.9064982029859214,
+          3.9576642604131975,
+          3.979859898871047
+        ],
+        "zero_startup_error": [
+          0.0
+        ],
+        "XYZ_update_error": [
+          1.1102230246251565e-16
+        ],
+        "forced_startup_q_sum": [
+          1.2658758373636876e-09
+        ],
+        "forced_startup_h_sum": [
+          6.612451260217196e-18
+        ],
+        "forced_startup_v_sum": [
+          1.3224901221333418e-10
+        ],
+        "checkpoint_guard_controls_pass": [
+          1.0
+        ]
+      }
+    }
+  ],
+  "MPI_comparisons": [
+    {
+      "model": 1,
+      "quantity": "forced_startup_q_sum",
+      "relative": 2.286926029156107e-15
+    },
+    {
+      "model": 1,
+      "quantity": "forced_startup_h_sum",
+      "relative": 1.8295952845785328e-16
+    },
+    {
+      "model": 1,
+      "quantity": "forced_startup_v_sum",
+      "relative": 4.60432772432041e-16
+    },
+    {
+      "model": 4,
+      "quantity": "forced_startup_q_sum",
+      "relative": 0.0
+    },
+    {
+      "model": 4,
+      "quantity": "forced_startup_h_sum",
+      "relative": 4.660129488679756e-16
+    },
+    {
+      "model": 4,
+      "quantity": "forced_startup_v_sum",
+      "relative": 5.863800502475693e-16
+    }
+  ],
+  "source_snapshot": "run_manifest.json",
+  "frequency_inputs_changed": false,
+  "scope": "Analytic forcing and oscillator temporal order; real coupled tangent startup smoke only. Not physical flow temporal convergence."
+}

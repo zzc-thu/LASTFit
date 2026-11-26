@@ -1,0 +1,61 @@
+{
+  "status": "PASS_NATIVE_SOURCE_POSITION_AND_DIRECTION_REVIEW",
+  "unchanged_components": 29,
+  "corrected_blue_heads": [
+    {
+      "level": 4.5,
+      "dense_samples": 12000,
+      "min_signed_direction": 0.02959098979224254,
+      "max_signed_curvature": 5.541128572756945e-08,
+      "source_centre_max_pixels": 1.6346033778212927,
+      "source_column_max_pixels": 0.5797624593828473,
+      "unchanged_prefix_points": 155,
+      "solver_iterations": 23999,
+      "QP_feasibility_checked": true,
+      "optimal_convergence_claimed": false
+    },
+    {
+      "level": 4.75,
+      "dense_samples": 12000,
+      "min_signed_direction": 0.0669815356471455,
+      "max_signed_curvature": 1.0444454195326249e-09,
+      "source_centre_max_pixels": 1.1884517895145923,
+      "source_column_max_pixels": 0.5125086217195297,
+      "unchanged_prefix_points": 279,
+      "solver_iterations": 23999,
+      "QP_feasibility_checked": true,
+      "optimal_convergence_claimed": false
+    },
+    {
+      "level": 5.0,
+      "dense_samples": 12000,
+      "min_signed_direction": 1.4244010950496175e-13,
+      "max_signed_curvature": 6.523862106585021e-12,
+      "source_centre_max_pixels": 1.4743020788683885,
+      "source_column_max_pixels": 0.8394891298651799,
+      "unchanged_prefix_points": 826,
+      "solver_iterations": 1100,
+      "QP_feasibility_checked": true,
+      "optimal_convergence_claimed": false
+    }
+  ],
+  "source_and_paper_sha256": {
+    "inputs/reference_comparison/zhong1998_figure16.png": "8026e6ea2c72bb837c58db322192accbbbb57ec92b11550d84fab45ef9adc5c6",
+    "results/available_restart_audit/circular_cylinder_midspan.npz": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5",
+    "cpc_new_CPCstyle_CPC_v4.tex": "79ec4f9c9318fc295494b951ffed0a39fd3f7a3bc908df033d8fc938436b59cb",
+    "output/pdf/manuscript_v4_reused_results.pdf": "8918ea828066fc06fe6a9e61f5bda8e933ecdb989dc6e1877f360679dfade07b"
+  },
+  "export_sha256": {
+    "figures_new\\short_completion\\cylinder_temperature_threeway_reviewed_preview.png": "b920011e562d2a5e015cf7d8b1d1ef25447ca699155e9e036fafc08931a93825",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_reviewed_preview.pdf": "d61d7a6218342061d7cd97ac038cfe3f37ed3a13b0c00f282a96a786475385c4",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_reviewed_preview.svg": "50b16dbab1eca10a800a4a5fe257991082afcad5a208193ec6c03a8444794c04",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_reviewed_outlet.png": "ce336b6aa87d7f3877214904c99a933907b0617b1f29480ff1f2f683fb31116d",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_reviewed_outlet.pdf": "28865b1a49f0d7c4c8d488019e3154f0f6208a9f5a1470dd49c66adc7d4f4d37",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_reviewed_outlet.svg": "27c2c1bc88f1548389c65cca2b2a2da2bda36ad3e661d723dd2548fa65c42375"
+  },
+  "numerical_error_estimated": false,
+  "source_position_errors_are_digitisation_only": true,
+  "CFD_used_in_fit": false,
+  "paper_replaced": false,
+  "production_runs_launched": false
+}

@@ -1,0 +1,10 @@
+{
+  "scope": "Execution-monitor incident, not a numerical solver failure",
+  "job": "A01_cylinder_G1/jobs/convergence_b00009_cfl1004",
+  "cause": "Transient Windows sharing denial while atomically replacing run_record.json; original runner returned early and native process subsequently finished. This job was not used as an accepted continuation checkpoint.",
+  "history_label_correction": "The earlier native_step_failed history label describes a rejected job result and must not be interpreted as evidence that this particular native GMRES solve failed.",
+  "fix": "Atomic status writers retry transient PermissionError for ten seconds; continuation refuses to start another solver if an errored runner still has a live owned native child.",
+  "verification": "revision/runtime_status_writer_checks.json: both writers pass a real Windows deny-delete reader test",
+  "original_logs_and_checkpoints_preserved": true,
+  "production_convergence_claimed": false
+}

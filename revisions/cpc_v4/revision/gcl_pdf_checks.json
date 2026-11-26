@@ -1,0 +1,441 @@
+{
+  "pages": 41,
+  "pdf_sha256": "4d5120310f5b4157056d2b22c746a420baa10e3a95933e91ea50a04e3b98ea7a",
+  "tex_sha256": "01e63980bc2d19376a6de03a1b937f2b7c9207006f8a2d8c10e3ad08b4f7df3a",
+  "undefined_or_unstable_references": [],
+  "off_page_text": [],
+  "replacement_character_present": false,
+  "red_text_characters": 32967,
+  "black_text_characters": 59146,
+  "original_figures_unchanged": 23,
+  "native_suite_sources_verified": 63,
+  "code_modified_this_step": false,
+  "new_production_runs": false,
+  "selected_pages": {
+    "Spatial Discretization": 8,
+    "Nonlinear–tangent consistency": 16,
+    "Geometric conservation and free-stream preservation": 16,
+    "Joint (": 17,
+    "Moving-grid free-stream": 17,
+    "LNS entry": 17,
+    "Independent analytic geometry": 18,
+    "687.01884": 28,
+    "Conclusions": 33,
+    "Discrete Conservative Metrics": 38
+  },
+  "page_info": [
+    {
+      "page": 1,
+      "characters": 2117,
+      "colors": {
+        "0": 1138,
+        "16711680": 929,
+        "255": 50
+      }
+    },
+    {
+      "page": 2,
+      "characters": 1981,
+      "colors": {
+        "0": 1718,
+        "16711680": 263
+      }
+    },
+    {
+      "page": 3,
+      "characters": 3571,
+      "colors": {
+        "0": 3062,
+        "255": 17,
+        "16711680": 492
+      }
+    },
+    {
+      "page": 4,
+      "characters": 2942,
+      "colors": {
+        "16711680": 1394,
+        "0": 1548
+      }
+    },
+    {
+      "page": 5,
+      "characters": 1867,
+      "colors": {
+        "0": 1863,
+        "255": 4
+      }
+    },
+    {
+      "page": 6,
+      "characters": 2348,
+      "colors": {
+        "0": 2016,
+        "255": 4,
+        "16711680": 328
+      }
+    },
+    {
+      "page": 7,
+      "characters": 1682,
+      "colors": {
+        "0": 1368,
+        "16711680": 314
+      }
+    },
+    {
+      "page": 8,
+      "characters": 2237,
+      "colors": {
+        "0": 1197,
+        "255": 15,
+        "16711680": 1025
+      }
+    },
+    {
+      "page": 9,
+      "characters": 2615,
+      "colors": {
+        "16711680": 2158,
+        "0": 455,
+        "255": 2
+      }
+    },
+    {
+      "page": 10,
+      "characters": 2968,
+      "colors": {
+        "0": 2185,
+        "255": 8,
+        "16711680": 775
+      }
+    },
+    {
+      "page": 11,
+      "characters": 1708,
+      "colors": {
+        "0": 1363,
+        "255": 4,
+        "16711680": 341
+      }
+    },
+    {
+      "page": 12,
+      "characters": 2443,
+      "colors": {
+        "0": 2435,
+        "255": 8
+      }
+    },
+    {
+      "page": 13,
+      "characters": 1843,
+      "colors": {
+        "0": 502,
+        "255": 11,
+        "16711680": 1330
+      }
+    },
+    {
+      "page": 14,
+      "characters": 2777,
+      "colors": {
+        "0": 1288,
+        "16711680": 1476,
+        "255": 13
+      }
+    },
+    {
+      "page": 15,
+      "characters": 2629,
+      "colors": {
+        "0": 2062,
+        "255": 9,
+        "16711680": 558
+      }
+    },
+    {
+      "page": 16,
+      "characters": 3657,
+      "colors": {
+        "0": 14,
+        "16711680": 3643
+      }
+    },
+    {
+      "page": 17,
+      "characters": 3028,
+      "colors": {
+        "16711680": 3026,
+        "0": 2
+      }
+    },
+    {
+      "page": 18,
+      "characters": 3134,
+      "colors": {
+        "16711680": 1195,
+        "0": 1934,
+        "255": 5
+      }
+    },
+    {
+      "page": 19,
+      "characters": 1578,
+      "colors": {
+        "0": 1572,
+        "255": 6
+      }
+    },
+    {
+      "page": 20,
+      "characters": 3425,
+      "colors": {
+        "0": 3312,
+        "16711680": 96,
+        "255": 17
+      }
+    },
+    {
+      "page": 21,
+      "characters": 1433,
+      "colors": {
+        "0": 931,
+        "255": 2,
+        "16711680": 500
+      }
+    },
+    {
+      "page": 22,
+      "characters": 1598,
+      "colors": {
+        "16711680": 838,
+        "0": 752,
+        "255": 8
+      }
+    },
+    {
+      "page": 23,
+      "characters": 2010,
+      "colors": {
+        "0": 1395,
+        "16711680": 608,
+        "255": 7
+      }
+    },
+    {
+      "page": 24,
+      "characters": 1822,
+      "colors": {
+        "0": 1811,
+        "255": 11
+      }
+    },
+    {
+      "page": 25,
+      "characters": 2221,
+      "colors": {
+        "0": 2033,
+        "255": 13,
+        "16711680": 175
+      }
+    },
+    {
+      "page": 26,
+      "characters": 2288,
+      "colors": {
+        "0": 2266,
+        "255": 22
+      }
+    },
+    {
+      "page": 27,
+      "characters": 2341,
+      "colors": {
+        "0": 2335,
+        "255": 6
+      }
+    },
+    {
+      "page": 28,
+      "characters": 1968,
+      "colors": {
+        "0": 934,
+        "16711680": 1031,
+        "255": 3
+      }
+    },
+    {
+      "page": 29,
+      "characters": 723,
+      "colors": {
+        "0": 380,
+        "255": 3,
+        "16711680": 340
+      }
+    },
+    {
+      "page": 30,
+      "characters": 2000,
+      "colors": {
+        "0": 1731,
+        "16711680": 263,
+        "255": 6
+      }
+    },
+    {
+      "page": 31,
+      "characters": 2614,
+      "colors": {
+        "16711680": 1368,
+        "0": 1195,
+        "255": 51
+      }
+    },
+    {
+      "page": 32,
+      "characters": 2476,
+      "colors": {
+        "0": 2006,
+        "16711680": 467,
+        "255": 3
+      }
+    },
+    {
+      "page": 33,
+      "characters": 2918,
+      "colors": {
+        "0": 2200,
+        "255": 5,
+        "16711680": 713
+      }
+    },
+    {
+      "page": 34,
+      "characters": 2123,
+      "colors": {
+        "16711680": 713,
+        "0": 1410
+      }
+    },
+    {
+      "page": 35,
+      "characters": 1665,
+      "colors": {
+        "0": 1648,
+        "255": 11,
+        "16711680": 6
+      }
+    },
+    {
+      "page": 36,
+      "characters": 1808,
+      "colors": {
+        "0": 628,
+        "255": 15,
+        "16711680": 1165
+      }
+    },
+    {
+      "page": 37,
+      "characters": 1784,
+      "colors": {
+        "16711680": 482,
+        "0": 1299,
+        "255": 3
+      }
+    },
+    {
+      "page": 38,
+      "characters": 2811,
+      "colors": {
+        "0": 26,
+        "16711680": 2785
+      }
+    },
+    {
+      "page": 39,
+      "characters": 2105,
+      "colors": {
+        "16711680": 1726,
+        "0": 282,
+        "255": 97
+      }
+    },
+    {
+      "page": 40,
+      "characters": 2677,
+      "colors": {
+        "0": 2168,
+        "255": 509
+      }
+    },
+    {
+      "page": 41,
+      "characters": 1227,
+      "colors": {
+        "0": 682,
+        "255": 101,
+        "16711680": 444
+      }
+    }
+  ],
+  "visual_review_status": "PASS",
+  "visual_review_notes": [
+    "All 41 pages inspected in overview contact sheets; methodology, outlet, Taylor/geometry tables and appendices checked in detail.",
+    "Follow-up render confirms newly added floats centered and duplicated appendix prefixes removed.",
+    "No clipped formulas, overlapping text, missing references or blank pages observed; original figures retained.",
+    "Two minor pre-existing overfull warnings (2.608 pt and 0.36884 pt) match the earlier text-revision log and have no off-page text."
+  ],
+  "reviewed_details": [
+    8,
+    10,
+    17,
+    18,
+    38,
+    39
+  ],
+  "reviewed_overview_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
+  ]
+}

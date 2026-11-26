@@ -1,0 +1,12 @@
+--- before/src/main.f90
++++ after/src/main.f90
+@@ -267,7 +267,8 @@
+     write(*,*)"              Output the final results                    "
+   end if
+   
+-!  call OutputResults(0_ik)
++  ! Save final steady state even if convergence occurs between periodic exports.
++  if(AnalysisType == Steady_NS_Analysis) call OutputResults(0_ik)
+ 
+   ! Deallocate memory for the variables
+   

@@ -1,0 +1,108 @@
+{
+  "status": "AWAITING_FINAL_VISUAL_QA",
+  "source_panel": "upper",
+  "reference_author": "D. A. Kopriva",
+  "original_reference_in_Zhong": "Reference50: Spectral solution of the viscous blunt body problem, AIAA Journal31(7),1235 (1993).",
+  "reproduced_image_source": "Zhong (1998), Figure16, upper spectral panel; printed page694.",
+  "reference_is_not_Zhong_fifth_order_result": true,
+  "native_ink_distance_max_pixels": 0.7856892909281817,
+  "native_ink_distance_rms_pixels": 0.40448186981596207,
+  "native_ink_support_excludes_declared_interpolation_regions": true,
+  "geometry_metrics": {
+    "wall_centres_rms_pixels": 0.46399781911068966,
+    "inner_edge_offset_rms_pixels": 0.40427315594703983,
+    "outlet_rms_pixels": 0.30688429653485544,
+    "wall_centre_max_pixels": 1.444829096096868
+  },
+  "per_segment": [
+    {
+      "segment": "segment_000",
+      "checked_points": 183,
+      "max_native_ink_distance_pixels": 0.648535721011482
+    },
+    {
+      "segment": "segment_001",
+      "checked_points": 338,
+      "max_native_ink_distance_pixels": 0.6821169611502944
+    },
+    {
+      "segment": "segment_002",
+      "checked_points": 74,
+      "max_native_ink_distance_pixels": 0.6289264144928455
+    },
+    {
+      "segment": "segment_003",
+      "checked_points": 145,
+      "max_native_ink_distance_pixels": 0.6938748980514129
+    },
+    {
+      "segment": "segment_004",
+      "checked_points": 279,
+      "max_native_ink_distance_pixels": 0.6836895222934196
+    },
+    {
+      "segment": "segment_005",
+      "checked_points": 702,
+      "max_native_ink_distance_pixels": 0.7856892909281817
+    },
+    {
+      "segment": "segment_006",
+      "checked_points": 557,
+      "max_native_ink_distance_pixels": 0.6839853782144268
+    },
+    {
+      "segment": "segment_007",
+      "checked_points": 420,
+      "max_native_ink_distance_pixels": 0.6973198904640722
+    },
+    {
+      "segment": "segment_008",
+      "checked_points": 61,
+      "max_native_ink_distance_pixels": 0.6580211017110517
+    },
+    {
+      "segment": "segment_009",
+      "checked_points": 212,
+      "max_native_ink_distance_pixels": 0.6712683903079146
+    },
+    {
+      "segment": "segment_010",
+      "checked_points": 837,
+      "max_native_ink_distance_pixels": 0.6905658824622227
+    },
+    {
+      "segment": "segment_011",
+      "checked_points": 242,
+      "max_native_ink_distance_pixels": 0.6548146386381136
+    },
+    {
+      "segment": "segment_012",
+      "checked_points": 718,
+      "max_native_ink_distance_pixels": 0.6798236197359223
+    },
+    {
+      "segment": "segment_013",
+      "checked_points": 366,
+      "max_native_ink_distance_pixels": 0.6949387229671472
+    },
+    {
+      "segment": "segment_014",
+      "checked_points": 405,
+      "max_native_ink_distance_pixels": 0.6873649290576388
+    },
+    {
+      "segment": "segment_015",
+      "checked_points": 155,
+      "max_native_ink_distance_pixels": 0.6633149504510293
+    }
+  ],
+  "interpolation_regions_are_source_only": true,
+  "individual_curve_alignment": false,
+  "source_geometry_independent_of_CFD": true,
+  "source_field_unchanged": true,
+  "paper_pdf_unchanged": true,
+  "source_data_sha256": "0767f3dd17f6b6267f8ae0181d9a7f02fdad668f67cd223be6f61ec183110af2",
+  "preview_pdf_sha256": "7aa3fc93b6266d0ddbb91584dc252eeb4448ed5d052849706f76a90bbfff938b",
+  "production_runs_launched": false,
+  "scope": "Qualitative contour comparison; interpolated source segments do not provide a temperature-field norm or experimental uncertainty."
+}

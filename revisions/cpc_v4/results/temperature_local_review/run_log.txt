@@ -1,0 +1,356 @@
+Native wall and shock review plates exported.
+[
+  {
+    "reference": "Kopriva",
+    "component": "segment_005",
+    "kind": "remove_merged_wall_tail",
+    "level": 5.5,
+    "removed_points": 83,
+    "removed_arc_pixels": 41.4065766453754,
+    "retained_native_start": [
+      210.19438783883297,
+      830.2667567069554
+    ],
+    "following_stroke_width_max_pixels": 3.75,
+    "rule": "Stop at independently separable source stroke; do not continue through merged wall ink.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Kopriva",
+    "component": "segment_006",
+    "kind": "remove_merged_wall_tail",
+    "level": 5.75,
+    "removed_points": 3,
+    "removed_arc_pixels": 1.5287441644890107,
+    "retained_native_start": [
+      179.20217144975078,
+      805.4784106815141
+    ],
+    "following_stroke_width_max_pixels": 3.5,
+    "rule": "Stop at independently separable source stroke; do not continue through merged wall ink.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Kopriva",
+    "component": "segment_007",
+    "kind": "remove_merged_wall_tail",
+    "level": 6.0,
+    "removed_points": 17,
+    "removed_arc_pixels": 7.618189677210293,
+    "retained_native_start": [
+      168.52553374124025,
+      798.818150532747
+    ],
+    "following_stroke_width_max_pixels": 4.0,
+    "rule": "Stop at independently separable source stroke; do not continue through merged wall ink.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Kopriva",
+    "component": "segment_004",
+    "kind": "source_shock_junction_completion",
+    "level": 7.25,
+    "length_pixels": 14.516515628274192,
+    "native_target": [
+      7.883105116791885,
+      701.5105903906704
+    ],
+    "source_ink_distance_max_pixels": 0.6737819423841911,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Kopriva",
+    "component": "segment_000",
+    "kind": "source_shock_junction_completion",
+    "level": 7.0,
+    "length_pixels": 6.58725817219829,
+    "native_target": [
+      21.176433737163222,
+      773.5742361743025
+    ],
+    "source_ink_distance_max_pixels": 0.5565807968786437,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Kopriva",
+    "component": "segment_001",
+    "kind": "source_shock_junction_completion",
+    "level": 6.75,
+    "length_pixels": 4.73945415519438,
+    "native_target": [
+      35.26606736896428,
+      822.8172900497916
+    ],
+    "source_ink_distance_max_pixels": 0.7134741900991015,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Kopriva",
+    "component": "segment_013",
+    "kind": "source_shock_junction_completion",
+    "level": 6.5,
+    "length_pixels": 7.4505551475035645,
+    "native_target": [
+      50.576320995384734,
+      864.6865474664926
+    ],
+    "source_ink_distance_max_pixels": 0.808269636583465,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Kopriva",
+    "component": "segment_014",
+    "kind": "source_shock_junction_completion",
+    "level": 6.25,
+    "length_pixels": 10.534442866416157,
+    "native_target": [
+      65.91800378911196,
+      898.5368423409917
+    ],
+    "source_ink_distance_max_pixels": 0.6032695224663466,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Kopriva",
+    "component": "segment_007",
+    "kind": "source_shock_junction_completion",
+    "level": 6.0,
+    "length_pixels": 6.7325747492709525,
+    "native_target": [
+      85.26044701027811,
+      937.4882330806453
+    ],
+    "source_ink_distance_max_pixels": 1.0009912855601735,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Kopriva",
+    "component": "segment_006",
+    "kind": "source_shock_junction_completion",
+    "level": 5.75,
+    "length_pixels": 7.093342773462155,
+    "native_target": [
+      104.91108926311537,
+      971.8847355731695
+    ],
+    "source_ink_distance_max_pixels": 0.8168713674299835,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Kopriva",
+    "component": "segment_005",
+    "kind": "source_shock_junction_completion",
+    "level": 5.5,
+    "length_pixels": 6.2245308448868855,
+    "native_target": [
+      128.69049419236816,
+      1009.5064160849422
+    ],
+    "source_ink_distance_max_pixels": 0.9115415431670537,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Kopriva",
+    "component": "segment_010",
+    "kind": "source_shock_junction_completion",
+    "level": 5.25,
+    "length_pixels": 5.934494748134512,
+    "native_target": [
+      153.07026496924618,
+      1046.1969163117496
+    ],
+    "source_ink_distance_max_pixels": 0.7796377829025931,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Kopriva",
+    "component": "segment_012",
+    "kind": "source_shock_junction_completion",
+    "level": 5.0,
+    "length_pixels": 6.319189729806112,
+    "native_target": [
+      183.61308850282725,
+      1086.5727809242794
+    ],
+    "source_ink_distance_max_pixels": 0.8830426751108644,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Kopriva",
+    "component": "segment_011",
+    "kind": "source_shock_junction_completion",
+    "level": 4.75,
+    "length_pixels": 8.801904546478454,
+    "native_target": [
+      216.17822831774237,
+      1127.0729982522498
+    ],
+    "source_ink_distance_max_pixels": 0.9048150864987778,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Kopriva",
+    "component": "segment_015",
+    "kind": "source_shock_junction_completion",
+    "level": 4.5,
+    "length_pixels": 9.519384431889648,
+    "native_target": [
+      256.3779085867702,
+      1173.3611828351413
+    ],
+    "source_ink_distance_max_pixels": 0.8943131302938903,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Kopriva",
+    "component": "segment_008",
+    "kind": "source_shock_junction_completion",
+    "level": 4.25,
+    "length_pixels": 8.22723593517594,
+    "native_target": [
+      303.6550180612632,
+      1223.4692200075733
+    ],
+    "source_ink_distance_max_pixels": 0.8944772971001486,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Zhong",
+    "component": "segment_011",
+    "kind": "source_shock_junction_completion",
+    "level": 7.0,
+    "length_pixels": 2.734177915187047,
+    "native_target": [
+      20.278074566139647,
+      770.0858534209142
+    ],
+    "source_ink_distance_max_pixels": 0.6314308817926225,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Zhong",
+    "component": "segment_013",
+    "kind": "source_shock_junction_completion",
+    "level": 6.75,
+    "length_pixels": 0.5731905491161342,
+    "native_target": [
+      33.26957689705326,
+      816.539104031175
+    ],
+    "source_ink_distance_max_pixels": 0.633720926178668,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Zhong",
+    "component": "segment_008",
+    "kind": "source_shock_junction_completion",
+    "level": 6.5,
+    "length_pixels": 1.2844239648698021,
+    "native_target": [
+      46.43355864436859,
+      854.1235710575035
+    ],
+    "source_ink_distance_max_pixels": 0.5478400709665644,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Zhong",
+    "component": "segment_007",
+    "kind": "source_shock_junction_completion",
+    "level": 6.25,
+    "length_pixels": 3.981695279682299,
+    "native_target": [
+      61.91107007287446,
+      890.7928643539442
+    ],
+    "source_ink_distance_max_pixels": 0.49486007176245367,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Zhong",
+    "component": "segment_009",
+    "kind": "source_shock_junction_completion",
+    "level": 6.0,
+    "length_pixels": 2.101943134139674,
+    "native_target": [
+      79.1310744233686,
+      926.3462083295524
+    ],
+    "source_ink_distance_max_pixels": 0.6465268288045972,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Zhong",
+    "component": "segment_010",
+    "kind": "source_shock_junction_completion",
+    "level": 5.75,
+    "length_pixels": 0.7664834984229856,
+    "native_target": [
+      98.46336934139971,
+      961.8523421326481
+    ],
+    "source_ink_distance_max_pixels": 0.48632704257537324,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Zhong",
+    "component": "segment_000",
+    "kind": "source_shock_junction_completion",
+    "level": 5.25,
+    "length_pixels": 1.4181328708668843,
+    "native_target": [
+      143.4657574577227,
+      1032.8054414059627
+    ],
+    "source_ink_distance_max_pixels": 0.50476039458151,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Zhong",
+    "component": "segment_002",
+    "kind": "source_shock_junction_completion",
+    "level": 5.0,
+    "length_pixels": 3.871332053334754,
+    "native_target": [
+      170.76714280065033,
+      1071.1664405529748
+    ],
+    "source_ink_distance_max_pixels": 0.6155749064555992,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  },
+  {
+    "reference": "Zhong",
+    "component": "segment_003",
+    "kind": "source_shock_junction_completion",
+    "level": 4.75,
+    "length_pixels": 1.4154995676130966,
+    "native_target": [
+      203.7620371184217,
+      1112.7371775196116
+    ],
+    "source_ink_distance_max_pixels": 0.4569508959742025,
+    "rule": "Continue only the local source tangent through its shock junction; computed shock unused.",
+    "CFD_used": false
+  }
+]

@@ -1,0 +1,247 @@
+{
+  "status": "PASS",
+  "case_directories": 33,
+  "optional_cases": 7,
+  "total_static_bytes": 1412749963,
+  "source_and_exe_hashes_verified": true,
+  "all_static_Configs_supported_by_native_namelist": true,
+  "all_L01_to_L10_covered": true,
+  "time_levels_have_equal_windows_and_export_times": true,
+  "no_old_checkpoints_staged": true,
+  "no_production_runs_launched": true,
+  "unvalidated_launches_blocked": true,
+  "Linux_recipe_preparation": "PASS; native Linux compilation remains unverified",
+  "details": [
+    {
+      "case": "L02_cylinder_L1_GMRES",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42956743
+    },
+    {
+      "case": "L02_cylinder_L2_GMRES",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42956780
+    },
+    {
+      "case": "L02_cylinder_L3_GMRES",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42956756
+    },
+    {
+      "case": "L03_cone_L1_GMRES",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42263770
+    },
+    {
+      "case": "L03_cone_L2_GMRES",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42263780
+    },
+    {
+      "case": "L03_cone_L3_GMRES",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42263783
+    },
+    {
+      "case": "L01_cylinder_L2_RK4",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42956864
+    },
+    {
+      "case": "L01_cylinder_L2_DPLUR_optional",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42956745
+    },
+    {
+      "case": "L04_parabola_baseflow",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 43375088
+    },
+    {
+      "case": "L05_parabola_NS_dt",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 43375432
+    },
+    {
+      "case": "L05_parabola_NS_dt2",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 43375441
+    },
+    {
+      "case": "L05_parabola_NS_dt4",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 43375440
+    },
+    {
+      "case": "L05_parabola_LNS_dt",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 43375436
+    },
+    {
+      "case": "L05_parabola_LNS_dt2",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 43375445
+    },
+    {
+      "case": "L05_parabola_LNS_dt4",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 43375444
+    },
+    {
+      "case": "L06_parabola_NS_eps2p5e4",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 43375148
+    },
+    {
+      "case": "L06_parabola_NS_eps1p25e4",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 43375154
+    },
+    {
+      "case": "L07_hifire_baseflow",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42319155
+    },
+    {
+      "case": "L07_hifire_NS_dt",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42319372
+    },
+    {
+      "case": "L07_hifire_NS_dt2",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42319377
+    },
+    {
+      "case": "L07_hifire_NS_dt4",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42319380
+    },
+    {
+      "case": "L07_hifire_LNS_dt",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42319376
+    },
+    {
+      "case": "L07_hifire_LNS_dt2",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42319381
+    },
+    {
+      "case": "L07_hifire_LNS_dt4",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42319384
+    },
+    {
+      "case": "L07_hifire_NS_E3_optional",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42319089
+    },
+    {
+      "case": "L07_hifire_NS_E2_optional",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42319087
+    },
+    {
+      "case": "L08_cone_L2_legacy_target",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42179471
+    },
+    {
+      "case": "L09_cylinder_GMRES_timing",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42957351
+    },
+    {
+      "case": "L09_cylinder_RK4_timing",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42957343
+    },
+    {
+      "case": "L10_cylinder_np01",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42957237
+    },
+    {
+      "case": "L10_cylinder_np02",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42957237
+    },
+    {
+      "case": "L10_cylinder_np04",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42957237
+    },
+    {
+      "case": "L10_cylinder_np08",
+      "static_integrity": "PASS",
+      "not_run": true,
+      "launch_guard": "blocked_as_expected",
+      "bytes": 42957237
+    }
+  ]
+}

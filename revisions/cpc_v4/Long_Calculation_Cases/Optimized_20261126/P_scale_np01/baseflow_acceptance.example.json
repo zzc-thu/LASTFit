@@ -1,0 +1,12 @@
+{
+  "production_flow_evidence_reviewed": false,
+  "grid_and_checkpoint_match_reviewed": false,
+  "iteration_error_budget_reviewed": false,
+  "saved_iteration": 0,
+  "probe_metrics_file": "checks/checkpoint_probe/probe_metrics.csv",
+  "scaled_rhs_tolerance": 1e-10,
+  "shock_velocity_tolerance": 1e-10,
+  "shock_acceleration_tolerance": 1e-10,
+  "iteration_comparison_file": "analysis/extra_iteration_comparison.csv",
+  "note": "Initial targets only; establish actual iteration-error budget against the smallest perturbation. NOT acceptance."
+}

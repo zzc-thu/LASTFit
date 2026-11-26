@@ -1,0 +1,72 @@
+{
+  "status": "PASS_SOURCE_REFIT_AND_DISPLAY_SUBDIVISION_PREVIEW_ONLY",
+  "reference_source_refits": 2,
+  "unchanged_reference_components": 30,
+  "source_and_paper_sha256": {
+    "inputs\\reference_comparison\\zhong1998_figure16.png": "8026e6ea2c72bb837c58db322192accbbbb57ec92b11550d84fab45ef9adc5c6",
+    "cpc_new_CPCstyle_CPC_v4.tex": "79ec4f9c9318fc295494b951ffed0a39fd3f7a3bc908df033d8fc938436b59cb",
+    "output/pdf/manuscript_v4_reused_results.pdf": "8918ea828066fc06fe6a9e61f5bda8e933ecdb989dc6e1877f360679dfade07b",
+    "results/available_restart_audit/circular_cylinder_midspan.npz": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5"
+  },
+  "subdivision_factor": 16,
+  "original_nodes_bit_identical": true,
+  "rendering_model": "Same tensor bilinear interpolant, denser sampling inside original cells; no cubic smoothing, new CFD, filtering or temperature rescaling.",
+  "contour_rendering_checks": [
+    {
+      "region": "wall",
+      "subdivision_pair": [
+        1,
+        16
+      ],
+      "max_position_change_R": 7.40431752730692e-05,
+      "rms_position_change_R": 2.4974190065571343e-05
+    },
+    {
+      "region": "wall",
+      "subdivision_pair": [
+        8,
+        16
+      ],
+      "max_position_change_R": 1.1918089854953667e-06,
+      "rms_position_change_R": 3.0630720860231674e-07
+    },
+    {
+      "region": "shock",
+      "subdivision_pair": [
+        1,
+        16
+      ],
+      "max_position_change_R": 0.007256187619541004,
+      "rms_position_change_R": 0.0025587396857614363
+    },
+    {
+      "region": "shock",
+      "subdivision_pair": [
+        8,
+        16
+      ],
+      "max_position_change_R": 8.142085206009132e-05,
+      "rms_position_change_R": 2.1476909287350597e-05
+    }
+  ],
+  "nearwall_reference_positions_unchanged": true,
+  "grey_line_is_computed_shock_not_reference_shocks": true,
+  "paper_replaced": false,
+  "production_runs_launched": false,
+  "export_sha256": {
+    "figures_new\\short_completion\\cylinder_temperature_threeway_local_review.png": "aed9c8e6e6ffa8f9e938148fc00d36889a22d50825c28d74497bdb77d98d0e37",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_local_review.pdf": "6a7139c868f758f017b72212c31d9ce9651f2f39c81350dbc1eabd5b7cf65c4f",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_local_review.svg": "34143ef020968aaf7f9abf0a398cc3937720fa59a6c242083dbbf2203c7463f3",
+    "figures_new\\short_completion\\cylinder_temperature_wall_local_review.png": "c8f031d2e7058437958d31e23b42c367be64c0407462d52099f73b9cf0ab8322",
+    "figures_new\\short_completion\\cylinder_temperature_wall_local_review.pdf": "d18aa7b7800710480769d4410f9906613b35769a128e4fb4701b79b140966090",
+    "figures_new\\short_completion\\cylinder_temperature_wall_local_review.svg": "f1ee450a42b67c7c9b332c0220a2fb531b63da8d433ab9eadf6d3fd07bfdd1a9",
+    "figures_new\\short_completion\\cylinder_temperature_shock_local_review.png": "90d33c13f311283217a9e6da977b5145744a48a845b010d255cd8b09578504cf",
+    "figures_new\\short_completion\\cylinder_temperature_shock_local_review.pdf": "e87e2e8b35d5341244fea5a5bbfc47a0198f4ea56a7493f4c60b085a210188c6",
+    "figures_new\\short_completion\\cylinder_temperature_shock_local_review.svg": "536c546a583c8e6a7c1d301aa088280538b914345bfb29b14dc67c2eaa7eccc1",
+    "figures_new\\short_completion\\cylinder_temperature_outlet_local_review.png": "14ac8bfc57cc38334b377b6a07a179d14d0cba2887e1eb7a6a0b380035484575",
+    "figures_new\\short_completion\\cylinder_temperature_outlet_local_review.pdf": "d9f9e089ec94db9bdf31b4dc29e43ec2b076b778f52d03f0f94cc2646d12a76c",
+    "figures_new\\short_completion\\cylinder_temperature_outlet_local_review.svg": "f1e49eb9ae016c4191fddab16efe219e83ed5a93eae67abb7978cc27337f335d"
+  },
+  "numerical_agreement_not_an_optimisation_target": true,
+  "source_residual_is_not_a_flow_solution_error": true
+}

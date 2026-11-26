@@ -1,0 +1,98 @@
+{
+  "preview_only": true,
+  "source_snapshot": 17,
+  "source_directory": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D",
+  "grid": [
+    100,
+    151,
+    40
+  ],
+  "comparison_window": [
+    0,
+    3.6
+  ],
+  "native_domain_max_s": 5.586297877894494,
+  "metrics": {
+    "leeward": {
+      "MAE": 1.093280170772209,
+      "RMS": 1.2430522039771301,
+      "range_relative_RMS_percent": 2.803246154882623,
+      "max_abs_difference": 2.2754489546809182
+    },
+    "windward": {
+      "MAE": 1.2466122858062965,
+      "RMS": 1.4024800795948027,
+      "range_relative_RMS_percent": 3.16559746077753,
+      "max_abs_difference": 2.4860855610498986
+    },
+    "asymmetry": {
+      "MAE": 0.15697978475192076,
+      "RMS": 0.1830897109197703,
+      "max_abs_difference": 0.3937935513230647
+    }
+  },
+  "pressure_difference_peaks": {
+    "candidate": {
+      "value": 1.5996484279632561,
+      "s_over_rn": 0.657260071971678
+    },
+    "reference": {
+      "value": 1.5525601259723025,
+      "s_over_rn": 0.7119467037320357
+    }
+  },
+  "late_snapshot_drift": {
+    "15_to_17": {
+      "leeward": {
+        "max_pressure_change_full_domain": 1.7338148832321174,
+        "max_pressure_change_reference_window": 1.7338148832321174,
+        "relative_to_pressure_max_percent": 3.657812545651003
+      },
+      "windward": {
+        "max_pressure_change_full_domain": 1.7701221227645867,
+        "max_pressure_change_reference_window": 1.7701221227645867,
+        "relative_to_pressure_max_percent": 3.7241945655525055
+      },
+      "asymmetry_change_max_reference_window": 0.2600822210311904
+    },
+    "16_to_17": {
+      "leeward": {
+        "max_pressure_change_full_domain": 0.9504725217819203,
+        "max_pressure_change_reference_window": 0.9504725217819203,
+        "relative_to_pressure_max_percent": 2.0052027169067803
+      },
+      "windward": {
+        "max_pressure_change_full_domain": 0.9589094638824456,
+        "max_pressure_change_reference_window": 0.9589094638824456,
+        "relative_to_pressure_max_percent": 2.017468381599798
+      },
+      "asymmetry_change_max_reference_window": 0.16481702327728343
+    }
+  },
+  "interpretation": "Matched five-degree geometry, but pressure curves differ and late snapshots still change; this is a preview, not a claim of converged validation.",
+  "exports_sha256": {
+    "figures_new/five_degree_deep_search/legacy_full5_100x151x40_vs_Li2008.pdf": "dc78e5d897e1dc2807ddafca99f6f614bd7d545b35f0078763147b3d019f94e3",
+    "figures_new/five_degree_deep_search/legacy_full5_100x151x40_vs_Li2008.svg": "c97cfd4d203689893a2de5b13fabf4d604a530b10d900e6a3a1ec6701a1bf156",
+    "figures_new/five_degree_deep_search/legacy_full5_100x151x40_vs_Li2008.png": "df5910dc53db83989f123bb45654bab40ae46afd820bae39b8d9390f6228fcad",
+    "figures_new/five_degree_deep_search/legacy_full5_late_snapshots_15_16_17.pdf": "b1378bb2f5bcde4c4cbd81fa511fc5c13c15a607a21fdf57db92f883d2ad4806",
+    "figures_new/five_degree_deep_search/legacy_full5_late_snapshots_15_16_17.svg": "823730e8f1a77ff1de0183943fca2e91489d34dc9a09d7b61b606a00b5725959",
+    "figures_new/five_degree_deep_search/legacy_full5_late_snapshots_15_16_17.png": "b6379e16450cd2963a01c15a7200439eb234aa0a525f6d75959e631f45be6820"
+  },
+  "protected_sha256": {
+    "cpc_new_CPCstyle_CPC_v4.tex": "6508f33f61436bc51e314e3eb51be4ee37e14f30ab8e8e2188ae4dd153496211",
+    "output/pdf/manuscript_v4_original_cone_restored.pdf": "085869983a602f0cec6286b13ad831bd9c43e7f302f9d77bb6d2a550dd402308",
+    "results/five_degree_deep_search/legacy_5deg_100x151x40/analysis.json": "1f9032fca110772492be5a8f040d9554a0ff915e34a36ccfb5f8c07baf643a2a",
+    "results/five_degree_deep_search/legacy_5deg_100x151x40/plot_data.npz": "4f6abd3cc8ce3d8131039237c29a93e9b2efd90129cb7b240064c0b0c853fa3c",
+    "results/five_degree_deep_search/legacy_5deg_100x151x40/snapshot_15_leeward.csv": "1fabd2c5f4c3f9859413fddcc98171d1295bdca7b1544c57109dcc92b6c8a310",
+    "results/five_degree_deep_search/legacy_5deg_100x151x40/snapshot_15_windward.csv": "13d38c460aaec1045eed45aa2b603a6293d625e72bc69ebaca863cf48b7cf212",
+    "results/five_degree_deep_search/legacy_5deg_100x151x40/snapshot_16_leeward.csv": "59a9e5851d6124af077cd1efed6b75fe9e9c67b8263bc0adde1b629099ad1567",
+    "results/five_degree_deep_search/legacy_5deg_100x151x40/snapshot_16_windward.csv": "cfbaa673cf8ef4f0d9780b2681f6a290ed230a6937eb952f0d2c3fe1c85e66df",
+    "results/five_degree_deep_search/legacy_5deg_100x151x40/snapshot_17_leeward.csv": "58f0de2f6d9e9e44311b29d4dcae747989b9466f349d89c35bd85f0d14d37621",
+    "results/five_degree_deep_search/legacy_5deg_100x151x40/snapshot_17_windward.csv": "2bb1c91fad7f08f9d2300765b00574e2c4278e6a92f26f2096c866aa1476ec4a"
+  },
+  "manuscript_replaced": false,
+  "solver_executed": false,
+  "production_runs_launched": false,
+  "visual_review_status": "PASS",
+  "visual_review_scope": "Both complete PNGs inspected: common reference window and full-domain late snapshots, no native-field filtering/extrapolated reference, visible downstream discrepancy and changing asymmetry."
+}

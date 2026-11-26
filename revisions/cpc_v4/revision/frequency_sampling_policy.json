@@ -1,0 +1,14 @@
+{
+  "author_instruction": "2026-11-25: frequency issue recorded; do not change processing or results. Explain sampling frame count and interval in manuscript only.",
+  "f0": 687.0188376800149,
+  "archived_fa": 666.666666666667,
+  "formula": "Delta_f=1/(N*Delta_t_s)",
+  "changed": "Manuscript explanation only; added/replaced prose remains red.",
+  "not_changed": [
+    "post-processing scripts",
+    "sampling/output settings",
+    "numerical data",
+    "scientific figures"
+  ],
+  "tex_sha256": "d77e2c4528b927931d0cc798c47f9ecff085e7fa3a43559a2a1fc886dc1705ad"
+}

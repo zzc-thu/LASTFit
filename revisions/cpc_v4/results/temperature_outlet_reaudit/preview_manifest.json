@@ -1,0 +1,70 @@
+{
+  "status": "PASS_PREVIEW_LAYOUT_QA_WITH_SOURCE_GAPS",
+  "registration": {
+    "flow_axis_pixel_y": 639.9065523569701,
+    "flow_axis_pixel_x_reference": 50.0,
+    "flow_axis_slope": 0.006110811424830693,
+    "outlet_shear": -0.00939909327553388,
+    "outlet_intercept": 352.0941380403959,
+    "x_pixels_per_radius": 230.0843106057553,
+    "y_pixels_per_radius": 227.82934753591337,
+    "policy": "One source-only affine calibration from wall/outlet stroke centrelines and stagnation axis; no individual temperature contour alignment.",
+    "transform": "X=1+(px-outlet_shear*py-outlet_intercept)/rx;Y=(axis50+axis_slope*(px-50)-py)/ry"
+  },
+  "source_extraction": "extraction_manifest.json",
+  "source_field_sha256": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5",
+  "common_display_limits": {
+    "x": [
+      -0.54,
+      1.0
+    ],
+    "y": [
+      -2.7,
+      0.0
+    ]
+  },
+  "reference_and_present_levels": [
+    4.25,
+    4.5,
+    4.75,
+    5.0,
+    5.25,
+    5.5,
+    5.75,
+    6.0,
+    6.25,
+    6.5,
+    6.75,
+    7.0,
+    7.25,
+    7.5
+  ],
+  "source_components": 16,
+  "interpretation": "Qualitative fourteen-level collection; wall ink and outlet tangent rays withdrawn; merged source junctions remain gaps. Remaining local differences are retained.",
+  "identical_spatial_window_and_aspect_for_both": true,
+  "computed_values_modified": false,
+  "style": {
+    "paper_fraction": 0.44,
+    "canvas_width_in": 3.7,
+    "print_scale": 0.7490955522451584,
+    "final_points": {
+      "axis_pt": 11.062031880161323,
+      "tick_pt": 8.407144228922606,
+      "legend_pt": 8.407144228922606,
+      "title_pt": 10.177069329748416,
+      "line_pt": 0.9,
+      "axes_pt": 0.65,
+      "grid_pt": 0.35,
+      "marker_pt": 3.2
+    }
+  },
+  "production_runs_launched": false,
+  "paper_replaced": false,
+  "source_ink_check": "checks.json",
+  "residual_outlet_differences_retained": true,
+  "files_sha256": {
+    "results\\temperature_outlet_reaudit\\reference_vector_segments.npz": "4312e3c7bf0d239d2ce725b4f561cfa3c93697ebae87d8b8c1a6f3181627ec54",
+    "figures_new\\short_completion\\cylinder_temperature_outlet_reaudit_preview.png": "4d734b498270cb675525700255440f9dca8574fef2197ddfe89426363fc28b7a",
+    "figures_new\\short_completion\\cylinder_temperature_outlet_reaudit_zoom.png": "234729375ca98f9d7a3a31773dfcb5c64c4a5ff6055d85f5e210967cb67e584c"
+  }
+}

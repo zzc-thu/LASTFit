@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "production_source": "code/LASTFit_gcl_repair",
+  "main_cases": 25,
+  "Cartesian_controls": 2,
+  "first_order_controls": 4,
+  "CFL_contracts": 4,
+  "strict_free_stream_preservation": "PASS",
+  "analytic_geometry_refinement": "PASS",
+  "frequency_modified": false,
+  "report": "revision\\GCL自由来流修复与重新验收报告.md",
+  "analysis": "results\\C02_repair\\runs\\acceptance_03\\analysis.json"
+}

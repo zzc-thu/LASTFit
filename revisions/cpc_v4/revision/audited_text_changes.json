@@ -1,0 +1,52 @@
+[
+  {
+    "old": "the unit Reynolds number is $Re_\\infty=6026.6$",
+    "new": "the \\revdel{unit}\\rev{reference} Reynolds number is $Re_\\infty=6026.6$\\rev{, based on $L_{\\rm ref}=0.1~{\\rm m}$ and corresponding to a unit Reynolds number of $6.0266\\times10^4~{\\rm m}^{-1}$}",
+    "reason": "基准Re_Ref进入黏性算子；将参考Re与有量纲单位Re明确区分。"
+  },
+  {
+    "old": "a dimensional surface distance is recovered as $s^*=L_{\\rm ref}s$ when the reference length is specified.",
+    "new": "a dimensional surface distance is recovered as $s^*=L_{\\rm ref}s$\\revdel{ when the reference length is specified}\\rev{. For this HIFiRE geometry, $L_{\\rm ref}=1~{\\rm m}$, so that the input nose radius $R_{\\rm head}=0.00095$ represents $0.95~{\\rm mm}$; $\\Rey=10.2\\times10^6$ then corresponds to a unit Reynolds number of $10.2\\times10^6~{\\rm m}^{-1}$}.",
+    "reason": "明确HIFiRE输入坐标与物理鼻半径一致的1m尺度，保留其他原文黑色。"
+  },
+  {
+    "old": "  \\hat{q}_1(x,y)=\\frac{1}{N_fT_f}",
+    "new": "  \\rev{C_1}(x,y)=\\frac{1}{N_fT_f}",
+    "reason": "区分数学傅里叶系数与峰值复振幅。"
+  },
+  {
+    "old": "q'(x,y,t)\\exp({\\rm i}\\omega t)\\,{\\rm d}t",
+    "new": "q'(x,y,t)\\exp(\\rev{-}{\\rm i}\\omega t)\\,{\\rm d}t",
+    "reason": "统一为历史导出脚本使用的负指数提取约定。"
+  },
+  {
+    "old": "Equation \\eqref{eq:fourier_sampling_para} is the continuous counterpart of the discrete Fourier extraction used in the post-processing.",
+    "new": "Equation \\eqref{eq:fourier_sampling_para} is the continuous counterpart of the discrete Fourier extraction used in the post-processing. \\rev{For $n\\ge1$, the complex peak amplitude is $\\hat q_n=2C_n$, whereas $C_0$ is the mean. Thus a real signal is reconstructed as $q'=C_0+\\mathrm{Re}\\{\\sum_{n\\ge1}\\hat q_n\\exp({\\rm i}n\\omega t)\\}$. Coefficients $|C_n|$ and peak amplitudes $|\\hat q_n|$ differ by a factor of two; an input-normalized amplitude uses the latter.}",
+    "reason": "补峰值振幅因子2及重构的相位符号，避免历史峰值量与数学系数混用。"
+  },
+  {
+    "old": "\\exp[{\\rm i}(-n\\omega t+\\Phi_n(x,y))]",
+    "new": "\\exp[{\\rm i}(\\rev{+}n\\omega t+\\Phi_n(x,y))]",
+    "reason": "与统一的负指数提取和正指数重构配套。"
+  },
+  {
+    "old": "\\subsection{Fast-Acoustic Receptivity}",
+    "new": "\\subsection{Fast-Acoustic Receptivity}\n\\rev{For the prescribed $M_\\infty=6$ and $k_\\infty=3700$, the phase relation gives $c_\\infty=7/6$, $\\omega=4316.6667$, and $f_0=687.01884$ in solver time. The archived post-processing instead evaluates the wall maps at $666.66667$, selected from the finite-window spectrum; this is an analysis-frequency choice, not a conversion of the solver time unit.}\n",
+    "reason": "明确由k/M推导的真实强迫频率与旧图后处理频率不同。"
+  },
+  {
+    "old": "where $\\hat p(f)$ is the discrete Fourier coefficient of the",
+    "new": "where $\\hat p(f)$ is the discrete Fourier \\revdel{coefficient}\\rev{peak-amplitude estimate} of the",
+    "reason": "旧谱后处理实际使用2/N归一化峰值，修正其文字名称。"
+  },
+  {
+    "old": "For the harmonic maps, $\\hat p_1$ denotes the first-harmonic coefficient at $f_0$.",
+    "new": "For the harmonic maps, $\\hat p_1$ denotes the \\revdel{first-harmonic coefficient at $f_0$}\\rev{complex peak amplitude at the archived analysis frequency $f_{\\rm a}=666.66667$, rather than the prescribed $f_0=687.01884$}.",
+    "reason": "明确旧图13谐波地图实际是在fa=666.67提取，不能把旧场当作真实f0=687.02的结果；同时区分峰值振幅与系数。"
+  },
+  {
+    "old": "\\rev{For the prescribed $M_\\infty=6$ and $k_\\infty=3700$, the phase relation gives $c_\\infty=7/6$, $\\omega=4316.6667$, and $f_0=687.01884$ in solver time. The archived post-processing instead evaluates the wall maps at $666.66667$, selected from the finite-window spectrum; this is an analysis-frequency choice, not a conversion of the solver time unit.}",
+    "new": "\\rev{For the prescribed $M_\\infty=6$ and $k_\\infty=3700$, the phase relation gives $c_\\infty=7/6$, $\\omega=4316.6667$, and $f_0=687.01884$ in solver time. For $N$ uniformly sampled frames separated by $\\Delta t_s$, the FFT frequency spacing is $\\Delta f=1/(N\\Delta t_s)$. The archived wall maps use the discrete spectral peak at $f_{\\rm a}=666.66667$. Its offset from $f_0$ reflects the finite frequency resolution set by the number of sampled frames and their sampling interval.}",
+    "reason": "按作者要求仅补充采样帧数及间隔决定FFT频率分辨率的解释；保留现有图、数据、频率取值与后处理。"
+  }
+]

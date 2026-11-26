@@ -1,0 +1,76 @@
+{
+  "status": "PASS_SOURCE_TERMINAL_DIRECTION_CHECKS",
+  "repaired_blue_tails": 3,
+  "curves": [
+    {
+      "level": 4.5,
+      "reference": "Kopriva",
+      "native_plateau_columns": [
+        350.0,
+        351.0,
+        352.0,
+        353.0,
+        354.0
+      ],
+      "plateau_centre_max_deviation_pixels": 0.49038624165723377,
+      "bridge_max_native_deviation_pixels": 0.9743080484731763,
+      "terminal_physical_slope": 0.0,
+      "no_overshoot": true,
+      "no_extra_direction_change": true,
+      "bridge_end_first_derivative": -7.401486830834377e-16,
+      "bridge_end_second_derivative": 4.9343245538895844e-17,
+      "body_curve_before_patch_unchanged": true,
+      "endpoint_move_pixels": 0.4815288319439577
+    },
+    {
+      "level": 4.75,
+      "reference": "Kopriva",
+      "native_plateau_columns": [
+        349.0,
+        350.0,
+        351.0,
+        352.0,
+        353.0
+      ],
+      "plateau_centre_max_deviation_pixels": 0.009613758342766232,
+      "bridge_max_native_deviation_pixels": 1.0036267350589014,
+      "terminal_physical_slope": 0.0,
+      "no_overshoot": true,
+      "no_extra_direction_change": true,
+      "bridge_end_first_derivative": -5.551115123125783e-17,
+      "bridge_end_second_derivative": -5.664403186863044e-18,
+      "body_curve_before_patch_unchanged": true,
+      "endpoint_move_pixels": 0.02816001923160409
+    },
+    {
+      "level": 5.0,
+      "reference": "Kopriva",
+      "native_plateau_columns": [
+        346.0,
+        347.0,
+        348.0,
+        349.0,
+        350.0,
+        351.0
+      ],
+      "plateau_centre_max_deviation_pixels": 0.012017197928344103,
+      "bridge_max_native_deviation_pixels": 0.7836295464182967,
+      "terminal_physical_slope": 0.0,
+      "no_overshoot": true,
+      "no_extra_direction_change": true,
+      "bridge_end_first_derivative": -1.0259650272205688e-16,
+      "bridge_end_second_derivative": 2.832201593431522e-18,
+      "body_curve_before_patch_unchanged": true,
+      "endpoint_move_pixels": 0.3181616373174128
+    }
+  ],
+  "unchanged_other_reference_components": 29,
+  "both_source_topologies_pass": true,
+  "source_geometry_maps_unchanged": true,
+  "green_reference_unchanged": true,
+  "CFD_field_unchanged": true,
+  "main_manuscript_unchanged": true,
+  "paper_pdf_unchanged": true,
+  "source_tolerances_not_CFD_errors": true,
+  "production_runs_launched": false
+}

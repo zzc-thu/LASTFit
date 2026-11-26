@@ -1,0 +1,13 @@
+{
+  "temperature_K": 192.989,
+  "chosen_air_gas_constant_J_kg_K": 287.05,
+  "reference_Re": 6026.6,
+  "reference_length_m": 0.1,
+  "viscosity_Pa_s": 1.2887707145583584e-05,
+  "velocity_m_s": 4177.34486507279,
+  "density_kg_m3": 0.00018592924068341354,
+  "pressure_Pa": 10.300013706993635,
+  "scope": "Reconstructed dimensional embedding from stated nondimensional parameters and explicit ideal-air R; not recovered historical production input",
+  "baseline_config": "code/LASTFit_dd59ee8e59a3_baseline/example/parabolic_nonlinear/Config.cfg",
+  "frequency_or_inputs_modified": false
+}

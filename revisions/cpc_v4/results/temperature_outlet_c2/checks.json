@@ -1,0 +1,38 @@
+{
+  "status": "PASS_OUTLET_REPAIR_DELIVERY",
+  "curves_reconstructed": 8,
+  "C2_source_checks": "PASS_SOURCE_AND_C2_CHECKS",
+  "fullfield_visually_reviewed": true,
+  "outlet_zoom_visually_reviewed": true,
+  "both_native_source_overlays_reviewed": true,
+  "pdf_checks": {
+    "preview": {
+      "one_page": true,
+      "three_method_labels_present": true,
+      "no_clipped_text": true,
+      "fonts": [
+        "BCQQUB+TimesNewRomanPS-ItalicMT",
+        "BGDLSM+TimesNewRomanPSMT",
+        "CHBTSN+TimesNewRomanPSMT"
+      ]
+    },
+    "outlet": {
+      "one_page": true,
+      "three_method_labels_present": true,
+      "no_clipped_text": true,
+      "fonts": [
+        "BGPSTQ+TimesNewRomanPS-ItalicMT",
+        "CECFXM+TimesNewRomanPSMT",
+        "FKAJTO+TimesNewRomanPSMT"
+      ]
+    }
+  },
+  "svg_text_editable": true,
+  "source_data_exported": true,
+  "source_based_local_fits_only": true,
+  "maximum_native_centre_deviation_pixels": 1.7916954339268067,
+  "reference_methods_not_spliced": true,
+  "CFD_values_unchanged": true,
+  "manuscript_and_paper_pdf_unchanged": true,
+  "production_runs_launched": false
+}

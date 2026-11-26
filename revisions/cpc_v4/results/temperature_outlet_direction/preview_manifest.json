@@ -1,0 +1,67 @@
+{
+  "status": "PASS_SOURCE_DIRECTION_AND_VISUAL_QA",
+  "reference_methods": [
+    "Kopriva spectral",
+    "Zhong fifth-order"
+  ],
+  "common_levels": [
+    4.25,
+    4.5,
+    4.75,
+    5.0,
+    5.25,
+    5.5,
+    5.75,
+    6.0,
+    6.25,
+    6.5,
+    6.75,
+    7.0,
+    7.25,
+    7.5
+  ],
+  "common_limits": {
+    "x": [
+      -0.54,
+      1.0
+    ],
+    "y": [
+      -2.7,
+      0.0
+    ]
+  },
+  "equal_axes": true,
+  "reference_sources_separate": true,
+  "source_data": "reference_curves_common_coordinates.csv",
+  "source_comparison_is_digitisation_crosscheck": true,
+  "source_curves_are_not_averaged": true,
+  "computed_field_sha256": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5",
+  "CFD_values_modified": false,
+  "per_curve_alignment": false,
+  "production_runs_launched": false,
+  "paper_replaced": false,
+  "style": {
+    "paper_fraction": 0.44,
+    "canvas_width_in": 3.7,
+    "print_scale": 0.7490955522451584,
+    "final_points": {
+      "axis_pt": 11.062031880161323,
+      "tick_pt": 8.407144228922606,
+      "legend_pt": 8.407144228922606,
+      "title_pt": 10.177069329748416,
+      "line_pt": 0.9,
+      "axes_pt": 0.65,
+      "grid_pt": 0.35,
+      "marker_pt": 3.2
+    }
+  },
+  "source_direction_check": "direction_checks.json",
+  "files_sha256": {
+    "figures_new\\short_completion\\cylinder_temperature_threeway_direction_preview.png": "ba2d96e8cdb22ff7f1936e75083ae5fddb04a5238523193ca1eb678a94e9ad0d",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_direction_preview.pdf": "033efeab427013592dfadbd0bfaf9160e176fe36a11b7c2e19903eb94028471e",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_direction_preview.svg": "3bb117d230752bc5a8caaee7162e252f1011b37e17b3a0b298bafa98e1fb0066",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_direction_outlet.png": "528c92e1e5503254ab496a1388ca7e2700ff9d44d24790abc50aaa25d1c77e8d",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_direction_outlet.pdf": "c582f3a9413f2efe5cbcf742c6534d0fa7a3fe89b7a3b6f995b784ca6a6e20a9",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_direction_outlet.svg": "660d28fc23cbb0adfad3eb425e7a6f98888ea63f83aa02358aad4e18388b9e57"
+  }
+}

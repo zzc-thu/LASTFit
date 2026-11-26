@@ -1,0 +1,521 @@
+[
+  {
+    "whole_extent": [
+      0,
+      30,
+      1,
+      101,
+      1,
+      41
+    ],
+    "pieces": 4,
+    "piece_files": [
+      {
+        "file": "E:\\code\\SF_3D\\singular_M6A1\\RESU_Part_00000240_00000.vts",
+        "bytes": 1902531
+      },
+      {
+        "file": "E:\\code\\SF_3D\\singular_M6A1\\RESU_Part_00000240_00002.vts",
+        "bytes": 1993027
+      },
+      {
+        "file": "E:\\code\\SF_3D\\singular_M6A1\\RESU_Part_00000240_00001.vts",
+        "bytes": 1902531
+      },
+      {
+        "file": "E:\\code\\SF_3D\\singular_M6A1\\RESU_Part_00000240_00003.vts",
+        "bytes": 1993027
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 19.306795253597738,
+        "max_radial_fit_error": 0.020431825573680173,
+        "x_range": [
+          0.00031610814039595425,
+          0.9128442406654358
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 19.30678997113462,
+        "max_radial_fit_error": 0.02043183538192972,
+        "x_range": [
+          0.00031610814039595425,
+          0.9128442406654358
+        ]
+      },
+      {
+        "k": 20,
+        "half_angle_deg": 19.306795253597738,
+        "max_radial_fit_error": 0.020431825573680173,
+        "x_range": [
+          0.00031610814039595425,
+          0.9128442406654358
+        ]
+      },
+      {
+        "k": 21,
+        "half_angle_deg": 19.30678997113462,
+        "max_radial_fit_error": 0.02043183538192972,
+        "x_range": [
+          0.00031610814039595425,
+          0.9128442406654358
+        ]
+      }
+    ],
+    "cone_fit_residual": 0.02043183538192972,
+    "geometry_matches_5deg": false,
+    "path": "E:/code/SF_3D/singular_M6A1/Result_00000240.pvts",
+    "provisional_line_fit_angle_deg": 19.30679261236618,
+    "measured_half_angle_deg": null,
+    "interpretation": "No straight cone section verified; fitting a curved nose cannot determine a cone angle.",
+    "wall_geometry_class": "SPHERICAL_NOSE_ONLY",
+    "domain_end_tangent_compatible_with_5deg": true
+  },
+  {
+    "whole_extent": [
+      0,
+      40,
+      1,
+      101,
+      1,
+      21
+    ],
+    "pieces": 8,
+    "piece_files": [
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_nonreflecting\\SF_3D\\RESU\\RESU_Part_00000122_00000.vts",
+        "bytes": 686491
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_nonreflecting\\SF_3D\\RESU\\RESU_Part_00000122_00004.vts",
+        "bytes": 748707
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_nonreflecting\\SF_3D\\RESU\\RESU_Part_00000122_00001.vts",
+        "bytes": 748707
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_nonreflecting\\SF_3D\\RESU\\RESU_Part_00000122_00005.vts",
+        "bytes": 816579
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_nonreflecting\\SF_3D\\RESU\\RESU_Part_00000122_00002.vts",
+        "bytes": 748707
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_nonreflecting\\SF_3D\\RESU\\RESU_Part_00000122_00006.vts",
+        "bytes": 816579
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_nonreflecting\\SF_3D\\RESU\\RESU_Part_00000122_00003.vts",
+        "bytes": 686491
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_nonreflecting\\SF_3D\\RESU\\RESU_Part_00000122_00007.vts",
+        "bytes": 748707
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 20.564893958767577,
+        "max_radial_fit_error": 0.018980124315493008,
+        "x_range": [
+          0.00016811814566608518,
+          0.8781306743621826
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 20.564894044480013,
+        "max_radial_fit_error": 0.018980145185900188,
+        "x_range": [
+          0.00016811814566608518,
+          0.8781306743621826
+        ]
+      },
+      {
+        "k": 10,
+        "half_angle_deg": 20.564893958767577,
+        "max_radial_fit_error": 0.018980124315493008,
+        "x_range": [
+          0.00016811814566608518,
+          0.8781306743621826
+        ]
+      },
+      {
+        "k": 11,
+        "half_angle_deg": 20.564894044480013,
+        "max_radial_fit_error": 0.018980145185900188,
+        "x_range": [
+          0.00016811814566608518,
+          0.8781306743621826
+        ]
+      }
+    ],
+    "cone_fit_residual": 0.018980145185900188,
+    "geometry_matches_5deg": false,
+    "path": "E:/code/SF_3D/SF_singular_nonreflecting/SF_3D/RESU/Result_00000122.pvts",
+    "provisional_line_fit_angle_deg": 20.564894001623795,
+    "measured_half_angle_deg": null,
+    "interpretation": "No straight cone section verified; fitting a curved nose cannot determine a cone angle.",
+    "wall_geometry_class": "CURVED_NOSE_OR_NONCONICAL_WALL"
+  },
+  {
+    "whole_extent": [
+      0,
+      40,
+      1,
+      101,
+      1,
+      21
+    ],
+    "pieces": 8,
+    "piece_files": [
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_nonreflecting\\SF_3D\\RESU - 副本\\RESU_Part_00000111_00000.vts",
+        "bytes": 686491
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_nonreflecting\\SF_3D\\RESU - 副本\\RESU_Part_00000111_00004.vts",
+        "bytes": 748707
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_nonreflecting\\SF_3D\\RESU - 副本\\RESU_Part_00000111_00001.vts",
+        "bytes": 748707
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_nonreflecting\\SF_3D\\RESU - 副本\\RESU_Part_00000111_00005.vts",
+        "bytes": 816579
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_nonreflecting\\SF_3D\\RESU - 副本\\RESU_Part_00000111_00002.vts",
+        "bytes": 748707
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_nonreflecting\\SF_3D\\RESU - 副本\\RESU_Part_00000111_00006.vts",
+        "bytes": 816579
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_nonreflecting\\SF_3D\\RESU - 副本\\RESU_Part_00000111_00003.vts",
+        "bytes": 686491
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_nonreflecting\\SF_3D\\RESU - 副本\\RESU_Part_00000111_00007.vts",
+        "bytes": 748707
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 20.564893958767577,
+        "max_radial_fit_error": 0.018980124315493008,
+        "x_range": [
+          0.00016811814566608518,
+          0.8781306743621826
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 20.564894044480013,
+        "max_radial_fit_error": 0.018980145185900188,
+        "x_range": [
+          0.00016811814566608518,
+          0.8781306743621826
+        ]
+      },
+      {
+        "k": 10,
+        "half_angle_deg": 20.564893958767577,
+        "max_radial_fit_error": 0.018980124315493008,
+        "x_range": [
+          0.00016811814566608518,
+          0.8781306743621826
+        ]
+      },
+      {
+        "k": 11,
+        "half_angle_deg": 20.564894044480013,
+        "max_radial_fit_error": 0.018980145185900188,
+        "x_range": [
+          0.00016811814566608518,
+          0.8781306743621826
+        ]
+      }
+    ],
+    "cone_fit_residual": 0.018980145185900188,
+    "geometry_matches_5deg": false,
+    "path": "E:/code/SF_3D/SF_singular_nonreflecting/SF_3D/RESU - 副本/Result_00000111.pvts",
+    "provisional_line_fit_angle_deg": 20.564894001623795,
+    "measured_half_angle_deg": null,
+    "interpretation": "No straight cone section verified; fitting a curved nose cannot determine a cone angle.",
+    "wall_geometry_class": "CURVED_NOSE_OR_NONCONICAL_WALL"
+  },
+  {
+    "whole_extent": [
+      0,
+      100,
+      1,
+      151,
+      1,
+      41
+    ],
+    "pieces": 8,
+    "piece_files": [
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00000.vts",
+        "bytes": 4619091
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00004.vts",
+        "bytes": 4838947
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00001.vts",
+        "bytes": 4796667
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00005.vts",
+        "bytes": 5024979
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00002.vts",
+        "bytes": 4796667
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00006.vts",
+        "bytes": 5024979
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00003.vts",
+        "bytes": 4619091
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_singular_799_first\\SF_3D\\RESU\\RESU_Part_00000017_00007.vts",
+        "bytes": 4838947
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 4.999999829791876,
+        "max_radial_fit_error": 7.356082398768393e-08,
+        "x_range": [
+          0.00017631759692449123,
+          5.0
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 4.9999997090862225,
+        "max_radial_fit_error": 5.9529544960135183e-08,
+        "x_range": [
+          0.00017631759692449123,
+          5.0
+        ]
+      },
+      {
+        "k": 20,
+        "half_angle_deg": 4.999999829791876,
+        "max_radial_fit_error": 7.356082398768393e-08,
+        "x_range": [
+          0.00017631759692449123,
+          5.0
+        ]
+      },
+      {
+        "k": 21,
+        "half_angle_deg": 4.9999997090862225,
+        "max_radial_fit_error": 5.9529544960135183e-08,
+        "x_range": [
+          0.00017631759692449123,
+          5.0
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 4.999999769439049,
+    "cone_fit_residual": 7.356082398768393e-08,
+    "geometry_matches_5deg": true,
+    "path": "E:/code/SF_3D/SF_singular_799_first/SF_3D/RESU/Result_00000017.pvts"
+  },
+  {
+    "whole_extent": [
+      0,
+      120,
+      1,
+      151,
+      1,
+      41
+    ],
+    "pieces": 8,
+    "piece_files": [
+      {
+        "file": "E:\\code\\SF_3D\\sinM6A1_DPLUR\\SF_3D\\RESU\\RESU_Part_00000002_00000.vts",
+        "bytes": 5506971
+      },
+      {
+        "file": "E:\\code\\SF_3D\\sinM6A1_DPLUR\\SF_3D\\RESU\\RESU_Part_00000002_00004.vts",
+        "bytes": 5769107
+      },
+      {
+        "file": "E:\\code\\SF_3D\\sinM6A1_DPLUR\\SF_3D\\RESU\\RESU_Part_00000002_00001.vts",
+        "bytes": 5684547
+      },
+      {
+        "file": "E:\\code\\SF_3D\\sinM6A1_DPLUR\\SF_3D\\RESU\\RESU_Part_00000002_00005.vts",
+        "bytes": 5955139
+      },
+      {
+        "file": "E:\\code\\SF_3D\\sinM6A1_DPLUR\\SF_3D\\RESU\\RESU_Part_00000002_00002.vts",
+        "bytes": 5684547
+      },
+      {
+        "file": "E:\\code\\SF_3D\\sinM6A1_DPLUR\\SF_3D\\RESU\\RESU_Part_00000002_00006.vts",
+        "bytes": 5955139
+      },
+      {
+        "file": "E:\\code\\SF_3D\\sinM6A1_DPLUR\\SF_3D\\RESU\\RESU_Part_00000002_00003.vts",
+        "bytes": 5506971
+      },
+      {
+        "file": "E:\\code\\SF_3D\\sinM6A1_DPLUR\\SF_3D\\RESU\\RESU_Part_00000002_00007.vts",
+        "bytes": 5769107
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 20,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 21,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 5.000000572641294,
+    "cone_fit_residual": 6.882601122359944e-08,
+    "geometry_matches_5deg": true,
+    "path": "E:/code/SF_3D/sinM6A1_DPLUR/SF_3D/RESU/Result_00000002.pvts"
+  },
+  {
+    "whole_extent": [
+      1,
+      101,
+      1,
+      61,
+      1,
+      20
+    ],
+    "pieces": 8,
+    "piece_files": [
+      {
+        "file": "E:\\code\\SF_3D\\SF_Round3D\\RESU\\RESU_Part_00000202_00000.vts",
+        "bytes": 1016667
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_Round3D\\RESU\\RESU_Part_00000202_00004.vts",
+        "bytes": 1016667
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_Round3D\\RESU\\RESU_Part_00000202_00001.vts",
+        "bytes": 1016667
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_Round3D\\RESU\\RESU_Part_00000202_00005.vts",
+        "bytes": 1016667
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_Round3D\\RESU\\RESU_Part_00000202_00002.vts",
+        "bytes": 1016667
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_Round3D\\RESU\\RESU_Part_00000202_00006.vts",
+        "bytes": 1016667
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_Round3D\\RESU\\RESU_Part_00000202_00003.vts",
+        "bytes": 979091
+      },
+      {
+        "file": "E:\\code\\SF_3D\\SF_Round3D\\RESU\\RESU_Part_00000202_00007.vts",
+        "bytes": 979091
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 32.720024208706135,
+        "max_radial_fit_error": 0.1308775380533842,
+        "x_range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 31.195227555366667,
+        "max_radial_fit_error": 0.12172756161909515,
+        "x_range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "k": 10,
+        "half_angle_deg": 10.196090101819687,
+        "max_radial_fit_error": 0.03238165734542209,
+        "x_range": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "k": 11,
+        "half_angle_deg": 9.352966754023118,
+        "max_radial_fit_error": 0.029594589168400187,
+        "x_range": [
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "cone_fit_residual": 0.1308775380533842,
+    "geometry_matches_5deg": false,
+    "path": "E:/code/SF_3D/SF_Round3D/RESU/Result_00000202.pvts",
+    "provisional_line_fit_angle_deg": 20.695658828593178,
+    "measured_half_angle_deg": null,
+    "interpretation": "No straight cone section verified; fitting a curved nose cannot determine a cone angle.",
+    "wall_geometry_class": "CURVED_NOSE_OR_NONCONICAL_WALL"
+  }
+]

@@ -1,0 +1,96 @@
+## src/Complete_Flux_un.f90:243-267
+
+243:     end do
+244:     
+245:     !CALL Parallel_Exchange(X_grid)
+246:     !CALL Parallel_Exchange(Y_grid)
+247:     !CALL Parallel_Exchange(Z_grid)
+248:     !
+249:     !CALL Parallel_Exchange_surface(shockH)
+250:     !CALL Parallel_Exchange_surface(shockV)
+251: 
+252:     call calculate_fdxi_surf_ce(shockhdxi,shockh,nx_local,nz_local,overlap)
+253:     call calculate_fdxi_surf_ce(shockvdxi,shockv,nx_local,nz_local,overlap)
+254:     
+255:     call calculate_fdzeta_surf_ce(shockhdzeta,shockh,nx_local,nz_local,overlap)
+256:     call calculate_fdzeta_surf_ce(shockvdzeta,shockv,nx_local,nz_local,overlap)
+257:    
+258:     !CALL Parallel_Exchange_surface(shockhdxi)
+259:     !CALL Parallel_Exchange_surface(shockvdxi)
+260:     !CALL Parallel_Exchange_surface(shockhdzeta)
+261:     !CALL Parallel_Exchange_surface(shockvdzeta)
+262:  
+263:     do k=1-overlap, nz_local+overlap
+264:         do j=1, ny_local
+265:              do i=1-overlap, nx_local+overlap
+266:             dxdxi(i,j,k) = wallsxdxi(i,k) + (wallnormalxdxi(i,k)*shockh(i,k) + &
+267:                                           & wallnormalx(i,k)*shockhdxi(i,k)) * heta(i,j,k) &
+## src/Complete_Flux_un.f90:492-510
+
+492:     !call Parallel_Exchange_NumVar(Hm) 
+493:     
+494:     
+495:     call calculate_fdxi_numvar_up(fpdxi,fp,nx_local,ny_local,nz_local,overlap)
+496:     call calculate_fdxi_numvar_do(fmdxi,fm,nx_local,ny_local,nz_local,overlap)
+497:     
+498:     call calculate_fdeta_numvar_up(gpdeta,gp,nx_local,ny_local,nz_local,overlap)
+499:     call calculate_fdeta_numvar_do(gmdeta,gm,nx_local,ny_local,nz_local,overlap)
+500:     
+501:     call calculate_fdzeta_numvar_up_per(hpdzeta,hp,nx_local,ny_local,nz_local,overlap)
+502:     call calculate_fdzeta_numvar_do_per(hmdzeta,hm,nx_local,ny_local,nz_local,overlap)
+503:     
+504:     
+505:     invflux = fpdxi + gpdeta + hpdzeta + fmdxi + gmdeta + hmdzeta;
+506:     !call parallel_exchange_numvar(invflux)
+507: 
+508:   ! viscous term
+509:     
+510:     call calculate_fdxi_ce(udxi,u,nx_local,ny_local,nz_local,overlap)
+## src/Complete_Flux_un.f90:1070-1115
+
+1070:             do i=1,nx
+1071:                 do l=1,5
+1072:                 df(l,i,j,k) = (-1.d0+1.d0/12.d0*alpha)*f(l,i-3,j,k)+&
+1073:                                    &(9.d0-0.5d0*alpha)*f(l,i-2,j,k)+&
+1074:                                 &(-45.d0+1.25d0*alpha)*f(l,i-1,j,k)+&
+1075:                                    &(-5.d0/3.d0*alpha)*f(l,i,j,k)+&
+1076:                                  &(45.d0+1.25d0*alpha)*f(l,i+1,j,k)+&
+1077:                                   &(-9.d0-0.5d0*alpha)*f(l,i+2,j,k)+&
+1078:                               &(1.d0+1.d0/12.d0*alpha)*f(l,i+3,j,k)
+1079:                 df(l,i,j,k) = df(l,i,j,k)/(60.d0)
+1080:                 enddo
+1081:             enddo
+1082:         enddo
+1083:     enddo
+1084:     
+1085:     do k = 1,nz
+1086:         do j = 1,ny
+1087:             i = 1
+1088:             do l=1,5
+1089:             df(l,i,j,k) = (-125.d0*f(l,i,j,k)+240*f(l,i+1,j,k)-180.d0*f(l,i+2,j,k)+80.d0*f(l,i+3,j,k)-15.d0*f(l,i+4,j,k))/(60.d0)
+1090:             enddo
+1091:             i = 2 
+1092:             do l=1,5
+1093:             df(l,i,j,k) = (-15.d0*f(l,i-1,j,k)-50.d0*f(l,i,j,k)+90.d0*f(l,i+1,j,k)-30.d0*f(l,i+2,j,k)+5.d0*f(l,i+3,j,k))/(60.d0)
+1094:             enddo
+1095:             i = 3
+1096:             do l=1,5
+1097:             df(l,i,j,k) = (5.d0*f(l,i-2,j,k)-40.d0*f(l,i-1,j,k)+0.d0*f(l,i,j,k)+40.d0*f(l,i+1,j,k)-5.d0*f(l,i+2,j,k))/(60.d0)
+1098:             enddo
+1099:         enddo
+1100:     enddo
+1101:     
+1102:     do k = 1,nz
+1103:         do j = 1,ny
+1104:             i = nx-2
+1105:             do l=1,5
+1106:             df(l,i,j,k) = (-5.d0*f(l,i+2,j,k)+40.d0*f(l,i+1,j,k)+0.d0*f(l,i,j,k)-40.d0*f(l,i-1,j,k)+5.d0*f(l,i-2,j,k))/(60.d0)
+1107:             enddo
+1108:             i = nx-1
+1109:             do l=1,5
+1110:             df(l,i,j,k) = (15.d0*f(l,i+1,j,k)+50.d0*f(l,i,j,k)-90.d0*f(l,i-1,j,k)+30.d0*f(l,i-2,j,k)-5.d0*f(l,i-3,j,k))/(60.d0)
+1111:             enddo
+1112:             i = nx  
+1113:             do l=1,5
+1114:             df(l,i,j,k) = (125.d0*f(l,i,j,k)-240.d0*f(l,i-1,j,k)+180.d0*f(l,i-2,j,k)-80.d0*f(l,i-3,j,k)+15.d0*f(l,i-4,j,k))/(60.d0)
+1115:             enddo

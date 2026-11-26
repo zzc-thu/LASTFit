@@ -1,0 +1,329 @@
+{
+  "pages": 36,
+  "pdf_sha256": "7b9c978b3a407064740145acd6dbf891769f526d141d7263f98e35208c5a7189",
+  "undefined_or_unstable_references": [],
+  "replacement_character_present": false,
+  "off_page_text": [],
+  "red_text_characters": 15190,
+  "black_text_characters": 62211,
+  "image_count": 23,
+  "images_equal_to_v3": true,
+  "selected_pages": {
+    "Abstract": 1,
+    "Spatial Discretization": 8,
+    "Update-based convergence": 12,
+    "At the reported forcing amplitude": 19,
+    "687.01884": 25,
+    "Conclusions": 30,
+    "Characteristic Decomposition": 32,
+    "Discrete tangent consistency criteria": 34
+  },
+  "page_info": [
+    {
+      "page": 1,
+      "characters": 1847,
+      "colors": {
+        "0": 1186,
+        "16711680": 611,
+        "255": 50
+      }
+    },
+    {
+      "page": 2,
+      "characters": 1970,
+      "colors": {
+        "0": 1878,
+        "16711680": 92
+      }
+    },
+    {
+      "page": 3,
+      "characters": 3704,
+      "colors": {
+        "0": 3195,
+        "255": 17,
+        "16711680": 492
+      }
+    },
+    {
+      "page": 4,
+      "characters": 2908,
+      "colors": {
+        "0": 2503,
+        "255": 4,
+        "16711680": 401
+      }
+    },
+    {
+      "page": 5,
+      "characters": 1867,
+      "colors": {
+        "0": 1859,
+        "255": 8
+      }
+    },
+    {
+      "page": 6,
+      "characters": 2230,
+      "colors": {
+        "0": 1898,
+        "16711680": 332
+      }
+    },
+    {
+      "page": 7,
+      "characters": 1757,
+      "colors": {
+        "0": 1684,
+        "16711680": 73
+      }
+    },
+    {
+      "page": 8,
+      "characters": 2305,
+      "colors": {
+        "0": 1050,
+        "255": 15,
+        "16711680": 1240
+      }
+    },
+    {
+      "page": 9,
+      "characters": 3486,
+      "colors": {
+        "16711680": 1016,
+        "0": 2454,
+        "255": 16
+      }
+    },
+    {
+      "page": 10,
+      "characters": 1835,
+      "colors": {
+        "0": 1827,
+        "255": 8
+      }
+    },
+    {
+      "page": 11,
+      "characters": 2363,
+      "colors": {
+        "0": 2355,
+        "255": 8
+      }
+    },
+    {
+      "page": 12,
+      "characters": 1852,
+      "colors": {
+        "0": 930,
+        "255": 13,
+        "16711680": 909
+      }
+    },
+    {
+      "page": 13,
+      "characters": 2671,
+      "colors": {
+        "0": 1273,
+        "16711680": 1385,
+        "255": 13
+      }
+    },
+    {
+      "page": 14,
+      "characters": 2584,
+      "colors": {
+        "0": 2574,
+        "255": 10
+      }
+    },
+    {
+      "page": 15,
+      "characters": 2979,
+      "colors": {
+        "0": 2813,
+        "255": 9,
+        "16711680": 157
+      }
+    },
+    {
+      "page": 16,
+      "characters": 2581,
+      "colors": {
+        "0": 2467,
+        "255": 18,
+        "16711680": 96
+      }
+    },
+    {
+      "page": 17,
+      "characters": 1234,
+      "colors": {
+        "0": 1232,
+        "255": 2
+      }
+    },
+    {
+      "page": 18,
+      "characters": 2847,
+      "colors": {
+        "0": 1636,
+        "16711680": 1203,
+        "255": 8
+      }
+    },
+    {
+      "page": 19,
+      "characters": 1675,
+      "colors": {
+        "0": 1215,
+        "16711680": 454,
+        "255": 6
+      }
+    },
+    {
+      "page": 20,
+      "characters": 1927,
+      "colors": {
+        "0": 1917,
+        "255": 10
+      }
+    },
+    {
+      "page": 21,
+      "characters": 939,
+      "colors": {
+        "0": 937,
+        "255": 2
+      }
+    },
+    {
+      "page": 22,
+      "characters": 1994,
+      "colors": {
+        "0": 1802,
+        "255": 14,
+        "16711680": 178
+      }
+    },
+    {
+      "page": 23,
+      "characters": 2692,
+      "colors": {
+        "0": 2670,
+        "255": 22
+      }
+    },
+    {
+      "page": 24,
+      "characters": 1789,
+      "colors": {
+        "0": 1786,
+        "255": 3
+      }
+    },
+    {
+      "page": 25,
+      "characters": 3437,
+      "colors": {
+        "0": 2211,
+        "16711680": 1214,
+        "255": 12
+      }
+    },
+    {
+      "page": 26,
+      "characters": 342,
+      "colors": {
+        "0": 311,
+        "16711680": 31
+      }
+    },
+    {
+      "page": 27,
+      "characters": 1871,
+      "colors": {
+        "0": 995,
+        "16711680": 876
+      }
+    },
+    {
+      "page": 28,
+      "characters": 2479,
+      "colors": {
+        "16711680": 22,
+        "0": 2406,
+        "255": 51
+      }
+    },
+    {
+      "page": 29,
+      "characters": 2494,
+      "colors": {
+        "0": 2487,
+        "255": 7
+      }
+    },
+    {
+      "page": 30,
+      "characters": 2414,
+      "colors": {
+        "0": 1481,
+        "16711680": 933
+      }
+    },
+    {
+      "page": 31,
+      "characters": 1865,
+      "colors": {
+        "0": 1848,
+        "16711680": 6,
+        "255": 11
+      }
+    },
+    {
+      "page": 32,
+      "characters": 1929,
+      "colors": {
+        "0": 908,
+        "255": 15,
+        "16711680": 1006
+      }
+    },
+    {
+      "page": 33,
+      "characters": 1618,
+      "colors": {
+        "16711680": 627,
+        "0": 991
+      }
+    },
+    {
+      "page": 34,
+      "characters": 2526,
+      "colors": {
+        "0": 590,
+        "255": 100,
+        "16711680": 1836
+      }
+    },
+    {
+      "page": 35,
+      "characters": 2677,
+      "colors": {
+        "0": 2168,
+        "255": 509
+      }
+    },
+    {
+      "page": 36,
+      "characters": 775,
+      "colors": {
+        "0": 674,
+        "255": 101
+      }
+    }
+  ],
+  "scope": "Text/formula/redline and layout audit. Original scientific images/results were not recomputed."
+}

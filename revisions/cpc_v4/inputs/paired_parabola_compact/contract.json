@@ -1,0 +1,68 @@
+{
+  "source_commit": "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+  "purpose": "Matched compact-grid diagnostic inputs; not original manuscript production settings.",
+  "ready_for_production": false,
+  "solver_executed": false,
+  "grid": [
+    81,
+    51,
+    8
+  ],
+  "same_baseflow_bytes": true,
+  "baseflow_source": "Selected-commit parabolic_lns/restart: complete Ucons,x,y,z records. Original NL seed contains only Ucons.",
+  "baseflow_convergence_verified": false,
+  "L_ref_m": 0.1,
+  "Re_ref": 6026.6,
+  "unit_Re_per_m": 60266.0,
+  "epsilon": 0.0005,
+  "k": 15.0,
+  "phase_speed": 1.0666666666666667,
+  "f0": 2.5464790894703255,
+  "period": 0.39269908169872414,
+  "time_step": 5.992112452678286e-06,
+  "steps_per_period": 65536,
+  "output_every_steps": 512,
+  "samples_per_period": 128,
+  "max_periods": 32,
+  "legacy_time_step_changed": true,
+  "why_dt_changed": "New diagnostic design aligns output to the prescribed forcing phase; it is not asserted to have been used for the paper, or to be stable/accurate before time refinement.",
+  "blocking_checks": [
+    "Unify the NS/primal/tangent outlet implementation and polar/metric branches from dd59.",
+    "Check the complete residual and shock-acceleration Taylor tests.",
+    "Verify baseflow convergence and grid/input compatibility.",
+    "Verify RK4/AB4 time integration, including H update and nonautonomous forcing treatment.",
+    "Check time-step convergence and measured local periodicity; do not blindly treat the last half as periodic."
+  ],
+  "copies": [
+    {
+      "source": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\parabolic_lns\\restart\\SF_Results00000.flowsfg",
+      "target": "inputs\\paired_parabola_compact\\NS\\RESU_STEADY\\SF_Results00000.flowsfg",
+      "sha256": "58a784753a3ec952c6f76e04ba0e91741b78c58ac9b1dedbcd2db9fe509a4485"
+    },
+    {
+      "source": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\parabolic_lns\\restart\\SF_Results00000.shksfg",
+      "target": "inputs\\paired_parabola_compact\\NS\\RESU_STEADY\\SF_Results00000.shksfg",
+      "sha256": "84396af501e2504fb6afa3c34f4866677532ecd45f7a1a5329ece695b0c90125"
+    },
+    {
+      "source": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\parabolic_lns\\restart\\SF_Results00000.flowsfg",
+      "target": "inputs\\paired_parabola_compact\\NS\\RESU\\SF_Results00000.flowsfg",
+      "sha256": "58a784753a3ec952c6f76e04ba0e91741b78c58ac9b1dedbcd2db9fe509a4485"
+    },
+    {
+      "source": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\parabolic_lns\\restart\\SF_Results00000.shksfg",
+      "target": "inputs\\paired_parabola_compact\\NS\\RESU\\SF_Results00000.shksfg",
+      "sha256": "84396af501e2504fb6afa3c34f4866677532ecd45f7a1a5329ece695b0c90125"
+    },
+    {
+      "source": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\parabolic_lns\\restart\\SF_Results00000.flowsfg",
+      "target": "inputs\\paired_parabola_compact\\LNS\\RESU_STEADY\\SF_Results00000.flowsfg",
+      "sha256": "58a784753a3ec952c6f76e04ba0e91741b78c58ac9b1dedbcd2db9fe509a4485"
+    },
+    {
+      "source": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\parabolic_lns\\restart\\SF_Results00000.shksfg",
+      "target": "inputs\\paired_parabola_compact\\LNS\\RESU_STEADY\\SF_Results00000.shksfg",
+      "sha256": "84396af501e2504fb6afa3c34f4866677532ecd45f7a1a5329ece695b0c90125"
+    }
+  ]
+}

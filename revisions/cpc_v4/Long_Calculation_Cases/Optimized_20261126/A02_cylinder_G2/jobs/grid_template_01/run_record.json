@@ -1,0 +1,41 @@
+{
+  "status": "finished",
+  "action": "grid",
+  "case": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A02_cylinder_G2",
+  "job": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A02_cylinder_G2\\jobs\\grid_template_01",
+  "steps": 0,
+  "ranks": 2,
+  "cold": true,
+  "config_sha256": "5f437e5a1f2bd786a6daa5deed4c3db74832a4a4851e2f5872490a76c19df4c2",
+  "exe_sha256": "381d8fb962282dce5178f9998526c3c87b1f76435acbe391285c8cbb6591271c",
+  "source_exe": "Long_Calculation_Cases\\Optimized_20261126\\A02_cylinder_G2\\bin\\native_grid_template.exe",
+  "started_utc": "2026-11-26T14:53:06Z",
+  "sample_interval_seconds": 2,
+  "peak_total_MPI_rank_working_set": 1548414976,
+  "peak_total_MPI_rank_private_bytes": 3308388352,
+  "production_acceptance": false,
+  "launcher_pid": 36068,
+  "elapsed_seconds": 6.811999999976251,
+  "first_rank_launch_seconds": 2.2189999999827705,
+  "last_processes": [
+    {
+      "pid": 40620,
+      "parent": 1976,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A02_cylinder_G2\\jobs\\grid_template_01\\native_grid_template.exe",
+      "working_set": 781615104,
+      "private_bytes": 1657376768,
+      "peak_working_set": 781615104
+    },
+    {
+      "pid": 6612,
+      "parent": 1976,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A02_cylinder_G2\\jobs\\grid_template_01\\native_grid_template.exe",
+      "working_set": 766799872,
+      "private_bytes": 1651011584,
+      "peak_working_set": 766799872
+    }
+  ],
+  "exit_code": 0,
+  "first_rank_to_end_seconds": 4.592999999993481,
+  "finished_utc": "2026-11-26T14:53:13Z"
+}

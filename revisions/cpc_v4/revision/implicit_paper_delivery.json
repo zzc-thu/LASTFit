@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-25",
+  "status": "Verified revision working draft; long production runs and data gaps pending",
+  "tex": "cpc_new_CPCstyle_CPC_v4.tex",
+  "pdf": "output/pdf/manuscript_v4_implicit_revision.pdf",
+  "latex_archive": "output/LASTFit_CPC_v4_Implicit_LaTeX_Source.zip",
+  "pages": 44,
+  "code_source_package": {
+    "path": "code/LASTFit_dd59_implicit_repair_source.zip",
+    "sha256": "b051b8757e0cb3ad7552851d0cf7e0a907ce7c641ee82599db78a7b9624e658e",
+    "bytes": 649436
+  },
+  "sha256": {
+    "cpc_new_CPCstyle_CPC_v4.tex": "942a293d1f4343d414e238d2a9f740ac8cc97f37f9817917afca1f4884f0017d",
+    "output/pdf/manuscript_v4_implicit_revision.pdf": "a9359ae5ccf428129fce97dde69119514b7e15844e87da646bf8710ef8f5b641",
+    "output/LASTFit_CPC_v4_Implicit_LaTeX_Source.zip": "a273d52a136633b70b7d45edca54c3d7a08203db8aa1a83de3ee01ab50643ea4"
+  },
+  "evidence": {
+    "implicit_configurations": 13,
+    "complete_Taylor_configurations": 13,
+    "complete_Taylor_checks": 780,
+    "real_grid_initializations": 8,
+    "real_grid_MPI_field_comparisons": 68,
+    "temporal_configurations": 4,
+    "current_build_Taylor_spot_configurations": 2,
+    "current_build_Taylor_spot_checks": 120
+  },
+  "frequency_changed": false,
+  "original_figures_changed": false,
+  "production_flows_regenerated": false,
+  "redline": "Lexical against v3; deletions in companion HTML",
+  "visual_review": "PASS",
+  "long_run_list": "revision/长时间计算任务清单.md"
+}

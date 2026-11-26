@@ -1,0 +1,39 @@
+{
+  "case_id": "H02_hifire_G2_baseflow",
+  "title": "H02_hifire_G2_baseflow",
+  "baseline": "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+  "grid": [
+    112,
+    106,
+    112
+  ],
+  "ranks": 4,
+  "baseflow_case": null,
+  "optional": true,
+  "status": "not_run",
+  "production_result_exists": false,
+  "requires_pilot": true,
+  "hard_holds": [
+    "真实网格/基流/时间步/资源待检查；准备文件不代表验收。"
+  ],
+  "review_ids": [
+    "R1.2"
+  ],
+  "kind": "hifire_grid",
+  "cold_start": false,
+  "warm_start_required": true,
+  "interpolated_initial_accepted": false,
+  "checked_build_not_performance": true,
+  "source_zip_sha256": "a48f1e93fb4ba70002ecd540ffac73eccbf24a655e0f429c2f1b3f3fb7247e0e",
+  "geometry_only_driver_built": true,
+  "zero_step_or_pilot_does_not_imply_convergence": true,
+  "binary_sha256": {
+    "native_grid_template.exe": "381d8fb962282dce5178f9998526c3c87b1f76435acbe391285c8cbb6591271c",
+    "native_hifire_grid_light.exe": "2ac427d65aeaa9e427b9f40e6ada69fb17fb9fca33c3300d10c6738d09079dc7",
+    "production_probe.exe": "81d8b01d92f63c4618ba666c31a370712be09dda03463a9038a7af63c0f4c0d2",
+    "SFSolver.exe": "e3a57df2dea7c259991249769679b516f5a183ef43f268e203067d1b21260c30",
+    "SFSolver_optimized.exe": "ac8a69891cef696bdb438710cfb613204d0c82c9e527b8d30f55141ae011ec4f",
+    "steady_acceptance_probe.exe": "f59398b2d556bcef1dd7424554e42dc446e0ed721991430a75e51afbfcbf0991"
+  },
+  "steady_acceptance_scope": "independent physical differential equations plus raw checkpoint boundary projection, shock velocity/acceleration, extra-iteration quantity drift; raw algebraic PDE rows reported separately"
+}

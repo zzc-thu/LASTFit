@@ -1,0 +1,26 @@
+{
+  "backend": "Python matplotlib",
+  "archetype": "quantitative grid",
+  "purpose": "Compare the second recovered five-degree field with Li and expose its recorded late-snapshot changes.",
+  "panels": [
+    "leeward wall pressure",
+    "windward wall pressure",
+    "windward minus leeward"
+  ],
+  "primary_window": [
+    0,
+    3.6
+  ],
+  "full_field_max_s": 5.586297877894494,
+  "processing": "Original 100 wall nodes retained; linear joins only; no smoothing, rescaling to match the reference or downstream reference extrapolation.",
+  "reference": "Li2008 Figure3 solid-line digitization, left leeward/right windward.",
+  "secondary": "Snapshots15/16/17 on the full recovered streamwise domain; index numbers are not asserted as certified iteration counts.",
+  "font": "Times New Roman",
+  "palette": "Shared red present/blue dashed reference; grey historical snapshots",
+  "exports": [
+    "PDF",
+    "SVG editable text",
+    "PNG"
+  ],
+  "preview_only": true
+}

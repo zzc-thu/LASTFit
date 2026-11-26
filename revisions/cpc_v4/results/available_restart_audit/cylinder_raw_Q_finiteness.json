@@ -1,0 +1,42 @@
+[
+  {
+    "file": "SF_Results00000.flowsfg",
+    "Q_nonfinite": 14640,
+    "Q_max": 7.618286875599483
+  },
+  {
+    "file": "SF_Results00001.flowsfg",
+    "Q_nonfinite": 0,
+    "Q_max": 8.109824283909271
+  },
+  {
+    "file": "SF_Results00002.flowsfg",
+    "Q_nonfinite": 0,
+    "Q_max": 8.109824283909271
+  },
+  {
+    "file": "SF_Results00003.flowsfg",
+    "Q_nonfinite": 14640,
+    "Q_max": 7.551842751883305
+  },
+  {
+    "file": "SF_Results00004.flowsfg",
+    "Q_nonfinite": 14640,
+    "Q_max": 7.618286875599483
+  },
+  {
+    "file": "SF_Results00005.flowsfg",
+    "Q_nonfinite": 0,
+    "Q_max": 8.109824283909257
+  },
+  {
+    "file": "SF_Results00006.flowsfg",
+    "Q_nonfinite": 0,
+    "Q_max": 8.109824283909257
+  },
+  {
+    "file": "SF_Results00007.flowsfg",
+    "Q_nonfinite": 14640,
+    "Q_max": 7.551842751883294
+  }
+]

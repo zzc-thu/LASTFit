@@ -1,0 +1,46 @@
+{
+  "backend": "Python; established existing Python source workflow",
+  "figures": [
+    {
+      "name": "parabola comparisons",
+      "core_conclusion": "Present/reference curves and both pressure derivatives can be compared over the actually tabulated interval.",
+      "evidence": "Four staged present/reference curve pairs; derivatives from scaled 7-point degree-5 local fits.",
+      "archetype": "quantitative grid",
+      "risks": [
+        "Archived flow, not repaired solver output",
+        "State plotted pressure normalization explicitly",
+        "Consistent blue wall/red post-shock across all panels",
+        "Keep full comparison domain visible"
+      ]
+    },
+    {
+      "name": "HIFiRE normal profiles",
+      "core_conclusion": "Long/short-meridian velocity and temperature profiles differ at three matched physical stations.",
+      "evidence": "Six profiles read from original VTS fields; exact point values retained.",
+      "archetype": "quantitative grid",
+      "risks": [
+        "No frequency or time-history reprocessing",
+        "Temperature ticks rounded without moving or interpolating profile values",
+        "All original profile points included"
+      ]
+    },
+    {
+      "name": "recovered cone geometry and pressure",
+      "core_conclusion": "Display actual archived grid geometry and a wall-pressure surface with numerical colorbar.",
+      "archetype": "image plate + quant",
+      "evidence": "Original 201x151x41 VTS output extents, with physical 200x151x40 after ghost/periodic checks.",
+      "risk": "Do not claim the archived field is an identical snapshot of the separately exported pressure curves; state observed mismatch."
+    }
+  ],
+  "font": "Times New Roman; italic physical symbols and upright units",
+  "exports": [
+    "PDF with embedded fonts",
+    "SVG editable text",
+    "PNG 300 dpi",
+    "TIFF 600 dpi"
+  ],
+  "manuscript_text_width_mm": 160,
+  "source_data": "inputs/pointwise_sources",
+  "integrity": "No invented field values, no smoothing of measured profiles; derivative fitting explicitly declared.",
+  "cylinder_policy": "Keep original Figure 4(a), numerical 0.147 percent comparison and table; add requested experimental source citation only."
+}

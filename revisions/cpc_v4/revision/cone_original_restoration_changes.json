@@ -1,0 +1,15 @@
+{
+  "manuscript_tex_sha256": "6508f33f61436bc51e314e3eb51be4ee37e14f30ab8e8e2188ae4dd153496211",
+  "previous_tex_sha256": "d1df9d69979602f3900a986d2f72f93d25d8e297e1a536592c93855dfedd5fc8",
+  "restored_figure": "figures_new/cone_review_preview/cone_original_restored_preview.pdf",
+  "restored_figure_sha256": "e0bbb62f954805ccf8615b056fa52bd66a8da1f33f30fc7b0e9b27915b1d45d4",
+  "original_images_sha256": {
+    "Figure\\mesh_M6A1.png": "de9df5bb3864e80498807c156915a3677108090756f8edf743cbcf9805d12a66",
+    "Figure\\Contour_M6A1.png": "80e4464f3e3f815646c2e7fa791bb5631df94bf0d71446466820be2f73425567"
+  },
+  "scope": "Restore Figure 8 original images with complete colour bars; qualify unresolved Figure 9 geometry correspondence.",
+  "second_figure_replaced": false,
+  "solver_modified": false,
+  "production_runs_launched": false,
+  "redline": "Word-level against v3; other edits preserved"
+}

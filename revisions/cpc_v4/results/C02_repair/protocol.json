@@ -1,0 +1,74 @@
+{
+  "production_source": "code/LASTFit_gcl_repair/src/Unified_Primal.f90",
+  "source_sha256": "a0c6b6d707ac379964897d1802331503ec01e6a7fae3291ab23c60e434fdb543",
+  "kernel_extracted_lines": [
+    541,
+    649
+  ],
+  "kernel_sha256": "054803f23c8795375659779bdd62978209d5bde7a79bce9174ede8d893fe4476",
+  "boundary_policy": "Exact uniform state at open eta boundaries and radial outflow/inflow; periodic zeta and actual polar continuation. No RH/no-slip/LODI imposed.",
+  "equations": "Inviscid production split-flux path; same native FD/MPI callbacks and production Calculate_Jaco. No viscous or physical shock acceleration boundary update.",
+  "initial_state": {
+    "rho": 1,
+    "u": 0.4,
+    "v": 0.03,
+    "w": 0.02,
+    "p": "1/(1.4*6^2)"
+  },
+  "gamma": 1.4,
+  "Mach_ref": 6,
+  "eta_distribution": "eta+0.06/pi*sin(pi*eta)",
+  "levels": {
+    "regular": [
+      [
+        13,
+        9,
+        12
+      ],
+      [
+        25,
+        17,
+        24
+      ],
+      [
+        49,
+        33,
+        48
+      ]
+    ],
+    "polar": [
+      [
+        12,
+        9,
+        12
+      ],
+      [
+        24,
+        17,
+        24
+      ],
+      [
+        48,
+        33,
+        48
+      ]
+    ]
+  },
+  "time_start": 0.17,
+  "time_duration": 0.001,
+  "dt": 0.0001,
+  "steps": 10,
+  "independent_time_derivative": "5-point centered difference with h=1e-4",
+  "frequency_policy": "No manuscript forcing, sampling, data or post-processing modified. Grid-motion frequency in this isolated test is an independent diagnostic parameter.",
+  "volume_time_derivative_error": "Generated geometry AD directional derivative of V with dR=w, dW=0, versus implemented Vt; multiplied by J.",
+  "volume_time_five_point_error": "Original independent five-point dV/dt, h=1e-4, retained without overwriting; spatial differencing amplifies time-subtraction roundoff.",
+  "additional_geometry_checks": "Analytic cofactors, analytic volume, analytic grid-velocity flux; positive finite J at every prescribed-time geometry call.",
+  "extracted_kernel_matches_current_primal": true,
+  "geometry_sources": {
+    "Shared_GCL.f90": "26cb6fb26be69a637db882ee60aa2f015434efac4922cb9c77fb8a5885aec1c4",
+    "Shared_GCL_d.f90": "cdf53c62a4b80fc58446727c1745f42114cdb20c1e7cfebf26448532d2d465b0",
+    "Shared_GCL_Maps.f90": "b7a54788f792bd459ced609efd58619653491aed4237a28dd0f1d9ac590ef513",
+    "Calculate_Jaco.f90": "cfb954600b2915246a14fc2998b4858efc44e83444ac997bd3e1b0bf0d6098f9"
+  },
+  "LF_bound": "Per-direction global smooth lp norm; p=max(16,2*ceil(log2(global node count))), includes exact MPI reduction tangent."
+}

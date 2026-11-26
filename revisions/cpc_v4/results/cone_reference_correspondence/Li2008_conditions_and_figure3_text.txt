@@ -1,0 +1,41 @@
+II.
+Flow Conditions and the Numerical Method
+Consider the supersonic boundary-layer ﬂow around a blunt cone,
+as shown in Fig. 1. Flow conditions are as follows: Ren  10; 000
+(where Ren  1u1rn=1 is the Reynolds number deﬁned by
+freestream parameters and blunt cone’s head radius rn), the
+freestream Mach number Ma1  6, AOA  1 deg, the half-cone
+angle h  5 deg, the freestream temperature T1  79 K, and the
+wall temperature of the blunted cone Tw  294 K.
+Numerical simulations in this paper consist of two steps: the ﬁrst
+step is laminar (steady) ﬂow simulation, including the bow shock and
+without any perturbation, and the second step is unsteady simulation
+of transition ﬂow. The steady-ﬂow solution is used as the mean
+proﬁle for LST analysis and is also used as the initial and boundary
+2900
+LI, FU, AND MA
+
+
+III.
+Code Validation
+A.
+Comparison Between Different Codes
+To test our code, we compare the results of our code with the
+results of another code that uses a different numerical method.
+Figures 3a and 3b show the steady wall pressure in the leeward
+section and windward section, respectively. The solid line denotes
+the current computation and the symbol denotes the corresponding
+results from a shock-ﬁtting computational ﬂuid dynamics code [34].
+The horizontal coordinate s denotes the cone surface location, and
+the relation between s and z shows as follows:
+s 
+
+cos1z
+z <  sinh
+z  sinh=cos h  1:0038z  0:0875
+z >  sinh
+(1)
+The agreement between the two results validates our code. Because
+of the small attack of angle, the difference between wall pressure in
+the leeward section and that in the windward section is not obvious
+(the maximum difference is about 3% of the stagnation pressure).

@@ -1,0 +1,67 @@
+## src/Module_LNS.f90:300-329
+
+300:     real (kind = rk ), dimension(1:NumVar,1-overlap:nx_local+overlap, ny, 1-overlap:nz_local+overlap) :: R_local
+301:     real( kind = rk ), dimension(1-overlap:nx_local+overLap,1-overlap:nz_local+overLap), intent(out) :: shockAc_local
+302: 
+303:     R_local = 0.0_rk
+304:     Rd_local = 0.0_rk
+305:     shockAc_local = 0.0_rk
+306:     shockAcd_local = 0.0_rk
+307: 
+308:      call COMPLETEFLUX_UN_D(Ucons0_steady,ucons0d_local,shockH_steady,shockHd_local,shockV_steady,shockVd_local,&
+309:                         &Rho_free,Rho_free-Rho_inf,U_free,U_free-U_inf,V_free,V_free-V_inf,W_free,W_free-W_inf,P_free,P_free-P_inf,&
+310:                         &Rho_pert_tau,Rho_pert_tau,U_pert_tau,U_pert_tau,V_pert_tau,V_pert_tau,W_pert_tau,W_pert_tau,&
+311:                         &P_pert_tau,P_pert_tau,nx_local,Ny,nz_local,overLap,&
+312:                         &Gamma,Mach_Ref,Re_Ref,Csthlnd_Ref,Pr_Ref,LaxFriSmall,&
+313:                         &Finv_inf,Ginv_inf,Hinv_inf,CV_inf,WallSX,WallSY,WallSZ,&
+314:                         &WallSXdxi,WallSYdxi,WallSZdxi,WallSXdzeta,WallSYdzeta,WallSZdzeta,&
+315:                         &Wallnormalx,Wallnormaly,Wallnormalz,&
+316:                         &WallNormalXdxi,WallNormalYdxi,WallNormalZdxi,WallNormalXdzeta,WallNormalYdzeta,WallNormalZdzeta,&    
+317:                         &Heta,Hetadxi,Hetadeta,Hetadzeta,&
+318:                         &R_local,Rd_local,shockAc_local,shockAcd_local,&
+319:                         &shocknormalxd_local,shocknormalyd_local,shocknormalzd_local,shockXtaud_local)
+320:     
+321:     !call completeflux_d_mpi(ucons0_steady, ucons0d_local, shockh_steady, shockhd_local, shockv_steady, &
+322:     !& shockvd_local, nx_local, ny, nz_local, overlap, gamma, mach_ref, &
+323:     !& re_ref, csthlnd_ref, pr_ref, laxfrismall, finv_inf, ginv_inf, hinv_inf&
+324:     !& , cv_inf, wallsx, wallsy, wallsz, wallsxdxi, wallsydxi, wallszdxi, &
+325:     !& wallsxdzeta, wallsydzeta, wallszdzeta, wallnormalx, wallnormaly, &
+326:     !& wallnormalz, wallnormalxdxi, wallnormalydxi, wallnormalzdxi, &
+327:     !& wallnormalxdzeta, wallnormalydzeta, wallnormalzdzeta, heta, hetadxi, &
+328:     !& hetadeta, hetadzeta, r_local, rd_local, shockac_local, shockacd_local) 
+329:       
+## src/Complete_Flux_un_d.f90:2703-2718
+
+2703:     END DO
+2704:   END DO
+2705:   
+2706:   if(npx == 0)then
+2707:   DO k=1,nz
+2708:     DO j=1,ny
+2709:       i = 1
+2710:       DO l=1,5
+2711:         dfd(l, i, j, k) = (240*fd(l, i+1, j, k)-125.d0*fd(l, i, j, k)-&
+2712: &         180.d0*fd(l, i+2, j, k)+80.d0*fd(l, i+3, j, k)-15.d0*fd(l, i+4&
+2713: &         , j, k))/60.d0
+2714:         df(l, i, j, k) = (-(125.d0*f(l, i, j, k))+240*f(l, i+1, j, k)-&
+2715: &         180.d0*f(l, i+2, j, k)+80.d0*f(l, i+3, j, k)-15.d0*f(l, i+4, j&
+2716: &         , k))/60.d0
+2717:       END DO
+2718:       i = 2
+## src/Module_LNS.f90:614-628
+
+614:     call Parallel_Exchange(Rho_pert)
+615:     call Parallel_Exchange(U_pert)
+616:     call Parallel_Exchange(V_pert)
+617:     call Parallel_Exchange(W_pert)
+618:     call Parallel_Exchange(P_pert)
+619:     call Parallel_Exchange(T_pert)
+620:     call Parallel_Exchange_NumVar(LNS_CVp0) 
+621:    
+622:      deallocate(sRho)
+623:      deallocate(sU)
+624:      deallocate(sV)
+625:      deallocate(sW)
+626:      deallocate(sP)
+627:      deallocate(sT)
+628:      

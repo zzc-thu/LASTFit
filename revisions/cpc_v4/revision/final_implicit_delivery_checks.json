@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "current_PDF": "output/pdf/manuscript_v4_implicit_revision.pdf",
+  "pages": 44,
+  "matched_LaTeX_archive": "output/LASTFit_CPC_v4_Implicit_LaTeX_Source.zip",
+  "code_source_archive": "code/LASTFit_dd59_implicit_repair_source.zip",
+  "source_archive_sha256": "b051b8757e0cb3ad7552851d0cf7e0a907ce7c641ee82599db78a7b9624e658e",
+  "numerical_source_zip_matches_working_copy": true,
+  "current_Taylor_and_temporal_source_snapshots_match": true,
+  "reviewer_originals_unchanged": true,
+  "original_figure_count": 23,
+  "frequency_sampling_changed": false,
+  "production_calculations_started": false,
+  "long_run_list": "revision/长时间计算任务清单.md",
+  "missing_data_and_environment_items_separate": true
+}

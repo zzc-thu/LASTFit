@@ -1,0 +1,35 @@
+{
+  "status": "PASS_TERMINAL_DIRECTION_DELIVERY",
+  "blue_tails_repaired": 3,
+  "other_reference_components_unchanged": 29,
+  "native_plateau_observations_reviewed": true,
+  "monotone_bridges_without_overshoot": true,
+  "final_source_direction_retained_within_raster_resolution": true,
+  "both_reference_topologies_pass": true,
+  "fullfield_and_outlet_previews_reviewed": true,
+  "pdf_checks": {
+    "preview": {
+      "labels_present": true,
+      "no_text_clipping": true,
+      "fonts": [
+        "BCQQUB+TimesNewRomanPS-ItalicMT",
+        "BGDLSM+TimesNewRomanPSMT",
+        "CHBTSN+TimesNewRomanPSMT"
+      ]
+    },
+    "outlet": {
+      "labels_present": true,
+      "no_text_clipping": true,
+      "fonts": [
+        "BGPSTQ+TimesNewRomanPS-ItalicMT",
+        "CECFXM+TimesNewRomanPSMT",
+        "FKAJTO+TimesNewRomanPSMT"
+      ]
+    }
+  },
+  "svg_text_editable": true,
+  "source_image_unchanged": true,
+  "CFD_values_unchanged": true,
+  "main_tex_and_pdf_unchanged": true,
+  "production_runs_launched": false
+}

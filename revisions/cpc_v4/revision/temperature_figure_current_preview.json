@@ -1,0 +1,17 @@
+{
+  "preview_only": false,
+  "paper_replaced": true,
+  "data_directory": "results\\temperature_wall_intrusion_repaired",
+  "main_preview": "figures_new/short_completion/cylinder_temperature_threeway_wall_intrusion_repaired.png",
+  "wall_preview": "figures_new/short_completion/cylinder_temperature_wall_wall_intrusion_repaired.png",
+  "shock_preview": "figures_new/short_completion/cylinder_temperature_shock_wall_intrusion_repaired.png",
+  "outlet_preview": "figures_new/short_completion/cylinder_temperature_outlet_wall_intrusion_repaired.png",
+  "source_position_overlay": "figures_new/short_completion/temperature_T550_solid_intrusion_source_check.png",
+  "independent_audit": "results\\temperature_wall_intrusion_repaired\\checks.json",
+  "obscured_intervals_are_inferred_not_independent_validation": true,
+  "affected_reference_prefix_level": 5.5,
+  "computed_rendering": "Unchanged 16-fold bilinear subdivision; all native computed nodes unchanged",
+  "manuscript": "output/pdf/manuscript_v4_nose_domain_revision.pdf",
+  "figure_page": 21,
+  "delivery_manifest": "revision/current_delivery.json"
+}

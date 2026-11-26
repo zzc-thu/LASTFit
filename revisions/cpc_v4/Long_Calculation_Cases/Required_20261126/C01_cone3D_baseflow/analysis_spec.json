@@ -1,0 +1,18 @@
+{
+  "review_ids": [
+    "R1.1g"
+  ],
+  "observables": [
+    "owned conservative RHS",
+    "shock H/V/acceleration",
+    "wall pressure/temperature",
+    "wall-normal profiles",
+    "physical station coordinates",
+    "native checkpoint SHA256",
+    "physical timestamps",
+    "wall seconds and total-job memory on target platform"
+  ],
+  "baseflow_rule": "NS minus its accepted same-grid baseflow; LNS uses exactly that checkpoint. Do not infer acceptance from small old shock velocity.",
+  "frequency_policy": "Do not modify old input frequencies, frame histories or FFT.",
+  "plot_style": "Times New Roman; identical final-size ticks/labels/lines; italic variables, upright units."
+}

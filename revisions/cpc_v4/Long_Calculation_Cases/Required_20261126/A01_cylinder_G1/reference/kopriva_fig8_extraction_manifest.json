@@ -1,0 +1,127 @@
+{
+  "source": "Kopriva1994ICASE94-73,PDFpage21/printed17,Figure8",
+  "calibration_corners": [
+    [
+      832.8496113848067,
+      1177.7745649482179
+    ],
+    [
+      2029.1264658572688,
+      1171.3141512561342
+    ],
+    [
+      827.8921960648571,
+      323.8343153494766
+    ],
+    [
+      2021.838186137997,
+      317.57438226744523
+    ]
+  ],
+  "source_to_chart_homography": [
+    [
+      0.0008378505391086008,
+      -4.864009045547214e-06,
+      -0.6920747897576255
+    ],
+    [
+      -6.327724294803475e-06,
+      -0.0011717067166506499,
+      1.3852764111700013
+    ],
+    [
+      -1.7238598150017804e-07,
+      2.29009775734187e-06,
+      1.0
+    ]
+  ],
+  "reference_spectral_Q0_W_m2": 5743.147143104876,
+  "experimental_symbols_identified": 8,
+  "points": [
+    {
+      "x": 1146.0,
+      "y": 459.0,
+      "theta": 26.564259524728495,
+      "heatflux": 5036.969177524204,
+      "width": 29,
+      "height": 29,
+      "pixels": 356
+    },
+    {
+      "x": 1254.0,
+      "y": 534.0,
+      "theta": 35.563437403992666,
+      "heatflux": 4505.3646176837565,
+      "width": 29,
+      "height": 29,
+      "pixels": 367
+    },
+    {
+      "x": 1364.0,
+      "y": 626.5,
+      "theta": 44.716961398903834,
+      "heatflux": 3850.8073496954466,
+      "width": 29,
+      "height": 28,
+      "pixels": 350
+    },
+    {
+      "x": 1468.0,
+      "y": 719.0,
+      "theta": 53.364892993837444,
+      "heatflux": 3196.726401085,
+      "width": 29,
+      "height": 29,
+      "pixels": 350
+    },
+    {
+      "x": 1579.5,
+      "y": 811.0,
+      "theta": 62.63726338089769,
+      "heatflux": 2546.1301609556103,
+      "width": 28,
+      "height": 29,
+      "pixels": 321
+    },
+    {
+      "x": 1684.5,
+      "y": 896.5,
+      "theta": 71.36658886398315,
+      "heatflux": 1941.6711673611499,
+      "width": 28,
+      "height": 28,
+      "pixels": 323
+    },
+    {
+      "x": 1795.5,
+      "y": 970.0,
+      "theta": 80.60267414207718,
+      "heatflux": 1421.4391871096393,
+      "width": 30,
+      "height": 29,
+      "pixels": 338
+    },
+    {
+      "x": 1903.0,
+      "y": 1027.0,
+      "theta": 89.55469693887014,
+      "heatflux": 1017.292844506681,
+      "width": 29,
+      "height": 29,
+      "pixels": 330
+    }
+  ],
+  "current_status": "PASS_NATIVE_IMAGE_OVERLAY_REVIEW",
+  "ambiguous_or_connected_symbols_not_inferred": true,
+  "reference_plot_conditions": {
+    "Mach": 5.73,
+    "Re": 2050,
+    "Tinf_Rankine": 71.4,
+    "Pr": 0.78,
+    "Twall_ratio": 5.3
+  },
+  "absolute_radius_not_confirmed_in_report": true,
+  "normalized_shape_comparison_only": true,
+  "pixel_reading_uncertainty_is_not_experimental_uncertainty": true,
+  "status": "PASS_NATIVE_IMAGE_OVERLAY_REVIEW"
+}

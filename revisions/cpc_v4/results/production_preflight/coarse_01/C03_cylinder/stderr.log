@@ -1,0 +1,18 @@
+forrtl: severe (408): fort: (10): Subscript #1 of the array SXI has value 26 which is greater than the upper bound of 25
+
+Image              PC                Routine            Line        Source             
+case_preflight.ex  00007FF6BC923656  INITIAL_GRID              115  Initial_Grid.f90
+case_preflight.ex  00007FF6BCFCC7C3  MAIN__                     17  native_case_preflight.f90
+case_preflight.ex  00007FF6BD62100B  Unknown               Unknown  Unknown
+case_preflight.ex  00007FF6BD673440  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FF9114BDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FF9128F9C5C  Unknown               Unknown  Unknown
+forrtl: severe (408): fort: (10): Subscript #1 of the array SXI has value 26 which is greater than the upper bound of 25
+
+Image              PC                Routine            Line        Source             
+case_preflight.ex  00007FF6BC923656  INITIAL_GRID              115  Initial_Grid.f90
+case_preflight.ex  00007FF6BCFCC7C3  MAIN__                     17  native_case_preflight.f90
+case_preflight.ex  00007FF6BD62100B  Unknown               Unknown  Unknown
+case_preflight.ex  00007FF6BD673440  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FF9114BDDA7  Unknown               Unknown  Unknown
+ntdll.dll          00007FF9128F9C5C  Unknown               Unknown  Unknown

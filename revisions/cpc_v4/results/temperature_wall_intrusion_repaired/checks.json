@@ -1,0 +1,338 @@
+{
+  "status": "PASS_FLUID_DOMAIN_AND_DISCLOSED_PREFIX_RECONSTRUCTION_PREVIEW_ONLY",
+  "source_and_paper_sha256": {
+    "inputs\\reference_comparison\\zhong1998_figure16.png": "8026e6ea2c72bb837c58db322192accbbbb57ec92b11550d84fab45ef9adc5c6",
+    "cpc_new_CPCstyle_CPC_v4.tex": "79ec4f9c9318fc295494b951ffed0a39fd3f7a3bc908df033d8fc938436b59cb",
+    "output/pdf/manuscript_v4_reused_results.pdf": "8918ea828066fc06fe6a9e61f5bda8e933ecdb989dc6e1877f360679dfade07b",
+    "results/available_restart_audit/circular_cylinder_midspan.npz": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5"
+  },
+  "no_CFD_used_for_reference_repair": true,
+  "no_cross_panel_template_used_for_this_repair": true,
+  "invalid_wall_prefix_replaced": true,
+  "inferred_prefix_not_independent_measurement": true,
+  "paper_replaced": false,
+  "production_runs_launched": false,
+  "unchanged_reference_components": 30,
+  "all_32_reference_paths_outside_solid": true,
+  "fluid_domain_membership": [
+    {
+      "reference": "Kopriva",
+      "level": 7.0,
+      "branch": "shock_facing",
+      "minimum_radius_before": 1.0755560323657303,
+      "minimum_radius_after": 1.0755560323657303
+    },
+    {
+      "reference": "Kopriva",
+      "level": 6.75,
+      "branch": "shock_facing",
+      "minimum_radius_before": 1.0588339367599024,
+      "minimum_radius_after": 1.0588339367599024
+    },
+    {
+      "reference": "Kopriva",
+      "level": 4.5,
+      "branch": "inner_return",
+      "minimum_radius_before": 1.0892814161460684,
+      "minimum_radius_after": 1.0892814161460684
+    },
+    {
+      "reference": "Kopriva",
+      "level": 7.5,
+      "branch": "axis_loop",
+      "minimum_radius_before": 1.0957723150550898,
+      "minimum_radius_after": 1.0957723150550898
+    },
+    {
+      "reference": "Kopriva",
+      "level": 7.25,
+      "branch": "shock_facing",
+      "minimum_radius_before": 1.0772779041424168,
+      "minimum_radius_after": 1.0772779041424168
+    },
+    {
+      "reference": "Kopriva",
+      "level": 5.5,
+      "branch": "shock_facing",
+      "minimum_radius_before": 0.9967619005545161,
+      "minimum_radius_after": 1.0065426756148785
+    },
+    {
+      "reference": "Kopriva",
+      "level": 5.75,
+      "branch": "shock_facing",
+      "minimum_radius_before": 1.0183458478424507,
+      "minimum_radius_after": 1.0183458478424507
+    },
+    {
+      "reference": "Kopriva",
+      "level": 6.0,
+      "branch": "shock_facing",
+      "minimum_radius_before": 1.028761722327059,
+      "minimum_radius_after": 1.028761722327059
+    },
+    {
+      "reference": "Kopriva",
+      "level": 4.25,
+      "branch": "shock_facing",
+      "minimum_radius_before": 2.4926787195621904,
+      "minimum_radius_after": 2.4926787195621904
+    },
+    {
+      "reference": "Kopriva",
+      "level": 4.75,
+      "branch": "inner_return",
+      "minimum_radius_before": 1.0576812040204076,
+      "minimum_radius_after": 1.0576812040204076
+    },
+    {
+      "reference": "Kopriva",
+      "level": 5.25,
+      "branch": "shock_facing",
+      "minimum_radius_before": 1.0119918298063226,
+      "minimum_radius_after": 1.0119918298063226
+    },
+    {
+      "reference": "Kopriva",
+      "level": 4.75,
+      "branch": "shock_facing",
+      "minimum_radius_before": 2.0620561014681593,
+      "minimum_radius_after": 2.0620561014681593
+    },
+    {
+      "reference": "Kopriva",
+      "level": 5.0,
+      "branch": "shock_facing",
+      "minimum_radius_before": 1.0360316620828567,
+      "minimum_radius_after": 1.0360316620828567
+    },
+    {
+      "reference": "Kopriva",
+      "level": 6.5,
+      "branch": "shock_facing",
+      "minimum_radius_before": 1.0656793330527512,
+      "minimum_radius_after": 1.0656793330527512
+    },
+    {
+      "reference": "Kopriva",
+      "level": 6.25,
+      "branch": "shock_facing",
+      "minimum_radius_before": 1.0439927270243652,
+      "minimum_radius_after": 1.0439927270243652
+    },
+    {
+      "reference": "Kopriva",
+      "level": 4.5,
+      "branch": "shock_facing",
+      "minimum_radius_before": 2.3048704782666833,
+      "minimum_radius_after": 2.3048704782666833
+    },
+    {
+      "reference": "Zhong",
+      "level": 5.25,
+      "branch": "shock_facing",
+      "minimum_radius_before": 1.0256550052684856,
+      "minimum_radius_after": 1.0256550052684856
+    },
+    {
+      "reference": "Zhong",
+      "level": 4.5,
+      "branch": "shock_facing",
+      "minimum_radius_before": 2.2941568231123215,
+      "minimum_radius_after": 2.2941568231123215
+    },
+    {
+      "reference": "Zhong",
+      "level": 5.0,
+      "branch": "shock_facing",
+      "minimum_radius_before": 1.050647793129811,
+      "minimum_radius_after": 1.050647793129811
+    },
+    {
+      "reference": "Zhong",
+      "level": 4.75,
+      "branch": "shock_facing",
+      "minimum_radius_before": 2.069660207628621,
+      "minimum_radius_after": 2.069660207628621
+    },
+    {
+      "reference": "Zhong",
+      "level": 5.5,
+      "branch": "shock_facing",
+      "minimum_radius_before": 1.0013131457327318,
+      "minimum_radius_after": 1.008025103247047
+    },
+    {
+      "reference": "Zhong",
+      "level": 7.25,
+      "branch": "shock_facing",
+      "minimum_radius_before": 1.0749976191124526,
+      "minimum_radius_after": 1.0749976191124526
+    },
+    {
+      "reference": "Zhong",
+      "level": 4.25,
+      "branch": "shock_facing",
+      "minimum_radius_before": 2.4814071807725635,
+      "minimum_radius_after": 2.4814071807725635
+    },
+    {
+      "reference": "Zhong",
+      "level": 6.25,
+      "branch": "shock_facing",
+      "minimum_radius_before": 1.040989514176547,
+      "minimum_radius_after": 1.040989514176547
+    },
+    {
+      "reference": "Zhong",
+      "level": 6.5,
+      "branch": "shock_facing",
+      "minimum_radius_before": 1.0638707866186063,
+      "minimum_radius_after": 1.0638707866186063
+    },
+    {
+      "reference": "Zhong",
+      "level": 6.0,
+      "branch": "shock_facing",
+      "minimum_radius_before": 1.0279012264560985,
+      "minimum_radius_after": 1.0279012264560985
+    },
+    {
+      "reference": "Zhong",
+      "level": 5.75,
+      "branch": "shock_facing",
+      "minimum_radius_before": 1.0196308714671454,
+      "minimum_radius_after": 1.0196308714671454
+    },
+    {
+      "reference": "Zhong",
+      "level": 7.0,
+      "branch": "shock_facing",
+      "minimum_radius_before": 1.0754711908909933,
+      "minimum_radius_after": 1.0754711908909933
+    },
+    {
+      "reference": "Zhong",
+      "level": 4.5,
+      "branch": "inner_return",
+      "minimum_radius_before": 1.1060626332357382,
+      "minimum_radius_after": 1.1060626332357382
+    },
+    {
+      "reference": "Zhong",
+      "level": 6.75,
+      "branch": "shock_facing",
+      "minimum_radius_before": 1.0567504325931474,
+      "minimum_radius_after": 1.0567504325931474
+    },
+    {
+      "reference": "Zhong",
+      "level": 4.75,
+      "branch": "inner_return",
+      "minimum_radius_before": 1.074760289924116,
+      "minimum_radius_after": 1.074760289924116
+    },
+    {
+      "reference": "Zhong",
+      "level": 7.5,
+      "branch": "axis_loop",
+      "minimum_radius_before": 1.0955787288881924,
+      "minimum_radius_after": 1.0955787288881924
+    }
+  ],
+  "export_sha256": {
+    "figures_new\\short_completion\\cylinder_temperature_threeway_wall_intrusion_repaired.png": "316c1d42a2ba5df0164f6c5f6f80419b32904fa15548f594ee7d24e4fe2178bd",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_wall_intrusion_repaired.pdf": "17a86cc4e0204de4e0400c69ce2e687ac05df933a0a159f6cf5033c947029727",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_wall_intrusion_repaired.svg": "fff6c52c8fe00a31516e668b36a3a0ea3ba63c2992c51f94f876c92a29f2654e",
+    "figures_new\\short_completion\\cylinder_temperature_wall_wall_intrusion_repaired.png": "fd061b8d4e564095e8c6ac71bd22be69077704b8f2a8433d0cf732e115d14c7d",
+    "figures_new\\short_completion\\cylinder_temperature_wall_wall_intrusion_repaired.pdf": "d70f7b157a135610c1698d390f80fea35e55e9331b6326dd296aaec24f24a3ad",
+    "figures_new\\short_completion\\cylinder_temperature_wall_wall_intrusion_repaired.svg": "116bbc025bd05a4f0541025cfa4f85feec230989fb47a258962e66c5c2609cb7",
+    "figures_new\\short_completion\\cylinder_temperature_shock_wall_intrusion_repaired.png": "90d33c13f311283217a9e6da977b5145744a48a845b010d255cd8b09578504cf",
+    "figures_new\\short_completion\\cylinder_temperature_shock_wall_intrusion_repaired.pdf": "da1e6ec7f44ac7fca3bfe262c7a50bd185982de274649494f61e84429a9bf0bd",
+    "figures_new\\short_completion\\cylinder_temperature_shock_wall_intrusion_repaired.svg": "a6eb81b07d011dc4bb40f4e5411f58e7d294afb56cb1f6879cf23619aa098fa9",
+    "figures_new\\short_completion\\cylinder_temperature_outlet_wall_intrusion_repaired.png": "14ac8bfc57cc38334b377b6a07a179d14d0cba2887e1eb7a6a0b380035484575",
+    "figures_new\\short_completion\\cylinder_temperature_outlet_wall_intrusion_repaired.pdf": "f42540cdd86b85b3ba7b0121adad2e2228ce8c7f4eb24a8ccc148635224db384",
+    "figures_new\\short_completion\\cylinder_temperature_outlet_wall_intrusion_repaired.svg": "51977740b5042e9a2a84b2fdc0d8db4a9b2f5e650b54cf512f1203e2ccab3423"
+  },
+  "reference_level_labels_unchanged": true,
+  "reconstructed_region_not_evidence_of_independent_numerical_agreement": true,
+  "former_5p50_nearwall_preview_superseded": true,
+  "old_faulty_dataset_rejected_by_render_guard": true,
+  "old_rejection_message": "Reference contour Kopriva_T5.50_shock_facing enters the cylinder solid (min r/R=0.99676190); inspect its source trace before rendering.",
+  "source_trace_stage_history": [
+    {
+      "stage": "temperature_crossvalidation",
+      "reference": "Kopriva",
+      "level": 5.5,
+      "minimum_radius": 1.0128530079614864
+    },
+    {
+      "stage": "temperature_crossvalidation",
+      "reference": "Zhong",
+      "level": 5.5,
+      "minimum_radius": 1.0168487596757028
+    },
+    {
+      "stage": "temperature_local_review",
+      "reference": "Kopriva",
+      "level": 5.5,
+      "minimum_radius": 1.0185536561277793
+    },
+    {
+      "stage": "temperature_local_review",
+      "reference": "Zhong",
+      "level": 5.5,
+      "minimum_radius": 1.0168487596757028
+    },
+    {
+      "stage": "temperature_transition_review",
+      "reference": "Kopriva",
+      "level": 5.5,
+      "minimum_radius": 1.009012455356708
+    },
+    {
+      "stage": "temperature_transition_review",
+      "reference": "Zhong",
+      "level": 5.5,
+      "minimum_radius": 1.0168487596757028
+    },
+    {
+      "stage": "temperature_nearwall_complete",
+      "reference": "Kopriva",
+      "level": 5.5,
+      "minimum_radius": 1.0028000034042965
+    },
+    {
+      "stage": "temperature_nearwall_complete",
+      "reference": "Zhong",
+      "level": 5.5,
+      "minimum_radius": 1.0013131457327318
+    },
+    {
+      "stage": "temperature_nearwall_direction",
+      "reference": "Kopriva",
+      "level": 5.5,
+      "minimum_radius": 1.0028000034042965
+    },
+    {
+      "stage": "temperature_nearwall_direction",
+      "reference": "Zhong",
+      "level": 5.5,
+      "minimum_radius": 1.0013131457327318
+    },
+    {
+      "stage": "temperature_whole_nearwall",
+      "reference": "Kopriva",
+      "level": 5.5,
+      "minimum_radius": 0.9967619005545161
+    },
+    {
+      "stage": "temperature_whole_nearwall",
+      "reference": "Zhong",
+      "level": 5.5,
+      "minimum_radius": 1.0013131457327318
+    }
+  ],
+  "flawed_fit_direct_observation_min_radius": 1.0032120590663802,
+  "identified_failure": "Unconstrained near-wall prefix extrapolation entered the solid although direct observations stayed outside it."
+}

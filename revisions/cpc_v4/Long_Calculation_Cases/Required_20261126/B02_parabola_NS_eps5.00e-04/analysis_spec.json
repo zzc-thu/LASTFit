@@ -1,0 +1,38 @@
+{
+  "review_ids": [
+    "R1.1a",
+    "R1.1c",
+    "R1.1e"
+  ],
+  "observables": [
+    "owned conservative RHS",
+    "shock H/V/acceleration",
+    "wall pressure/temperature",
+    "wall-normal profiles",
+    "physical station coordinates",
+    "native checkpoint SHA256",
+    "physical timestamps",
+    "wall seconds and total-job memory on target platform"
+  ],
+  "baseflow_rule": "NS minus its accepted same-grid baseflow; LNS uses exactly that checkpoint. Do not infer acceptance from small old shock velocity.",
+  "frequency_policy": "Do not modify old input frequencies, frame histories or FFT.",
+  "plot_style": "Times New Roman; identical final-size ticks/labels/lines; italic variables, upright units.",
+  "stations_shifted_wall_x": [
+    -0.7,
+    -0.33
+  ],
+  "station_rule": "Use wall XYZ and documented nose shift; locate both stations by physical-coordinate interpolation, not i.",
+  "period": 0.39269908169872414,
+  "candidate_dt": 1.8725351414619643e-07,
+  "dt_basis": "Below half the existing same-grid old-state native initial CFL bound; must recheck after current baseflow convergence.",
+  "candidate_duration": 1.5707963267948966,
+  "window": "Initially 0 to 4 forcing periods; finite-time comparison, NOT an asserted periodic window. Extend the entire matched group only if the required signal/window is not resolved.",
+  "amplitude_rule": "NS epsilon=5e-4,2.5e-4,1.25e-4; scale the single LNS response linearly. Compare total NS-minus-baseflow to LNS on the moving-grid/physical-coordinate convention, with shock H/V retained.",
+  "metrics": [
+    "two-station time-domain error and phase",
+    "flow/shock difference versus epsilon",
+    "absolute and epsilon-normalized differences",
+    "baseflow and temporal error budgets",
+    "elapsed cost per physical period"
+  ]
+}

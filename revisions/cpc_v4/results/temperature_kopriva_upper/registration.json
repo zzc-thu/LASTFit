@@ -1,0 +1,37 @@
+{
+  "status": "AWAITING_GEOMETRY_QA",
+  "registration": {
+    "flow_axis_pixel_y": 640.1011794895073,
+    "flow_axis_pixel_x_reference": 50.0,
+    "flow_axis_slope": -0.00480687917135112,
+    "outlet_shear": 0.008026437658887449,
+    "outlet_intercept": 349.32211035670116,
+    "x_pixels_per_radius": 237.62311504801008,
+    "y_pixels_per_radius": 234.84453053513812
+  },
+  "native_registration": {
+    "flow_axis_pixel_y": 639.8988205104927,
+    "flow_axis_pixel_x_reference": 50.0,
+    "flow_axis_slope": 0.00480687917135112,
+    "outlet_shear": -0.008026437658887449,
+    "outlet_intercept": 359.5959505600771,
+    "x_pixels_per_radius": 237.62311504801008,
+    "y_pixels_per_radius": 234.84453053513812
+  },
+  "metrics": {
+    "wall_centres_rms_pixels": 0.46399781911068966,
+    "inner_edge_offset_rms_pixels": 0.40427315594703983,
+    "outlet_rms_pixels": 0.30688429653485544,
+    "wall_centre_max_pixels": 1.444829096096868
+  },
+  "source_features": {
+    "wall_centres": 112,
+    "inner_edge_points": 175,
+    "axis_points": 79,
+    "outlet_points": 330
+  },
+  "half_wall_stroke_pixels": 1.7469387755102042,
+  "temperature_contours_used": false,
+  "computed_field_used": false,
+  "reflection": "pixel_y_reflected=1280-pixel_y_native; physical y is reflected for the negative-y display"
+}

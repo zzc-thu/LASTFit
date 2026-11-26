@@ -1,0 +1,501 @@
+[
+  {
+    "folder": "F:\\3D_SF\\Parallel_Test_4cores",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "global.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_singular_10deg\\SF_3D\\Dist_matlab",
+    "count": 1,
+    "pvts": 0,
+    "native_flows": 1,
+    "sample": [
+      "SF_Results00000.flowsfg"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_singular_10deg\\SF_3D\\INIT",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Initial_grid.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_singular_10deg\\SF_3D\\JACO",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Jacobian.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_singular_10deg\\SF_3D\\LNSResults",
+    "count": 34,
+    "pvts": 2,
+    "native_flows": 16,
+    "sample": [
+      "Pert_Results_t3_00003.shksfg",
+      "Pert_Results_t3_00003.flowsfg",
+      "Pert_Results_t3_00002.shksfg"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_singular_10deg\\SF_3D\\Pert",
+    "count": 35,
+    "pvts": 20,
+    "native_flows": 15,
+    "sample": [
+      "SF_Results00000_00163.flowsfg",
+      "SF_Results00000_00152.flowsfg",
+      "SF_Results00000_00141.flowsfg"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_singular_10deg\\SF_3D\\RESU",
+    "count": 90,
+    "pvts": 82,
+    "native_flows": 4,
+    "sample": [
+      "SF_Results00003.shksfg",
+      "SF_Results00003.flowsfg",
+      "SF_Results00002.shksfg"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_singular_10deg\\SF_3D\\RESU_STEADY",
+    "count": 8,
+    "pvts": 0,
+    "native_flows": 4,
+    "sample": [
+      "SF_Results00003.shksfg",
+      "SF_Results00003.flowsfg",
+      "SF_Results00002.shksfg"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_singular_10deg\\SF_3D\\RESU_unsteady",
+    "count": 675,
+    "pvts": 673,
+    "native_flows": 1,
+    "sample": [
+      "SF_Results00000.shksfg",
+      "SF_Results00000.flowsfg",
+      "Result_00672.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_singular_qwen\\SF_3D\\Dist_matlab",
+    "count": 1,
+    "pvts": 0,
+    "native_flows": 1,
+    "sample": [
+      "SF_Results00000.flowsfg"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_singular_qwen\\SF_3D\\RESU_unsteady",
+    "count": 675,
+    "pvts": 673,
+    "native_flows": 1,
+    "sample": [
+      "SF_Results00000.shksfg",
+      "SF_Results00000.flowsfg",
+      "Result_00672.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_un_V0.5_span - splitxyz\\SF_3D\\Dist_matlab",
+    "count": 1,
+    "pvts": 0,
+    "native_flows": 1,
+    "sample": [
+      "SF_Results00000.flowsfg"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_un_V0.5_span - splitxyz\\SF_3D\\INIT",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Initial_grid.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_un_V0.5_span - splitxyz\\SF_3D\\JACO",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Jacobian.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_un_V0.5_span - splitxyz\\SF_3D\\LNSResults",
+    "count": 34,
+    "pvts": 2,
+    "native_flows": 16,
+    "sample": [
+      "Pert_Results_t3_00003.shksfg",
+      "Pert_Results_t3_00003.flowsfg",
+      "Pert_Results_t3_00002.shksfg"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_un_V0.5_span - splitxyz\\SF_3D\\Pert",
+    "count": 35,
+    "pvts": 20,
+    "native_flows": 15,
+    "sample": [
+      "SF_Results00000_00163.flowsfg",
+      "SF_Results00000_00152.flowsfg",
+      "SF_Results00000_00141.flowsfg"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_un_V0.5_span - splitxyz\\SF_3D\\RESU",
+    "count": 35,
+    "pvts": 19,
+    "native_flows": 8,
+    "sample": [
+      "SF_Results00007.shksfg",
+      "SF_Results00007.flowsfg",
+      "SF_Results00006.shksfg"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_un_V0.5_span - splitxyz\\SF_3D\\RESU_STEADY",
+    "count": 8,
+    "pvts": 0,
+    "native_flows": 4,
+    "sample": [
+      "SF_Results00003.shksfg",
+      "SF_Results00003.flowsfg",
+      "SF_Results00002.shksfg"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_un_V0.5_span - splitxyz\\SF_3D\\RESU_unsteady",
+    "count": 675,
+    "pvts": 673,
+    "native_flows": 1,
+    "sample": [
+      "SF_Results00000.shksfg",
+      "SF_Results00000.flowsfg",
+      "Result_00672.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_un_V0.5_span\\SF_3D\\Dist_matlab",
+    "count": 1,
+    "pvts": 0,
+    "native_flows": 1,
+    "sample": [
+      "SF_Results00000.flowsfg"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_un_V0.5_span\\SF_3D\\INIT",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Initial_grid.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_un_V0.5_span\\SF_3D\\JACO",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Jacobian.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_un_V0.5_span\\SF_3D\\Pert",
+    "count": 35,
+    "pvts": 20,
+    "native_flows": 15,
+    "sample": [
+      "SF_Results00000_00163.flowsfg",
+      "SF_Results00000_00152.flowsfg",
+      "SF_Results00000_00141.flowsfg"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_3D_un_V0.5_span\\SF_3D\\RESU",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Result_00000000.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_TCNE_3D\\SF_3D\\Dist_matlab",
+    "count": 1,
+    "pvts": 0,
+    "native_flows": 1,
+    "sample": [
+      "SF_Results00000.flowsfg"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_TCNE_3D\\SF_3D\\INIT",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Initial_grid.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_TCNE_3D\\SF_3D\\LNSResults",
+    "count": 34,
+    "pvts": 2,
+    "native_flows": 16,
+    "sample": [
+      "Pert_Results_t3_00003.shksfg",
+      "Pert_Results_t3_00003.flowsfg",
+      "Pert_Results_t3_00002.shksfg"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_TCNE_3D\\SF_3D\\Pert",
+    "count": 35,
+    "pvts": 20,
+    "native_flows": 15,
+    "sample": [
+      "SF_Results00000_00163.flowsfg",
+      "SF_Results00000_00152.flowsfg",
+      "SF_Results00000_00141.flowsfg"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_TCNE_3D\\SF_3D\\RESU",
+    "count": 144,
+    "pvts": 142,
+    "native_flows": 1,
+    "sample": [
+      "SF_Results00000.shksfg",
+      "SF_Results00000.flowsfg",
+      "Result_00000141.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_TCNE_3D\\SF_3D\\RESU_HT",
+    "count": 52,
+    "pvts": 50,
+    "native_flows": 1,
+    "sample": [
+      "SF_Results00000.shksfg",
+      "SF_Results00000.flowsfg",
+      "Result_00000049.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_TCNE_3D\\SF_3D\\stale_JFM2022_200x201_20260623_152727\\RESU_HT",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Result_00000000.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_TCNE_3D\\SF_3D\\stale_JFM2022_20step_diag_20260623_153201\\RESU_HT",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Result_00000000.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_TCNE_3D\\SF_3D\\stale_JFM2022_bg10_20260623_153429\\RESU_HT",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Result_00000000.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_TCNE_3D\\SF_3D\\stale_JFM2022_hidden_bg10_20260623_154441\\RESU_HT",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Result_00000000.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\3D_SF\\SF_TCNE_3D\\SF_3D\\stale_JFM2022_redirect_bg10_20260623_153757\\RESU_HT",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Result_00000000.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\grid",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Initial_grid.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\output",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Result_00000002.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\restart",
+    "count": 16,
+    "pvts": 0,
+    "native_flows": 8,
+    "sample": [
+      "SF_Results00007.shksfg",
+      "SF_Results00007.flowsfg",
+      "SF_Results00006.shksfg"
+    ]
+  },
+  {
+    "folder": "F:\\article\\博士\\cpc\\LASTFit\\example\\circular_cylinder\\grid",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Initial_grid.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\article\\博士\\cpc\\LASTFit\\example\\circular_cylinder\\output",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Result_00000202.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\article\\博士\\cpc\\LASTFit\\example\\circular_cylinder\\restart",
+    "count": 16,
+    "pvts": 0,
+    "native_flows": 8,
+    "sample": [
+      "SF_Results00007.shksfg",
+      "SF_Results00007.flowsfg",
+      "SF_Results00006.shksfg"
+    ]
+  },
+  {
+    "folder": "F:\\article\\博士\\cpc\\LASTFit\\example\\hifire5_acoustic\\grid\\steady",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Initial_grid.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\article\\博士\\cpc\\LASTFit\\example\\hifire5_acoustic\\grid\\unsteady",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Initial_grid.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\article\\博士\\cpc\\LASTFit\\example\\hifire5_acoustic\\output\\steady",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Result_00000000.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\article\\博士\\cpc\\LASTFit\\example\\hifire5_acoustic\\restart\\unsteady",
+    "count": 8,
+    "pvts": 0,
+    "native_flows": 4,
+    "sample": [
+      "SF_Results00003.shksfg",
+      "SF_Results00003.flowsfg",
+      "SF_Results00002.shksfg"
+    ]
+  },
+  {
+    "folder": "F:\\article\\博士\\cpc\\LASTFit\\example\\parabolic_lns\\grid",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Initial_grid.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\article\\博士\\cpc\\LASTFit\\example\\parabolic_lns\\output",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "LNSResults_00071.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\article\\博士\\cpc\\LASTFit\\example\\parabolic_lns\\restart",
+    "count": 2,
+    "pvts": 0,
+    "native_flows": 1,
+    "sample": [
+      "SF_Results00000.shksfg",
+      "SF_Results00000.flowsfg"
+    ]
+  },
+  {
+    "folder": "F:\\article\\博士\\cpc\\LASTFit\\example\\parabolic_nonlinear\\grid",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Initial_grid.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\article\\博士\\cpc\\LASTFit\\example\\parabolic_nonlinear\\output",
+    "count": 1,
+    "pvts": 1,
+    "native_flows": 0,
+    "sample": [
+      "Result_00672.pvts"
+    ]
+  },
+  {
+    "folder": "F:\\article\\博士\\cpc\\LASTFit\\example\\parabolic_nonlinear\\restart",
+    "count": 2,
+    "pvts": 0,
+    "native_flows": 1,
+    "sample": [
+      "SF_Results00000.shksfg",
+      "SF_Results00000.flowsfg"
+    ]
+  }
+]

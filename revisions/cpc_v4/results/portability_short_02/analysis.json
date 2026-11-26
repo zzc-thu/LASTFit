@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "native_input_only_runs": 39,
+  "distinct_full_configs": 33,
+  "fields_per_config": 55,
+  "nonroot_input_sentinels_overwritten": true,
+  "one_four_rank_and_parent_checks": [
+    {
+      "case": "L02_cylinder_L2_GMRES",
+      "kind": "new",
+      "ranks": 4,
+      "largest_scaled_difference": 0.0
+    },
+    {
+      "case": "L02_cylinder_L2_GMRES",
+      "kind": "parent",
+      "ranks": 1,
+      "largest_scaled_difference": 0.0
+    },
+    {
+      "case": "L05_parabola_LNS_dt4",
+      "kind": "new",
+      "ranks": 4,
+      "largest_scaled_difference": 0.0
+    },
+    {
+      "case": "L05_parabola_LNS_dt4",
+      "kind": "parent",
+      "ranks": 1,
+      "largest_scaled_difference": 0.0
+    },
+    {
+      "case": "L07_hifire_NS_E3_optional",
+      "kind": "new",
+      "ranks": 4,
+      "largest_scaled_difference": 0.0
+    },
+    {
+      "case": "L07_hifire_NS_E3_optional",
+      "kind": "parent",
+      "ranks": 1,
+      "largest_scaled_difference": 0.0
+    }
+  ],
+  "max_scaled_difference": 0.0,
+  "production_source_files_changed": [
+    "Makefile",
+    "Read_Para.f90"
+  ],
+  "nonlinear_and_AD_sources_unchanged": true,
+  "GNU_make_version": "4.4.1 (locally built Windows port)",
+  "GNU_make_checks": [
+    {
+      "case": "selected_commit",
+      "exit_code": 0,
+      "syntax": "PASS"
+    },
+    {
+      "case": "revised",
+      "exit_code": 0,
+      "syntax": "PASS"
+    },
+    {
+      "case": "deliberately_orphaned_control",
+      "exit_code": 2,
+      "syntax": "REJECTED_AS_EXPECTED"
+    }
+  ],
+  "selected_commit_orphan_line_reproduced": false,
+  "Linux_native_build_validated": false,
+  "compiler": "Intel Fortran / Intel MPI on Windows; no -fallow-argument-mismatch",
+  "source_reader_sha256": "8c0e4fdc1c2fec0c09918626f3da97d579871b02e5f3ca033125e6ad0f0bcf11",
+  "production_exe_sha256": "f4d07fd5f080e68258711f17183ef85b92acf344b70a4a1c02e1202d64b26337",
+  "physical_time_steps": 0,
+  "frequency_input_or_postprocessing_changed": false
+}

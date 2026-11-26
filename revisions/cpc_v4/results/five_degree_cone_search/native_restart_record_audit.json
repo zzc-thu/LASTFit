@@ -1,0 +1,56 @@
+[
+  {
+    "version": "dd59",
+    "file_pairs_checked": 8,
+    "record_structure": "Ucons0,X,Y,Z; float64 Fortran records",
+    "dimensions_with_halo": [
+      36,
+      151,
+      26
+    ],
+    "straight_cone_fits": [
+      {
+        "rank": 3,
+        "half_angle_deg": 5.000000000000002,
+        "max_radial_error": 4.440892098500626e-16
+      },
+      {
+        "rank": 7,
+        "half_angle_deg": 5.000000000000002,
+        "max_radial_error": 4.440892098500626e-16
+      }
+    ],
+    "wall_pressure_global_range": [
+      3.356722367308918,
+      56.181273432161994
+    ],
+    "scope": "Native read-only restart audit; no residual-convergence certification or solver launch."
+  },
+  {
+    "version": "main875",
+    "file_pairs_checked": 8,
+    "record_structure": "Ucons0,X,Y,Z; float64 Fortran records",
+    "dimensions_with_halo": [
+      36,
+      151,
+      26
+    ],
+    "straight_cone_fits": [
+      {
+        "rank": 3,
+        "half_angle_deg": 5.000000000000002,
+        "max_radial_error": 4.440892098500626e-16
+      },
+      {
+        "rank": 7,
+        "half_angle_deg": 5.000000000000002,
+        "max_radial_error": 4.440892098500626e-16
+      }
+    ],
+    "wall_pressure_global_range": [
+      3.356722367308918,
+      56.181273432161994
+    ],
+    "scope": "Native read-only restart audit; no residual-convergence certification or solver launch."
+  }
+]

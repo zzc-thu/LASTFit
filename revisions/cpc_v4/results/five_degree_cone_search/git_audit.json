@@ -1,0 +1,404 @@
+{
+  "repo": "F:\\article\\博士\\cpc\\LASTFit",
+  "remote_refs": [
+    "875221c9332aea6c8d942f1b9895e82edaad63b1\trefs/heads/main",
+    "997827c54a7cae5359b472828152b3342fa789cf\trefs/heads/organize-example-cases"
+  ],
+  "local_revision_count": 37,
+  "cone_history": [
+    "875221c9332aea6c8d942f1b9895e82edaad63b1 2026-10-11 21:22:42 +0800 Document case layout and include representative solver fields",
+    "c584e22e224685844e7ac9407d76bf0166b2c359 2026-10-11 20:32:59 +0800 Keep examples input-only and remove stored result datasets",
+    "82480955283bcb7a47a4a8e64b8482d24216eba0 2026-10-11 17:27:39 +0800 Repair restart inputs and add guarded example validation",
+    "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13 2026-09-30 19:04:36 +0800 Prepare consistent release documentation and complete example instructions",
+    "abe6c3b109fb492a4dc892d8b4c57698bfed3f8a 2026-09-30 13:09:39 +0800 Prepare v0.1.0 release documentation",
+    "4abaef3914e8b2e06b0820e476666e909a274706 2026-09-30 11:58:46 +0800 Add representative validation outputs",
+    "b714b1ebda00b24947bcd44aea9dd427c423fc89 2026-09-30 11:41:11 +0800 Add validation grids and restart inputs",
+    "997827c54a7cae5359b472828152b3342fa789cf 2026-09-30 11:28:23 +0800 Organize validation example cases"
+  ],
+  "distinct_pvts_objects": [
+    {
+      "path": "example/blunt_cone_aoa1/grid/Initial_grid.pvts",
+      "object_id": "a38230b7946da030accc823c79f27474fd78a2d0",
+      "vts_dependency_fingerprint": "b6ea2275061d08e108959e0c78f63ddf046e32b39aea96906170f9abb3c1832a",
+      "commits": [
+        "875221c9332aea6c8d942f1b9895e82edaad63b1",
+        "685d68d2437e25ee3739d53565af9a0e6d726f42",
+        "6981552525ad92edb069f4f7619a39069bd246dd",
+        "c584e22e224685844e7ac9407d76bf0166b2c359",
+        "0a45e8da7e9b941a6b31e215d522d8f97133ee99",
+        "fdfabd1ece46faeb04003678a82a6c2eaaa8049a",
+        "4529ebbb25b04c9508a0080da7e11b540cac8f6f",
+        "82480955283bcb7a47a4a8e64b8482d24216eba0",
+        "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+        "d6cd2aa59ace119715bb90fb21ce3e4916ca529a",
+        "ab6517f948bd3697d1381f910aee17fefacb2ce9",
+        "2af63040629b4f5c88c7db10b99cc83cb891b7da",
+        "c23235363b9f4edcc93f9c0c297e2b59695d8811",
+        "40136d4aca5a761ed8a4fcd451b5a0301abbfec9",
+        "902298a93669b2db5cf9e7ad1c2f50631b2b05d9",
+        "ae36af9ac3238e212127dd92a8d081b66449fb91",
+        "abe6c3b109fb492a4dc892d8b4c57698bfed3f8a",
+        "57b4f2c1fb78e7df2078749a8f89efc94541f9d8",
+        "1b4c9cdd6e51161d3c3412970db2eaf39712f97e",
+        "4abaef3914e8b2e06b0820e476666e909a274706",
+        "b714b1ebda00b24947bcd44aea9dd427c423fc89"
+      ]
+    },
+    {
+      "path": "example/blunt_cone_aoa1/output/Result_00000002.pvts",
+      "object_id": "1545b7d5677dfd84cfa87f64f4082c5265644c82",
+      "vts_dependency_fingerprint": "dfad4d527867a822bf55b42955c047e011f3e303fc39b38de3b5c43d9e61da26",
+      "commits": [
+        "875221c9332aea6c8d942f1b9895e82edaad63b1"
+      ]
+    },
+    {
+      "path": "example/blunt_cone_aoa1/output/Result_00000002.pvts",
+      "object_id": "1545b7d5677dfd84cfa87f64f4082c5265644c82",
+      "vts_dependency_fingerprint": "3df28caa1afa1b51422f0d2faddbf84f34e914dbeb0de1eff373a3cf75d1aa89",
+      "commits": [
+        "0a45e8da7e9b941a6b31e215d522d8f97133ee99",
+        "fdfabd1ece46faeb04003678a82a6c2eaaa8049a",
+        "4529ebbb25b04c9508a0080da7e11b540cac8f6f",
+        "82480955283bcb7a47a4a8e64b8482d24216eba0",
+        "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+        "d6cd2aa59ace119715bb90fb21ce3e4916ca529a",
+        "ab6517f948bd3697d1381f910aee17fefacb2ce9",
+        "2af63040629b4f5c88c7db10b99cc83cb891b7da",
+        "c23235363b9f4edcc93f9c0c297e2b59695d8811",
+        "40136d4aca5a761ed8a4fcd451b5a0301abbfec9",
+        "902298a93669b2db5cf9e7ad1c2f50631b2b05d9",
+        "ae36af9ac3238e212127dd92a8d081b66449fb91",
+        "abe6c3b109fb492a4dc892d8b4c57698bfed3f8a",
+        "57b4f2c1fb78e7df2078749a8f89efc94541f9d8",
+        "1b4c9cdd6e51161d3c3412970db2eaf39712f97e",
+        "4abaef3914e8b2e06b0820e476666e909a274706"
+      ]
+    }
+  ],
+  "baseline": "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+  "git_mutation": false,
+  "solver_executed": false,
+  "measured_git_snapshots": [
+    {
+      "path": "example/blunt_cone_aoa1/grid/Initial_grid.pvts",
+      "object_id": "a38230b7946da030accc823c79f27474fd78a2d0",
+      "vts_dependency_fingerprint": "b6ea2275061d08e108959e0c78f63ddf046e32b39aea96906170f9abb3c1832a",
+      "commit": "875221c9332aea6c8d942f1b9895e82edaad63b1",
+      "also_in_commits": [
+        "875221c9332aea6c8d942f1b9895e82edaad63b1",
+        "685d68d2437e25ee3739d53565af9a0e6d726f42",
+        "6981552525ad92edb069f4f7619a39069bd246dd",
+        "c584e22e224685844e7ac9407d76bf0166b2c359",
+        "0a45e8da7e9b941a6b31e215d522d8f97133ee99",
+        "fdfabd1ece46faeb04003678a82a6c2eaaa8049a",
+        "4529ebbb25b04c9508a0080da7e11b540cac8f6f",
+        "82480955283bcb7a47a4a8e64b8482d24216eba0",
+        "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+        "d6cd2aa59ace119715bb90fb21ce3e4916ca529a",
+        "ab6517f948bd3697d1381f910aee17fefacb2ce9",
+        "2af63040629b4f5c88c7db10b99cc83cb891b7da",
+        "c23235363b9f4edcc93f9c0c297e2b59695d8811",
+        "40136d4aca5a761ed8a4fcd451b5a0301abbfec9",
+        "902298a93669b2db5cf9e7ad1c2f50631b2b05d9",
+        "ae36af9ac3238e212127dd92a8d081b66449fb91",
+        "abe6c3b109fb492a4dc892d8b4c57698bfed3f8a",
+        "57b4f2c1fb78e7df2078749a8f89efc94541f9d8",
+        "1b4c9cdd6e51161d3c3412970db2eaf39712f97e",
+        "4abaef3914e8b2e06b0820e476666e909a274706",
+        "b714b1ebda00b24947bcd44aea9dd427c423fc89"
+      ],
+      "extracted": "results\\five_degree_cone_search\\git_snapshots\\00_875221c9332a\\Initial_grid.pvts",
+      "whole_extent": [
+        1,
+        120,
+        1,
+        151,
+        1,
+        40
+      ],
+      "pieces": 8,
+      "piece_files": [
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\00_875221c9332a\\INIT_GridPart00000.vts",
+          "bytes": 1180238
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\00_875221c9332a\\INIT_GridPart00004.vts",
+          "bytes": 1180238
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\00_875221c9332a\\INIT_GridPart00001.vts",
+          "bytes": 1218290
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\00_875221c9332a\\INIT_GridPart00005.vts",
+          "bytes": 1218290
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\00_875221c9332a\\INIT_GridPart00002.vts",
+          "bytes": 1218290
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\00_875221c9332a\\INIT_GridPart00006.vts",
+          "bytes": 1218290
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\00_875221c9332a\\INIT_GridPart00003.vts",
+          "bytes": 1180238
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\00_875221c9332a\\INIT_GridPart00007.vts",
+          "bytes": 1180238
+        }
+      ],
+      "wall_geometry_fits": [
+        {
+          "k": 0,
+          "half_angle_deg": 4.999999627260381,
+          "max_radial_fit_error": 6.019587506234103e-08,
+          "x_range": [
+            0.0010103260865435004,
+            3.0
+          ]
+        },
+        {
+          "k": 1,
+          "half_angle_deg": 5.000001518022207,
+          "max_radial_fit_error": 6.882601122359944e-08,
+          "x_range": [
+            0.0010103260865435004,
+            3.0
+          ]
+        },
+        {
+          "k": 20,
+          "half_angle_deg": 4.999999627260381,
+          "max_radial_fit_error": 6.019587506234103e-08,
+          "x_range": [
+            0.0010103260865435004,
+            3.0
+          ]
+        },
+        {
+          "k": 21,
+          "half_angle_deg": 5.000001518022207,
+          "max_radial_fit_error": 6.882601122359944e-08,
+          "x_range": [
+            0.0010103260865435004,
+            3.0
+          ]
+        }
+      ],
+      "measured_half_angle_deg": 5.000000572641294,
+      "cone_fit_residual": 6.882601122359944e-08,
+      "geometry_matches_5deg": true,
+      "status": "GEOMETRY_MEASURED"
+    },
+    {
+      "path": "example/blunt_cone_aoa1/output/Result_00000002.pvts",
+      "object_id": "1545b7d5677dfd84cfa87f64f4082c5265644c82",
+      "vts_dependency_fingerprint": "dfad4d527867a822bf55b42955c047e011f3e303fc39b38de3b5c43d9e61da26",
+      "commit": "875221c9332aea6c8d942f1b9895e82edaad63b1",
+      "also_in_commits": [
+        "875221c9332aea6c8d942f1b9895e82edaad63b1"
+      ],
+      "extracted": "results\\five_degree_cone_search\\git_snapshots\\01_875221c9332a\\Result_00000002.pvts",
+      "whole_extent": [
+        0,
+        120,
+        1,
+        151,
+        1,
+        41
+      ],
+      "pieces": 8,
+      "piece_files": [
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\01_875221c9332a\\RESU_Part_00000002_00000.vts",
+          "bytes": 5506971
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\01_875221c9332a\\RESU_Part_00000002_00004.vts",
+          "bytes": 5769107
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\01_875221c9332a\\RESU_Part_00000002_00001.vts",
+          "bytes": 5684547
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\01_875221c9332a\\RESU_Part_00000002_00005.vts",
+          "bytes": 5955139
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\01_875221c9332a\\RESU_Part_00000002_00002.vts",
+          "bytes": 5684547
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\01_875221c9332a\\RESU_Part_00000002_00006.vts",
+          "bytes": 5955139
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\01_875221c9332a\\RESU_Part_00000002_00003.vts",
+          "bytes": 5506971
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\01_875221c9332a\\RESU_Part_00000002_00007.vts",
+          "bytes": 5769107
+        }
+      ],
+      "wall_geometry_fits": [
+        {
+          "k": 0,
+          "half_angle_deg": 4.999999627260381,
+          "max_radial_fit_error": 6.019587506234103e-08,
+          "x_range": [
+            0.00011227525828871876,
+            3.0
+          ]
+        },
+        {
+          "k": 1,
+          "half_angle_deg": 5.000001518022207,
+          "max_radial_fit_error": 6.882601122359944e-08,
+          "x_range": [
+            0.00011227525828871876,
+            3.0
+          ]
+        },
+        {
+          "k": 20,
+          "half_angle_deg": 4.999999627260381,
+          "max_radial_fit_error": 6.019587506234103e-08,
+          "x_range": [
+            0.00011227525828871876,
+            3.0
+          ]
+        },
+        {
+          "k": 21,
+          "half_angle_deg": 5.000001518022207,
+          "max_radial_fit_error": 6.882601122359944e-08,
+          "x_range": [
+            0.00011227525828871876,
+            3.0
+          ]
+        }
+      ],
+      "measured_half_angle_deg": 5.000000572641294,
+      "cone_fit_residual": 6.882601122359944e-08,
+      "geometry_matches_5deg": true,
+      "status": "GEOMETRY_MEASURED"
+    },
+    {
+      "path": "example/blunt_cone_aoa1/output/Result_00000002.pvts",
+      "object_id": "1545b7d5677dfd84cfa87f64f4082c5265644c82",
+      "vts_dependency_fingerprint": "3df28caa1afa1b51422f0d2faddbf84f34e914dbeb0de1eff373a3cf75d1aa89",
+      "commit": "0a45e8da7e9b941a6b31e215d522d8f97133ee99",
+      "also_in_commits": [
+        "0a45e8da7e9b941a6b31e215d522d8f97133ee99",
+        "fdfabd1ece46faeb04003678a82a6c2eaaa8049a",
+        "4529ebbb25b04c9508a0080da7e11b540cac8f6f",
+        "82480955283bcb7a47a4a8e64b8482d24216eba0",
+        "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+        "d6cd2aa59ace119715bb90fb21ce3e4916ca529a",
+        "ab6517f948bd3697d1381f910aee17fefacb2ce9",
+        "2af63040629b4f5c88c7db10b99cc83cb891b7da",
+        "c23235363b9f4edcc93f9c0c297e2b59695d8811",
+        "40136d4aca5a761ed8a4fcd451b5a0301abbfec9",
+        "902298a93669b2db5cf9e7ad1c2f50631b2b05d9",
+        "ae36af9ac3238e212127dd92a8d081b66449fb91",
+        "abe6c3b109fb492a4dc892d8b4c57698bfed3f8a",
+        "57b4f2c1fb78e7df2078749a8f89efc94541f9d8",
+        "1b4c9cdd6e51161d3c3412970db2eaf39712f97e",
+        "4abaef3914e8b2e06b0820e476666e909a274706"
+      ],
+      "extracted": "results\\five_degree_cone_search\\git_snapshots\\02_0a45e8da7e9b\\Result_00000002.pvts",
+      "whole_extent": [
+        0,
+        120,
+        1,
+        151,
+        1,
+        41
+      ],
+      "pieces": 8,
+      "piece_files": [
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\02_0a45e8da7e9b\\RESU_Part_00000002_00000.vts",
+          "bytes": 5506971
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\02_0a45e8da7e9b\\RESU_Part_00000002_00004.vts",
+          "bytes": 5769107
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\02_0a45e8da7e9b\\RESU_Part_00000002_00001.vts",
+          "bytes": 5684547
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\02_0a45e8da7e9b\\RESU_Part_00000002_00005.vts",
+          "bytes": 5955139
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\02_0a45e8da7e9b\\RESU_Part_00000002_00002.vts",
+          "bytes": 5684547
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\02_0a45e8da7e9b\\RESU_Part_00000002_00006.vts",
+          "bytes": 5955139
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\02_0a45e8da7e9b\\RESU_Part_00000002_00003.vts",
+          "bytes": 5506971
+        },
+        {
+          "file": "F:\\article\\博士\\cpc\\cpc_v4\\results\\five_degree_cone_search\\git_snapshots\\02_0a45e8da7e9b\\RESU_Part_00000002_00007.vts",
+          "bytes": 5769107
+        }
+      ],
+      "wall_geometry_fits": [
+        {
+          "k": 0,
+          "half_angle_deg": 4.999999627260381,
+          "max_radial_fit_error": 6.019587506234103e-08,
+          "x_range": [
+            0.00011227525828871876,
+            3.0
+          ]
+        },
+        {
+          "k": 1,
+          "half_angle_deg": 5.000001518022207,
+          "max_radial_fit_error": 6.882601122359944e-08,
+          "x_range": [
+            0.00011227525828871876,
+            3.0
+          ]
+        },
+        {
+          "k": 20,
+          "half_angle_deg": 4.999999627260381,
+          "max_radial_fit_error": 6.019587506234103e-08,
+          "x_range": [
+            0.00011227525828871876,
+            3.0
+          ]
+        },
+        {
+          "k": 21,
+          "half_angle_deg": 5.000001518022207,
+          "max_radial_fit_error": 6.882601122359944e-08,
+          "x_range": [
+            0.00011227525828871876,
+            3.0
+          ]
+        }
+      ],
+      "measured_half_angle_deg": 5.000000572641294,
+      "cone_fit_residual": 6.882601122359944e-08,
+      "geometry_matches_5deg": true,
+      "status": "GEOMETRY_MEASURED"
+    }
+  ]
+}

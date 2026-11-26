@@ -1,0 +1,24 @@
+{
+  "clean_manuscript": "revision\\manuscript_reused_results_clean.tex",
+  "clean_sha256": "aa47698ea296e2c2b7a74cdb48e85961bea8ccafea60fd519125ea40b317e80f",
+  "marked_sha256": "79ec4f9c9318fc295494b951ffed0a39fd3f7a3bc908df033d8fc938436b59cb",
+  "lexical_counts": {
+    "kept": 15560,
+    "inserted": 10844,
+    "deleted": 2878
+  },
+  "caption_word_level_overrides": [
+    "fig:residual_history",
+    "fig:cylinder_compare",
+    "fig:para_steady_compare",
+    "fig:para_inst_pert",
+    "fig:cone_mesh",
+    "fig:cone_pressure_compare",
+    "fig:hifire_profiles",
+    "fig:hifire_response"
+  ],
+  "changes": 16,
+  "historical_pressure_curve_and_table_unchanged": true,
+  "frequency_and_FFT_recomputed": false,
+  "production_runs_launched": false
+}

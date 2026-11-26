@@ -1,0 +1,37 @@
+﻿[
+    {
+        "restart_source":  "inputs/production_designs_v4/C03_cylinder/L1/Config.cfg",
+        "case":  "cylinder_np1",
+        "time_steps":  0,
+        "seconds":  12.8927476,
+        "exit_code":  0
+    },
+    {
+        "restart_source":  "inputs/production_designs_v4/C03_cylinder/L1/Config.cfg",
+        "case":  "cylinder_np4",
+        "time_steps":  0,
+        "seconds":  4.3116309,
+        "exit_code":  0
+    },
+    {
+        "restart_source":  "inputs/production_designs_v4/C04_cone/L1/Config.cfg",
+        "case":  "cone_np1",
+        "time_steps":  0,
+        "seconds":  23.1220012,
+        "exit_code":  0
+    },
+    {
+        "restart_source":  "inputs/production_designs_v4/C04_cone/L1/Config.cfg",
+        "case":  "cone_np4",
+        "time_steps":  0,
+        "seconds":  16.9505513,
+        "exit_code":  0
+    },
+    {
+        "restart_source":  "inputs/paired_parabola_compact/NS/Config.cfg",
+        "case":  "compact_restart_np1",
+        "time_steps":  0,
+        "seconds":  13.7585371,
+        "exit_code":  0
+    }
+]

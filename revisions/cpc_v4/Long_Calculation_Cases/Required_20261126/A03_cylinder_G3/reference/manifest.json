@@ -1,0 +1,70 @@
+{
+  "status": "PASS_CENTERLINE_CALIBRATION_AND_FIGURE_REVIEW",
+  "registration": {
+    "flow_axis_pixel_y": 639.9065523569701,
+    "flow_axis_pixel_x_reference": 50.0,
+    "flow_axis_slope": 0.006110811424830693,
+    "outlet_shear": -0.00939909327553388,
+    "outlet_intercept": 352.0941380403959,
+    "x_pixels_per_radius": 230.0843106057553,
+    "y_pixels_per_radius": 227.82934753591337,
+    "policy": "One source-only affine calibration from wall/outlet stroke centrelines and stagnation axis; no individual temperature contour alignment.",
+    "transform": "X=1+(px-outlet_shear*py-outlet_intercept)/rx;Y=(axis50+axis_slope*(px-50)-py)/ry"
+  },
+  "source_extraction": "extraction_manifest.json",
+  "source_field_sha256": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5",
+  "common_display_limits": {
+    "x": [
+      -0.54,
+      1.0
+    ],
+    "y": [
+      -2.7,
+      0.0
+    ]
+  },
+  "reference_and_present_levels": [
+    4.25,
+    4.5,
+    4.75,
+    5.0,
+    5.25,
+    5.5,
+    5.75,
+    6.0,
+    6.25,
+    6.5,
+    6.75,
+    7.0,
+    7.25,
+    7.5
+  ],
+  "source_components": 17,
+  "interpretation": "All resolvable native-source isotherm strokes retained as a14-level collection, including returning and outlet branches; merged bands remain gaps, not reconstructed from present data.",
+  "identical_spatial_window_and_aspect_for_both": true,
+  "computed_values_modified": false,
+  "style": {
+    "paper_fraction": 0.44,
+    "canvas_width_in": 3.7,
+    "print_scale": 0.7490955522451584,
+    "final_points": {
+      "axis_pt": 11.062031880161323,
+      "tick_pt": 8.407144228922606,
+      "legend_pt": 8.407144228922606,
+      "title_pt": 10.177069329748416,
+      "line_pt": 0.9,
+      "axes_pt": 0.65,
+      "grid_pt": 0.35,
+      "marker_pt": 3.2
+    }
+  },
+  "production_runs_launched": false,
+  "registration_source": "inputs/reference_comparison/zhong1998_wall_centerline_registration.json",
+  "reference_pixel_vectors_unchanged": true,
+  "registration_uses_computed_isotherms": false,
+  "figure_sha256": {
+    "pdf": "1d5180625aaedcf9e86755614b913f2dca1b39f3af7921b3f096bd91d3828625",
+    "svg": "2282916f28ed44132eea5d3f7b6ce96c6b1e2f50794d23984d9f6be49e6a187c",
+    "png": "5dc572eedd40424f047a5bb6a675b060c2471c5c8c9f59479169aa9159ba8d96"
+  }
+}

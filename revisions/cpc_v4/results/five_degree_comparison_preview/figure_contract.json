@@ -1,0 +1,24 @@
+{
+  "backend": "Python matplotlib",
+  "archetype": "quantitative grid",
+  "question": "Can the recovered same-geometry five-degree snapshot support the Figure 9 pressure validation?",
+  "evidence": {
+    "a": "Leeward native pressure versus independently digitized Li Figure 3 left solid line.",
+    "b": "Windward native pressure versus independently digitized Li Figure 3 right solid line.",
+    "c": "Windward-minus-leeward at common positions for each source separately."
+  },
+  "geometry": "Both 5 degrees; AoA 1 degree; Mach 6 configuration.",
+  "plotting": "Original 120 native meridian nodes; straight-line joins only; no smoothing, shifting or pressure refitting.",
+  "reference": "Previously source-registered solid-line digitization, no new fitting to the recovered solution.",
+  "export": [
+    "PDF with embedded text",
+    "SVG with editable text",
+    "PNG"
+  ],
+  "font": "Times New Roman",
+  "risks": [
+    "Snapshot lacks a complete convergence record.",
+    "Digitization precision is not experimental uncertainty."
+  ],
+  "preview_only": true
+}

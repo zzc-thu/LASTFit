@@ -1,0 +1,98 @@
+## src/Calculate_Jaco.f90:763-789
+
+763:   
+764:   call Parallel_Exchange_singularity(X_grid,X_grid_total)
+765:   call Parallel_Exchange_singularity(Y_grid,Y_grid_total)
+766:   call Parallel_Exchange_singularity(Z_grid,Z_grid_total)
+767:   
+768:   call Parallel_Exchange(X_grid)
+769:   call Parallel_Exchange(Y_grid)
+770:   call Parallel_Exchange(Z_grid)  
+771:   
+772:   ! calculate the ShockHdxi and ShockHdzeta
+773:   call Parallel_Exchange_singularity_surface(shockH,ShockH_total) 
+774:   call Parallel_Exchange_Surface(ShockH)
+775:   call Cal_Deri_SurfDxi_5th_ce(ShockHdxi,    ShockH)
+776:   call Cal_Deri_SurfDzeta_5th_ce(ShockHdzeta,ShockH)
+777:   
+778:   call Parallel_Exchange_singularity_surface_negative(shockHdxi,ShockHdxi_total)
+779:   call Parallel_Exchange_singularity_surface(shockHdzeta,ShockHdzeta_total)
+780:   call Parallel_Exchange_Surface(ShockHdxi)
+781:   call Parallel_Exchange_Surface(ShockHdzeta)
+782:   
+783:   call Parallel_Exchange_singularity_surface(shockV,ShockV_total)
+784:   call Parallel_Exchange_Surface(ShockV)
+785:   call Cal_Deri_SurfDxi_5th_ce(ShockVdxi,    ShockV)
+786:   call Cal_Deri_SurfDzeta_5th_ce(ShockVdzeta,ShockV)
+787:   
+788:   call Parallel_Exchange_singularity_surface_negative(shockVdxi,ShockVdxi_total)
+789:   call Parallel_Exchange_singularity_surface(shockVdzeta,ShockVdzeta_total)
+## src/Calculate_Flux.f90:76-88
+
+76:   ! Parallel transfer
+77: if (ModelType == 2 .or. ModelType == 3 .or. ModelType == 4) then
+78:  call Parallel_Exchange_singularity(U,U_total)
+79:  call Parallel_Exchange_singularity(V,V_total)
+80:  call Parallel_Exchange_singularity(W,W_total)
+81:  call Parallel_Exchange_singularity(T,T_total)
+82: endif    
+83:   
+84: 
+85:   call Parallel_Exchange(U)
+86:   call Parallel_Exchange(V)
+87:   call Parallel_Exchange(W)
+88:   call Parallel_Exchange(T)
+## src/Calculate_Flux.f90:128-138
+
+128:    end select
+129: if (ModelType == 2 .or. ModelType == 3 .or. ModelType == 4) then
+130:   call Parallel_Exchange_singularity_negative(Udxi,Udxi_total); call Parallel_Exchange_singularity(Udeta,Udeta_total); call Parallel_Exchange_singularity(Udzeta,Udzeta_total)
+131:   call Parallel_Exchange_singularity_negative(Vdxi,Vdxi_total); call Parallel_Exchange_singularity(Vdeta,Vdeta_total); call Parallel_Exchange_singularity(Vdzeta,Vdzeta_total)
+132:   call Parallel_Exchange_singularity_negative(Wdxi,Wdxi_total); call Parallel_Exchange_singularity(Wdeta,Wdeta_total); call Parallel_Exchange_singularity(Wdzeta,Wdzeta_total)
+133:   call Parallel_Exchange_singularity_negative(Tdxi,Tdxi_total); call Parallel_Exchange_singularity(Tdeta,Tdeta_total); call Parallel_Exchange_singularity(Tdzeta,Tdzeta_total)
+134: endif  
+135:   call Parallel_Exchange(Udxi); call Parallel_Exchange(Udeta); call Parallel_Exchange(Udzeta)
+136:   call Parallel_Exchange(Vdxi); call Parallel_Exchange(Vdeta); call Parallel_Exchange(Vdzeta)
+137:   call Parallel_Exchange(Wdxi); call Parallel_Exchange(Wdeta); call Parallel_Exchange(Wdzeta)
+138:   call Parallel_Exchange(Tdxi); call Parallel_Exchange(Tdeta); call Parallel_Exchange(Tdzeta)      
+## src/Module_FD_5th.f90:70-108
+
+70:      enddo
+71:    enddo
+72: 
+73:    if( ModelType == 1)then 
+74:    if(npx == 0) then
+75:     do kc = 1,nz_local
+76:      do jc = 1,Ny
+77:       ic = 1
+78:       do iVar = 1, NumVar            
+79:       df(iVar,ic,jc,kc) = BC1(1) * f_loc(iVar,ic  ,jc,kc) &
+80:                        &+ BC1(2) * f_loc(iVar,ic+1,jc,kc) &
+81:                        &+ BC1(3) * f_loc(iVar,ic+2,jc,kc) &
+82:                        &+ BC1(4) * f_loc(iVar,ic+3,jc,kc) &
+83:                        &+ BC1(5) * f_loc(iVar,ic+4,jc,kc)
+84:       enddo
+85:                   
+86:       ic = 2
+87:       do iVar = 1, NumVar
+88:       df(iVar,ic,jc,kc) = BC2(1) * f_loc(iVar,ic-1,jc,kc) &
+89:                        &+ BC2(2) * f_loc(iVar,ic  ,jc,kc) &
+90:                        &+ BC2(3) * f_loc(iVar,ic+1,jc,kc) &
+91:                        &+ BC2(4) * f_loc(iVar,ic+2,jc,kc) &
+92:                        &+ BC2(5) * f_loc(iVar,ic+3,jc,kc)
+93:       enddo
+94:     
+95:       ic = 3
+96:       do iVar = 1, NumVar                                
+97:       df(iVar,ic,jc,kc) = BC3(1) * f_loc(iVar,ic-2,jc,kc) &
+98:                        &+ BC3(2) * f_loc(iVar,ic-1,jc,kc) &
+99:                        &+ BC3(3) * f_loc(iVar,ic  ,jc,kc) &
+100:                        &+ BC3(4) * f_loc(iVar,ic+1,jc,kc) &
+101:                        &+ BC3(5) * f_loc(iVar,ic+2,jc,kc)
+102:       enddo
+103:      enddo 
+104:     enddo
+105:    endif
+106:    endif
+107:    
+108:    if(npx == npx0 - 1) then

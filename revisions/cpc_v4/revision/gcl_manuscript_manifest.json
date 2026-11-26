@@ -1,0 +1,41 @@
+{
+  "counts": {
+    "kept": 15727,
+    "inserted": 7272,
+    "deleted": 2702
+  },
+  "baseline_sha256": "f2b45f2af20939d1e39c42917f3f81fc187583fc98151e8e1c8d8d402acf89c5",
+  "tex_sha256": "01e63980bc2d19376a6de03a1b937f2b7c9207006f8a2d8c10e3ad08b4f7df3a",
+  "frozen_frequency_paragraphs": 13,
+  "original_figures": {
+    "Compare_Cp_round3D.png": "9083976736c93b59480c3666cd3d908ba17b4ea4c647e39798bdb00c44274e49",
+    "Compare_dpdx.png": "d4c7c7845b4d7f308e2786c7af2f4575438af7bca7ba4c5b0d5ebf7b93daf289",
+    "Compare_P.png": "05850baddbc3a768cd3bcbaaec54dbb8c481a95be07f6fcbf22b507d8a780bb5",
+    "Compare_P_M6A1_leeward.png": "7c18f108f3d3ba3e35c081dee33ae7115d390fbb447aae95d544c63726038934",
+    "Compare_P_M6A1_windward.png": "a00a5f817bc85318c54846849c9177920522d78fa58453e32892259f0106a98a",
+    "Compare_T_contour1.png": "1e25d291a1da6d283487d9cb01de57eb6ec112fd8490a8cf0b8b0d431b50b7e5",
+    "Compare_T_LNS.png": "fa82ac8d3d5978f1043b7294f0d7e67e01ea723d5865972a7a379fada18f48f9",
+    "Compare_W.png": "732886e88d8d9b106ea7903536d1df75c8d34670f216f79b9367d1df40777d2a",
+    "Contour_M6A1.png": "80e4464f3e3f815646c2e7fa791bb5631df94bf0d71446466820be2f73425567",
+    "Contour_P_Hifire5b_coordinates.png": "81bf2e0bc70c4836f0c5120c8bd8481bc0ff0125756a76e2f02eab206a468c18",
+    "dp2dx2.png": "23f8f63fab74ff182ae3cce67a24f95ff5ecfc408bc297965a326be9cd7826a0",
+    "fourier_station_spectra_by_axis.png": "cedcf81044641e2c1f202b0a8652702e29aace9b8dc158f9ee206d5c091a7804",
+    "hifire_normal_profiles.png": "8ba8d8de8c5d3fea42201b3da1c2999032bf4323e562e3c4cd23fee8d5fe16ea",
+    "lastfit_workflow.png": "320985b722a6257ec6f080eb28619705a28dfd9e4c9c354784e8363d37ade4ee",
+    "late_wall_pressure_harmonic_amplitude_map.png": "bb2598d9848adbf95c3bd4765a552d68fce7e46bc4a0115d356e4e8794c75fb2",
+    "late_wall_pressure_harmonic_phase_map.png": "1c6f34759b0ac34119a605a22e17d29ca6f9300a4dbc585bae65cc82942cfe3f",
+    "mesh_Hifire5b.png": "c497277e76dca7d3ed0a87a3025051e088abb2aa2170972e11a61f61e5aa60b8",
+    "mesh_M6A1.png": "de9df5bb3864e80498807c156915a3677108090756f8edf743cbcf9805d12a66",
+    "Pert_U_contour.png": "972476b16f34f3617bbb3f21fddb67b44154e417c07849ca4db86dbdd68921e9",
+    "polar_axis_coordinate.png": "7b5fd57bf82eecc29af30b3ebe896687de4fc4f1cd683b0d46874139c4bf5a70",
+    "pressure_perturbation_time_histories.png": "638b294a6b00fd339a016e3cece14106eb170ec1acb84adec2fe0d510fff0b4a",
+    "Res_Round3D.png": "f4c6b7450fe85ee0dfc5a71d4d3206867b2b1708ac5ffc490b23e7c3412e20a6",
+    "wall_pressure_map.png": "cb7e51faeba78b8df3b3c8d205137a91ee1afda88393db7a4933972cd6356aa3"
+  },
+  "evidence_sources": [
+    "results/operator_taylor/acceptance_gcl_04/analysis.json",
+    "results/C02_repair/runs/acceptance_03/analysis.json"
+  ],
+  "code_modified_in_this_manuscript_step": false,
+  "production_flow_regenerated": false
+}

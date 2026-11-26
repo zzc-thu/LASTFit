@@ -1,0 +1,10 @@
+{
+  "changed_ids": [
+    "R1.1b",
+    "R1.2a",
+    "R1.8"
+  ],
+  "reviewer_original_text_unchanged": true,
+  "quote_sha256": "60b55813e3b845a8d2de61ecdf6e8570c5541e28f524fd5282a2f9873eb7529c",
+  "long_run_list": "revision/长时间计算任务清单.md"
+}

@@ -1,0 +1,23 @@
+|===================================================================================================|
+|                                                                                                   |
+|                                                                                                   |
+|                               _        _    ____ _____ _____ _ _                                  |
+|                              | |      / \  / ___|_   _|  ___(_) |_                                |
+|                              | |     / _ \ \___ \ | | | |_  | | __|                               |
+|                              | |___ / ___ \ ___) || | |  _| | | |_                                |
+|                              |_____/_/   \_\____/ |_| |_|   |_|\__|                               |
+|                                                                             Version 0.1.0         |
+|                                                                                                   |
+|                     The fitting solver is first developed at LAST Group @Tsinghua University      |
+|                                                                                                   |
+|                                                           Developed By Zhichao Zhu & Youcheng Xi  |
+|                                                                                                   |
+|                                                                                                   |
+|                                                                                                   |
+|                                                                                                   |
+|===================================================================================================|
+ Process-    1  /    4 MPI Grid is activated. Allocated mesh size:    13 X   17 X    8.
+ Process-    2  /    4 MPI Grid is activated. Allocated mesh size:    12 X   17 X    8.
+ Process-    3  /    4 MPI Grid is activated. Allocated mesh size:    13 X   17 X    8.
+ Process-    4  /    4 MPI Grid is activated. Allocated mesh size:    12 X   17 X    8.
+

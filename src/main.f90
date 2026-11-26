@@ -22,7 +22,7 @@ program SFSolver
                                MPI_Barrier
   use Runge_Kutta_4,     only: IncreamentRK4,IncreamentRK4_unsteady
   use DPLUR,             only: DPLUR_Solver
-  use Krylov_SubSpace,   only: GMRES_iteration,Gmres_SF_Solver
+  use Krylov_SubSpace,   only: GMRES_iteration,Gmres_SF_Solver,validate_solver_options
   use Monitor,           only: Output_Brief_Information
   use OutputParaView,    only: Output_Results
   use SF_LNS,            only: LNS_Solver
@@ -32,6 +32,7 @@ program SFSolver
   call Parallel_Initilize
   ! Read parameters and Bcast to all processes
   call Read_Para
+  call validate_solver_options
   ! Initialize the grid and the grid partition
   call Parallel_SplitXZ
   ! Allocate memory for the variables
@@ -182,12 +183,7 @@ program SFSolver
     end do Main_Time_LoopGMRES
 
    CASE( MultiGridMethods )
-    ! Time loop
-    Main_Time_LoopMG: do Iteration = 1_ik, TotalTimeSteps
-         ! Calculate the Time Steps, based on the CFL numbers
-          call Calculate_TimeSteps(Iteration)
-         ! Here we have the time marching      
-    end do Main_Time_LoopMG
+    call validate_solver_options
 
    END SELECT
 
@@ -271,7 +267,8 @@ program SFSolver
     write(*,*)"              Output the final results                    "
   end if
   
-!  call OutputResults(0_ik)
+  ! Save final steady state even if convergence occurs between periodic exports.
+  if(AnalysisType == Steady_NS_Analysis) call OutputResults(0_ik)
 
   ! Deallocate memory for the variables
   

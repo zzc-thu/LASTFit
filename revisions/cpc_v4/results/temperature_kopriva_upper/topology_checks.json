@@ -1,0 +1,9 @@
+{
+  "status": "PASS_TOPOLOGY_CHECKS",
+  "intersections": [],
+  "closed_paths": [],
+  "outlet_upper_tail_failures": [],
+  "source_components": 16,
+  "calculated_field_used": false,
+  "scope": "Checks line topology and false frame loops. It does not certify every uncertain source stroke or numerical agreement."
+}

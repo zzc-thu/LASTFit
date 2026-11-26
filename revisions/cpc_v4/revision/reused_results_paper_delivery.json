@@ -1,0 +1,21 @@
+{
+  "current_tex": "cpc_new_CPCstyle_CPC_v4.tex",
+  "tex_sha256": "79ec4f9c9318fc295494b951ffed0a39fd3f7a3bc908df033d8fc938436b59cb",
+  "pdf": "output/pdf/manuscript_v4_reused_results.pdf",
+  "pdf_sha256": "8918ea828066fc06fe6a9e61f5bda8e933ecdb989dc6e1877f360679dfade07b",
+  "pages": 45,
+  "latex_archive": "output/LASTFit_CPC_v4_Centerline_Calibrated_LaTeX_Source.zip",
+  "latex_archive_sha256": "fa99e6c1113d6e6106c24660b5510ffed09eee7d136ee2d79cdbe34a00eb75a7",
+  "visual_review_status": "PASS",
+  "progress_counts": {
+    "complete": 19,
+    "awaiting_figure_QA": 0,
+    "partial": 10,
+    "long_compute_hold": 2
+  },
+  "case_pack": "Long_Calculation_Cases/Required_20261126",
+  "case_count": 11,
+  "source_case_build_archive": "code/LASTFit_dd59_portability_checked_source.zip",
+  "production_runs_launched": false,
+  "frequency_sampling_postprocessing_changed": false
+}

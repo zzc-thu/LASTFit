@@ -35,6 +35,14 @@ Module SF_LNS
    use grid_distribution,     only: GridDistributions
    implicit none
 
+  abstract interface
+    subroutine lns_vector_rhs(n,t,y,f)
+      import rk
+      integer,intent(in)::n
+      real(rk),intent(in)::t,y(n)
+      real(rk),intent(out)::f(n)
+    end subroutine
+  end interface
   contains
 
   subroutine LNS_Solver
@@ -45,162 +53,32 @@ Module SF_LNS
     ! read ShockH and ShockV and Ucons0 from the previous NS simulation
     call ReadSteadyState
 
-    IF(IF_Continue_LNS == 1)then
-        
-       call READ_LNS_RESULTS
-        
-    else    
-    
-       LNS_Steps = 0;
-       
-       call Calculate_freestream(LNS_Steps)
-       
-       call LNS_BC_update(LNS_ShockHp0,LNS_ShockVp0,LNS_Steps) 
-       
-       LNS_CVp4     = LNS_CVp0
-       LNS_ShockHp4 = LNS_ShockHp0
-       LNS_ShockVp4 = LNS_ShockVp0
-       
-       ucons0 = ucons0_steady + lns_cvp4
-       shockh = shockh_steady + lns_shockhp4
-       shockv = shockv_steady + lns_shockvp4
-       shockNormalx = shockNormalx_steady + shocknormalxd
-       shockNormaly = shockNormaly_steady + shocknormalyd
-       shockNormalz = shockNormalz_steady + shocknormalzd
-       shockXtau    = shockXtau_steady    + shockxtaud
-       
-  do kc = 1-overLAP,nz_local+overLAP
-    do jc = 1,Ny
-      do ic = 1-overLAP,nx_local+overLAP
-        X_grid(ic,jc,kc) = WallSx(ic,kc) + WallNormalX(ic,kc) * ShockH(ic,kc) * Heta(ic,jc,kc);
-      end do
-    end do
-  end do
- 
-       LNS_Steps = 1;
-       call Calculate_freestream(LNS_Steps)
+    if(IF_Continue_LNS == 1)then
+      call lns_checkpoint_contract(.false.,LNS_start)
+      call READ_LNS_RESULTS
+    else
+      call Calculate_freestream(0)
+      call LNS_BC_update(LNS_ShockHp0,LNS_ShockVp0,0)
+      call lns_sync_physical_state
+      LNS_CVp4=LNS_CVp0; LNS_ShockHp4=LNS_ShockHp0; LNS_ShockVp4=LNS_ShockVp0
+      ! Three classical RK4 steps provide fourth-order starting histories.
+      do LNS_Steps=1,min(3,LNS_Steps_Max)
+        call lns_startup_step(LNS_Steps)
+        select case(LNS_Steps)
+        case(1)
+          LNS_CVp3=LNS_CVp0; LNS_ShockHp3=LNS_ShockHp0; LNS_ShockVp3=LNS_ShockVp0
+        case(2)
+          LNS_CVp2=LNS_CVp0; LNS_ShockHp2=LNS_ShockHp0; LNS_ShockVp2=LNS_ShockVp0
+        case(3)
+          LNS_CVp1=LNS_CVp0; LNS_ShockHp1=LNS_ShockHp0; LNS_ShockVp1=LNS_ShockVp0
+        end select
+      enddo
+      LNS_start=4
+    endif
 
-       call LNS_Solver_RHS(LNS_CVp4,LNS_ShockHp4,LNS_ShockVp4,Rd,ShockAcd,shockAc,LNS_Steps,shocknormalxd,shocknormalyd,shocknormalzd,shockXtaud)
-       ! Update the solution      
-           
-       LNS_CVp0     = LNS_CVp4     + Rd * LNS_dt
-       LNS_ShockVp3 = LNS_ShockVp4 + ShockAcd * LNS_dt
-       LNS_ShockHp3 = LNS_ShockHp4 + LNS_ShockVp4 * LNS_dt
-
-       !write(*,*)shockacd(:,1)
-       call LNS_BC_update(LNS_ShockHp3,LNS_ShockVp3,LNS_Steps)
-   
-       !write(*,*),'LNS_ShockVp3',LNS_ShockVp3(:,1)
-        !output the linear solution
-         LNS_CVp3 = LNS_CVp0
-      
-       Ucons0 = Ucons0_steady + LNS_CVp3
-       shockH = shockH_steady + LNS_shockHp3
-       shockV = shockV_steady + LNS_shockVp3
-       shockNormalx = shockNormalx_steady + shocknormalxd
-       shockNormaly = shockNormaly_steady + shocknormalyd
-       shockNormalz = shockNormalz_steady + shocknormalzd      
-       shockXtau    = shockXtau_steady    + shockxtaud
-       
-  do kc = 1-overLAP,nz_local+overLAP
-    do jc = 1,Ny
-      do ic = 1-overLAP,nx_local+overLAP
-        X_grid(ic,jc,kc) = WallSx(ic,kc) + WallNormalX(ic,kc) * ShockH(ic,kc) * Heta(ic,jc,kc);
-      end do
-    end do
-  end do
-       
-       
-       LNS_Steps = 2;
-       ! 2nd Adams-Bashforth method
-       !====The second step for using n-1,n-2,to obtain n
-       call Calculate_freestream(LNS_Steps)       
-       
-       AB_Sum_CVp0 = 1.5d0 * LNS_CVp3     - 0.5d0 * LNS_CVp4
-       AB_Sum_SHp0 = 1.5d0 * LNS_ShockHp3 - 0.5d0 * LNS_ShockHp4
-       AB_Sum_SVp0 = 1.5d0 * LNS_ShockVp3 - 0.5d0 * LNS_ShockVp4
-
-       
-       call LNS_Solver_RHS(AB_Sum_CVp0,AB_Sum_SHp0,AB_Sum_SVp0,Rd,ShockAcd,shockAc,LNS_Steps,shocknormalxd,shocknormalyd,shocknormalzd,shockXtaud)
-       
-        ! Update the solution 
-     
-       LNS_CVp0     = LNS_CVp3     + Rd * LNS_dt
-       LNS_ShockVp2 = LNS_ShockVp3 + ShockAcd * LNS_dt
-       LNS_ShockHp2 = LNS_ShockHp3 + LNS_ShockVp3 * LNS_dt
-       
-       call LNS_BC_update(LNS_ShockHp2,LNS_ShockVp2,LNS_Steps)
-       !write(*,*),'LNS_ShockHp2',LNS_ShockHp2(:,1)
-       !write(*,*),'LNS_ShockVp2',LNS_ShockVp2(:,1)
-         LNS_CVp2 = LNS_CVp0
-       
-       Ucons0 = Ucons0_steady + LNS_CVp2  
-       shockH = shockH_steady + LNS_shockHp2
-       shockV = shockV_steady + LNS_shockVp2
-       shockNormalx = shockNormalx_steady + shocknormalxd
-       shockNormaly = shockNormaly_steady + shocknormalyd
-       shockNormalz = shockNormalz_steady + shocknormalzd  
-       shockXtau    = shockXtau_steady    + shockxtaud
-       
-  do kc = 1-overLAP,nz_local+overLAP
-    do jc = 1,Ny
-      do ic = 1-overLAP,nx_local+overLAP
-        X_grid(ic,jc,kc) = WallSx(ic,kc) + WallNormalX(ic,kc) * ShockH(ic,kc) * Heta(ic,jc,kc);
-      end do
-    end do
-  end do
-     
-      LNS_Steps = 3;
-   !    3rd Adams-Bashforth method
-       call Calculate_freestream(LNS_Steps)
-
-       AB_Sum_CVp0 = 23.d0/12.d0 * LNS_CVp2     - 4.0d0/3.d0 * LNS_CVp3     + 5.d0/12.d0 * LNS_CVp4
-       AB_Sum_SHp0 = 23.d0/12.d0 * LNS_ShockHp2 - 4.0d0/3.d0 * LNS_ShockHp3 + 5.d0/12.d0 * LNS_ShockHp4
-       AB_Sum_SVp0 = 23.d0/12.d0 * LNS_ShockVp2 - 4.0d0/3.d0 * LNS_ShockVp3 + 5.d0/12.d0 * LNS_ShockVp4
-       
-       call LNS_Solver_RHS(AB_Sum_CVp0,AB_Sum_SHp0,AB_Sum_SVp0,Rd,ShockAcd,shockAc,LNS_Steps,shocknormalxd,shocknormalyd,shocknormalzd,shockXtaud)
-       
-        ! Update the solution 
-       LNS_CVp0     = LNS_CVp2     + Rd * LNS_dt
-       LNS_ShockVp1 = LNS_ShockVp2 + ShockAcd * LNS_dt
-       LNS_ShockHp1 = LNS_ShockHp2 + LNS_ShockVp2  * LNS_dt
-        
-       call LNS_BC_Update(LNS_ShockHp1,LNS_ShockVp1,LNS_Steps) 
-
-        LNS_CVp1 = LNS_CVp0    
-       
-       Ucons0 = Ucons0_steady + LNS_CVp1
-       shockH = shockH_steady + LNS_shockHp1
-       shockV = shockV_steady + LNS_shockVp1
-       shockNormalx = shockNormalx_steady + shocknormalxd
-       shockNormaly = shockNormaly_steady + shocknormalyd
-       shockNormalz = shockNormalz_steady + shocknormalzd
-       shockXtau    = shockXtau_steady    + shockxtaud
-       
-  do kc = 1-overLAP,nz_local+overLAP
-    do jc = 1,Ny
-      do ic = 1-overLAP,nx_local+overLAP
-        X_grid(ic,jc,kc) = WallSx(ic,kc) + WallNormalX(ic,kc) * ShockH(ic,kc) * Heta(ic,jc,kc);
-      end do
-    end do
-  end do
-        !output the linear solution
-        !call OutputLNS_Results(LNS_Steps)
-    ENDIF     
-    
-    !write(*,*),'U_pert(1,:,1)',U_pert(1,:,1) 
-    IF(IF_Continue_LNS == 1)then   
-    if(MyId == 0 ) write(*,*)"Readind Iteration Number"
-      open(113,file='LNSResults/IterationNumber.dat',form='unformatted',status='old')
-      read(113)LNS_start
-      close(113) 
-     else
-      LNS_start = 4;
-     endif
-     
      DO LNS_Steps = LNS_start, LNS_Steps_Max
         !====The fourth step for using n-1,n-2,n-3,n-4,to obtain n
-       call Calculate_freestream(LNS_Steps)
+       call Calculate_freestream(LNS_Steps-1,ab_order=4)
 
        AB_Sum_CVp0 = 55.d0/24.d0 * LNS_CVp1     - 59.d0/24.d0 * LNS_CVp2     + 37.d0/24.d0 * LNS_CVp3     - 3.d0/8.d0 * LNS_CVp4
        AB_Sum_SHp0 = 55.d0/24.d0 * LNS_ShockHp1 - 59.d0/24.d0 * LNS_ShockHp2 + 37.d0/24.d0 * LNS_ShockHp3 - 3.d0/8.d0 * LNS_ShockHp4
@@ -213,25 +91,12 @@ Module SF_LNS
        
        LNS_CVp0     = LNS_CVp1     + Rd * LNS_dt
        LNS_ShockVp0 = LNS_ShockVp1 + ShockAcd * LNS_dt
-       LNS_ShockHp0 = LNS_ShockHp1 + LNS_ShockVp1  * LNS_dt
+       LNS_ShockHp0 = LNS_ShockHp1 + AB_Sum_SVp0 * LNS_dt
        
-       call LNS_BC_Update(LNS_ShockHp0,LNS_ShockVp0,LNS_Steps) 
-         
-       Ucons0 = Ucons0_steady + LNS_CVp0
-       shockH = shockH_steady + LNS_shockHp0
-       shockV = shockV_steady + LNS_shockVp0
-       shockNormalx = shockNormalx_steady + shocknormalxd
-       shockNormaly = shockNormaly_steady + shocknormalyd
-       shockNormalz = shockNormalz_steady + shocknormalzd       
-       shockXtau    = shockXtau_steady    + shockxtaud
-       
-  do kc = 1-overLAP,nz_local+overLAP
-    do jc = 1,Ny
-      do ic = 1-overLAP,nx_local+overLAP
-        X_grid(ic,jc,kc) = WallSx(ic,kc) + WallNormalX(ic,kc) * ShockH(ic,kc) * Heta(ic,jc,kc);
-      end do
-    end do
-  end do
+       ! The BC projection belongs to the new time, not the AB-weighted force.
+       call Calculate_freestream(LNS_Steps)
+       call LNS_BC_Update(LNS_ShockHp0,LNS_ShockVp0,LNS_Steps)
+       call lns_sync_physical_state
        ! Update the fields for 1,2,3,4
         LNS_CVp4 = LNS_CVp3
         LNS_ShockHp4 = LNS_ShockHp3
@@ -305,53 +170,17 @@ Module SF_LNS
     shockAc_local = 0.0_rk
     shockAcd_local = 0.0_rk
 
-     call COMPLETEFLUX_UN_D(Ucons0_steady,ucons0d_local,shockH_steady,shockHd_local,shockV_steady,shockVd_local,&
-                        &Rho_free,Rho_free-Rho_inf,U_free,U_free-U_inf,V_free,V_free-V_inf,W_free,W_free-W_inf,P_free,P_free-P_inf,&
-                        &Rho_pert_tau,Rho_pert_tau,U_pert_tau,U_pert_tau,V_pert_tau,V_pert_tau,W_pert_tau,W_pert_tau,&
-                        &P_pert_tau,P_pert_tau,nx_local,Ny,nz_local,overLap,&
-                        &Gamma,Mach_Ref,Re_Ref,Csthlnd_Ref,Pr_Ref,LaxFriSmall,&
-                        &Finv_inf,Ginv_inf,Hinv_inf,CV_inf,WallSX,WallSY,WallSZ,&
-                        &WallSXdxi,WallSYdxi,WallSZdxi,WallSXdzeta,WallSYdzeta,WallSZdzeta,&
-                        &Wallnormalx,Wallnormaly,Wallnormalz,&
-                        &WallNormalXdxi,WallNormalYdxi,WallNormalZdxi,WallNormalXdzeta,WallNormalYdzeta,WallNormalZdzeta,&    
-                        &Heta,Hetadxi,Hetadeta,Hetadzeta,&
-                        &R_local,Rd_local,shockAc_local,shockAcd_local,&
-                        &shocknormalxd_local,shocknormalyd_local,shocknormalzd_local,shockXtaud_local)
-    
-    !call completeflux_d_mpi(ucons0_steady, ucons0d_local, shockh_steady, shockhd_local, shockv_steady, &
-    !& shockvd_local, nx_local, ny, nz_local, overlap, gamma, mach_ref, &
-    !& re_ref, csthlnd_ref, pr_ref, laxfrismall, finv_inf, ginv_inf, hinv_inf&
-    !& , cv_inf, wallsx, wallsy, wallsz, wallsxdxi, wallsydxi, wallszdxi, &
-    !& wallsxdzeta, wallsydzeta, wallszdzeta, wallnormalx, wallnormaly, &
-    !& wallnormalz, wallnormalxdxi, wallnormalydxi, wallnormalzdxi, &
-    !& wallnormalxdzeta, wallnormalydzeta, wallnormalzdzeta, heta, hetadxi, &
-    !& hetadeta, hetadzeta, r_local, rd_local, shockac_local, shockacd_local) 
-      
+    block
+      real(rk)::qproject(NumVar,1-overlap:nx_local+overlap,Ny,1-overlap:nz_local+overlap)
+      call sf_tangent_stage(ucons0d_local,shockHd_local,shockvd_local,R_local,Rd_local, &
+        shockAc_local,shockAcd_local,shocknormalxd_local,shocknormalyd_local,shocknormalzd_local,shockXtaud_local,qproject)
+    end block
+
   end subroutine LNS_Solver_RHS
 
   
-  subroutine LNS_shockBC(shockHd_local,shockvd_local,sRhod_local,sUd_local,sVd_local,sWd_local,sPd_local,sTd_local)
-    implicit none
-    
-    real( kind = rk ), dimension(1-overlap:nx_local+overlap,1-overlap:nz_local+overlap), intent(in) :: shockHd_local,shockvd_local
-    real( kind = rk ), dimension(1-overlap:nx_local+overlap,1:Ny,1-overlap:nz_local+overlap),intent(out):: sRhod_local,sUd_local,sVd_local,sWd_local,sPd_local,sTd_local
-    real (kind = rk ), dimension(1-overlap:nx_local+overlap,1:Ny,1-overlap:nz_local+overlap) :: sRho_local,sU_local,sV_local,sW_local,sP_local,sT_local
-     
-    call LINEARIZED_SHOCKBC_D(shockh_steady, shockhd_local, shockv_steady, shockvd_local, &
-                            & Rho_free,Rho_free-Rho_inf,U_free,U_free-U_inf,V_free,V_free-V_inf,W_free,W_free-W_inf,&
-                            & P_free,P_free-P_inf,nx_local, ny, nz_local, overlap, gamma, mach_ref, re_ref,&
-                            & wallsx, wallsy, wallsz, k_infty, epsilon, pert_type, wallsxdxi, wallsydxi, &
-                            & wallszdxi, wallsxdzeta, wallsydzeta, wallszdzeta, wallnormalx, &
-                            & wallnormaly, wallnormalz, wallnormalxdxi, wallnormalydxi, &
-                            & wallnormalzdxi, wallnormalxdzeta, wallnormalydzeta, wallnormalzdzeta, &
-                            & heta, hetadxi, hetadzeta, hetadeta, srho_local, srhod_local, su_local, sud_local, sv_local, svd_local, sw_local&
-                            & , swd_local, sp_local, spd_local, st_local, std_local)
-    
- 
-    !write(*,*),'sRho_local(:,Ny,1)',sRho_local(:,Ny,1)
-    !write(*,*),'sRhod_local(:,Ny,1)',sRhod_local(:,Ny,1)
-    
-  end subroutine LNS_shockBC
+  ! Shock and wall tangents are supplied by sf_tangent_stage.
+
   
   subroutine ReadSteadyState
     ! This processes are very similar to previous one
@@ -546,86 +375,27 @@ Module SF_LNS
   
   subroutine LNS_BC_update(LNS_shockHp_local,LNS_shockVp_local,Iter)
     implicit none
-    ! Here we need to define the perturbations 
-    integer( kind = ik ), intent(in) :: Iter
-    real( kind = rk ), dimension(1-overlap:nx_local+overlap,1-overlap:nz_local+overlap), intent(in) :: LNS_shockHp_local,LNS_shockVp_local
-    integer( kind = ik ):: ic,jc,kc      
-    real( kind = rk ), dimension(:,:,:), allocatable :: sRho,sU,sV,sW,sP,sT
-
-    allocate(sRho(1-overLap:nx_local+overLap,1:Ny,1-overLap:nz_local+overLap))
-    allocate(sU(1-overLap:nx_local+overLap,1:Ny,1-overLap:nz_local+overLap))    
-    allocate(sV(1-overLap:nx_local+overLap,1:Ny,1-overLap:nz_local+overLap))
-    allocate(sW(1-overLap:nx_local+overLap,1:Ny,1-overLap:nz_local+overLap))
-    allocate(sP(1-overLap:nx_local+overLap,1:Ny,1-overLap:nz_local+overLap))
-    allocate(sT(1-overLap:nx_local+overLap,1:Ny,1-overLap:nz_local+overLap))
-    
-    sRho = 0.d0
-    sU = 0.d0
-    sV = 0.d0
-    sW = 0.d0
-    sP = 0.d0
-    sT = 0.d0
-    
-    !transfer basic variables
-    do ic = 1-overLap, nx_local+overLap
-        do jc = 1, Ny
-            do kc = 1-overLap, nz_local+overLap
-                call CVtoU_pert(Rho0(ic,jc,kc),U0(ic,jc,kc),V0(ic,jc,kc),W0(ic,jc,kc),P0(ic,jc,kc),LNS_CVp0(1:NumVar,ic,jc,kc),&
-                             &  Rho_pert(ic,jc,kc), U_pert(ic,jc,kc), V_pert(ic,jc,kc), W_pert(ic,jc,kc), P_pert(ic,jc,kc))
-                !T_pert(ic,jc,kc) = (Gamma * Mach_Ref * Mach_Ref *( P0(ic,jc,kc)+ P_pert(ic,jc,kc)) - Rho_pert(ic,jc,kc) * T0(ic,jc,kc)- Rho0(ic,jc,kc) * T0(ic,jc,kc)) / Rho0(ic,jc,kc)
-                T_pert(ic,jc,kc) = (Gamma * Mach_Ref * Mach_Ref * P_pert(ic,jc,kc) - Rho_pert(ic,jc,kc) * T0(ic,jc,kc))/Rho0(ic,jc,kc)
-            end do
-        enddo
+    integer(ik),intent(in)::Iter
+    real(rk),intent(in)::LNS_shockHp_local(1-overlap:nx_local+overlap,1-overlap:nz_local+overlap)
+    real(rk),intent(in)::LNS_shockVp_local(1-overlap:nx_local+overlap,1-overlap:nz_local+overlap)
+    real(rk)::rr(NumVar,1-overlap:nx_local+overlap,Ny,1-overlap:nz_local+overlap)
+    real(rk)::rrd(NumVar,1-overlap:nx_local+overlap,Ny,1-overlap:nz_local+overlap)
+    real(rk)::qb(NumVar,1-overlap:nx_local+overlap,Ny,1-overlap:nz_local+overlap)
+    real(rk)::aa(1-overlap:nx_local+overlap,1-overlap:nz_local+overlap)
+    real(rk)::aad(1-overlap:nx_local+overlap,1-overlap:nz_local+overlap)
+    integer::ic,jc,kc
+    call sf_tangent_stage(LNS_CVp0,LNS_shockHp_local,LNS_shockVp_local,rr,rrd,aa,aad, &
+       shocknormalxd,shocknormalyd,shocknormalzd,shockXtaud,qb)
+    LNS_CVp0=qb
+    do kc=1-overlap,nz_local+overlap
+    do jc=1,Ny
+    do ic=1-overlap,nx_local+overlap
+      call CVtoU_pert(Rho0(ic,jc,kc),U0(ic,jc,kc),V0(ic,jc,kc),W0(ic,jc,kc),P0(ic,jc,kc), &
+         LNS_CVp0(:,ic,jc,kc),Rho_pert(ic,jc,kc),U_pert(ic,jc,kc),V_pert(ic,jc,kc),W_pert(ic,jc,kc),P_pert(ic,jc,kc))
+      T_pert(ic,jc,kc)=(Gamma*Mach_Ref**2*P_pert(ic,jc,kc)-Rho_pert(ic,jc,kc)*T0(ic,jc,kc))/Rho0(ic,jc,kc)
     enddo
-   
-   call LNS_shockBC(LNS_shockHp_local,LNS_shockVp_local,sRho,sU,sV,sW,sP,sT)
-   
-   ! Here we update the perturbations along the shock surfaces
-    jc = Ny
-    DO kc = 1-overLap, nz_local+overLap
-      DO ic = 1-overLap, nx_local+overLap
-       Rho_pert(ic,jc,kc) = sRho(ic,jc,kc)
-         U_pert(ic,jc,kc) = sU(ic,jc,kc)
-         V_pert(ic,jc,kc) = sV(ic,jc,kc)
-         W_pert(ic,jc,kc) = sW(ic,jc,kc)
-         P_pert(ic,jc,kc) = sP(ic,jc,kc)
-         T_pert(ic,jc,kc) = sT(ic,jc,kc)
-             call UtoCV_pert(Rho0(ic,jc,kc),U0(ic,jc,kc),V0(ic,jc,kc),W0(ic,jc,kc),P0(ic,jc,kc),&
-                      &  Rho_pert(ic,jc,kc), U_pert(ic,jc,kc), V_pert(ic,jc,kc), W_pert(ic,jc,kc), P_pert(ic,jc,kc),&
-                      &  LNS_CVp0(1:NumVar,ic,jc,kc))
-      ENDDO
-    ENDDO
-    
-    jc = 1
-    DO kc = 1-overLap, nz_local+overLap
-      DO ic = 1-overLap, nx_local+overLap
-      U_pert(ic,jc,kc) = 0.d0;
-      V_pert(ic,jc,kc) = 0.d0;
-      W_pert(ic,jc,kc) = 0.d0;
-      T_pert(ic,jc,kc) = 0.d0;
-      P_pert(ic,jc,kc) = (Rho_pert(ic,jc,kc)*T0(ic,jc,kc))/(gamma * Mach_ref * Mach_ref);
-            call UtoCV_pert(Rho0(ic,jc,kc),U0(ic,jc,kc),V0(ic,jc,kc),W0(ic,jc,kc),P0(ic,jc,kc),&
-                     &  Rho_pert(ic,jc,kc), U_pert(ic,jc,kc), V_pert(ic,jc,kc), W_pert(ic,jc,kc), P_pert(ic,jc,kc),&
-                     &  LNS_CVp0(1:NumVar,ic,jc,kc))
-         ENDDO
-    ENDDO  
-    
-    
-    call Parallel_Exchange(Rho_pert)
-    call Parallel_Exchange(U_pert)
-    call Parallel_Exchange(V_pert)
-    call Parallel_Exchange(W_pert)
-    call Parallel_Exchange(P_pert)
-    call Parallel_Exchange(T_pert)
-    call Parallel_Exchange_NumVar(LNS_CVp0) 
-   
-     deallocate(sRho)
-     deallocate(sU)
-     deallocate(sV)
-     deallocate(sW)
-     deallocate(sP)
-     deallocate(sT)
-     
+    enddo
+    enddo
   end subroutine LNS_BC_update
   
   subroutine OutputLNS_Results(Iter)
@@ -702,6 +472,8 @@ Module SF_LNS
      !write(113)Iter + 1
      !close(113)
      
+     loc_jc=Iter+1
+     call lns_checkpoint_contract(.true.,loc_jc)
      if(MyId == 0 ) write(*,*)"Saving flow field finished"
     ! Interp_LNS_Results
      
@@ -907,90 +679,224 @@ Module SF_LNS
 !    end do 
 !end subroutine CubicSplineInterp1D 
 
-SUBROUTINE Calculate_freestream(Iter)
-    IMPLICIT NONE
-    integer( kind = ik ), intent(in) :: Iter
-    integer( kind = ik ):: i,j,k
-    real( kind = rk ), dimension(:,:,:),   allocatable :: Rho_per,U_per,V_per,W_per,P_per
-    real( kind = rk ), dimension(:,:,:),   allocatable :: i_t,i_t_tau
+subroutine lns_ab_weights(order,w)
+ integer,intent(in)::order
+ real(rk),intent(out)::w(4)
+ w=0.d0
+ select case(order)
+ case(1); w(1)=1.d0
+ case(2); w(1:2)=[1.5d0,-.5d0]
+ case(3); w(1:3)=[23.d0,-16.d0,5.d0]/12.d0
+ case(4); w=[55.d0,-59.d0,37.d0,-9.d0]/24.d0
+ case default
+   call MPI_Abort(MPI_COMM_WORLD,97,ierr)
+ end select
+end subroutine
 
-    allocate(Rho_per(1-overLap:nx_local+overLap,1:Ny,1-overLap:nz_local+overLap))
-    allocate(U_per(1-overLap:nx_local+overLap,1:Ny,1-overLap:nz_local+overLap))
-    allocate(V_per(1-overLap:nx_local+overLap,1:Ny,1-overLap:nz_local+overLap))
-    allocate(W_per(1-overLap:nx_local+overLap,1:Ny,1-overLap:nz_local+overLap))
-    allocate(P_per(1-overLap:nx_local+overLap,1:Ny,1-overLap:nz_local+overLap))
-    allocate(i_t(1-overLap:nx_local+overLap,1:Ny,1-overLap:nz_local+overLap))
-    allocate(i_t_tau(1-overLap:nx_local+overLap,1:Ny,1-overLap:nz_local+overLap))
-    
-    
-   !CALL MPI_Barrier(MPI_COMM_WORLD,ierr); 
-    
-     j = ny
-      do k = 1-overlap,nz_local+overlap
-        do i = 1-overlap,nx_local+overlap
+subroutine Calculate_freestream(Iter,time_value,ab_order)
+ integer(ik),intent(in)::Iter
+ real(rk),optional,intent(in)::time_value
+ integer,optional,intent(in)::ab_order
+ integer::i,j,k,l,order
+ real(rk)::weights(4),phase,c,ct,t,ar,au,av,ap
+ order=1
+ if(present(ab_order))order=ab_order
+ call lns_ab_weights(order,weights)
+ ar=epsilon*mach_ref; au=0.d0; av=0.d0; ap=0.d0
+ select case(Pert_Type)
+ case(1); au=epsilon; ap=epsilon*mach_ref*gamma/(gamma*mach_ref*mach_ref)
+ case(2); au=-epsilon; ap=epsilon*mach_ref*gamma/(gamma*mach_ref*mach_ref)
+ case(3)
+ case default; av=epsilon
+ end select
+ rho_free=rho_inf; u_free=u_inf; v_free=v_inf; w_free=w_inf; p_free=p_inf
+ t_free=gamma*mach_ref**2*p_inf/rho_inf
+ rho_pert_tau=0.d0; u_pert_tau=0.d0; v_pert_tau=0.d0; w_pert_tau=0.d0; p_pert_tau=0.d0
+ j=ny
+ do k=1-overlap,nz_local+overlap
+ do i=1-overlap,nx_local+overlap
+   c=0.d0;ct=0.d0
+   do l=1,order
+     ! Integer stages preserve the prescribed original phase expression.
+     t=C_inf*LNS_dt*(Iter-l+1)
+     if(present(time_value))t=C_inf*(time_value-LNS_dt*(l-1))
+     phase=k_infty*((x_grid_steady(i,j,k)-1.d0)-t)
+     c=c+weights(l)*cos(phase)
+     ct=ct-weights(l)*k_infty*(shockxtau_steady(i,k)-C_inf)*sin(phase)
+   enddo
+   rho_free(i,j,k)=rho_inf+ar*c; u_free(i,j,k)=u_inf+au*c
+   v_free(i,j,k)=v_inf+av*c; p_free(i,j,k)=p_inf+ap*c
+   t_free(i,j,k)=gamma*mach_ref**2*p_free(i,j,k)/rho_free(i,j,k)
+   rho_pert_tau(i,j,k)=ar*ct; u_pert_tau(i,j,k)=au*ct
+   v_pert_tau(i,j,k)=av*ct; p_pert_tau(i,j,k)=ap*ct
+ enddo
+ enddo
+ ! All primitive variables here are Cartesian scalars under the polar map.
+ call sf_halo_scalar(rho_free,nx_local,ny,nz_local,overlap,1)
+ call sf_halo_scalar(u_free,nx_local,ny,nz_local,overlap,1)
+ call sf_halo_scalar(v_free,nx_local,ny,nz_local,overlap,1)
+ call sf_halo_scalar(w_free,nx_local,ny,nz_local,overlap,1)
+ call sf_halo_scalar(p_free,nx_local,ny,nz_local,overlap,1)
+ call sf_halo_scalar(t_free,nx_local,ny,nz_local,overlap,1)
+ call sf_halo_scalar(rho_pert_tau,nx_local,ny,nz_local,overlap,1)
+ call sf_halo_scalar(u_pert_tau,nx_local,ny,nz_local,overlap,1)
+ call sf_halo_scalar(v_pert_tau,nx_local,ny,nz_local,overlap,1)
+ call sf_halo_scalar(w_pert_tau,nx_local,ny,nz_local,overlap,1)
+ call sf_halo_scalar(p_pert_tau,nx_local,ny,nz_local,overlap,1)
+end subroutine Calculate_freestream
 
-    if (pert_type .eq. 1)then !fast 
-          i_t(i,j,k) = cos(k_infty*((x_grid(i,j,k)-1.d0) - C_inf * LNS_dt * Iter));
-      i_t_tau(i,j,k) = -k_infty*(shockxtau(i,k)-c_inf)*sin(k_infty*((x_grid(i,j,k)-1.d0) - C_inf * LNS_dt * Iter));
-       
-          rho_per(i,j,k)    = epsilon * mach_ref * i_t(i,j,k);  
-            u_per(i,j,k)    = epsilon * i_t(i,j,k);
-            v_per(i,j,k)    = 0.d0;
-            w_per(i,j,k)    = 0.d0;
-            p_per(i,j,k)    = epsilon * mach_ref * gamma* i_t(i,j,k)/ ( gamma * mach_ref * mach_ref );
-           
-        rho_pert_tau(i,j,k) = epsilon * mach_ref * i_t_tau(i,j,k);
-          u_pert_tau(i,j,k) = epsilon * i_t_tau(i,j,k);
-          v_pert_tau(i,j,k) = 0.d0;
-          w_pert_tau(i,j,k) = 0.d0;
-          p_pert_tau(i,j,k) = epsilon * mach_ref * gamma * i_t_tau(i,j,k)/ ( gamma * mach_ref * mach_ref );
-            
-           rho_free(i,j,k)  = rho_inf + rho_per(i,j,k);
-             u_free(i,j,k)  = u_inf   + u_per(i,j,k);
-             v_free(i,j,k)  = v_inf   + v_per(i,j,k);
-             w_free(i,j,k)  = w_inf   + w_per(i,j,k);
-             p_free(i,j,k)  = p_inf   + p_per(i,j,k);
-             t_free(i,j,k)  = gamma * mach_ref * mach_ref * p_free(i,j,k) / rho_free(i,j,k);
-          elseif (pert_type .eq. 2)then !slow
-          rho_per(i,j,k)    = epsilon * mach_ref * i_t(i,j,k);
-            u_per(i,j,k)    = - epsilon * i_t(i,j,k);
-            v_per(i,j,k)    = 0.d0;
-            w_per(i,j,k)    = 0.d0;            
-            p_per(i,j,k)    = epsilon * mach_ref * gamma* i_t(i,j,k)/ ( gamma * mach_ref * mach_ref );
-          elseif (pert_type .eq. 3)then
-          rho_per(i,j,k)    = epsilon * mach_ref * i_t(i,j,k);
-            u_per(i,j,k)    = 0.d0;
-            v_per(i,j,k)    = 0.d0;
-            w_per(i,j,k)    = 0.d0;   
-            p_per(i,j,k)    = 0.d0;
-          !if (pert_type .eq. 4)then
-          else
-          rho_per(i,j,k)    = epsilon * mach_ref * i_t(i,j,k);
-            u_per(i,j,k)    = 0.d0;
-            v_per(i,j,k)    = epsilon * i_t(i,j,k);
-            w_per(i,j,k)    = 0.d0;            
-            p_per(i,j,k)    = 0.d0;                
-          endif    
-        enddo
-      enddo  
+subroutine lns_rk4_vector(n,y,t,dt,rhs)
+ integer,intent(in)::n
+ real(rk),intent(inout)::y(n)
+ real(rk),intent(in)::t,dt
+ procedure(lns_vector_rhs)::rhs
+ real(rk)::a(n),b(n),c(n),d(n)
+ call rhs(n,t,y,a)
+ call rhs(n,t+dt/2.d0,y+dt*a/2.d0,b)
+ call rhs(n,t+dt/2.d0,y+dt*b/2.d0,c)
+ call rhs(n,t+dt,y+dt*c,d)
+ y=y+dt*(a+2.d0*b+2.d0*c+d)/6.d0
+end subroutine
 
-call Parallel_Exchange(Rho_free)     
-call Parallel_Exchange(U_free)     
-call Parallel_Exchange(V_free)     
-call Parallel_Exchange(W_free)     
-call Parallel_Exchange(P_free)     
-call Parallel_Exchange(T_free)     
-call Parallel_Exchange(rho_pert_tau)     
-call Parallel_Exchange(u_pert_tau)     
-call Parallel_Exchange(v_pert_tau)     
-call Parallel_Exchange(w_pert_tau)     
-call Parallel_Exchange(p_pert_tau)     
+subroutine lns_stage_vector_rhs(n,t,y,f)
+ integer,intent(in)::n
+ real(rk),intent(in)::t,y(n)
+ real(rk),intent(out)::f(n)
+ real(rk)::q(NumVar,1-overlap:nx_local+overlap,Ny,1-overlap:nz_local+overlap)
+ real(rk)::h(1-overlap:nx_local+overlap,1-overlap:nz_local+overlap),v(1-overlap:nx_local+overlap,1-overlap:nz_local+overlap)
+ integer::i,j,k,l,m
+ q=0.d0;h=0.d0;v=0.d0;m=0
+ do k=1,nz_local
+ do i=1,nx_local
+   do j=1,Ny-1
+   do l=1,NumVar
+     m=m+1;q(l,i,j,k)=y(m)
+   enddo
+   enddo
+   m=m+1;h(i,k)=y(m);m=m+1;v(i,k)=y(m)
+ enddo
+ enddo
+ call Calculate_freestream(0,time_value=t)
+ call LNS_Solver_RHS(q,h,v,Rd,ShockAcd,shockAc,0,shocknormalxd,shocknormalyd,shocknormalzd,shockXtaud)
+ m=0
+ do k=1,nz_local
+ do i=1,nx_local
+   do j=1,Ny-1
+   do l=1,NumVar
+     m=m+1;f(m)=Rd(l,i,j,k)
+   enddo
+   enddo
+   m=m+1;f(m)=v(i,k);m=m+1;f(m)=ShockAcd(i,k)
+ enddo
+ enddo
+end subroutine
 
-      
-DEALLOCATE(i_t,i_t_tau)
-DEALLOCATE(Rho_per,U_per,V_per,W_per,P_per)
-      
-END SUBROUTINE Calculate_freestream  
+subroutine lns_startup_step(step)
+ integer,intent(in)::step
+ integer::n,m,i,j,k,l
+ real(rk),allocatable::y(:)
+ n=nx_local*nz_local*(NumVar*(Ny-1)+2);allocate(y(n));m=0
+ do k=1,nz_local
+ do i=1,nx_local
+   do j=1,Ny-1
+   do l=1,NumVar
+     m=m+1;y(m)=LNS_CVp0(l,i,j,k)
+   enddo
+   enddo
+   m=m+1;y(m)=LNS_ShockHp0(i,k);m=m+1;y(m)=LNS_ShockVp0(i,k)
+ enddo
+ enddo
+ call lns_rk4_vector(n,y,(step-1)*LNS_dt,LNS_dt,lns_stage_vector_rhs)
+ m=0
+ do k=1,nz_local
+ do i=1,nx_local
+   do j=1,Ny-1
+   do l=1,NumVar
+     m=m+1;LNS_CVp0(l,i,j,k)=y(m)
+   enddo
+   enddo
+   m=m+1;LNS_ShockHp0(i,k)=y(m);m=m+1;LNS_ShockVp0(i,k)=y(m)
+ enddo
+ enddo
+ call sf_halo_surface(LNS_ShockHp0,nx_local,nz_local,overlap,1)
+ call sf_halo_surface(LNS_ShockVp0,nx_local,nz_local,overlap,1)
+ call Calculate_freestream(step)
+ call LNS_BC_update(LNS_ShockHp0,LNS_ShockVp0,step)
+ call lns_sync_physical_state
+end subroutine
+
+subroutine lns_sync_physical_state
+ integer::i,j,k
+ Ucons0=Ucons0_steady+LNS_CVp0
+ shockH=shockH_steady+LNS_ShockHp0;shockV=shockV_steady+LNS_ShockVp0
+ shockNormalx=shockNormalx_steady+shocknormalxd;shockNormaly=shockNormaly_steady+shocknormalyd
+ shockNormalz=shockNormalz_steady+shocknormalzd;shockXtau=shockXtau_steady+shockXtaud
+ do k=1-overlap,nz_local+overlap
+ do j=1,Ny
+ do i=1-overlap,nx_local+overlap
+   X_grid(i,j,k)=WallSx(i,k)+WallNormalX(i,k)*shockH(i,k)*Heta(i,j,k)
+   Y_grid(i,j,k)=WallSy(i,k)+WallNormalY(i,k)*shockH(i,k)*Heta(i,j,k)
+   Z_grid(i,j,k)=WallSz(i,k)+WallNormalZ(i,k)*shockH(i,k)*Heta(i,j,k)
+ enddo
+ enddo
+ enddo
+end subroutine
+
+subroutine lns_checkpoint_contract(writing,next_step,status)
+ use SF_CFD_Global,only:Nz
+ use MPI_Global,only:npx0,npz0
+ use MPI,only:MPI_INTEGER,MPI_MAX
+ logical,intent(in)::writing
+ integer,intent(inout)::next_step
+ integer,optional,intent(out)::status
+ integer::u,ios,version,dims(6),step0,global_ios,ier
+ real(rk)::params(6),expected(6)
+ expected=[LNS_dt,k_infty,epsilon,C_inf,Gamma,Mach_Ref];ios=0
+ if(writing)then
+   call MPI_Barrier(MPI_COMM_WORLD,ier)
+   if(MyID==0)then
+     open(newunit=u,file='LNSResults/IterationNumber.dat',form='unformatted',status='replace',iostat=ios)
+     if(ios==0)then
+       write(u,iostat=ios)next_step
+       close(u)
+     endif
+     if(ios==0)then
+       open(newunit=u,file='LNSResults/integration_contract_v2.dat',status='replace',iostat=ios)
+       if(ios==0)then
+         write(u,*,iostat=ios)2,Nx,Ny,Nz,npx0,npz0,Pert_Type,next_step,expected
+         close(u)
+       endif
+     endif
+   endif
+ else
+   open(newunit=u,file='LNSResults/integration_contract_v2.dat',status='old',iostat=ios)
+   if(ios==0)then
+     read(u,*,iostat=ios)version,dims,step0,params
+     close(u)
+     if(ios==0)then
+       if(version/=2.or.any(dims/=[Nx,Ny,Nz,npx0,npz0,Pert_Type]).or.step0<4)ios=98
+       if(any(abs(params-expected)>1.d-13*max(1.d0,abs(expected))))ios=98
+       next_step=step0
+     endif
+   endif
+   if(ios==0)then
+     open(newunit=u,file='LNSResults/IterationNumber.dat',form='unformatted',status='old',iostat=ios)
+     if(ios==0)then
+       read(u,iostat=ios)step0
+       close(u)
+       if(ios==0.and.step0/=next_step)ios=98
+     endif
+   endif
+ endif
+ call MPI_Allreduce(abs(ios),global_ios,1,MPI_INTEGER,MPI_MAX,MPI_COMM_WORLD,ier)
+ if(present(status))then
+   status=global_ios
+ else if(global_ios/=0)then
+   if(MyID==0)write(*,*)'LNS checkpoint lacks compatible RK4/AB4 integration contract; start a new perturbation run.'
+   call MPI_Abort(MPI_COMM_WORLD,98,ier)
+ endif
+end subroutine
+  
   
   
 END Module SF_LNS

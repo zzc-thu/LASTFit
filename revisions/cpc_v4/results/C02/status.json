@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-25",
+  "measurement_complete": true,
+  "strict_GCL_and_free_stream_preservation": false,
+  "production_source_modified": false,
+  "frequency_modified": false,
+  "native_main_cases": 25,
+  "native_Cartesian_controls": 2,
+  "report": "revision\\C02_三维动网格GCL与自由来流验证.md",
+  "analysis": "results\\C02\\runs\\characterization_01\\analysis.json",
+  "followup": "Scientific scope choice requested asynchronously; conservative metrics/time-GCL/dissipation design remains pending."
+}

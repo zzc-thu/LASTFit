@@ -1,0 +1,353 @@
+﻿[
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L02_cylinder_L1_GMRES_np1",
+        "case":  "L02_cylinder_L1_GMRES",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  5.2665728
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L02_cylinder_L2_GMRES_np1",
+        "case":  "L02_cylinder_L2_GMRES",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.6191089
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L02_cylinder_L3_GMRES_np1",
+        "case":  "L02_cylinder_L3_GMRES",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.7760477
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L03_cone_L1_GMRES_np1",
+        "case":  "L03_cone_L1_GMRES",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  1.3190066999999999
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L03_cone_L2_GMRES_np1",
+        "case":  "L03_cone_L2_GMRES",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.6808221
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L03_cone_L3_GMRES_np1",
+        "case":  "L03_cone_L3_GMRES",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.5822494
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L01_cylinder_L2_RK4_np1",
+        "case":  "L01_cylinder_L2_RK4",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.5713992
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L01_cylinder_L2_DPLUR_optional_np1",
+        "case":  "L01_cylinder_L2_DPLUR_optional",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.55417379999999994
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L04_parabola_baseflow_np1",
+        "case":  "L04_parabola_baseflow",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.60678619999999994
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L05_parabola_NS_dt_np1",
+        "case":  "L05_parabola_NS_dt",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.6772849
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L05_parabola_NS_dt2_np1",
+        "case":  "L05_parabola_NS_dt2",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.96526309999999993
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L05_parabola_NS_dt4_np1",
+        "case":  "L05_parabola_NS_dt4",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.6574126
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L05_parabola_LNS_dt_np1",
+        "case":  "L05_parabola_LNS_dt",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.6406389
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L05_parabola_LNS_dt2_np1",
+        "case":  "L05_parabola_LNS_dt2",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.7449193
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L05_parabola_LNS_dt4_np1",
+        "case":  "L05_parabola_LNS_dt4",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.7540477
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L06_parabola_NS_eps2p5e4_np1",
+        "case":  "L06_parabola_NS_eps2p5e4",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.6120892
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L06_parabola_NS_eps1p25e4_np1",
+        "case":  "L06_parabola_NS_eps1p25e4",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.7232472
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L07_hifire_baseflow_np1",
+        "case":  "L07_hifire_baseflow",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.6575947
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L07_hifire_NS_dt_np1",
+        "case":  "L07_hifire_NS_dt",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.6904452
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L07_hifire_NS_dt2_np1",
+        "case":  "L07_hifire_NS_dt2",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.6864079
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L07_hifire_NS_dt4_np1",
+        "case":  "L07_hifire_NS_dt4",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.7339411
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L07_hifire_LNS_dt_np1",
+        "case":  "L07_hifire_LNS_dt",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.759798
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L07_hifire_LNS_dt2_np1",
+        "case":  "L07_hifire_LNS_dt2",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.7402386
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L07_hifire_LNS_dt4_np1",
+        "case":  "L07_hifire_LNS_dt4",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.7708259
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L07_hifire_NS_E3_optional_np1",
+        "case":  "L07_hifire_NS_E3_optional",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.5953802
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L07_hifire_NS_E2_optional_np1",
+        "case":  "L07_hifire_NS_E2_optional",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.5884356
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L08_cone_L2_legacy_target_np1",
+        "case":  "L08_cone_L2_legacy_target",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.6137928
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L09_cylinder_GMRES_timing_np1",
+        "case":  "L09_cylinder_GMRES_timing",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.6120043
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L09_cylinder_RK4_timing_np1",
+        "case":  "L09_cylinder_RK4_timing",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.7215029
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L10_cylinder_np01_np1",
+        "case":  "L10_cylinder_np01",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.8422468
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L10_cylinder_np02_np1",
+        "case":  "L10_cylinder_np02",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.69611499999999993
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L10_cylinder_np04_np1",
+        "case":  "L10_cylinder_np04",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.6711319
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "new_L10_cylinder_np08_np1",
+        "case":  "L10_cylinder_np08",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  0.7478414
+    },
+    {
+        "exit_code":  0,
+        "ranks":  4,
+        "directory":  "new_L02_cylinder_L2_GMRES_np4",
+        "case":  "L02_cylinder_L2_GMRES",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  1.0467929999999999
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "parent_L02_cylinder_L2_GMRES_np1",
+        "case":  "L02_cylinder_L2_GMRES",
+        "kind":  "parent",
+        "time_steps":  0,
+        "seconds":  9.8552343999999987
+    },
+    {
+        "exit_code":  0,
+        "ranks":  4,
+        "directory":  "new_L05_parabola_LNS_dt4_np4",
+        "case":  "L05_parabola_LNS_dt4",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  1.1899184
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "parent_L05_parabola_LNS_dt4_np1",
+        "case":  "L05_parabola_LNS_dt4",
+        "kind":  "parent",
+        "time_steps":  0,
+        "seconds":  0.98286049999999991
+    },
+    {
+        "exit_code":  0,
+        "ranks":  4,
+        "directory":  "new_L07_hifire_NS_E3_optional_np4",
+        "case":  "L07_hifire_NS_E3_optional",
+        "kind":  "new",
+        "time_steps":  0,
+        "seconds":  1.5910107
+    },
+    {
+        "exit_code":  0,
+        "ranks":  1,
+        "directory":  "parent_L07_hifire_NS_E3_optional_np1",
+        "case":  "L07_hifire_NS_E3_optional",
+        "kind":  "parent",
+        "time_steps":  0,
+        "seconds":  0.89005289999999992
+    }
+]

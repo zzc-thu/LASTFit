@@ -1,0 +1,9 @@
+{
+  "type": "steady final checkpoint I/O only",
+  "before_sha256": "df67131cb94e53130206dec86c3ecc9d357d49299b653358dc255760ad234241",
+  "after_sha256": "2aae752af8ffbc4e983f5c2315142ea9c293c5346fc4fb32cca8c6ea591f857f",
+  "primal_or_AD_math_changed": false,
+  "unsteady_frames_frequency_fft_changed": false,
+  "requires_terminal_export_test": true,
+  "source": "code/LASTFit_portability_repair/src/main.f90"
+}

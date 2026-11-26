@@ -1,0 +1,65 @@
+{
+  "code_baseline": "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+  "author_confirmation": "2026-11-25: HIFiRE E-2 and E-3 use E-4 settings with epsilon changed only.",
+  "local_and_git_search": "164 local CFGs plus all 13 historical Git CFG paths searched; no separate original E2/E3 CFG found in those scopes.",
+  "historical_config_source": "code\\LASTFit_dd59ee8e59a3_baseline\\example\\hifire5_acoustic\\Config_E4_fine.cfg",
+  "settings_equal_except_epsilon": true,
+  "L_ref_m": 1.0,
+  "rho_scale": "rho_inf*",
+  "velocity_scale": "U_inf*",
+  "pressure_scale": "rho_inf* U_inf*^2",
+  "temperature_scale": "T_inf*",
+  "time_scale": "L_ref/U_inf*",
+  "Re_ref": 10200000.0,
+  "Mach": 6.0,
+  "Te_ref_K": 52.0,
+  "k": 3700.0,
+  "f0_solver": 687.0188376800149,
+  "legacy_postprocessing_frequency": 666.6666666667,
+  "NS_dt": 1e-07,
+  "LNS_dt": 1e-07,
+  "output_steps": 2000,
+  "output_dt": 0.0002,
+  "samples_per_period": 7.277820819126934,
+  "ready_for_production": false,
+  "solver_launched": false,
+  "records": [
+    {
+      "case": "E-4",
+      "epsilon": 0.0005,
+      "path": "inputs\\hifire_same_setup\\legacy_record\\E-4\\Config.cfg",
+      "sha256": "b3873e517e79c8fc78915f7f70245bc979558dff3970b50b883ba9835f54f137",
+      "historical_original_file_found": true,
+      "parameter_source": "Author explicitly confirmed E2/E3 differ from E4 only in epsilon; epsilon values match manuscript.",
+      "code_compatible_as_is": false,
+      "reason": "Legacy ModelType=2 is a different geometry in dd59; this file preserves historical settings, not a runnable migration."
+    },
+    {
+      "case": "E-3",
+      "epsilon": 0.005,
+      "path": "inputs\\hifire_same_setup\\legacy_record\\E-3\\Config.cfg",
+      "sha256": "905d9e6de290e6a61c6d3a7d112ef76b72171e6180351d6cf565038b135cf62e",
+      "historical_original_file_found": false,
+      "parameter_source": "Author explicitly confirmed E2/E3 differ from E4 only in epsilon; epsilon values match manuscript.",
+      "code_compatible_as_is": false,
+      "reason": "Legacy ModelType=2 is a different geometry in dd59; this file preserves historical settings, not a runnable migration."
+    },
+    {
+      "case": "E-2",
+      "epsilon": 0.05,
+      "path": "inputs\\hifire_same_setup\\legacy_record\\E-2\\Config.cfg",
+      "sha256": "646135511d4bd707817a0721f40f271e6476aaecdb560c16fa514be818597a58",
+      "historical_original_file_found": false,
+      "parameter_source": "Author explicitly confirmed E2/E3 differ from E4 only in epsilon; epsilon values match manuscript.",
+      "code_compatible_as_is": false,
+      "reason": "Legacy ModelType=2 is a different geometry in dd59; this file preserves historical settings, not a runnable migration."
+    }
+  ],
+  "blocking_items": [
+    "Compare generated dd59 ModelType=4 geometry, metrics and wall-normal rays against the archived production grid.",
+    "Unify NS/primal/tangent outlet and pole branches; run Taylor and GCL tests.",
+    "Locate or regenerate a validated 192-rank common steady baseflow for the 160x151x160 grid.",
+    "Resolve absolute physical timestamps and total simulation duration; do not infer from a reset analysis time axis.",
+    "Increase and verify harmonic sampling for new runs; use prescribed f0 rather than a peak bin."
+  ]
+}

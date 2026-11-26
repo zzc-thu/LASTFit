@@ -1,0 +1,5 @@
+{
+  "status": "NOT_ACCEPTED",
+  "reason": "Native driver reached the LNS check with AnalysisType=1 allocation; required LNS perturbation arrays were not allocated. forrtl severe(157) access violation. Fixture initialization changed to AnalysisType=3, then the entire suite was rerun. PowerShell stderr handling was also replaced by separate asynchronous stdout/stderr capture.",
+  "superseded_by": "acceptance_03"
+}

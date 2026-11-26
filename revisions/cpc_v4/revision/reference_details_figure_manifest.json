@@ -1,0 +1,45 @@
+{
+  "backend": "Python",
+  "cylinder_reference": {
+    "primary_source": "F:\\article\\博士\\cpc\\cpc_new_CX\\cpc_new\\source_zhong1998.pdf",
+    "pdf_sha256": "4db5ae0b44e4d878f434741b6e041c1ff1db0f9abbb15a374a7214ad524917db",
+    "page_1based": 33,
+    "printed_page": 694,
+    "figure": 16,
+    "image_xref": 169,
+    "native_shape": [
+      568,
+      1265
+    ],
+    "crop_box_pixels": [
+      0,
+      638,
+      375,
+      1265
+    ],
+    "content": "Lower-half fifth-order Zhong numerical contours on 80x60 grid, not experimental data",
+    "levels": [
+      4.25,
+      4.5,
+      4.75,
+      5.0,
+      5.25,
+      5.5,
+      5.75,
+      6.0,
+      6.25,
+      6.5,
+      6.75,
+      7.0,
+      7.25,
+      7.5
+    ],
+    "adjustments": "Crop only; no geometric warp or intensity adjustment",
+    "inference": "Qualitative matched-isotherm comparison only; no digitized temperature-profile or standoff error",
+    "image_sha256": "8026e6ea2c72bb837c58db322192accbbbb57ec92b11550d84fab45ef9adc5c6"
+  },
+  "numerical_pressure_differences": "results/reference_comparison_details/analysis.json",
+  "new_experimental_error_analysis": false,
+  "temperature_derivative_plate_withdrawn": true,
+  "production_flow_recomputed": false
+}

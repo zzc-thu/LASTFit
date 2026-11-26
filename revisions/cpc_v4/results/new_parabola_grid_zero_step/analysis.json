@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "grid": [
+    181,
+    161,
+    8
+  ],
+  "ranks": 1,
+  "time_steps_advanced": 0,
+  "scope": "Fresh initial state and initial native CFL bound only; not accepted baseflow or long-time stability",
+  "initial_dt_bound": 2.623096228576621e-07,
+  "new_run_steps_per_period": 8388608,
+  "new_run_candidate_dt": 4.681337853654911e-08,
+  "coarsest_NSLNS_steps": 268435456,
+  "finest_NSLNS_steps": 1073741824,
+  "old_history_or_frequency_changed": false
+}

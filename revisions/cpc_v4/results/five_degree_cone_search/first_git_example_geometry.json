@@ -1,0 +1,176 @@
+[
+  {
+    "whole_extent": [
+      0,
+      120,
+      1,
+      151,
+      1,
+      41
+    ],
+    "pieces": 8,
+    "piece_files": [
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00000.vts",
+        "bytes": 5506971
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00004.vts",
+        "bytes": 5769107
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00001.vts",
+        "bytes": 5684547
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00005.vts",
+        "bytes": 5955139
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00002.vts",
+        "bytes": 5684547
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00006.vts",
+        "bytes": 5955139
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00003.vts",
+        "bytes": 5506971
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\output\\RESU_Part_00000002_00007.vts",
+        "bytes": 5769107
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 20,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      },
+      {
+        "k": 21,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.00011227525828871876,
+          3.0
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 5.000000572641294,
+    "cone_fit_residual": 6.882601122359944e-08,
+    "geometry_matches_5deg": true,
+    "path": "F:/article/博士/cpc/LASTFit/example/blunt_cone_aoa1/output/Result_00000002.pvts"
+  },
+  {
+    "whole_extent": [
+      1,
+      120,
+      1,
+      151,
+      1,
+      40
+    ],
+    "pieces": 8,
+    "piece_files": [
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00000.vts",
+        "bytes": 1180238
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00004.vts",
+        "bytes": 1180238
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00001.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00005.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00002.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00006.vts",
+        "bytes": 1218290
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00003.vts",
+        "bytes": 1180238
+      },
+      {
+        "file": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\grid\\INIT_GridPart00007.vts",
+        "bytes": 1180238
+      }
+    ],
+    "wall_geometry_fits": [
+      {
+        "k": 0,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      },
+      {
+        "k": 1,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      },
+      {
+        "k": 20,
+        "half_angle_deg": 4.999999627260381,
+        "max_radial_fit_error": 6.019587506234103e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      },
+      {
+        "k": 21,
+        "half_angle_deg": 5.000001518022207,
+        "max_radial_fit_error": 6.882601122359944e-08,
+        "x_range": [
+          0.0010103260865435004,
+          3.0
+        ]
+      }
+    ],
+    "measured_half_angle_deg": 5.000000572641294,
+    "cone_fit_residual": 6.882601122359944e-08,
+    "geometry_matches_5deg": true,
+    "path": "F:/article/博士/cpc/LASTFit/example/blunt_cone_aoa1/grid/Initial_grid.pvts"
+  }
+]

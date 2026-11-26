@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>两处温度等值线局部复核</title>
+<style>body{font-family:"Microsoft YaHei",sans-serif;max-width:1000px;margin:32px auto;line-height:1.8}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{padding:8px;border:1px solid #bbb}</style>
+<h1>近壁与激波侧两处温度等值线复核</h1><p>2026-11-26。仅生成新预览，没有修改论文、计算节点值、源图、几何标定或求解器，没有启动长算。</p>
+<h2>最低一级参考线确有一次漏处理</h2>
+<p>此前激波侧端点重拟合只覆盖了4.50至7.00，未覆盖4.25。此轮仅重拟合上下半幅的4.25级激波入射段，使用各自的原图笔画和各自原图的激波边界，未使用红色计算曲线。其余30个参考分支以及近壁参考位置保持逐点不变。</p>
+<table><tr><th>源图</th><th>旧描线中心RMS/像素</th><th>新描线中心RMS/像素</th></tr>
+<tr><td>Kopriva</td><td>0.8865</td><td>0.3728</td></tr><tr><td>Zhong</td><td>0.7539</td><td>0.3828</td></tr>
+</table><p>这些数值只评价描线与源图中心读数的一致性，不是数值解误差，也不代表修改后更贴近本文结果。合并入激波笔画的接头仍属于重建。</p>
+<img src="../figures_new/short_completion/temperature_T425_source_entry_correction.png">
+<h2>计算等值线的单元内显示误差</h2>
+<p>用原101×61网格的同一个双线性插值函数，把每个计算单元细分16倍后重新提取等值线；原节点逐值相同，所有插值值保持在原数据范围内，没有高阶平滑、滤波或温度比例变换。8倍与16倍细分的位置变化均小于0.00025R。</p>
+<p>原折线显示与16倍细分之间，近壁区域最大位置变化为7.40432e-05R，外侧激波区域为0.00725619R。近壁显示变化远小于图中间距，不能把剩余差异归因于等值线采样密度。外侧存在可见的单元内表示差异，此轮预览使用细分后的同一双线性插值表示。</p>
+<h2>两处预览与剩余差异</h2>
+<p>近壁：没有按红线移动参考线。此前近壁黑带中的部分下半幅线段依赖上下图辅助重建，仍不能作为独立定量验证。原图与历史计算结果之间的残余差异不能靠继续修饰描线消除。</p>
+<img src="../figures_new/short_completion/cylinder_temperature_wall_local_review.png">
+<p>外侧：灰线是本文计算激波，不是参考方法自己的激波。参考等值线应与原图中各自的激波相接，不能强制都接到同一条灰线上。源图自身的激波位置差异和真实计算差异需要分开解释。</p>
+<img src="../figures_new/short_completion/cylinder_temperature_shock_local_review.png">
+<p>此轮没有证明两处完全吻合，也未把局部描线或绘图检查当作网格收敛验证。进一步判断历史计算误差，应使用已准备的圆柱网格补算并保存残差与原生结果；本轮不启动。</p>
+<p>数据与检查：results/temperature_two_local_regions/crossvalidation.json、checks.json、reference_curves_common_coordinates.csv。脚本：refine_temperature_two_local_regions.py、audit_temperature_two_local_regions.py。</p></html>

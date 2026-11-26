@@ -1,0 +1,41 @@
+{
+  "status": "finished",
+  "action": "probe",
+  "case": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1",
+  "job": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\optimized_interpolated_probe_01",
+  "steps": 0,
+  "ranks": 2,
+  "cold": false,
+  "config_sha256": "440eeed409d9eb4456e0f66a47e77819f965a0620d762d6606771e2e84640f1a",
+  "exe_sha256": "8eab5260d32307cba5732b854bc2d98b3a5b08551741e8f6be41865dba0404bc",
+  "source_exe": "code\\LASTFit_portability_repair\\build_optimized_R18\\operator_test.exe",
+  "started_utc": "2026-11-26T14:52:56Z",
+  "sample_interval_seconds": 2,
+  "peak_total_MPI_rank_working_set": 163815424,
+  "peak_total_MPI_rank_private_bytes": 1873100800,
+  "production_acceptance": false,
+  "launcher_pid": 6476,
+  "elapsed_seconds": 4.186999999976251,
+  "first_rank_launch_seconds": 2.1089999999967404,
+  "last_processes": [
+    {
+      "pid": 27632,
+      "parent": 33352,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\optimized_interpolated_probe_01\\operator_test.exe",
+      "working_set": 48693248,
+      "private_bytes": 898703360,
+      "peak_working_set": 48693248
+    },
+    {
+      "pid": 10864,
+      "parent": 33352,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\optimized_interpolated_probe_01\\operator_test.exe",
+      "working_set": 115122176,
+      "private_bytes": 974397440,
+      "peak_working_set": 115122176
+    }
+  ],
+  "exit_code": 0,
+  "first_rank_to_end_seconds": 2.077999999979511,
+  "finished_utc": "2026-11-26T14:53:00Z"
+}

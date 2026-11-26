@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "tests": [
+    "linear wall-x/normal interpolation",
+    "constant/positive conservative state",
+    "periodic circumferential interpolation",
+    "target normal-ray geometry reconstruction",
+    "12-rank Fortran-record write/read roundtrip",
+    "cylinder circular-angle registration, fine wall stations between coarse nodes"
+  ],
+  "maximum_Q_error": 8.881784197001252e-16,
+  "maximum_cylinder_Q_error": 1.7763568394002505e-15,
+  "cylinder_wall_registration_error": 8.968100940422724e-16,
+  "scope": "synthetic interpolation and native-format unit tests; not production convergence evidence",
+  "solver_executed": false
+}

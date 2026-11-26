@@ -1,0 +1,71 @@
+{
+  "status": "PASS_SOURCE_C2_AND_PREVIEW_VISUAL_QA",
+  "reference_methods": [
+    "Kopriva spectral",
+    "Zhong fifth-order"
+  ],
+  "common_levels": [
+    4.25,
+    4.5,
+    4.75,
+    5.0,
+    5.25,
+    5.5,
+    5.75,
+    6.0,
+    6.25,
+    6.5,
+    6.75,
+    7.0,
+    7.25,
+    7.5
+  ],
+  "common_limits": {
+    "x": [
+      -0.54,
+      1.0
+    ],
+    "y": [
+      -2.7,
+      0.0
+    ]
+  },
+  "equal_axes": true,
+  "reference_sources_separate": true,
+  "source_data": "reference_curves_common_coordinates.csv",
+  "source_comparison_is_digitisation_crosscheck": true,
+  "source_curves_are_not_averaged": true,
+  "computed_field_sha256": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5",
+  "CFD_values_modified": false,
+  "per_curve_alignment": false,
+  "production_runs_launched": false,
+  "paper_replaced": false,
+  "style": {
+    "paper_fraction": 0.44,
+    "canvas_width_in": 3.7,
+    "print_scale": 0.7490955522451584,
+    "final_points": {
+      "axis_pt": 11.062031880161323,
+      "tick_pt": 8.407144228922606,
+      "legend_pt": 8.407144228922606,
+      "title_pt": 10.177069329748416,
+      "line_pt": 0.9,
+      "axes_pt": 0.65,
+      "grid_pt": 0.35,
+      "marker_pt": 3.2
+    }
+  },
+  "files_sha256": {
+    "figures_new\\short_completion\\cylinder_temperature_threeway_c2_preview.png": "807a491359f6b930ee2f3a3559a7529de7b58527e25f5dd2bc38594c015363c8",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_c2_preview.pdf": "89e64da0bcd7b0af85fc163c29e0ba05167e0685aeceb1fdec04c4182970e20c",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_c2_preview.svg": "6f3e6036b3aa7ca36418186a08513d239dcdb5be57bcd6eb8d5eeae5cf7500e3",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_c2_outlet.png": "7dd54ebe7fe0b340ffa013cad0922945900ee22b09b21c76d979b5f33587a03c",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_c2_outlet.pdf": "3b67e4acc2163a1e1c529db38bf542d6dc002ba32dd11eb64f50b8563bdf6226",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_c2_outlet.svg": "01f72985ca0a55682245c6d18d7fe17b786469644446bf4445c0f1332750159b",
+    "results\\temperature_outlet_c2\\reference_curves_common_coordinates.npz": "1e2928ee4126c66be4ea033d6861a94de23035022470527f86b48cf3b32c8ddf",
+    "results\\temperature_outlet_c2\\reference_curves_common_coordinates.csv": "b38b6d39e252b25f6d71a3bc99fa70d16f555dae09f0b13c7d043b5a57cc2664",
+    "results\\temperature_outlet_c2\\source_centre_observations.csv": "bb1045dc3d144fba8b5729b328d087589d3a8fa6ece33132078a92d16b08b761"
+  },
+  "source_check": "spline_checks.json",
+  "source_deviation_is_not_a_CFD_error": true
+}

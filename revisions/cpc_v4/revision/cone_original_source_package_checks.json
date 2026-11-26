@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "archive": "output/LASTFit_CPC_v4_Original_Cone_Restored_LaTeX_Source_20261126.zip",
+  "sha256": "6cc150f9e7f5551d40288470a1e723019bc3f74b1a6c0be4b4d569799f6a08bf",
+  "tex_sha256": "6508f33f61436bc51e314e3eb51be4ee37e14f30ab8e8e2188ae4dd153496211",
+  "pages": 46,
+  "extracted_compile_passes": 3,
+  "page_text_matches": true,
+  "referenced_figures": 24
+}

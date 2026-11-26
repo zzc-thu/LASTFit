@@ -1,0 +1,5 @@
+{
+  "status": "NOT_ACCEPTED",
+  "reason": "Runner stopped before native execution because Windows PowerShell could not auto-load Get-FileHash; hashing was replaced by direct .NET SHA256.",
+  "superseded_by": "acceptance_03"
+}

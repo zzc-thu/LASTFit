@@ -1,0 +1,19 @@
+{
+  "records": [
+    {
+      "case": "parabolic_nonlinear",
+      "files": {
+        "SF_Results00000.flowsfg": "b40af5812ae84ee1a45f65142896beecbe6684094a197e24f341254ac305385d",
+        "SF_Results00000.shksfg": "824c9aa96a19cc39150b7eef0f7f6053fe57c2e1d9b098f37e95724b93ab57d3"
+      }
+    },
+    {
+      "case": "parabolic_lns",
+      "files": {
+        "SF_Results00000.flowsfg": "58a784753a3ec952c6f76e04ba0e91741b78c58ac9b1dedbcd2db9fe509a4485",
+        "SF_Results00000.shksfg": "84396af501e2504fb6afa3c34f4866677532ecd45f7a1a5329ece695b0c90125"
+      }
+    }
+  ],
+  "baseflow_identical": false
+}

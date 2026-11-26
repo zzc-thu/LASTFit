@@ -1,0 +1,26 @@
+﻿[
+    {
+        "expected_code":  94,
+        "exit_code":  94,
+        "passed":  true,
+        "case":  "multigrid",
+        "no_grid_allocation":  true,
+        "message_found":  true
+    },
+    {
+        "expected_code":  95,
+        "exit_code":  95,
+        "passed":  true,
+        "case":  "unknown_solver",
+        "no_grid_allocation":  true,
+        "message_found":  true
+    },
+    {
+        "expected_code":  96,
+        "exit_code":  96,
+        "passed":  true,
+        "case":  "unimplemented_pc",
+        "no_grid_allocation":  true,
+        "message_found":  true
+    }
+]

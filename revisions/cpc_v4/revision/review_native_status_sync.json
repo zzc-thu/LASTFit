@@ -1,0 +1,16 @@
+{
+  "changed_status_ids": [
+    "R1.1b",
+    "R1.1d",
+    "R1.1e",
+    "R1.1f",
+    "R1.1g",
+    "R1.2",
+    "R1.2a",
+    "R1.6",
+    "R1.8"
+  ],
+  "reviewer_quotations_unchanged": true,
+  "original_quote_sha256": "60b55813e3b845a8d2de61ecdf6e8570c5541e28f524fd5282a2f9873eb7529c",
+  "complete_reviewer_request": false
+}

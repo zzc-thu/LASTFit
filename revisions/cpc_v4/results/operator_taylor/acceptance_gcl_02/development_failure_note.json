@@ -1,0 +1,4 @@
+{
+  "accepted": false,
+  "reason": "ALE characteristic reference mixed grid-velocity shift into Euler eigenvectors; relative Mach also lacked metric normalization. Shared outlet and independent reference corrected; new ALE contracts added; full rerun required."
+}

@@ -1,0 +1,30 @@
+{
+  "review_ids": [
+    "R1.1g"
+  ],
+  "observables": [
+    "owned conservative RHS",
+    "shock H/V/acceleration",
+    "wall pressure/temperature",
+    "wall-normal profiles",
+    "physical station coordinates",
+    "native checkpoint SHA256",
+    "physical timestamps",
+    "wall seconds and total-job memory on target platform"
+  ],
+  "baseflow_rule": "NS minus its accepted same-grid baseflow; LNS uses exactly that checkpoint. Do not infer acceptance from small old shock velocity.",
+  "frequency_policy": "Do not modify old input frequencies, frame histories or FFT.",
+  "plot_style": "Times New Roman; identical final-size ticks/labels/lines; italic variables, upright units.",
+  "candidate_period": 0.35903916041026207,
+  "candidate_dt": 1.712032129336653e-07,
+  "dt_basis": "Provisional paired input only; native bound on accepted baseflow and short-time error/resource checks remain required.",
+  "candidate_duration": 1.4361566416410483,
+  "window": "Finite-time 0 to 4 forcing periods. Observe near-nose/forebody stations only after the signal has arrived; no downstream periodicity claim.",
+  "stations_x_over_R": [
+    0.5,
+    1.0
+  ],
+  "meridians": "At least four regular circumferential meridians, excluding the degenerate polar point; retain all 3 velocity/coordinate perturbations and H/V.",
+  "evidence": "Show non-axisymmetric base flow and circumferentially varying NS/LNS pressure/temperature/shock responses on identical physical stations.",
+  "conditional": "If propagation/window checks fail, extend both NS and LNS together before interpreting downstream/harmonic results."
+}

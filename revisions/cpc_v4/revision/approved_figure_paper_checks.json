@@ -1,0 +1,32 @@
+{
+  "pdf": "tmp\\approved_figure_20261126\\manuscript_v4_approved_figure\\manuscript_v4_approved_figure.pdf",
+  "pdf_sha256": "b94f41456dde1c379d54ca78451f26476db1a3105586962bf1b6d4293408567c",
+  "pages": 45,
+  "red_characters": 48571,
+  "black_characters": 58017,
+  "off_page_text": [],
+  "missing_glyphs": false,
+  "contact_sheet": "tmp\\approved_figure_20261126\\manuscript_v4_approved_figure_qa\\contact.png",
+  "warning_count": 4,
+  "overfull_hbox_count": 2,
+  "visual_review_status": "PASS",
+  "tex_sha256": "d1df9d69979602f3900a986d2f72f93d25d8e297e1a536592c93855dfedd5fc8",
+  "figure_sha256": "17a86cc4e0204de4e0400c69ce2e687ac05df933a0a159f6cf5033c947029727",
+  "figure": "figures_new/short_completion/cylinder_temperature_threeway_wall_intrusion_repaired.pdf",
+  "preserved_inputs_verified": true,
+  "redline_scope": "word-level additions/replacements; deletions in HTML",
+  "figure_pages": [
+    21
+  ],
+  "body_reconstruction_disclosure_present": true,
+  "no_production_runs_launched": true,
+  "visual_review_pages": [
+    20,
+    21,
+    22,
+    23,
+    44,
+    45
+  ],
+  "visual_review_scope": "All-page contact sheet plus detailed Figure 4, revised temperature text, adjacent pages and bibliography; three reference methods and reconstruction disclosure checked."
+}

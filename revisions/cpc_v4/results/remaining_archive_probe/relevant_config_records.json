@@ -1,0 +1,66 @@
+[
+  {
+    "path": "example/circular_cylinder/Config.cfg",
+    "evidence": "inputs\\evidence\\baseline__example__circular_cylinder__Config.cfg",
+    "settings": {
+      "nx": 101.0,
+      "ny": 61.0,
+      "nz": 20.0,
+      "modeltype": 1.0,
+      "analysistype": 1.0,
+      "if_continue_calculate": 1.0,
+      "fixeddeltatime": 6e-06,
+      "lns_dt": 2e-05,
+      "lns_steps_max": 50000000.0,
+      "stepswritedata": 2000.0
+    }
+  },
+  {
+    "path": "example/parabolic_lns/Config.cfg",
+    "evidence": "inputs\\evidence\\baseline__example__parabolic_lns__Config.cfg",
+    "settings": {
+      "nx": 81.0,
+      "ny": 51.0,
+      "nz": 8.0,
+      "modeltype": 1.0,
+      "analysistype": 3.0,
+      "if_continue_calculate": 0.0,
+      "fixeddeltatime": 0.0004,
+      "lns_dt": 6e-06,
+      "lns_steps_max": 50000000.0,
+      "stepswritedata": 500.0
+    }
+  },
+  {
+    "path": "example/parabolic_nonlinear/Config.cfg",
+    "evidence": "inputs\\evidence\\baseline__example__parabolic_nonlinear__Config.cfg",
+    "settings": {
+      "nx": 81.0,
+      "ny": 51.0,
+      "nz": 8.0,
+      "modeltype": 1.0,
+      "analysistype": 2.0,
+      "if_continue_calculate": 1.0,
+      "fixeddeltatime": 6e-05,
+      "lns_dt": 1e-06,
+      "lns_steps_max": 50000000.0,
+      "stepswritedata": 1000.0
+    }
+  },
+  {
+    "path": "src/Config_Cases/Config_wedge.cfg",
+    "evidence": "inputs\\evidence\\baseline__src__Config_Cases__Config_wedge.cfg",
+    "settings": {
+      "nx": 90.0,
+      "ny": 41.0,
+      "nz": 40.0,
+      "modeltype": 1.0,
+      "analysistype": 1.0,
+      "if_continue_calculate": 0.0,
+      "fixeddeltatime": 6e-06,
+      "lns_dt": 2e-05,
+      "lns_steps_max": 50000000.0,
+      "stepswritedata": 2000.0
+    }
+  }
+]

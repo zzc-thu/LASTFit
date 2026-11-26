@@ -1,0 +1,15 @@
+{
+  "backend": "Python",
+  "claim": "The released cylinder restart supplies a temperature profile and its physical-coordinate derivative diagnostics without a new production solve.",
+  "evidence": "Owned midspan cells from eight locked dd59 native restart pairs; no exterior ghost values plotted.",
+  "exports": [
+    "PDF",
+    "SVG",
+    "PNG"
+  ],
+  "risks": [
+    "Separate archived field, not certified the same snapshot as the retained pressure curve",
+    "Rounded released temperatures differ slightly from published reference conditions",
+    "No repaired-solver steady convergence claim"
+  ]
+}

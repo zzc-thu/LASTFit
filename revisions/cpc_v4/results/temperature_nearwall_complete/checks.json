@@ -1,0 +1,196 @@
+{
+  "status": "WITHDRAWN_VERTICAL_FAN_IN_VISUAL_FAILURE",
+  "audits": [
+    {
+      "reference": "Kopriva",
+      "level": 7.0,
+      "extension_in_source_y_pixels": 1.0548802057907096,
+      "direct_source_nearest_distance_max_pixels": 0.4682105096613014,
+      "glyph_reconstruction_seed_rows": 0,
+      "preserved_body_points": 384,
+      "broad_direction_angle_to_present_degrees": 2.2175227177913635,
+      "present_solution_used_for_position_fit": false
+    },
+    {
+      "reference": "Kopriva",
+      "level": 6.75,
+      "extension_in_source_y_pixels": 0.11266064368635398,
+      "direct_source_nearest_distance_max_pixels": 0.5633842268334891,
+      "glyph_reconstruction_seed_rows": 0,
+      "preserved_body_points": 424,
+      "broad_direction_angle_to_present_degrees": 1.3279540600693727,
+      "present_solution_used_for_position_fit": false
+    },
+    {
+      "reference": "Kopriva",
+      "level": 7.25,
+      "extension_in_source_y_pixels": 1.896953563460329,
+      "direct_source_nearest_distance_max_pixels": 0.5988705785595279,
+      "glyph_reconstruction_seed_rows": 0,
+      "preserved_body_points": 288,
+      "broad_direction_angle_to_present_degrees": 3.0715790226200417,
+      "present_solution_used_for_position_fit": false
+    },
+    {
+      "reference": "Kopriva",
+      "level": 5.5,
+      "extension_in_source_y_pixels": 1.6837352047871263,
+      "direct_source_nearest_distance_max_pixels": 0.4270308590974725,
+      "glyph_reconstruction_seed_rows": 0,
+      "preserved_body_points": 781,
+      "broad_direction_angle_to_present_degrees": 1.6603149627860188,
+      "present_solution_used_for_position_fit": false
+    },
+    {
+      "reference": "Kopriva",
+      "level": 5.75,
+      "extension_in_source_y_pixels": 8.389422488779473,
+      "direct_source_nearest_distance_max_pixels": 0.741999561692982,
+      "glyph_reconstruction_seed_rows": 0,
+      "preserved_body_points": 727,
+      "broad_direction_angle_to_present_degrees": 1.25211911077015,
+      "present_solution_used_for_position_fit": false
+    },
+    {
+      "reference": "Kopriva",
+      "level": 6.0,
+      "extension_in_source_y_pixels": 0.0,
+      "direct_source_nearest_distance_max_pixels": 0.4231373690159955,
+      "glyph_reconstruction_seed_rows": 0,
+      "preserved_body_points": 663,
+      "broad_direction_angle_to_present_degrees": 0.8085837401606525,
+      "present_solution_used_for_position_fit": false
+    },
+    {
+      "reference": "Kopriva",
+      "level": 6.5,
+      "extension_in_source_y_pixels": 1.030566969004667,
+      "direct_source_nearest_distance_max_pixels": 0.8971071391108846,
+      "glyph_reconstruction_seed_rows": 0,
+      "preserved_body_points": 454,
+      "broad_direction_angle_to_present_degrees": 2.0212486739942155,
+      "present_solution_used_for_position_fit": false
+    },
+    {
+      "reference": "Kopriva",
+      "level": 6.25,
+      "extension_in_source_y_pixels": 0.8453946465760964,
+      "direct_source_nearest_distance_max_pixels": 0.6478433723218342,
+      "glyph_reconstruction_seed_rows": 0,
+      "preserved_body_points": 497,
+      "broad_direction_angle_to_present_degrees": 0.9620448372628044,
+      "present_solution_used_for_position_fit": false
+    },
+    {
+      "reference": "Zhong",
+      "level": 5.5,
+      "extension_in_source_y_pixels": 0.05214564019138379,
+      "direct_source_nearest_distance_max_pixels": 0.5493072677612792,
+      "glyph_reconstruction_seed_rows": 0,
+      "preserved_body_points": 801,
+      "broad_direction_angle_to_present_degrees": 3.708878182487806,
+      "present_solution_used_for_position_fit": false
+    },
+    {
+      "reference": "Zhong",
+      "level": 7.25,
+      "extension_in_source_y_pixels": 3.0577090698131997,
+      "direct_source_nearest_distance_max_pixels": 0.7822616431179675,
+      "glyph_reconstruction_seed_rows": 0,
+      "preserved_body_points": 253,
+      "broad_direction_angle_to_present_degrees": 0.1399044636151,
+      "present_solution_used_for_position_fit": false
+    },
+    {
+      "reference": "Zhong",
+      "level": 6.25,
+      "extension_in_source_y_pixels": 34.915022253388315,
+      "direct_source_nearest_distance_max_pixels": 0.42094282282125084,
+      "glyph_reconstruction_seed_rows": 35,
+      "preserved_body_points": 499,
+      "broad_direction_angle_to_present_degrees": 2.827817365964706,
+      "present_solution_used_for_position_fit": false
+    },
+    {
+      "reference": "Zhong",
+      "level": 6.5,
+      "extension_in_source_y_pixels": 33.752847897601214,
+      "direct_source_nearest_distance_max_pixels": 1.2136909561099039,
+      "glyph_reconstruction_seed_rows": 34,
+      "preserved_body_points": 375,
+      "broad_direction_angle_to_present_degrees": 5.166101154621968,
+      "present_solution_used_for_position_fit": false
+    },
+    {
+      "reference": "Zhong",
+      "level": 6.0,
+      "extension_in_source_y_pixels": 34.16336964620098,
+      "direct_source_nearest_distance_max_pixels": 0.4476258628456379,
+      "glyph_reconstruction_seed_rows": 35,
+      "preserved_body_points": 526,
+      "broad_direction_angle_to_present_degrees": 1.4368721532426851,
+      "present_solution_used_for_position_fit": false
+    },
+    {
+      "reference": "Zhong",
+      "level": 5.75,
+      "extension_in_source_y_pixels": 12.897925974072109,
+      "direct_source_nearest_distance_max_pixels": 0.5394025911848161,
+      "glyph_reconstruction_seed_rows": 13,
+      "preserved_body_points": 726,
+      "broad_direction_angle_to_present_degrees": 2.1271883038271393,
+      "present_solution_used_for_position_fit": false
+    },
+    {
+      "reference": "Zhong",
+      "level": 7.0,
+      "extension_in_source_y_pixels": 0.0,
+      "direct_source_nearest_distance_max_pixels": 0.7415061621511991,
+      "glyph_reconstruction_seed_rows": 0,
+      "preserved_body_points": 366,
+      "broad_direction_angle_to_present_degrees": 6.02049113038033,
+      "present_solution_used_for_position_fit": false
+    },
+    {
+      "reference": "Zhong",
+      "level": 6.75,
+      "extension_in_source_y_pixels": 30.75288693297682,
+      "direct_source_nearest_distance_max_pixels": 0.8696624852741358,
+      "glyph_reconstruction_seed_rows": 31,
+      "preserved_body_points": 367,
+      "broad_direction_angle_to_present_degrees": 8.682576856255992,
+      "present_solution_used_for_position_fit": false
+    }
+  ],
+  "unaffected_components_bit_identical": 16,
+  "numerical_field_sha256": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5",
+  "source_and_paper_sha256": {
+    "inputs/reference_comparison/zhong1998_figure16.png": "8026e6ea2c72bb837c58db322192accbbbb57ec92b11550d84fab45ef9adc5c6",
+    "results/available_restart_audit/circular_cylinder_midspan.npz": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5",
+    "cpc_new_CPCstyle_CPC_v4.tex": "79ec4f9c9318fc295494b951ffed0a39fd3f7a3bc908df033d8fc938436b59cb",
+    "output/pdf/manuscript_v4_reused_results.pdf": "8918ea828066fc06fe6a9e61f5bda8e933ecdb989dc6e1877f360679dfade07b"
+  },
+  "export_sha256": {
+    "figures_new\\short_completion\\cylinder_temperature_threeway_nearwall_complete_preview.png": "190bdd9404bbeae5e93c7f9d1254a9c332651bf182e841bba6133c74b81d7074",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_nearwall_complete_preview.pdf": "fb10cf21a3801da1aedf441190b90cc86d7acaeb54bec677be8bd6b244656a03",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_nearwall_complete_preview.svg": "e840e45d94eb2b858ca51c6ec136131d08e650306541457081835bba8215b415",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_nearwall_complete_outlet.png": "69565e03f8ed8f9df8933432484985f752f5d673c51c14d095414b6b0d397059",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_nearwall_complete_outlet.pdf": "2f3e97679dbdc7f37aa3dc8b05b2e04e9acbcdd8712bce332882f8a823231e3c",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_nearwall_complete_outlet.svg": "5531a738e33a8831a712d7bdb8e544a313667dd463663bc7099572f4e05fc211",
+    "figures_new\\short_completion\\cylinder_temperature_wall_nearwall_complete.png": "064fc08f32e48661d4483a2dbc257aed6b3ff350f701530cc789a0dbe75fb813",
+    "figures_new\\short_completion\\cylinder_temperature_wall_nearwall_complete.pdf": "39363e085bbba843d6ddd8ecdf6939dcab57558971b0fd7fb69c83d0c2bd7c64",
+    "figures_new\\short_completion\\cylinder_temperature_wall_nearwall_complete.svg": "89c501908fc37b2bc99378bc559446b0272e8492e4ae99f1c3aafac4008920a2",
+    "figures_new\\short_completion\\cylinder_temperature_shock_nearwall_complete.png": "875742b4e20a6b55c7913bfa72866899cc91d8c8d78c6cbe56aec2d4a44202b9",
+    "figures_new\\short_completion\\cylinder_temperature_shock_nearwall_complete.pdf": "d37cdfd155d6d6ceb44750eeab89fbddcea56b31ed3644afe1aa023f0aeb30fc",
+    "figures_new\\short_completion\\cylinder_temperature_shock_nearwall_complete.svg": "21a0ae58e0ce0b9b10cf0bae872479d615f24e57f07acfcc87a9b8074ffee30e"
+  },
+  "present_solution_used_for_direction_QA_only": true,
+  "source_position_errors_are_digitisation_only": true,
+  "source_csv_sha256": "367fe93710280ac6b8f488b29b18f8245303aa5be4d0afe18c0378f29c87865f",
+  "glyph_continuations_are_reconstructions_not_independent_measurements": true,
+  "paper_replaced": false,
+  "production_runs_launched": false,
+  "superseded_technical_status": "PASS_NEARWALL_NO_SHORTENING_SOURCE_REVIEW",
+  "reason": "Long obscured-interval extrapolation had an unsupported vertical fan-in; not a paper-ready reconstruction.",
+  "superseded_by": "results\\temperature_nearwall_direction"
+}

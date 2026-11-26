@@ -1,0 +1,193 @@
+{
+  "captured_utc": "2026-11-26T15:45:35.223793+00:00",
+  "scope": "Immutable input and ended-job snapshot, not a live monitoring endpoint or convergence certificate.",
+  "completed_job_snapshots": [
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/boundary_negative_control_probe_01",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/convergence_b00001_cfl1",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/convergence_b00001_cfl1_probe",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/convergence_b00002_cfl1",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/convergence_b00002_cfl1_probe",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/convergence_b00003_cfl1.4",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/convergence_b00003_cfl1.4_probe",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/convergence_b00004_cfl1.96",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/convergence_b00004_cfl1.96_probe",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/convergence_b00005_cfl2.744",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/convergence_b00006_cfl1024",
+      "status": "failed",
+      "exit_code": 92
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/convergence_b00007_cfl512",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/convergence_b00007_cfl512_probe",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/convergence_b00008_cfl716.8",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/convergence_b00008_cfl716.8_probe",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/final_checkpoint_io_test_01",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/grid_template_01",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/high_cfl1024_pilot_01",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/high_cfl128_pilot_01",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/high_cfl16_pilot_01",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/independent_b00005_probe_02",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/independent_high1024_probe_01",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/independent_high16_probe_01",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/optimized_interpolated_probe_01",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/optimized_pilot_checkpoint_probe_01",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/optimized_warm_pilot_01",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A01_cylinder_G1/jobs/optimized_warm_pilot_cfl1_01",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A02_cylinder_G2/jobs/grid_template_01",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/A03_cylinder_G3/jobs/light_grid_template_01",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/H01_hifire_G1_baseflow/jobs/grid_template_01",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/H01_hifire_G1_baseflow/jobs/light_grid_template_01",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/H02_hifire_G2_baseflow/jobs/light_grid_template_01",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/H03_hifire_G3_baseflow/jobs/light_grid_template_01",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/P01_cylinder_RK4_cold/jobs/checked_cold_probe_01",
+      "status": "failed",
+      "exit_code": 1
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/P01_cylinder_RK4_cold/jobs/checked_cold_probe_02",
+      "status": "finished",
+      "exit_code": 0
+    },
+    {
+      "job": "Long_Calculation_Cases/Optimized_20261126/P01_cylinder_RK4_cold/jobs/optimized_cold_probe_01",
+      "status": "finished",
+      "exit_code": 0
+    }
+  ],
+  "live_or_incomplete_jobs_not_copied": [
+    "Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00009_cfl1004",
+    "Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\independent_b00005_probe_01"
+  ],
+  "current_runtime_progress": "results/cylinder_grid_convergence_20261126/progress.json",
+  "three_grid_result_accepted": false,
+  "frequencies_frames_fft_modified": false
+}

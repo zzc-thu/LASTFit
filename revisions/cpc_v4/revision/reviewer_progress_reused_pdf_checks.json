@@ -1,0 +1,15 @@
+{
+  "pages": 8,
+  "off_page_text": [],
+  "red_characters": 7039,
+  "black_characters": 8851,
+  "pdf_sha256": "4f32fb4bc3bfbdeb25ab071c3d092ae49d180ee1a4d272c898131efa2dd7b68d",
+  "progress_counts": {
+    "complete": 19,
+    "partial": 10,
+    "long_compute_hold": 2
+  },
+  "case_count": 11,
+  "visual_review_status": "PASS",
+  "visual_review_note": "Pages and Chinese glyphs checked. Stroke-centre calibration correction synchronized as partial-item update; completion count remains19. No clipping."
+}

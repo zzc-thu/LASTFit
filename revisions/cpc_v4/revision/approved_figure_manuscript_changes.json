@@ -1,0 +1,60 @@
+{
+  "updated": "2026-11-26T20:26:43+08:00",
+  "author_approved_figure": "figures_new/short_completion/cylinder_temperature_threeway_wall_intrusion_repaired.pdf",
+  "author_approved_figure_sha256": "17a86cc4e0204de4e0400c69ce2e687ac05df933a0a159f6cf5033c947029727",
+  "figure_acceptance_check": "results\\temperature_wall_intrusion_repaired\\checks.json",
+  "figure_acceptance_check_sha256": "b0d357dc8fa86e4cc8fde28ee0d3a4785a0493651f6de9a9d10c9405d9211444",
+  "original_marked_sha256": "11da76b7690aaad9d2890849c84bbe6abd70d494ec25fcbd400ecb993186ad69",
+  "marked_sha256": "d1df9d69979602f3900a986d2f72f93d25d8e297e1a536592c93855dfedd5fc8",
+  "current_clean_view": "revision/manuscript_approved_figure_clean.tex",
+  "original_quote_sha256": "60b55813e3b845a8d2de61ecdf6e8570c5541e28f524fd5282a2f9873eb7529c",
+  "changes": [
+    {
+      "kind": "figure_caption",
+      "old": "Steady hypersonic viscous flow over a circular cylinder: (a) wall pressure coefficient compared with \\citet{Zhong98}; (b) normalized wall heat-transfer distribution compared with the spectral result and experimental symbols reproduced in Figure~8 of \\citet{Kopriva94}; (c) temperature contours at $T/T_\\infty=4.25,4.50,\\ldots,7.50$ in a shared spatial window. Red solid lines are extracted from the released field; blue dashed lines follow the resolvable strokes in the lower numerical half of Figure~16 in \\citet{Zhong98}, including return branches and downstream segments. Merged source bands remain gaps. A single geometry-based scan calibration using stroke centres is used; no reference isotherm is aligned individually to the present result.",
+      "new": "Steady hypersonic viscous flow over a circular cylinder: (a) wall pressure coefficient compared with \\citet{Zhong98}; (b) normalized wall heat-transfer distribution compared with the spectral result and experimental symbols reproduced in Figure~8 of \\citet{Kopriva94}; (c) temperature contours at $T/T_\\infty=4.25,4.50,\\ldots,7.50$. Red solid lines show the released field. Blue dashed and green dash-dotted lines show the spectral and fifth-order results reproduced in the upper and lower halves of Figure~16 in \\citet{Zhong98}, respectively. Each source half is calibrated independently. Reconstructed near-wall, label and outlet portions are visual guides and do not provide independent quantitative comparison data."
+    },
+    {
+      "kind": "temperature_results",
+      "old": "The temperature comparison in Figure~\\ref{fig:cylinder_compare}(c) uses all fourteen levels of Figure~16 in \\citet{Zhong98}. Its lower half is the fifth-order numerical result; the upper half instead shows Kopriva's spectral result and is excluded. Both datasets use the same coordinate window, $-0.54\\le(x-x_n)/R\\le1.00$ and $-2.70\\le y/R\\le0$, with equal axis scaling. A single affine scan calibration uses the centres of resolved lower-half wall and outlet strokes and the stagnation axis; the wall-stroke-centre RMS deviation is $0.38$ source pixel. The finite width of the printed wall stroke is accounted for when using its visible inner edge. The reference extraction retains resolvable returning branches and downstream segments rather than only selected upstream arcs. Printed labels are bridged locally from adjacent reference segments. Near-wall bands in which individual strokes have merged remain gaps; no part is completed from a computed contour. The released field gives a stagnation shock stand-off distance $\\Delta/R=0.4855$. This comparison assesses temperature-contour shape qualitatively, not a temperature-field norm or an experimental uncertainty estimate.",
+      "new": "The temperature comparison in Figure~\\ref{fig:cylinder_compare}(c) uses all fourteen levels shown in Figure~16 of \\citet{Zhong98}. The upper-half spectral result, attributed there to Kopriva, and the lower-half fifth-order result are digitized separately. Each half uses an independent affine calibration from resolved wall and outlet stroke centres and the stagnation axis. The wall-stroke-centre RMS deviations are $0.46$ and $0.38$ source pixel, respectively. The plotted window is $-0.54\\le(x-x_n)/R\\le1.00$ and $-2.70\\le y/R\\le0$, with equal axis scaling. The computed contours use sixteen-fold bilinear cell subdivision while retaining the original $101\\times61$ mid-span nodal values exactly. This subdivision refines the contour display without changing the computed solution.\n\nPrinted-label gaps and short scan interruptions are bridged using neighbouring reference segments. For obscured lower-half near-wall portions at $T/T_\\infty=6.00$--$6.75$, the corresponding upper-half shape is continued with a displacement estimated from readable lower-half overlap. Each $5.50$ near-wall continuation instead uses its own source's $5.75$ contour and a gap ratio measured from clear $5.50$ strokes. A reconstructed outlet-head tangent is taken normal to the outlet where the frame obscures its direction. These reconstructed portions are visual guides, not independent measurements, and are excluded from quantitative accuracy assessment. Every reference contour is checked to remain outside the cylinder; no reference isotherm is aligned to the present solution.\n\nThe released field gives a stagnation shock stand-off distance $\\Delta/R=0.4855$. The contour comparison assesses thermal-field shape qualitatively; it does not supply a temperature-field norm or an experimental uncertainty estimate."
+    }
+  ],
+  "unchanged_research_inputs_sha256": {
+    "Figure\\Compare_Cp_round3D.png": "9083976736c93b59480c3666cd3d908ba17b4ea4c647e39798bdb00c44274e49",
+    "Figure\\Compare_dpdx.png": "d4c7c7845b4d7f308e2786c7af2f4575438af7bca7ba4c5b0d5ebf7b93daf289",
+    "Figure\\Compare_P.png": "05850baddbc3a768cd3bcbaaec54dbb8c481a95be07f6fcbf22b507d8a780bb5",
+    "Figure\\Compare_P_M6A1_leeward.png": "7c18f108f3d3ba3e35c081dee33ae7115d390fbb447aae95d544c63726038934",
+    "Figure\\Compare_P_M6A1_windward.png": "a00a5f817bc85318c54846849c9177920522d78fa58453e32892259f0106a98a",
+    "Figure\\Compare_T_contour1.png": "1e25d291a1da6d283487d9cb01de57eb6ec112fd8490a8cf0b8b0d431b50b7e5",
+    "Figure\\Compare_T_LNS.png": "fa82ac8d3d5978f1043b7294f0d7e67e01ea723d5865972a7a379fada18f48f9",
+    "Figure\\Compare_W.png": "732886e88d8d9b106ea7903536d1df75c8d34670f216f79b9367d1df40777d2a",
+    "Figure\\Contour_M6A1.png": "80e4464f3e3f815646c2e7fa791bb5631df94bf0d71446466820be2f73425567",
+    "Figure\\Contour_P_Hifire5b_coordinates.png": "81bf2e0bc70c4836f0c5120c8bd8481bc0ff0125756a76e2f02eab206a468c18",
+    "Figure\\dp2dx2.png": "23f8f63fab74ff182ae3cce67a24f95ff5ecfc408bc297965a326be9cd7826a0",
+    "Figure\\fourier_station_spectra_by_axis.png": "cedcf81044641e2c1f202b0a8652702e29aace9b8dc158f9ee206d5c091a7804",
+    "Figure\\hifire_normal_profiles.png": "8ba8d8de8c5d3fea42201b3da1c2999032bf4323e562e3c4cd23fee8d5fe16ea",
+    "Figure\\lastfit_workflow.png": "320985b722a6257ec6f080eb28619705a28dfd9e4c9c354784e8363d37ade4ee",
+    "Figure\\late_wall_pressure_harmonic_amplitude_map.png": "bb2598d9848adbf95c3bd4765a552d68fce7e46bc4a0115d356e4e8794c75fb2",
+    "Figure\\late_wall_pressure_harmonic_phase_map.png": "1c6f34759b0ac34119a605a22e17d29ca6f9300a4dbc585bae65cc82942cfe3f",
+    "Figure\\mesh_Hifire5b.png": "c497277e76dca7d3ed0a87a3025051e088abb2aa2170972e11a61f61e5aa60b8",
+    "Figure\\mesh_M6A1.png": "de9df5bb3864e80498807c156915a3677108090756f8edf743cbcf9805d12a66",
+    "Figure\\Pert_U_contour.png": "972476b16f34f3617bbb3f21fddb67b44154e417c07849ca4db86dbdd68921e9",
+    "Figure\\polar_axis_coordinate.png": "7b5fd57bf82eecc29af30b3ebe896687de4fc4f1cd683b0d46874139c4bf5a70",
+    "Figure\\pressure_perturbation_time_histories.png": "638b294a6b00fd339a016e3cece14106eb170ec1acb84adec2fe0d510fff0b4a",
+    "Figure\\Res_Round3D.png": "f4c6b7450fe85ee0dfc5a71d4d3206867b2b1708ac5ffc490b23e7c3412e20a6",
+    "Figure\\wall_pressure_map.png": "cb7e51faeba78b8df3b3c8d205137a91ee1afda88393db7a4933972cd6356aa3",
+    "results/available_restart_audit/circular_cylinder_midspan.npz": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5",
+    "inputs/historical_hifire_series.json": "60dc8dea933b0f7a6068928041fb859118c4c5c885fc441c740c03688106324a"
+  },
+  "review_counts": {
+    "complete": 19,
+    "awaiting_figure_QA": 0,
+    "partial": 10,
+    "long_compute_hold": 2
+  },
+  "production_runs_launched": false,
+  "long_cases_started": false,
+  "frequency_frames_fft_changed": false,
+  "word_level_markup": true
+}

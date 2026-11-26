@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "scope": "Algebraic manuscript checks only; NOT CFD, Taylor-test, boundary-implementation or convergence validation.",
+  "random_admissible_states": 32,
+  "relative_flux_jacobian_error": 3.2735340952278364e-16,
+  "relative_eigen_relation_error": 8.33144378308269e-16,
+  "left_right_inverse_error": 6.735677810475612e-15,
+  "finite_difference_exact_moments": {
+    "-6": {
+      "order": 5,
+      "coefficients": [
+        "-1/40",
+        "1/5",
+        "-7/8",
+        "1/6",
+        "5/8",
+        "-1/10",
+        "1/120"
+      ]
+    },
+    "0": {
+      "order": 6,
+      "coefficients": [
+        "-1/60",
+        "3/20",
+        "-3/4",
+        "0",
+        "3/4",
+        "-3/20",
+        "1/60"
+      ]
+    },
+    "6": {
+      "order": 5,
+      "coefficients": [
+        "-1/120",
+        "1/10",
+        "-5/8",
+        "-1/6",
+        "7/8",
+        "-1/5",
+        "1/40"
+      ]
+    },
+    "closure1": {
+      "order": 4,
+      "coefficients": [
+        "-25/12",
+        "4",
+        "-3",
+        "4/3",
+        "-1/4"
+      ]
+    },
+    "closure2": {
+      "order": 4,
+      "coefficients": [
+        "-1/4",
+        "-5/6",
+        "3/2",
+        "-1/2",
+        "1/12"
+      ]
+    },
+    "closure3": {
+      "order": 4,
+      "coefficients": [
+        "1/12",
+        "-2/3",
+        "0",
+        "2/3",
+        "-1/12"
+      ]
+    }
+  }
+}

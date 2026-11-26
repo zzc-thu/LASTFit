@@ -1,0 +1,10 @@
+{
+  "status": "PASS_PREVIEW_LAYOUT_AND_PROVENANCE_CHECK",
+  "main_manuscript_unchanged": true,
+  "original_images_unchanged": true,
+  "unmatched_geometry_explicitly_labelled": true,
+  "reference_source_overlay_inspected": true,
+  "original_restoration_preview_inspected": true,
+  "diagnostic_preview_inspected": true,
+  "production_runs_launched": false
+}

@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-26",
+  "status": "recommended_consolidation_not_ready_to_launch",
+  "core_cases": 7,
+  "hifire_steady_grids": 3,
+  "hifire_NS_amplitudes": [
+    0.0005,
+    0.00025,
+    0.000125
+  ],
+  "hifire_LNS_reference": 0.0005,
+  "supersedes_default_runs": [
+    "A01-A03 cylinder",
+    "B01-B05 parabola",
+    "C01-C03 angled cone"
+  ],
+  "prepared_11_folders_retained": "Long_Calculation_Cases/Required_20261126",
+  "prepared_HIFiRE_7_case_bundle": false,
+  "production_runs_launched": false,
+  "remaining_specific_review_issues": [
+    "old parabola two-station and 3.90 percent provenance or replacement",
+    "historical HIFiRE E2 E3 E4 harmonic evidence"
+  ],
+  "frequency_frames_fft_modified": false,
+  "report": "revision/LNS_HIFiRE可行性与当前待补计算_20261126.md"
+}

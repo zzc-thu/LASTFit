@@ -1,0 +1,428 @@
+{
+  "status": "PASS_SOURCE_AND_COMMON_WINDOW_VISUAL_QA",
+  "source_sha256": "8026e6ea2c72bb837c58db322192accbbbb57ec92b11550d84fab45ef9adc5c6",
+  "source": "Zhong1998 Figure16 lower numerical half, all fourteen levels4.25:0.25:7.50",
+  "levels": [
+    4.25,
+    4.5,
+    4.75,
+    5.0,
+    5.25,
+    5.5,
+    5.75,
+    6.0,
+    6.25,
+    6.5,
+    6.75,
+    7.0,
+    7.25,
+    7.5
+  ],
+  "segments": 17,
+  "source_primitive_segments": 49,
+  "source_skeleton_iterations": 9,
+  "source_annotations_excluded": [
+    [
+      38,
+      724,
+      61,
+      744
+    ],
+    [
+      128,
+      755,
+      149,
+      785
+    ],
+    [
+      145,
+      784,
+      166,
+      807
+    ],
+    [
+      156,
+      795,
+      179,
+      817
+    ],
+    [
+      168,
+      857,
+      187,
+      881
+    ],
+    [
+      154,
+      955,
+      180,
+      978
+    ],
+    [
+      243,
+      914,
+      262,
+      941
+    ],
+    [
+      277,
+      955,
+      301,
+      986
+    ],
+    [
+      321,
+      1000,
+      343,
+      1032
+    ],
+    [
+      331,
+      907,
+      348,
+      931
+    ]
+  ],
+  "annotation_bridges": [
+    {
+      "source_annotation_box": [
+        38,
+        724,
+        61,
+        744
+      ],
+      "length_pixels": 26.257752625502135,
+      "endpoint_segments": [
+        5,
+        20
+      ],
+      "rule": "Unique two incident source segments; cubic tangent interpolation only beneath the printed annotation. No gap in a merged isotherm band is bridged."
+    },
+    {
+      "source_annotation_box": [
+        168,
+        857,
+        187,
+        881
+      ],
+      "length_pixels": 32.22342168605126,
+      "endpoint_segments": [
+        7,
+        16
+      ],
+      "rule": "Unique two incident source segments; cubic tangent interpolation only beneath the printed annotation. No gap in a merged isotherm band is bridged."
+    },
+    {
+      "source_annotation_box": [
+        154,
+        955,
+        180,
+        978
+      ],
+      "length_pixels": 31.04852328529373,
+      "endpoint_segments": [
+        10,
+        14
+      ],
+      "rule": "Unique two incident source segments; cubic tangent interpolation only beneath the printed annotation. No gap in a merged isotherm band is bridged."
+    },
+    {
+      "source_annotation_box": [
+        243,
+        914,
+        262,
+        941
+      ],
+      "length_pixels": 31.222553179734778,
+      "endpoint_segments": [
+        11,
+        15
+      ],
+      "rule": "Unique two incident source segments; cubic tangent interpolation only beneath the printed annotation. No gap in a merged isotherm band is bridged."
+    },
+    {
+      "source_annotation_box": [
+        277,
+        955,
+        301,
+        986
+      ],
+      "length_pixels": 35.96407572704958,
+      "endpoint_segments": [
+        0,
+        18
+      ],
+      "rule": "Unique two incident source segments; cubic tangent interpolation only beneath the printed annotation. No gap in a merged isotherm band is bridged."
+    },
+    {
+      "source_annotation_box": [
+        321,
+        1000,
+        343,
+        1032
+      ],
+      "length_pixels": 35.155494000168545,
+      "endpoint_segments": [
+        2,
+        22
+      ],
+      "rule": "Unique two incident source segments; cubic tangent interpolation only beneath the printed annotation. No gap in a merged isotherm band is bridged."
+    }
+  ],
+  "full_segment_source_fit_checks": [
+    {
+      "source_rms_pixels": 0.0,
+      "source_max_pixels": 0.0,
+      "smoothing": "not applied: source tolerance would be exceeded"
+    },
+    {
+      "source_rms_pixels": 0.05726957587641011,
+      "source_max_pixels": 0.12793866044245292,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.12949404353026875,
+      "source_max_pixels": 1.2427843533116696,
+      "knot_spacing_pixels": 8.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.0830768710178919,
+      "source_max_pixels": 0.17188536662314105,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.20849993453200605,
+      "source_max_pixels": 0.3853027206125908,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.2527285499285,
+      "source_max_pixels": 1.4383554468243411,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.114540378284423,
+      "source_max_pixels": 0.33921825425042895,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.0,
+      "source_max_pixels": 0.0,
+      "smoothing": "not applied: source tolerance would be exceeded"
+    },
+    {
+      "source_rms_pixels": 0.09903682035665227,
+      "source_max_pixels": 0.39302458137899965,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.05256577038357668,
+      "source_max_pixels": 0.14929393837252233,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.0,
+      "source_max_pixels": 0.0,
+      "smoothing": "not applied: source tolerance would be exceeded"
+    },
+    {
+      "source_rms_pixels": 0.11097116070604204,
+      "source_max_pixels": 1.3732963547692052,
+      "knot_spacing_pixels": 8.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.11454399956024904,
+      "source_max_pixels": 0.34014242048860377,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.10871892761772506,
+      "source_max_pixels": 0.4514100822691641,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.05860132853124764,
+      "source_max_pixels": 0.1184525425163605,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.19950928286047262,
+      "source_max_pixels": 0.5181526313541408,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    },
+    {
+      "source_rms_pixels": 0.240678413829093,
+      "source_max_pixels": 0.6099110091936528,
+      "knot_spacing_pixels": 12.0,
+      "printed_annotation_samples_used": false
+    }
+  ],
+  "boundary_junction_closures": [
+    {
+      "segment": 0,
+      "boundary": "source shock centre",
+      "length_pixels": 5.1000000000000005,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    },
+    {
+      "segment": 1,
+      "boundary": "source shock centre",
+      "length_pixels": 7.300000000000016,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    },
+    {
+      "segment": 1,
+      "boundary": "source outlet centre",
+      "length_pixels": 6.333629058206542,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    },
+    {
+      "segment": 3,
+      "boundary": "source outlet centre",
+      "length_pixels": 7.001163845457518,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    },
+    {
+      "segment": 3,
+      "boundary": "source shock centre",
+      "length_pixels": 6.2500000000000115,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    },
+    {
+      "segment": 4,
+      "boundary": "source outlet centre",
+      "length_pixels": 8.897906423503482,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    },
+    {
+      "segment": 6,
+      "boundary": "source shock centre",
+      "length_pixels": 7.400000000000005,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    },
+    {
+      "segment": 6,
+      "boundary": "source outlet centre",
+      "length_pixels": 6.907723148217714,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    },
+    {
+      "segment": 7,
+      "boundary": "source shock centre",
+      "length_pixels": 4.100000000000007,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    },
+    {
+      "segment": 8,
+      "boundary": "source shock centre",
+      "length_pixels": 3.8500000000000045,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    },
+    {
+      "segment": 9,
+      "boundary": "source shock centre",
+      "length_pixels": 4.150000000000007,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    },
+    {
+      "segment": 12,
+      "boundary": "source shock centre",
+      "length_pixels": 2.800000000000012,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    },
+    {
+      "segment": 13,
+      "boundary": "source shock centre",
+      "length_pixels": 4.499999999999994,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    },
+    {
+      "segment": 14,
+      "boundary": "source shock centre",
+      "length_pixels": 5.7,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    },
+    {
+      "segment": 15,
+      "boundary": "source shock centre",
+      "length_pixels": 7.250000000000007,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    },
+    {
+      "segment": 19,
+      "boundary": "source outlet centre",
+      "length_pixels": 19.420514040985125,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    },
+    {
+      "segment": 20,
+      "boundary": "source shock centre",
+      "length_pixels": 15.050000000000018,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    },
+    {
+      "segment": 21,
+      "boundary": "source stagnation axis",
+      "length_pixels": 6.97537032936372,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    },
+    {
+      "segment": 21,
+      "boundary": "source stagnation axis",
+      "length_pixels": 7.028505611138145,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    },
+    {
+      "segment": 22,
+      "boundary": "source shock centre",
+      "length_pixels": 4.399999999999994,
+      "rule": "Local source tangent continued only through the known thick boundary junction; no current-solution prior."
+    }
+  ],
+  "rejected_ink_pockets": [
+    {
+      "reason": "Tiny closed ink pocket in merged strokes, not an independently identifiable isotherm",
+      "bbox": [
+        320.5371483991459,
+        870.7870230247813,
+        329.07864864320175,
+        874.1084583207022
+      ]
+    }
+  ],
+  "source_band_rule": "Three 3x3 erosions identify thick ink cores; six dilations exclude their merged ink neighborhoods, not individual invented centreline positions.",
+  "extraction": "Source-ink skeleton followed by cubic vector centrelines with at most1.2pixel displacement; no calculated-field prior, no guessed joins across unreadable bands.",
+  "available_source_range_pixels": [
+    0,
+    348,
+    640,
+    1265
+  ],
+  "computed_solution_used_in_extraction": false,
+  "production_runs_launched": false,
+  "figure_sha256": {
+    "png": "313ef380f4751e99facb3a249c6a278446b1cd8e391dfcad3ef0e5bb747db4fb",
+    "svg": "1dca0e781f0f4ea417054193548c93cf23b3d1b9e121232eaf240fd339fa8900",
+    "pdf": "adedd40b3a52f410215dbd8de1943f096408fc3673887d2826ffbaf2c7ecc4d6"
+  },
+  "fit_check_scope": "Post-stitch resampling displacement relative to the traced vector coordinates; not a temperature error or experimental uncertainty.",
+  "native_ink_support_check": {
+    "samples": 1445,
+    "fraction_within_one_source_pixel": 0.995847750865052,
+    "max_distance_to_source_ink_pixels": 1.3113831593344296,
+    "note": "Excludes printed labels; nearest original ink support, not uncertainty of an identified contour level."
+  }
+}

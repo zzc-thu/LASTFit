@@ -1,0 +1,41 @@
+{
+  "status": "finished",
+  "action": "grid",
+  "case": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3",
+  "job": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\jobs\\light_grid_template_01",
+  "steps": 0,
+  "ranks": 2,
+  "cold": true,
+  "config_sha256": "aba3f15cbac42c249f2229bfa89e41fc9210dc6b31b8abc0dd9b73d44cdeb89c",
+  "exe_sha256": "2ac427d65aeaa9e427b9f40e6ada69fb17fb9fca33c3300d10c6738d09079dc7",
+  "source_exe": "code\\LASTFit_portability_repair\\build_clean\\native_hifire_grid_light.exe",
+  "started_utc": "2026-11-26T15:00:37Z",
+  "sample_interval_seconds": 2,
+  "peak_total_MPI_rank_working_set": 157003776,
+  "peak_total_MPI_rank_private_bytes": 1852755968,
+  "production_acceptance": false,
+  "launcher_pid": 2456,
+  "elapsed_seconds": 8.796999999962281,
+  "first_rank_launch_seconds": 2.1410000000032596,
+  "last_processes": [
+    {
+      "pid": 39788,
+      "parent": 29908,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+      "working_set": 79134720,
+      "private_bytes": 926941184,
+      "peak_working_set": 79134720
+    },
+    {
+      "pid": 38628,
+      "parent": 29908,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A03_cylinder_G3\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+      "working_set": 77869056,
+      "private_bytes": 925814784,
+      "peak_working_set": 77869056
+    }
+  ],
+  "exit_code": 0,
+  "first_rank_to_end_seconds": 6.655999999959022,
+  "finished_utc": "2026-11-26T15:00:46Z"
+}

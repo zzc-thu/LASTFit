@@ -1,0 +1,293 @@
+{
+  "status": "PASS_NATIVE_SOURCE_OVERLAY_AND_PUBLICATION_PREVIEW_REVIEW",
+  "source_sha256": "8026e6ea2c72bb837c58db322192accbbbb57ec92b11550d84fab45ef9adc5c6",
+  "source": "Zhong (1998), Fig.16, lower half only; upper half belongs to Kopriva and is excluded",
+  "contour_levels": [
+    5.75,
+    6.25,
+    6.75,
+    7.25,
+    7.5
+  ],
+  "manual_source_guides": {
+    "7.5": [
+      [
+        61,
+        641
+      ],
+      [
+        62,
+        652
+      ],
+      [
+        67,
+        663
+      ],
+      [
+        75,
+        673
+      ],
+      [
+        85,
+        678
+      ],
+      [
+        92,
+        676
+      ],
+      [
+        94,
+        668
+      ],
+      [
+        94,
+        655
+      ],
+      [
+        94,
+        642
+      ]
+    ],
+    "7.25": [
+      [
+        8,
+        701
+      ],
+      [
+        20,
+        714
+      ],
+      [
+        35,
+        726
+      ],
+      [
+        44,
+        733
+      ],
+      [
+        58,
+        741
+      ],
+      [
+        72,
+        747
+      ],
+      [
+        88,
+        749
+      ],
+      [
+        103,
+        746
+      ],
+      [
+        110,
+        739
+      ],
+      [
+        110,
+        724
+      ]
+    ],
+    "6.75": [
+      [
+        28,
+        811
+      ],
+      [
+        50,
+        821
+      ],
+      [
+        75,
+        829
+      ],
+      [
+        100,
+        833
+      ],
+      [
+        120,
+        831
+      ],
+      [
+        139,
+        823
+      ],
+      [
+        144,
+        819
+      ]
+    ],
+    "6.25": [
+      [
+        57,
+        887
+      ],
+      [
+        80,
+        898
+      ],
+      [
+        110,
+        904
+      ],
+      [
+        135,
+        905
+      ],
+      [
+        155,
+        900
+      ],
+      [
+        170,
+        889
+      ],
+      [
+        178,
+        874
+      ],
+      [
+        180,
+        857
+      ],
+      [
+        178,
+        839
+      ],
+      [
+        173,
+        825
+      ]
+    ],
+    "5.75": [
+      [
+        95,
+        958
+      ],
+      [
+        120,
+        968
+      ],
+      [
+        145,
+        972
+      ],
+      [
+        167,
+        974
+      ],
+      [
+        190,
+        970
+      ],
+      [
+        209,
+        959
+      ],
+      [
+        220,
+        945
+      ],
+      [
+        226,
+        930
+      ],
+      [
+        228,
+        910
+      ],
+      [
+        226,
+        891
+      ],
+      [
+        220,
+        870
+      ],
+      [
+        209,
+        849
+      ],
+      [
+        196,
+        832
+      ]
+    ]
+  },
+  "centreline_reconstruction": {
+    "7.5": {
+      "source_samples": 87,
+      "retained_samples": 87,
+      "retained_centreline_rms_pixels": 0.5000176508024033,
+      "retained_max_error_pixels": 1.3435389564682463,
+      "note": "Single-source raster centreline reconstruction; text glyphs are robustly excluded; unresolved near-wall portions are omitted."
+    },
+    "7.25": {
+      "source_samples": 122,
+      "retained_samples": 119,
+      "retained_centreline_rms_pixels": 0.4886787975589783,
+      "retained_max_error_pixels": 1.9745388338500365,
+      "note": "Single-source raster centreline reconstruction; text glyphs are robustly excluded; unresolved near-wall portions are omitted."
+    },
+    "6.75": {
+      "source_samples": 115,
+      "retained_samples": 115,
+      "retained_centreline_rms_pixels": 0.28441920582533103,
+      "retained_max_error_pixels": 0.9012010135881147,
+      "note": "Single-source raster centreline reconstruction; text glyphs are robustly excluded; unresolved near-wall portions are omitted."
+    },
+    "6.25": {
+      "source_samples": 174,
+      "retained_samples": 171,
+      "retained_centreline_rms_pixels": 0.3005035500863277,
+      "retained_max_error_pixels": 0.7927198129091072,
+      "note": "Single-source raster centreline reconstruction; text glyphs are robustly excluded; unresolved near-wall portions are omitted."
+    },
+    "5.75": {
+      "source_samples": 254,
+      "retained_samples": 248,
+      "retained_centreline_rms_pixels": 0.2896041237309743,
+      "retained_max_error_pixels": 1.9667687972008496,
+      "note": "Single-source raster centreline reconstruction; text glyphs are robustly excluded; unresolved near-wall portions are omitted."
+    }
+  },
+  "registration": {
+    "flow_axis_pixel_y": 640.0,
+    "outlet_shear": -0.009424607257225041,
+    "outlet_intercept": 353.84281204893824,
+    "x_pixels_per_radius": 229.64327436222945,
+    "y_pixels_per_radius": 227.12615849219048,
+    "wall_radial_rms_source_pixels": 0.4997330667632253,
+    "wall_radial_max_source_pixels": 2.1086774517564137,
+    "transform": "X=1+(pixel_x-outlet_shear*pixel_y-outlet_intercept)/sx;Y=(axis_y-pixel_y)/sy",
+    "policy": "One affine scan calibration from lower-half geometry only. No per-isotherm shifts, no alignment to present contours."
+  },
+  "image_reading_precision_is_not_experimental_uncertainty": true,
+  "purpose": "Qualitative source-resolved isotherm comparison; no quantitative temperature-field norm inferred from a scanned figure",
+  "original_cfd_arrays_modified": false,
+  "production_runs_launched": false,
+  "style": {
+    "paper_fraction": 0.65,
+    "canvas_width_in": 5.1,
+    "print_scale": 0.8028408213679175,
+    "final_points": {
+      "axis_pt": 11.062031880161323,
+      "tick_pt": 8.407144228922606,
+      "legend_pt": 8.407144228922606,
+      "title_pt": 10.177069329748416,
+      "line_pt": 0.9,
+      "axes_pt": 0.65,
+      "grid_pt": 0.35,
+      "marker_pt": 3.2
+    }
+  },
+  "field_sha256": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5",
+  "figure_sha256": {
+    "pdf": "37900e19d4b978d2b5db64d7c24e16b6c82bf1b36f794adce6cde4791d61bb0c",
+    "svg": "e1e7da1bc9719a0835fcf44076f848974bb519a1de4d8cbed17c4c81ef0c35e8",
+    "png": "5e5c580bd01448175abe58af2c91273d9201827bd84d3b1a98a74dec7697730f"
+  }
+}

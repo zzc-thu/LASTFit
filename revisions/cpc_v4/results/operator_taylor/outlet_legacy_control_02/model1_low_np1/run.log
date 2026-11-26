@@ -1,0 +1,21 @@
+|===================================================================================================|
+|                                                                                                   |
+|                                                                                                   |
+|                               _        _    ____ _____ _____ _ _                                  |
+|                              | |      / \  / ___|_   _|  ___(_) |_                                |
+|                              | |     / _ \ \___ \ | | | |_  | | __|                               |
+|                              | |___ / ___ \ ___) || | |  _| | | |_                                |
+|                              |_____/_/   \_\____/ |_| |_|   |_|\__|                               |
+|                                                                             Version 0.1.0         |
+|                                                                                                   |
+|                     The fitting solver is first developed at LAST Group @Tsinghua University      |
+|                                                                                                   |
+|                                                           Developed By Zhichao Zhu & Youcheng Xi  |
+|                                                                                                   |
+|                                                                                                   |
+|                                                                                                   |
+|                                                                                                   |
+|===================================================================================================|
+ Process-    1  /    1 MPI Grid is activated. Allocated mesh size:    25 X   17 X   16.
+
+Abort(84) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 84) - process 0

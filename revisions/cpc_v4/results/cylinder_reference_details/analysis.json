@@ -1,0 +1,19 @@
+{
+  "source": "Locked dd59 circular_cylinder restart; immutable physical midspan nodes",
+  "wall_derivative": "Fourth-order one-sided computational derivative divided by matching coordinate derivative; five physical wall-normal nodes",
+  "dimensional_assumptions": {
+    "Tinf_K": 39.67,
+    "Twall_K": 209.85430000000002,
+    "radius_m": 0.0061468,
+    "gas_constant": 287.05,
+    "gamma": 1.4,
+    "Pr": 0.77,
+    "mu_wall": 1.384390131349518e-05,
+    "k_wall": 0.0180631448729036
+  },
+  "heatflux_stagnation_W_m2": 5310.309690007998,
+  "heatflux_90deg_W_m2": 600.7430638695146,
+  "derivative_postprocessing_sensitivity_max_relative": 6.419792583403178e-06,
+  "kopriva_conditions_note": "Figure8:Ma5.73,Re2050,Tinf71.4Rankine,Pr0.78,Tw/Tinf5.3. Pr and rounded wall temperature differ from archive; not exact input equality.",
+  "no_production_flow_solve": true
+}

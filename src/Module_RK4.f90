@@ -178,7 +178,6 @@ Module Runge_Kutta_4
      ShockV_old= ShockV;
    
    ! ================== 1st Step ==================
-    CALL Calculate_Flux
 
     jc = Ny;
       do kc = 1,nz_local
@@ -229,6 +228,7 @@ Module Runge_Kutta_4
         enddo
       enddo
       
+    CALL Calculate_Flux
     CALL Calculate_ShockAC3D_unsteady
     !call test_complete_flux(Iteration-1)
            RK_dt = 0.5_rk * DT0;
@@ -254,7 +254,6 @@ Module Runge_Kutta_4
    ! ==============================================
     
    ! ================== 2nd Step ==================
-    CALL Calculate_Flux
 
     jc = Ny;
       do kc = 1,nz_local
@@ -305,6 +304,7 @@ Module Runge_Kutta_4
         enddo
       enddo
     
+    CALL Calculate_Flux
     CALL Calculate_ShockAC3D_unsteady
 
            RK_dt = 0.5_rk * DT0;
@@ -329,7 +329,6 @@ Module Runge_Kutta_4
    ! ==============================================
 
    ! ================== 3rd Step ==================
-      CALL Calculate_Flux     ! Calculate the dUcons0
 !write(*,*)Time_RK2
       jc = Ny;
       do kc = 1,nz_local
@@ -380,6 +379,7 @@ Module Runge_Kutta_4
         enddo
       enddo
       
+      CALL Calculate_Flux     ! Calculate the dUcons0
       CALL Calculate_ShockAC3D_unsteady
 
           RK_dt = DT0;
@@ -404,7 +404,6 @@ Module Runge_Kutta_4
    ! ==============================================
 
    ! ================== 4th Step ==================
-      CALL Calculate_Flux
 
       jc = Ny;
       do kc = 1,nz_local
@@ -455,6 +454,7 @@ Module Runge_Kutta_4
         enddo
       enddo
       
+      CALL Calculate_Flux
       CALL Calculate_ShockAC3D_unsteady
    
         dUconsRK4 = dUcons0;

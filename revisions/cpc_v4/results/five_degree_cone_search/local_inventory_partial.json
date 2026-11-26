@@ -1,0 +1,370 @@
+{
+  "completed_roots": [
+    {
+      "root": "F:\\3D_SF",
+      "directories": 741,
+      "files": 44458
+    },
+    {
+      "root": "F:\\其他\\vadition case\\sinM6A1",
+      "directories": 2,
+      "files": 118
+    },
+    {
+      "root": "F:\\article\\博士\\cpc",
+      "directories": 131,
+      "files": 940
+    },
+    {
+      "root": "E:\\LastFit2\\example",
+      "directories": 26,
+      "files": 131
+    },
+    {
+      "root": "I:\\Result",
+      "directories": 267,
+      "files": 110837
+    },
+    {
+      "root": "I:\\1104",
+      "directories": 197,
+      "files": 2437
+    },
+    {
+      "root": "I:\\1105",
+      "directories": 13,
+      "files": 37
+    },
+    {
+      "root": "I:\\1106",
+      "directories": 461,
+      "files": 3385
+    }
+  ],
+  "matching_configurations": [
+    {
+      "path": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\Config.cfg",
+      "parameters": {
+        "modeltype": 2.0,
+        "analysistype": 1.0,
+        "nx": 120.0,
+        "ny": 151.0,
+        "nz": 40.0,
+        "theta_p_deg": 5.0,
+        "aoa_deg": 1.0,
+        "re_ref": 10000.0,
+        "te_ref": 79.0,
+        "mach_ref": 6.0,
+        "pr_ref": 0.72,
+        "gamma": 1.4,
+        "twall": 3.7215
+      }
+    },
+    {
+      "path": "E:\\LastFit2\\example\\blunt_cone_aoa1\\Config.cfg",
+      "parameters": {
+        "modeltype": 2.0,
+        "analysistype": 1.0,
+        "nx": 120.0,
+        "ny": 151.0,
+        "nz": 40.0,
+        "theta_p_deg": 5.0,
+        "aoa_deg": 1.0,
+        "re_ref": 10000.0,
+        "te_ref": 79.0,
+        "mach_ref": 6.0,
+        "pr_ref": 0.72,
+        "gamma": 1.4,
+        "twall": 3.7215
+      }
+    }
+  ],
+  "latest_fields_and_grids": [
+    {
+      "path": "F:\\3D_SF\\SF_3D_singular_10deg\\SF_3D\\INIT\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "F:\\3D_SF\\SF_3D_singular_10deg\\SF_3D\\RESU\\Result_00000081.pvts",
+      "snapshots_in_directory": 82,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\3D_SF\\SF_3D_singular_10deg\\SF_3D\\RESU_unsteady\\Result_00672.pvts",
+      "snapshots_in_directory": 673,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\3D_SF\\SF_3D_singular_qwen\\SF_3D\\RESU_unsteady\\Result_00672.pvts",
+      "snapshots_in_directory": 673,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\3D_SF\\SF_3D_un_V0.5_span\\SF_3D\\INIT\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "F:\\3D_SF\\SF_3D_un_V0.5_span\\SF_3D\\RESU\\Result_00000000.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\3D_SF\\SF_3D_un_V0.5_span - splitxyz\\SF_3D\\INIT\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "F:\\3D_SF\\SF_3D_un_V0.5_span - splitxyz\\SF_3D\\RESU\\Result_00000018.pvts",
+      "snapshots_in_directory": 19,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\3D_SF\\SF_3D_un_V0.5_span - splitxyz\\SF_3D\\RESU_unsteady\\Result_00672.pvts",
+      "snapshots_in_directory": 673,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\3D_SF\\SF_TCNE_3D\\SF_3D\\INIT\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "F:\\3D_SF\\SF_TCNE_3D\\SF_3D\\RESU\\Result_00000141.pvts",
+      "snapshots_in_directory": 142,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\3D_SF\\SF_TCNE_3D\\SF_3D\\RESU_HT\\Result_00000049.pvts",
+      "snapshots_in_directory": 50,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\3D_SF\\SF_TCNE_3D\\SF_3D\\stale_JFM2022_200x201_20260623_152727\\RESU_HT\\Result_00000000.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\3D_SF\\SF_TCNE_3D\\SF_3D\\stale_JFM2022_20step_diag_20260623_153201\\RESU_HT\\Result_00000000.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\3D_SF\\SF_TCNE_3D\\SF_3D\\stale_JFM2022_bg10_20260623_153429\\RESU_HT\\Result_00000000.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\3D_SF\\SF_TCNE_3D\\SF_3D\\stale_JFM2022_hidden_bg10_20260623_154441\\RESU_HT\\Result_00000000.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\3D_SF\\SF_TCNE_3D\\SF_3D\\stale_JFM2022_redirect_bg10_20260623_153757\\RESU_HT\\Result_00000000.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\其他\\vadition case\\sinM6A1\\sinM6A1_non\\Result_00000500.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\INIT\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\blunt_cone_aoa1\\RESU\\Result_00000000.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\hifire5_acoustic\\INIT\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_memory_fixed_all\\hifire5_acoustic\\RESU\\Result_00000000.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\INIT\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\blunt_cone_aoa1\\RESU\\Result_00000001.pvts",
+      "snapshots_in_directory": 2,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\circular_cylinder\\INIT\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\circular_cylinder\\RESU\\Result_00000001.pvts",
+      "snapshots_in_directory": 2,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\parabolic_lns\\INIT\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\parabolic_lns\\RESU\\Result_00000000.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\cpc_v3\\runtime_validation\\runs_stack64\\parabolic_nonlinear\\INIT\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\grid\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\LASTFit\\example\\blunt_cone_aoa1\\output\\Result_00000002.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\LASTFit\\example\\circular_cylinder\\grid\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\LASTFit\\example\\circular_cylinder\\output\\Result_00000202.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\LASTFit\\example\\hifire5_acoustic\\grid\\steady\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\LASTFit\\example\\hifire5_acoustic\\grid\\unsteady\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\LASTFit\\example\\hifire5_acoustic\\output\\steady\\Result_00000000.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\LASTFit\\example\\parabolic_lns\\grid\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\LASTFit\\example\\parabolic_nonlinear\\grid\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "F:\\article\\博士\\cpc\\LASTFit\\example\\parabolic_nonlinear\\output\\Result_00672.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "E:\\LastFit2\\example\\blunt_cone_aoa1\\grid\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "E:\\LastFit2\\example\\blunt_cone_aoa1\\output\\Result_00000002.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "E:\\LastFit2\\example\\circular_cylinder\\grid\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "E:\\LastFit2\\example\\circular_cylinder\\output\\Result_00000202.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "E:\\LastFit2\\example\\hifire5_acoustic\\grid\\steady\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "E:\\LastFit2\\example\\hifire5_acoustic\\grid\\unsteady\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "E:\\LastFit2\\example\\hifire5_acoustic\\output\\steady\\Result_00000000.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "E:\\LastFit2\\example\\parabolic_lns\\grid\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "E:\\LastFit2\\example\\parabolic_nonlinear\\grid\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "E:\\LastFit2\\example\\parabolic_nonlinear\\output\\Result_00672.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "I:\\Result\\Hifire5b\\INIT\\Initial_grid.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "grid"
+    },
+    {
+      "path": "I:\\Result\\Hi_36_non\\RESU\\Result_00000119.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "I:\\Result\\RESU\\Result_00001168.pvts",
+      "snapshots_in_directory": 1169,
+      "kind": "field"
+    },
+    {
+      "path": "I:\\Result\\SF_3D_singular_10deg\\SF_3D\\RESU_unsteady\\Result_00672.pvts",
+      "snapshots_in_directory": 673,
+      "kind": "field"
+    },
+    {
+      "path": "I:\\Result\\SF_Elliptical\\RESU\\Result_00000000.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    },
+    {
+      "path": "I:\\Result\\Un_Hifire_fine\\E-2\\RESU\\Result_00000098.pvts",
+      "snapshots_in_directory": 50,
+      "kind": "field"
+    },
+    {
+      "path": "I:\\Result\\Un_Hifire_fine\\E-4\\RESU\\Result_00000154.pvts",
+      "snapshots_in_directory": 78,
+      "kind": "field"
+    },
+    {
+      "path": "I:\\Result\\Un_Hifire_fine\\RESU\\Result_00000179.pvts",
+      "snapshots_in_directory": 1,
+      "kind": "field"
+    }
+  ],
+  "errors": []
+}

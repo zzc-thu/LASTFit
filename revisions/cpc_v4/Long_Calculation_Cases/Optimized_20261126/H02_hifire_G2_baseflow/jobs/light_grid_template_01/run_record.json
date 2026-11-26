@@ -1,0 +1,57 @@
+{
+  "status": "finished",
+  "action": "grid",
+  "case": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow",
+  "job": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01",
+  "steps": 0,
+  "ranks": 4,
+  "cold": true,
+  "config_sha256": "4bda85531086691ac1d567c932295f059770a07a1643e99ac648458e41a229a4",
+  "exe_sha256": "2ac427d65aeaa9e427b9f40e6ada69fb17fb9fca33c3300d10c6738d09079dc7",
+  "source_exe": "code\\LASTFit_portability_repair\\build_clean\\native_hifire_grid_light.exe",
+  "started_utc": "2026-11-26T15:05:44Z",
+  "sample_interval_seconds": 2,
+  "peak_total_MPI_rank_working_set": 440115200,
+  "peak_total_MPI_rank_private_bytes": 3832836096,
+  "production_acceptance": false,
+  "launcher_pid": 40480,
+  "elapsed_seconds": 18.514999999955762,
+  "first_rank_launch_seconds": 2.0939999999827705,
+  "last_processes": [
+    {
+      "pid": 15180,
+      "parent": 30076,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+      "working_set": 111013888,
+      "private_bytes": 958586880,
+      "peak_working_set": 114900992
+    },
+    {
+      "pid": 31180,
+      "parent": 30076,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+      "working_set": 109502464,
+      "private_bytes": 957751296,
+      "peak_working_set": 113229824
+    },
+    {
+      "pid": 28760,
+      "parent": 30076,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+      "working_set": 110145536,
+      "private_bytes": 958230528,
+      "peak_working_set": 114024448
+    },
+    {
+      "pid": 35880,
+      "parent": 30076,
+      "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\H02_hifire_G2_baseflow\\jobs\\light_grid_template_01\\native_hifire_grid_light.exe",
+      "working_set": 109453312,
+      "private_bytes": 958267392,
+      "peak_working_set": 113180672
+    }
+  ],
+  "exit_code": 0,
+  "first_rank_to_end_seconds": 16.42099999997299,
+  "finished_utc": "2026-11-26T15:06:03Z"
+}

@@ -1,0 +1,87 @@
+{
+  "original_index": "I:\\Result\\Un_Hifire_fine\\RESU\\Result_00000179.pvts",
+  "original_index_sha256": "ed39e682700b3c30cafb1b325d8d203f7571d2ff9d72eda6701eeb05cce1afc9",
+  "whole_extent": [
+    0,
+    160,
+    1,
+    151,
+    1,
+    161
+  ],
+  "profiles": [
+    {
+      "station_index": 40,
+      "axis": "long",
+      "x_wall": 0.00022433993581216782,
+      "x_wall_mm": 0.22433993581216782,
+      "delta99": 0.00023998249133275833,
+      "T_range": [
+        5.769229888916016,
+        7.507879734039307
+      ],
+      "source_piece": "RESU_Part_00000179_00038.vts"
+    },
+    {
+      "station_index": 40,
+      "axis": "short",
+      "x_wall": 0.00022433993581216782,
+      "x_wall_mm": 0.22433993581216782,
+      "delta99": 0.00032537293674261,
+      "T_range": [
+        5.769229888916016,
+        7.066922664642334
+      ],
+      "source_piece": "RESU_Part_00000179_00002.vts"
+    },
+    {
+      "station_index": 81,
+      "axis": "long",
+      "x_wall": 0.0008342241053469479,
+      "x_wall_mm": 0.8342241053469479,
+      "delta99": 0.0004504367532323359,
+      "T_range": [
+        4.027496814727783,
+        5.807912349700928
+      ],
+      "source_piece": "RESU_Part_00000179_00041.vts"
+    },
+    {
+      "station_index": 81,
+      "axis": "short",
+      "x_wall": 0.0008342241053469479,
+      "x_wall_mm": 0.8342241053469479,
+      "delta99": 0.000760816532203613,
+      "T_range": [
+        3.8767189979553223,
+        5.7911696434021
+      ],
+      "source_piece": "RESU_Part_00000179_00005.vts"
+    },
+    {
+      "station_index": 121,
+      "axis": "long",
+      "x_wall": 0.002151761669665575,
+      "x_wall_mm": 2.151761669665575,
+      "delta99": 0.0008200103719126783,
+      "T_range": [
+        2.400073289871216,
+        5.890072345733643
+      ],
+      "source_piece": "RESU_Part_00000179_00044.vts"
+    },
+    {
+      "station_index": 121,
+      "axis": "short",
+      "x_wall": 0.002151761669665575,
+      "x_wall_mm": 2.151761669665575,
+      "delta99": 0.0013516802950670616,
+      "T_range": [
+        2.66048264503479,
+        5.830010414123535
+      ],
+      "source_piece": "RESU_Part_00000179_00008.vts"
+    }
+  ],
+  "source_version": "Historical dataset; not recomputed with repaired solver"
+}

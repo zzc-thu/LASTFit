@@ -1,0 +1,73 @@
+{
+  "status": "GEOMETRY_MISMATCH_CONFIRMED_PREVIEW_ONLY",
+  "reference": {
+    "doi": "10.2514/1.37305",
+    "half_angle_deg": 5,
+    "source_pdf_sha256": "3317a7201d13979c907b21d05c6a4f175f9af52eb58abee9c4765b46ef7a9ef0",
+    "conditions_pdf_page": 2,
+    "figure3_pdf_page": 4,
+    "left_panel": "leeward",
+    "right_panel": "windward",
+    "solid_line": "Li current simulation",
+    "open_circles": "another shock-fitting code"
+  },
+  "archive_geometry": {
+    "leeward": {
+      "half_angle_deg": 7.000000208632128,
+      "nose_radius": 0.9999999802047814,
+      "radial_fit_max_error": 6.192804125060292e-08,
+      "physical_rows": "1 through 200; row 0 is polar ghost",
+      "circumferential_column": 0,
+      "field_to_archived_pressure_max_abs_difference": 0.0017073358154320317,
+      "field_to_archived_pressure_relative_max_error": 3.640792399682833e-05
+    },
+    "windward": {
+      "half_angle_deg": 7.000000208632128,
+      "nose_radius": 0.9999999802047814,
+      "radial_fit_max_error": 6.192804125060292e-08,
+      "physical_rows": "1 through 200; row 0 is polar ghost",
+      "circumferential_column": 20,
+      "field_to_archived_pressure_max_abs_difference": 0.001853537887576806,
+      "field_to_archived_pressure_relative_max_error": 3.948486138704268e-05
+    }
+  },
+  "spherical_to_conical_arc_location_over_rn": {
+    "archive_7deg": 1.4486232791552935,
+    "Li_5deg": 1.4835298641951802
+  },
+  "original_images_restored_in_preview": true,
+  "original_colour_bars_retained": true,
+  "reference_fit": {
+    "leeward": {
+      "s_min": 0.02809599102326161,
+      "s_max": 3.5475985816008984,
+      "fit_rms_source_pixels": 1.2636920521859392,
+      "fit_max_source_pixels": 5.290364868090819
+    },
+    "windward": {
+      "s_min": 0.027656464155755598,
+      "s_max": 3.546049657432316,
+      "fit_rms_source_pixels": 1.1658405164564014,
+      "fit_max_source_pixels": 5.012545478952575
+    }
+  },
+  "matched_5deg_converged_result_found": false,
+  "search_scope": "Historical cone results, paper working copies and baseline/example metadata. The 5-degree Config and warm start are not accepted converged results.",
+  "quantitative_validation_claims_withdrawn_for_review": [
+    "cone table RRE 0.481/0.552 percent",
+    "pressure-difference 2.6/2.7 percent interpreted as solver validation"
+  ],
+  "pending_comment": "R1.9a: directly comparing pressure differences requires matched geometry.",
+  "manuscript_replaced": false,
+  "solver_modified": false,
+  "production_runs_launched": false,
+  "protected_sha256": {
+    "cpc_new_CPCstyle_CPC_v4.tex": "d1df9d69979602f3900a986d2f72f93d25d8e297e1a536592c93855dfedd5fc8",
+    "inputs/pointwise_sources/cone/surface_geometry_pressure.npz": "6936dc536534770cd7f128a13b6fa350d00690677eb3933271bfd272a5759e22",
+    "results/pointwise_short/plot_curves.npz": "03fd7d82c5e45553b0c17024810f60ef7677989753cc2de4e1f1ff13d7b5c924",
+    "inputs/reference_reextraction/li2008_figure3.png": "f4c9f789d33f2b1bfd1fb25db83009e716535d310e7c7526135d132a15461470",
+    "Figure/mesh_M6A1.png": "de9df5bb3864e80498807c156915a3677108090756f8edf743cbcf9805d12a66",
+    "Figure/Contour_M6A1.png": "80e4464f3e3f815646c2e7fa791bb5631df94bf0d71446466820be2f73425567"
+  },
+  "decision": "Do not shift reference curves or alter CFD data to remove a geometry difference. Keep original images as qualitative context; recover/compute matched 5-degree data before making validation claims."
+}

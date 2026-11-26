@@ -1,0 +1,63 @@
+{
+  "status": "PRIMARY_DATA_VISUALLY_REVIEWED",
+  "metrics": {
+    "leeward": {
+      "N": 61,
+      "MAE": 0.181721275150916,
+      "RMS": 0.21346447708285016,
+      "RRE_percent": 0.4813310890705422,
+      "max_abs": 0.3224553851005729
+    },
+    "windward": {
+      "N": 61,
+      "MAE": 0.20323299450435364,
+      "RMS": 0.24467425770206055,
+      "RRE_percent": 0.5522483407981019,
+      "max_abs": 0.3660547060910653
+    },
+    "asymmetry": {
+      "N": 61,
+      "MAE": 0.029959351816448536,
+      "RMS": 0.03588283493200887,
+      "RRE_percent": 2.639856398471679,
+      "max_abs": 0.07908577085353441,
+      "RRE_source_fit_sensitivity_percent": [
+        2.6514043759270653,
+        2.639856398471679,
+        2.5591691951570925
+      ]
+    },
+    "normalized_heatflux": {
+      "N": 87,
+      "MAE": 0.005684924432122442,
+      "RMS": 0.00682095058531048,
+      "RRE_percent": 0.7842669702981279,
+      "max_abs": 0.011807138920742477
+    }
+  },
+  "temperature_registration": {
+    "flow_axis_pixel_y": 639.9065523569701,
+    "flow_axis_pixel_x_reference": 50.0,
+    "flow_axis_slope": 0.006110811424830693,
+    "outlet_shear": -0.00939909327553388,
+    "outlet_intercept": 352.0941380403959,
+    "x_pixels_per_radius": 230.0843106057553,
+    "y_pixels_per_radius": 227.82934753591337,
+    "policy": "One source-only affine calibration from wall/outlet stroke centrelines and stagnation axis; no individual temperature contour alignment.",
+    "transform": "X=1+(px-outlet_shear*py-outlet_intercept)/rx;Y=(axis50+axis_slope*(px-50)-py)/ry"
+  },
+  "cone_comparison_grid": "61 uniformly spaced evaluation stations,0.05 to3.05; interpolated line comparison, not61 independent measurements",
+  "source_curve": "Solid Li2008 Fig3 curves, each panel calibrated independently from labeled major ticks; each pressure line reconstructed independently before subtraction",
+  "pressure_difference_display": "Unfiltered present differences on their original shared physical stations; reference differences from independently reconstructed pressure lines, not a filtered difference curve",
+  "cone_source_graphical_allowance": {
+    "rule": "Two source pixels per pressure line; sum of the two allowances for subtraction, not statistical or experimental uncertainty",
+    "value": 0.21698177728878232
+  },
+  "heat_normalization": "Each numerical profile uses its own stagnation value; published experimental markers use the same spectral-reference stagnation scale as the published numerical profile.",
+  "heat_scope": "Angular heat-transfer profile comparison. Absolute reference radius is unconfirmed; no absolute heat-flux error is claimed.",
+  "old_18p42_asymmetry_result": "WITHDRAWN:coarse legacy digitization is inadequate for subtracting nearly coincident pressures",
+  "source_reading_precision_is_not_experimental_uncertainty": true,
+  "original_cylinder_0147_table_changed": false,
+  "production_runs_launched": false,
+  "temperature_registration_note": "Source wall/outlet stroke centrelines; all source pixels and all computed values unchanged."
+}

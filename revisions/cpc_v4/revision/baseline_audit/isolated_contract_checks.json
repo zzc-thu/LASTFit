@@ -1,0 +1,61 @@
+{
+  "scope": "Read-only selected-commit input comparison and isolated algebra. No solver compiled/run; no Taylor-test or convergence result.",
+  "compact_flow_record_counts": {
+    "NS": 1,
+    "LNS": 4
+  },
+  "compact_flow_record_bytes": {
+    "NS": [
+      2484720
+    ],
+    "LNS": [
+      2484720,
+      496944,
+      496944,
+      496944
+    ]
+  },
+  "compact_baseflow_records": [
+    {
+      "record": 1,
+      "field": "Ucons",
+      "owned_finite_a": true,
+      "owned_finite_b": true,
+      "max_absolute_difference": 5.471179065352771e-13,
+      "relative_L2_difference": 2.8425306751978624e-15
+    }
+  ],
+  "compact_primitive_bounds": [
+    {
+      "label": "NS_seed",
+      "min_density": 1.2475683438307446,
+      "min_pressure": 0.06869443036636129,
+      "interior_finite": true
+    },
+    {
+      "label": "LNS_base",
+      "min_density": 1.247568343830738,
+      "min_pressure": 0.0686944303663586,
+      "interior_finite": true
+    }
+  ],
+  "polar_stencil_counterexample": {
+    "function": "f(r)=r^6 (even scalar continuation), first owned point r=1/2, computational spacing 1",
+    "NS_ModelType_2_3_4_upwind": -5.8125,
+    "active_tangent_left_closure": -311.8125,
+    "difference": -306.0,
+    "conclusion": "Different discrete stencils; both use the exact supplied coefficients. This is not a statement about resolved-grid accuracy."
+  },
+  "outlet_relaxation": {
+    "M": 6,
+    "gamma": 1.4,
+    "p_inf": 0.01984126984126984,
+    "target_in_code": 0.9999999999999999,
+    "target_ratio": 50.4,
+    "example_local_normal_mach": 0.3,
+    "pressure_at_far_field": 0.01984126984126984,
+    "example_L5_at_p_equals_pinf": -0.2229861111111111,
+    "pressure_derivative_of_relaxation": 0.2275,
+    "scope": "Direct evaluation of the baseline scalar relaxation expression, not a full boundary or flow-field run."
+  }
+}

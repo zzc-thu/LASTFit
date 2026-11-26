@@ -1,0 +1,304 @@
+{
+  "status": "AWAITING_SOURCE_OVERLAY_QA",
+  "source_sha256": "8026e6ea2c72bb837c58db322192accbbbb57ec92b11550d84fab45ef9adc5c6",
+  "base_sha256": "4312e3c7bf0d239d2ce725b4f561cfa3c93697ebae87d8b8c1a6f3181627ec54",
+  "source": "Zhong (1998), Figure16 lower numerical half",
+  "branches": [
+    {
+      "name": "5.25_upper_return",
+      "key": "segment_000",
+      "reverse": true,
+      "start": 280,
+      "end": 340,
+      "edge": "bottom",
+      "anchors": [
+        [
+          280,
+          867.5
+        ],
+        [
+          292,
+          869.5
+        ],
+        [
+          306,
+          872.5
+        ],
+        [
+          322,
+          874.5
+        ],
+        [
+          338,
+          875.5
+        ]
+      ],
+      "measured_columns": 58,
+      "isolated_columns": 37,
+      "visible_edge_columns": 21,
+      "interpolated_columns": [
+        311,
+        312,
+        313
+      ],
+      "pieces": 1
+    },
+    {
+      "name": "5.00_upper_return",
+      "key": "segment_002",
+      "reverse": true,
+      "start": 292,
+      "end": 340,
+      "edge": "top",
+      "anchors": [
+        [
+          292,
+          876.5
+        ],
+        [
+          308,
+          879
+        ],
+        [
+          320,
+          880
+        ],
+        [
+          334,
+          881.5
+        ],
+        [
+          338,
+          881.5
+        ]
+      ],
+      "measured_columns": 32,
+      "isolated_columns": 23,
+      "visible_edge_columns": 9,
+      "interpolated_columns": [
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321
+      ],
+      "pieces": 1
+    },
+    {
+      "name": "4.75_upper_return",
+      "key": "segment_014",
+      "reverse": true,
+      "start": 300,
+      "end": 340,
+      "edge": "bottom",
+      "anchors": [
+        [
+          300,
+          886
+        ],
+        [
+          308,
+          886
+        ],
+        [
+          320,
+          885.5
+        ],
+        [
+          332,
+          886.5
+        ],
+        [
+          338,
+          886.5
+        ]
+      ],
+      "measured_columns": 24,
+      "isolated_columns": 15,
+      "visible_edge_columns": 9,
+      "interpolated_columns": [
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321
+      ],
+      "pieces": 1
+    },
+    {
+      "name": "4.75_lower_return",
+      "key": "segment_014",
+      "reverse": false,
+      "start": 329,
+      "end": 340,
+      "edge": "centre",
+      "anchors": [
+        [
+          329,
+          932
+        ],
+        [
+          332,
+          937
+        ],
+        [
+          336,
+          941.5
+        ],
+        [
+          340,
+          946.5
+        ]
+      ],
+      "measured_columns": 12,
+      "isolated_columns": 12,
+      "visible_edge_columns": 0,
+      "interpolated_columns": [],
+      "pieces": 1
+    }
+  ],
+  "readout_rule": "Native isolated run centres or visible-edge centres; source-only low-order interpolation across printed numerals and short ink contacts. Numeral 2 tail extended from its last clean tangent to the fixed source outlet.",
+  "source_annotations_excluded": [
+    [
+      38,
+      724,
+      61,
+      744
+    ],
+    [
+      128,
+      755,
+      149,
+      785
+    ],
+    [
+      145,
+      784,
+      166,
+      807
+    ],
+    [
+      156,
+      795,
+      179,
+      817
+    ],
+    [
+      168,
+      857,
+      187,
+      881
+    ],
+    [
+      154,
+      955,
+      180,
+      978
+    ],
+    [
+      243,
+      914,
+      262,
+      941
+    ],
+    [
+      277,
+      955,
+      301,
+      986
+    ],
+    [
+      321,
+      1000,
+      343,
+      1032
+    ],
+    [
+      332,
+      916,
+      347,
+      930
+    ]
+  ],
+  "source_components": 16,
+  "outlet_tangent_rays": false,
+  "computed_field_loaded": false,
+  "per_curve_alignment": false,
+  "global_registration_changed": false,
+  "paper_replaced": false,
+  "production_runs_launched": false,
+  "digit_2_reconstructed_tail": {
+    "branch": "4.50_lower_return_under_digit_2",
+    "native_clean_centres": [
+      [
+        326.0,
+        907.0
+      ],
+      [
+        327.0,
+        908.5
+      ],
+      [
+        328.0,
+        909.5
+      ],
+      [
+        329.0,
+        911.0
+      ]
+    ],
+    "rule": "Measured local tangent continued beneath the numeral to the fixed source outlet; a reconstructed segment, not a directly measured endpoint.",
+    "slope_dy_dx": 1.3000000000000635,
+    "estimated_outlet": [
+      343.3566131313236,
+      929.6135970707219
+    ],
+    "numeral_box": [
+      330,
+      909,
+      347,
+      931
+    ],
+    "computed_field_used": false
+  },
+  "source_numeral_exclusion_boxes": [
+    [
+      305,
+      877,
+      322,
+      892
+    ],
+    [
+      330,
+      909,
+      347,
+      931
+    ]
+  ],
+  "reconstructed_segments_are_not_direct_measurements": true,
+  "user_requested_local_interpolation": true
+}

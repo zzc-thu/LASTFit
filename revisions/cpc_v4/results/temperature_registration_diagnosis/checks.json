@@ -1,0 +1,75 @@
+{
+  "status": "PASS_COORDINATE_AND_POSITION_DIAGNOSTIC_ONLY",
+  "word_level_manuscript_revision_not_applicable_no_manuscript_changes": true,
+  "no_reference_curves_or_registrations_modified": true,
+  "computed_field_and_paper_hashes_unchanged": true,
+  "printed_level_checks": 7,
+  "frozen_sha256": {
+    "inputs\\reference_comparison\\zhong1998_figure16.png": "8026e6ea2c72bb837c58db322192accbbbb57ec92b11550d84fab45ef9adc5c6",
+    "cpc_new_CPCstyle_CPC_v4.tex": "79ec4f9c9318fc295494b951ffed0a39fd3f7a3bc908df033d8fc938436b59cb",
+    "output/pdf/manuscript_v4_reused_results.pdf": "8918ea828066fc06fe6a9e61f5bda8e933ecdb989dc6e1877f360679dfade07b",
+    "results/available_restart_audit/circular_cylinder_midspan.npz": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5"
+  },
+  "artifact_sha256": {
+    "figures_new\\short_completion\\temperature_registration_geometry_diagnosis.png": "549fd3c3a9f55fcb53e38010b5f7c5e8a8da03288e0b15fae51a4208835d2714",
+    "figures_new\\short_completion\\temperature_registration_position_diagnosis.png": "563274e86dd93f75c4f6bc8c2dd5f28e98da10536ed314f67a3f55a27b5b0878",
+    "figures_new\\short_completion\\temperature_registration_position_diagnosis.pdf": "d2142f9b26f7ae278efb17b643eeda2e49e56e9f24ed4083b62752831383134c",
+    "figures_new\\short_completion\\temperature_registration_raw_pixel_overlay.png": "2dbe97bb4dca2a7ec5a9b311142ed35984a73d88ba5ceae275568638899e97b0",
+    "figures_new\\short_completion\\temperature_registration_raw_pixel_overlay.pdf": "acf33a581a55363bc69dbcfb83cbacec4a628164c2e6b2d85238de939941ed7e",
+    "figures_new\\short_completion\\temperature_registration_raw_fullfield_overlay.png": "f107dd3b10434f3d9fb9c5a4a0557a70fc2f3b1d9d1d4cfb2d40a2251150af8c",
+    "figures_new\\short_completion\\temperature_registration_raw_fullfield_overlay.pdf": "b7759fe20ab60eec5ad308dd3b1b94356d7fe281c48cf116b9da7c3a6c8a1ed9"
+  },
+  "report_sha256": "bed3facc81002eedd4da2525d63c2ecbda686314760c79f16a1d0d9a3ac4ed91",
+  "outlet_position_decomposition": [
+    {
+      "level": 5.25,
+      "Kopriva_y": -1.0119918298063226,
+      "Kopriva_clear_centre_candidate_y": -1.0129255788571019,
+      "Zhong_y": -1.0271578658765692,
+      "Zhong_clear_centre_candidate_y": -1.0266927904432483,
+      "Present_y": -1.021343000723312,
+      "existing_reference_gap_R": 0.01516603607024658,
+      "clear_centre_candidate_gap_R": 0.013767211586146466,
+      "gap_removed_by_geometry_model_R": 0.001398824484100114,
+      "fraction_removed_by_geometry_model": 0.09223402065120968
+    },
+    {
+      "level": 5.0,
+      "Kopriva_y": -1.0360316620828567,
+      "Kopriva_clear_centre_candidate_y": -1.0370514882372583,
+      "Zhong_y": -1.0535410208557625,
+      "Zhong_clear_centre_candidate_y": -1.053030418334724,
+      "Present_y": -1.0467269350145942,
+      "existing_reference_gap_R": 0.017509358772905825,
+      "clear_centre_candidate_gap_R": 0.01597893009746576,
+      "gap_removed_by_geometry_model_R": 0.0015304286754400653,
+      "fraction_removed_by_geometry_model": 0.08740632340050439
+    },
+    {
+      "level": 4.75,
+      "Kopriva_y": -1.0576812040204076,
+      "Kopriva_clear_centre_candidate_y": -1.0587785485968715,
+      "Zhong_y": -1.074760289924116,
+      "Zhong_clear_centre_candidate_y": -1.0742130711786362,
+      "Present_y": -1.069223585068135,
+      "existing_reference_gap_R": 0.017079085903708435,
+      "clear_centre_candidate_gap_R": 0.015434522581764698,
+      "gap_removed_by_geometry_model_R": 0.0016445633219437372,
+      "fraction_removed_by_geometry_model": 0.09629106213387263
+    },
+    {
+      "level": 4.5,
+      "Kopriva_y": -1.0892814161460684,
+      "Kopriva_clear_centre_candidate_y": -1.0904919085474563,
+      "Zhong_y": -1.1060626332357382,
+      "Zhong_clear_centre_candidate_y": -1.1054613987923307,
+      "Present_y": -1.0978616549589046,
+      "existing_reference_gap_R": 0.01678121708966973,
+      "clear_centre_candidate_gap_R": 0.014969490244874484,
+      "gap_removed_by_geometry_model_R": 0.0018117268447952473,
+      "fraction_removed_by_geometry_model": 0.10796158795362462
+    }
+  ],
+  "numerical_vs_image_reproduction_origin_still_unresolved": true,
+  "plot_whiskers_are_geometry_sensitivity_only": true
+}

@@ -1,0 +1,35 @@
+{
+  "status": "PASS_NATURAL_OUTLET_DELIVERY",
+  "horizontal_graft_withdrawn": true,
+  "local_blue_curves_refitted": 3,
+  "other_reference_components_unchanged": 29,
+  "whole_curve_source_fit": true,
+  "exit_slope_not_fixed": true,
+  "source_overlay_visually_reviewed": true,
+  "fullfield_and_outlet_previews_reviewed": true,
+  "pdf_checks": {
+    "preview": {
+      "all_labels_present": true,
+      "no_text_clipping": true,
+      "fonts": [
+        "BCQQUB+TimesNewRomanPS-ItalicMT",
+        "BGDLSM+TimesNewRomanPSMT",
+        "CHBTSN+TimesNewRomanPSMT"
+      ]
+    },
+    "outlet": {
+      "all_labels_present": true,
+      "no_text_clipping": true,
+      "fonts": [
+        "BGPSTQ+TimesNewRomanPS-ItalicMT",
+        "CECFXM+TimesNewRomanPSMT",
+        "FKAJTO+TimesNewRomanPSMT"
+      ]
+    }
+  },
+  "editable_svg_text": true,
+  "source_data_saved": true,
+  "computed_values_unchanged": true,
+  "main_latex_and_pdf_unchanged": true,
+  "production_runs_launched": false
+}

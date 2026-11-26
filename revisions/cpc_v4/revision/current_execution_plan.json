@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-26",
+  "first_priority": "cylinder grid convergence",
+  "folder": "Long_Calculation_Cases/Optimized_20261126",
+  "cylinder_grids": [
+    [
+      51,
+      31,
+      20
+    ],
+    [
+      101,
+      61,
+      20
+    ],
+    [
+      201,
+      121,
+      20
+    ]
+  ],
+  "initial_state": "interpolated/repartitioned archived converged medium field; continue under current operator",
+  "queue": [
+    "A01_cylinder_G1",
+    "A02_cylinder_G2",
+    "A03_cylinder_G3",
+    "R1.8 cylinder cold timing and fixed-work scaling",
+    "HIFiRE common baseflow and three NS amplitudes plus one LNS"
+  ],
+  "optional_HIFiRE_grids": [
+    [
+      80,
+      76,
+      80
+    ],
+    [
+      112,
+      106,
+      112
+    ],
+    [
+      160,
+      151,
+      160
+    ]
+  ],
+  "production_authorized": true,
+  "production_started": true,
+  "production_converged": false,
+  "progress": "results/cylinder_grid_convergence_20261126/progress.json",
+  "external_research_job_paused_with_permission": true,
+  "frequency_frames_fft_modified": false
+}

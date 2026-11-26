@@ -1,0 +1,247 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "m1_move1_L1_np1",
+      "metric_identity_x": {
+        "rms": 2.4123643171671043e-15,
+        "max": 1.2351266515591626e-14
+      },
+      "metric_identity_y": {
+        "rms": 8.643787340466925e-16,
+        "max": 4.881614863866847e-15
+      },
+      "metric_identity_z": {
+        "rms": 7.766094269681778e-17,
+        "max": 5.28299526687511e-16
+      },
+      "time_GCL": {
+        "rms": 4.354837964776512e-17,
+        "max": 3.0994752600204977e-16
+      },
+      "cofactor_analytic_relative_error": {
+        "rms": 0.016218202938064082,
+        "max": 0.04183906822070121
+      },
+      "volume_analytic_relative_error": {
+        "rms": 0.021656396802756137,
+        "max": 0.06125121641459841
+      },
+      "grid_flux_analytic_error": {
+        "rms": 0.0003756756164991927,
+        "max": 0.0025653844584372317
+      },
+      "uniform_split_rhs": {
+        "rms": 1.1663314023188049e-15,
+        "max": 8.871497200956492e-15
+      },
+      "uniform_central_rhs": {
+        "rms": 7.294664122290291e-16,
+        "max": 8.907414193672916e-15
+      },
+      "metric_LF_dissipation": {
+        "rms": 9.284640088700084e-16,
+        "max": 5.2313758190198255e-15
+      },
+      "volume_time_five_point_error": {
+        "rms": 4.233948622307121e-12,
+        "max": 2.79388381118575e-11
+      },
+      "volume_time_derivative_error": {
+        "rms": 0.0,
+        "max": 0.0
+      },
+      "integrated_uniform_drift": {
+        "rms": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "case": "m1_move1_L1_np4",
+      "metric_identity_x": {
+        "rms": 2.4123643171671047e-15,
+        "max": 1.2351266515591626e-14
+      },
+      "metric_identity_y": {
+        "rms": 8.643787340466923e-16,
+        "max": 4.881614863866847e-15
+      },
+      "metric_identity_z": {
+        "rms": 7.766094269681772e-17,
+        "max": 5.28299526687511e-16
+      },
+      "time_GCL": {
+        "rms": 4.354837964776512e-17,
+        "max": 3.0994752600204977e-16
+      },
+      "cofactor_analytic_relative_error": {
+        "rms": 0.016218202938064086,
+        "max": 0.04183906822070121
+      },
+      "volume_analytic_relative_error": {
+        "rms": 0.021656396802756123,
+        "max": 0.06125121641459841
+      },
+      "grid_flux_analytic_error": {
+        "rms": 0.0003756756164991927,
+        "max": 0.0025653844584372317
+      },
+      "uniform_split_rhs": {
+        "rms": 1.2001106158336224e-15,
+        "max": 1.1628873014518855e-14
+      },
+      "uniform_central_rhs": {
+        "rms": 7.294664122290297e-16,
+        "max": 8.907414193672916e-15
+      },
+      "metric_LF_dissipation": {
+        "rms": 9.395623282304901e-16,
+        "max": 5.080190258902435e-15
+      },
+      "volume_time_five_point_error": {
+        "rms": 4.233948622307122e-12,
+        "max": 2.79388381118575e-11
+      },
+      "volume_time_derivative_error": {
+        "rms": 0.0,
+        "max": 0.0
+      },
+      "integrated_uniform_drift": {
+        "rms": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "case": "m4_move1_L1_np1",
+      "metric_identity_x": {
+        "rms": 2.4783085603970756e-15,
+        "max": 1.7082954240206347e-14
+      },
+      "metric_identity_y": {
+        "rms": 1.3725786421684106e-15,
+        "max": 1.5965489288422e-14
+      },
+      "metric_identity_z": {
+        "rms": 8.709715661190712e-16,
+        "max": 6.614649017547157e-15
+      },
+      "time_GCL": {
+        "rms": 5.317807240117575e-17,
+        "max": 3.095685651456564e-16
+      },
+      "cofactor_analytic_relative_error": {
+        "rms": 0.09493494460856133,
+        "max": 0.17053896438173083
+      },
+      "volume_analytic_relative_error": {
+        "rms": 0.09818489548022477,
+        "max": 0.21782467024648866
+      },
+      "grid_flux_analytic_error": {
+        "rms": 0.0023071293877151167,
+        "max": 0.013744658286732391
+      },
+      "uniform_split_rhs": {
+        "rms": 1.847315783308249e-15,
+        "max": 7.66627485744625e-14
+      },
+      "uniform_central_rhs": {
+        "rms": 7.36869993795732e-16,
+        "max": 8.373804961144944e-15
+      },
+      "metric_LF_dissipation": {
+        "rms": 1.690651712529813e-15,
+        "max": 7.332958559296413e-14
+      },
+      "volume_time_five_point_error": {
+        "rms": 1.1210246961700311e-11,
+        "max": 7.469930149226726e-11
+      },
+      "volume_time_derivative_error": {
+        "rms": 1.1737532761809554e-17,
+        "max": 2.1490513400262377e-16
+      },
+      "integrated_uniform_drift": {
+        "rms": 0.0,
+        "max": 0.0
+      }
+    },
+    {
+      "case": "m4_move1_L1_np4",
+      "metric_identity_x": {
+        "rms": 2.478308560397075e-15,
+        "max": 1.7082954240206347e-14
+      },
+      "metric_identity_y": {
+        "rms": 1.3725786421684098e-15,
+        "max": 1.5965489288422e-14
+      },
+      "metric_identity_z": {
+        "rms": 8.709715661190709e-16,
+        "max": 6.614649017547157e-15
+      },
+      "time_GCL": {
+        "rms": 5.317807240117579e-17,
+        "max": 3.095685651456564e-16
+      },
+      "cofactor_analytic_relative_error": {
+        "rms": 0.09493494460856124,
+        "max": 0.17053896438173083
+      },
+      "volume_analytic_relative_error": {
+        "rms": 0.09818489548022465,
+        "max": 0.21782467024648866
+      },
+      "grid_flux_analytic_error": {
+        "rms": 0.0023071293877151154,
+        "max": 0.013744658286732391
+      },
+      "uniform_split_rhs": {
+        "rms": 1.8473157833082485e-15,
+        "max": 7.66627485744625e-14
+      },
+      "uniform_central_rhs": {
+        "rms": 7.368699937957318e-16,
+        "max": 8.373804961144944e-15
+      },
+      "metric_LF_dissipation": {
+        "rms": 1.690651712529812e-15,
+        "max": 7.332958559296413e-14
+      },
+      "volume_time_five_point_error": {
+        "rms": 1.1210246961700295e-11,
+        "max": 7.469930149226726e-11
+      },
+      "volume_time_derivative_error": {
+        "rms": 1.1737532761809551e-17,
+        "max": 2.1490513400262377e-16
+      },
+      "integrated_uniform_drift": {
+        "rms": 0.0,
+        "max": 0.0
+      }
+    }
+  ],
+  "MPI_comparisons": [
+    {
+      "model": 1,
+      "field": "initial_rhs.bin",
+      "max_abs": 5.2444718645282204e-15
+    },
+    {
+      "model": 1,
+      "field": "final_drift.bin",
+      "max_abs": 0.0
+    },
+    {
+      "model": 4,
+      "field": "initial_rhs.bin",
+      "max_abs": 0.0
+    },
+    {
+      "model": 4,
+      "field": "final_drift.bin",
+      "max_abs": 0.0
+    }
+  ]
+}

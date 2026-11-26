@@ -1,0 +1,12 @@
+﻿case,目的,网格,ranks,共同基流,状态
+A01_cylinder_G1,圆柱三网格 G1 稳态,51×31×20,4,独立稳态,未启动
+A02_cylinder_G2,圆柱三网格 G2 稳态,101×61×20,8,独立稳态,未启动
+A03_cylinder_G3,圆柱三网格 G3 稳态,201×121×20,4,独立稳态,未启动
+B01_parabola_baseflow,紧凑抛物前缘共同基流,81×51×8,1,独立稳态,未启动
+B02_parabola_NS_eps5.00e-04,抛物前缘 NS ε=0.0005,81×51×8,1,B01_parabola_baseflow,未启动
+B03_parabola_NS_eps2.50e-04,抛物前缘 NS ε=0.00025,81×51×8,1,B01_parabola_baseflow,未启动
+B04_parabola_NS_eps1.25e-04,抛物前缘 NS ε=0.000125,81×51×8,1,B01_parabola_baseflow,未启动
+B05_parabola_LNS,抛物前缘 LNS 参考响应,81×51×8,1,B01_parabola_baseflow,未启动
+C01_cone3D_baseflow,攻角1°钝锥三维共同基流,120×151×40,8,独立稳态,未启动
+C02_cone3D_NS,有攻角钝锥三维 NS,120×151×40,8,C01_cone3D_baseflow,未启动
+C03_cone3D_LNS,有攻角钝锥三维 LNS,120×151×40,8,C01_cone3D_baseflow,未启动

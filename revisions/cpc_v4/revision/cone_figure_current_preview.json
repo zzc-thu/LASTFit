@@ -1,0 +1,19 @@
+{
+  "preview_only": true,
+  "original_preview": "figures_new/cone_review_preview/cone_original_restored_preview.png",
+  "diagnostic_preview": "figures_new/cone_review_preview/cone_pressure_correspondence_diagnostic.png",
+  "source_overlay": "figures_new/cone_review_preview/Li2008_figure3_fullrange_trace_overlay.png",
+  "audit": "results/cone_reference_correspondence/audit.json",
+  "status": "GEOMETRY_MISMATCH_CONFIRMED_PREVIEW_ONLY",
+  "matched_geometry_validation_pending": true,
+  "original_figure_paper_replaced": true,
+  "original_figure_page": 27,
+  "second_figure_paper_replaced": true,
+  "manuscript": "output/pdf/manuscript_v4_nose_domain_revision.pdf",
+  "search_report": "results/five_degree_cone_search/搜索结论_中文.md",
+  "five_degree_comparison_preview": "figures_new/five_degree_deep_search/recovered_nose5_vs_Li2008.png",
+  "five_degree_comparison_report": "results/five_degree_deep_search/recovered_nose5_30x101x40/comparison_report.json",
+  "deep_search_report": "results/five_degree_deep_search/扩大搜索结论_中文.md",
+  "second_figure": "figures_new/five_degree_deep_search/recovered_nose5_vs_Li2008.pdf",
+  "second_figure_page": 29
+}

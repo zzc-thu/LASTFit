@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scope": "Raw checkpoint boundary projection catches deliberately perturbed copied wall; independent DOFs exclude algebraic boundary PDE rows while raw maxima remain reported.",
+  "baseline_projection_change": 1.427467262388606e-15,
+  "negative_control_projection_change": 0.00035216888288984997,
+  "negative_control_is_production": false,
+  "acceptance_probe_sha256": "f59398b2d556bcef1dd7424554e42dc446e0ed721991430a75e51afbfcbf0991",
+  "probe_source_sha256": "b89626af8360d52887cb35b552a7d710889de0e1f78b6c4160563bdc1fb02af5"
+}

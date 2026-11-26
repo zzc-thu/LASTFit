@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "captured_utc": "2026-11-26T16:02:01.111938+00:00",
+  "scope": "All manifest files tracked; current production source, tests/tools, every case configuration/source ZIP/hash manifest and binary, plus paper snapshot verified against staged Git blobs. No new production convergence implied.",
+  "baseline": "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+  "branch": "revision/cpc-v4-nose-20261126",
+  "manifest_file_count": 5086,
+  "key_staged_files_checked": 239,
+  "unique_key_blobs_checked": 177,
+  "private_runtime_caches_and_external_pause_receipts_excluded": true,
+  "three_grid_convergence_claimed": false
+}

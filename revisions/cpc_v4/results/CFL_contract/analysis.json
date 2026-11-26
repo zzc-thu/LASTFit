@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "m1_np1",
+      "dt": 0.0011079892279193303,
+      "min_advective_margin_xi": 2.425984585658429,
+      "min_advective_margin_eta": 20.878531039173716,
+      "min_advective_margin_zeta": 3.901823938806615,
+      "max_reported_CFL": 0.15
+    },
+    {
+      "case": "m1_np4",
+      "dt": 0.00110798922791933,
+      "min_advective_margin_xi": 2.4259845856584326,
+      "min_advective_margin_eta": 20.878531039173716,
+      "min_advective_margin_zeta": 3.901823938806615,
+      "max_reported_CFL": 0.15
+    },
+    {
+      "case": "m4_np1",
+      "dt": 2.653402083478733e-05,
+      "min_advective_margin_xi": 0.7628451903344624,
+      "min_advective_margin_eta": 12.746857292759039,
+      "min_advective_margin_zeta": 0.17506231875764333,
+      "max_reported_CFL": 0.15
+    },
+    {
+      "case": "m4_np4",
+      "dt": 2.653402083478733e-05,
+      "min_advective_margin_xi": 0.7628451903344624,
+      "min_advective_margin_eta": 12.746857292759039,
+      "min_advective_margin_zeta": 0.17506231875764333,
+      "max_reported_CFL": 0.15
+    }
+  ]
+}

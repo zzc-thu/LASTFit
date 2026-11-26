@@ -1,0 +1,76 @@
+{
+  "source": "Locked dd59 example/circular_cylinder/restart",
+  "grid": [
+    101,
+    61,
+    20
+  ],
+  "partition": [
+    4,
+    2
+  ],
+  "midspan_plane_one_based": 10,
+  "wall_T_ratio": 5.29,
+  "source_Tinf_K": 39.67,
+  "source_Twall_K": 209.85430000000002,
+  "stagnation_standoff_over_R": 0.48546629489582643,
+  "stagnation_max_T_ratio": 7.544920564295218,
+  "shock_T_ratio": 7.324389270242829,
+  "source_npz_sha256": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5",
+  "original_pressure_figure_or_0147_table_changed": false,
+  "production_flow_recomputed": false,
+  "assets": [
+    {
+      "name": "cylinder_temperature_archive",
+      "printed_style": {
+        "paper_fraction": 0.47,
+        "canvas_width_in": 3.6,
+        "print_scale": 0.8223972003499562,
+        "final_points": {
+          "axis_pt": 11.062031880161323,
+          "tick_pt": 8.407144228922606,
+          "legend_pt": 8.407144228922606,
+          "title_pt": 10.177069329748416,
+          "line_pt": 0.9,
+          "axes_pt": 0.65,
+          "grid_pt": 0.35,
+          "marker_pt": 3.2
+        }
+      },
+      "png_sha256": "8c6123bdc9eba488e5c68c754337ec9ecc937dc25843415d8a0d1c95089ee018"
+    },
+    {
+      "name": "cylinder_temperature_derivatives",
+      "printed_style": {
+        "paper_fraction": 0.98,
+        "canvas_width_in": 11.4,
+        "print_scale": 0.5415112584611135,
+        "final_points": {
+          "axis_pt": 11.062031880161323,
+          "tick_pt": 8.407144228922606,
+          "legend_pt": 8.407144228922606,
+          "title_pt": 10.177069329748416,
+          "line_pt": 0.9,
+          "axes_pt": 0.65,
+          "grid_pt": 0.35,
+          "marker_pt": 3.2
+        }
+      },
+      "png_sha256": "d8b28b56fe99186f0c34d20688fc31802ab185aa70474677dba207e7229ed0fb"
+    }
+  ],
+  "derivative_postprocessing": {
+    "coordinate": "h/R",
+    "temperature": "T/Tinfty",
+    "polynomial_degree": 5,
+    "neighbors": 7,
+    "endpoint_rule": "shifted one-sided seven-point sets",
+    "sampling": "all original 61 wall-normal points; no additional filtering or removed samples",
+    "scope": "Postprocessing smoothness diagnostics, not external temperature-curve validation or an independent PDE convergence test.",
+    "analytic_cubic_max_abs_error": 6.394884621840902e-14,
+    "seven_vs_nine_point_relative_max_sensitivity": [
+      6.713987832845623e-05,
+      0.00249569395417036
+    ]
+  }
+}

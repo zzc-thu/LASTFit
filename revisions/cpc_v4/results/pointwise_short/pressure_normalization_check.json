@@ -1,0 +1,6 @@
+{
+  "normalization_factor": 315,
+  "maximum_absolute_pressure_discrepancy": 0.0004023599999953831,
+  "maximum_pressure_scaled_discrepancy": 1.365777519269728e-06,
+  "explanation": "Archived plotted pressure is solver p multiplied by gamma M^2; csv stored with reduced decimal precision."
+}

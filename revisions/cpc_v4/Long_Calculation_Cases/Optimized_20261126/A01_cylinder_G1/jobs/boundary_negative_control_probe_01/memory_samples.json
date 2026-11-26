@@ -1,0 +1,31 @@
+[
+  {
+    "elapsed": 0.046999999962281436,
+    "rank_working_set": 0,
+    "rank_private_bytes": 0,
+    "processes": []
+  },
+  {
+    "elapsed": 2.0939999999827705,
+    "rank_working_set": 492654592,
+    "rank_private_bytes": 2196791296,
+    "processes": [
+      {
+        "pid": 21468,
+        "parent": 35856,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\boundary_negative_control_probe_01\\steady_acceptance_probe.exe",
+        "working_set": 250118144,
+        "private_bytes": 1102045184,
+        "peak_working_set": 250118144
+      },
+      {
+        "pid": 35852,
+        "parent": 35856,
+        "path": "F:\\article\\博士\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\boundary_negative_control_probe_01\\steady_acceptance_probe.exe",
+        "working_set": 242536448,
+        "private_bytes": 1094746112,
+        "peak_working_set": 242536448
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+﻿{
+    "name":  "model4_adiabatic_np1",
+    "np":  1,
+    "twall":  -1,
+    "high":  0,
+    "model":  4,
+    "scheme":  5
+}

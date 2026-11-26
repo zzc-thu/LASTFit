@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "levels": 14,
+  "reference_vector_components": 17,
+  "source_geometry_registration_unchanged": false,
+  "common_display_limits": {
+    "x": [
+      -0.54,
+      1.0
+    ],
+    "y": [
+      -2.7,
+      0.0
+    ]
+  },
+  "annotation_gaps_reconstructed_from_reference_only": 6,
+  "merged_nearwall_bands_not_completed_from_CFD": true,
+  "vector_pdf_bitmap_count": 0,
+  "source_image_and_field_hashes_verified": true,
+  "production_runs_launched": false,
+  "post_stitch_fit_max_relative_to_traced_vectors_pixels": 1.4383554468243411,
+  "native_ink_support_check": {
+    "samples": 1445,
+    "fraction_within_one_source_pixel": 0.995847750865052,
+    "max_distance_to_source_ink_pixels": 1.3113831593344296,
+    "note": "Excludes printed labels; nearest original ink support, not uncertainty of an identified contour level."
+  },
+  "reference_pixel_vectors_unchanged": true,
+  "computed_field_unchanged": true,
+  "registration_correction": "Use wall/outlet stroke centrelines instead of inner wall edge and outlet edge; fit source geometry only",
+  "centreline_fit_rms_source_pixels": {
+    "wall_centres": 0.3758499977197061,
+    "inner_edge_offset_model": 0.5168620313197314,
+    "axis": 0.3837084508325744,
+    "outlet": 0.18977984995804695
+  }
+}

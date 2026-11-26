@@ -1,0 +1,175 @@
+{
+  "status": "PASS_SOURCE_POSITION_PREVIEW_WITH_VISIBLE_RECONSTRUCTION",
+  "upper_source_position_checks": [
+    {
+      "level": 7.25,
+      "readable_position_max_pixels": 0.8136573709893163,
+      "readable_position_rms_pixels": 0.2938792971617922,
+      "correction_max_pixels": 0.19424252081103785
+    },
+    {
+      "level": 7.0,
+      "readable_position_max_pixels": 0.6677119452793705,
+      "readable_position_rms_pixels": 0.23025750034885806,
+      "correction_max_pixels": 0.13486939455891714
+    },
+    {
+      "level": 6.75,
+      "readable_position_max_pixels": 0.6260355385556037,
+      "readable_position_rms_pixels": 0.25422740563593055,
+      "correction_max_pixels": 0.17570508616781502
+    },
+    {
+      "level": 6.5,
+      "readable_position_max_pixels": 0.8796905602500963,
+      "readable_position_rms_pixels": 0.2740101339300327,
+      "correction_max_pixels": 0.2612758640302275
+    },
+    {
+      "level": 6.25,
+      "readable_position_max_pixels": 0.8155638185631209,
+      "readable_position_rms_pixels": 0.30527046493833443,
+      "correction_max_pixels": 0.1679342692157273
+    },
+    {
+      "level": 6.0,
+      "readable_position_max_pixels": 0.7499432234000021,
+      "readable_position_rms_pixels": 0.2527611002963536,
+      "correction_max_pixels": 0.20173800089251007
+    },
+    {
+      "level": 5.75,
+      "readable_position_max_pixels": 0.6480324605682943,
+      "readable_position_rms_pixels": 0.23441040377688624,
+      "correction_max_pixels": 0.3661740911019028
+    },
+    {
+      "level": 5.5,
+      "readable_position_max_pixels": 1.1170903958984275,
+      "readable_position_rms_pixels": 0.2965940741958625,
+      "correction_max_pixels": 1.4356640821268545
+    }
+  ],
+  "lower_clear_overlap_position_checks": [
+    {
+      "level": 6.75,
+      "relative_source_radius_offset": -0.002083504166755068,
+      "readable_lower_position_max_pixels": 0.6683654473165355,
+      "readable_lower_position_rms_pixels": 0.36372608674519213,
+      "offset_source_samples": 19,
+      "inferred_interval_not_independent_validation": true
+    },
+    {
+      "level": 6.5,
+      "relative_source_radius_offset": -0.001808546434144298,
+      "readable_lower_position_max_pixels": 0.854129903327234,
+      "readable_lower_position_rms_pixels": 0.3333469395851666,
+      "offset_source_samples": 22,
+      "inferred_interval_not_independent_validation": true
+    },
+    {
+      "level": 6.25,
+      "relative_source_radius_offset": -0.0030032128478176823,
+      "readable_lower_position_max_pixels": 0.5436186576654147,
+      "readable_lower_position_rms_pixels": 0.22335211598841778,
+      "offset_source_samples": 17,
+      "inferred_interval_not_independent_validation": true
+    },
+    {
+      "level": 6.0,
+      "relative_source_radius_offset": -0.0008604958709613753,
+      "readable_lower_position_max_pixels": 0.5228658578115063,
+      "readable_lower_position_rms_pixels": 0.23525782319325153,
+      "offset_source_samples": 14,
+      "inferred_interval_not_independent_validation": true
+    }
+  ],
+  "unchanged_components": 20,
+  "preserved_body_intervals": [
+    {
+      "reference": "Kopriva",
+      "level": 7.0,
+      "unchanged_body_points": 305
+    },
+    {
+      "reference": "Kopriva",
+      "level": 6.75,
+      "unchanged_body_points": 345
+    },
+    {
+      "reference": "Kopriva",
+      "level": 7.25,
+      "unchanged_body_points": 210
+    },
+    {
+      "reference": "Kopriva",
+      "level": 5.5,
+      "unchanged_body_points": 665
+    },
+    {
+      "reference": "Kopriva",
+      "level": 5.75,
+      "unchanged_body_points": 622
+    },
+    {
+      "reference": "Kopriva",
+      "level": 6.0,
+      "unchanged_body_points": 530
+    },
+    {
+      "reference": "Kopriva",
+      "level": 6.5,
+      "unchanged_body_points": 379
+    },
+    {
+      "reference": "Kopriva",
+      "level": 6.25,
+      "unchanged_body_points": 423
+    },
+    {
+      "reference": "Zhong",
+      "level": 6.25,
+      "unchanged_body_points": 499
+    },
+    {
+      "reference": "Zhong",
+      "level": 6.5,
+      "unchanged_body_points": 375
+    },
+    {
+      "reference": "Zhong",
+      "level": 6.0,
+      "unchanged_body_points": 526
+    },
+    {
+      "reference": "Zhong",
+      "level": 6.75,
+      "unchanged_body_points": 367
+    }
+  ],
+  "source_and_paper_sha256": {
+    "inputs/reference_comparison/zhong1998_figure16.png": "8026e6ea2c72bb837c58db322192accbbbb57ec92b11550d84fab45ef9adc5c6",
+    "results/available_restart_audit/circular_cylinder_midspan.npz": "06aae50e0e2667447deb765407c6b6ffc3ece4f4fa8f6bf912accf6303bbbca5",
+    "cpc_new_CPCstyle_CPC_v4.tex": "79ec4f9c9318fc295494b951ffed0a39fd3f7a3bc908df033d8fc938436b59cb",
+    "output/pdf/manuscript_v4_reused_results.pdf": "8918ea828066fc06fe6a9e61f5bda8e933ecdb989dc6e1877f360679dfade07b"
+  },
+  "export_sha256": {
+    "figures_new\\short_completion\\cylinder_temperature_threeway_whole_nearwall_preview.png": "e88d5332eb79d3fc36605b0f7aff88f1de1df05c120057aa58c846db4f41689a",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_whole_nearwall_preview.pdf": "c253575c9594966e8fea8350e4e6e6c23a3d092ab5c74be27e2329a55e86a6f2",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_whole_nearwall_preview.svg": "9e9d50bb6850df47fe2dd0b3488de8cdc206feb08ea5e9e225feb139362ef364",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_whole_nearwall_outlet.png": "df55eed3cd83ea8412984c0bbcabe095d3074b7406348557219d057e0bf05c71",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_whole_nearwall_outlet.pdf": "0012a6539a28d551e868a72099a49b65055627909cd05d9e0f5c09327e26583b",
+    "figures_new\\short_completion\\cylinder_temperature_threeway_whole_nearwall_outlet.svg": "d3b50e215ec4b71d847f804135a0a5162f990b88e0e8916e2c37e5f77b215327",
+    "figures_new\\short_completion\\cylinder_temperature_wall_whole_nearwall.png": "8d6af289a2e8ab2104109046dd70c543c83d6350f492cd72032c9bb45d7390cf",
+    "figures_new\\short_completion\\cylinder_temperature_wall_whole_nearwall.pdf": "24a3a9ace40d0068271feb48e104fdf917f601282156272d35805be4442627fe",
+    "figures_new\\short_completion\\cylinder_temperature_wall_whole_nearwall.svg": "6ce527f250e6aee49c42d8cf035eff584224a5ae0ab171a39e43b8c83808b276",
+    "figures_new\\short_completion\\cylinder_temperature_shock_whole_nearwall.png": "19ab474ec632c919487ad9a7ae572577b9b408b67923be17817502005bb9d4f1",
+    "figures_new\\short_completion\\cylinder_temperature_shock_whole_nearwall.pdf": "75b82cb5f370f65f3f0695a30637c4f883aaa9aa35e8e74fb5f0e210ba4a8c5d",
+    "figures_new\\short_completion\\cylinder_temperature_shock_whole_nearwall.svg": "e55550dc483146c028860f7f9054124ca2487120a40ed90f266a7cbb388ff592"
+  },
+  "source_csv_sha256": "905df65043cc002a0ac6a59f2201c3443f04696cf15adbdb8703458e7c565e91",
+  "pale_segments_are_explicitly_inferred": true,
+  "paired_source_gaps_not_independent_reference_validation": true,
+  "computed_solution_used_for_reference_positions": false,
+  "paper_replaced": false
+}

@@ -1,0 +1,106 @@
+{
+  "status": "PLOTTED_FOR_REVIEW_NOT_REPLACED_IN_PAPER",
+  "code_baseline": "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+  "source_field": "code/LASTFit_dd59ee8e59a3_baseline/example/blunt_cone_aoa1/output/Result_00000002.pvts",
+  "geometry_deg": 5,
+  "pressure_normalization": 50.39999999999999,
+  "wall_columns_zero_based": {
+    "leeward": 0,
+    "windward": 20
+  },
+  "native_points": 120,
+  "comparison_grid": {
+    "N": 61,
+    "range": [
+      0.05,
+      3.05
+    ],
+    "purpose": "Same 61 evaluation stations as previous Figure 9; interpolated values, not independent measurements."
+  },
+  "metrics": {
+    "leeward": {
+      "N": 61,
+      "MAE": 4.815863132227111,
+      "RMS": 5.66276492456702,
+      "range_relative_RMS_percent": 12.770279437989508,
+      "max_abs_difference": 9.751582105510167
+    },
+    "windward": {
+      "N": 61,
+      "MAE": 4.402392387983967,
+      "RMS": 5.257087928616863,
+      "range_relative_RMS_percent": 11.865996843763954,
+      "max_abs_difference": 9.42989325564114
+    },
+    "wind_minus_lee": {
+      "N": 61,
+      "MAE": 0.41347074424314434,
+      "RMS": 0.46114527564406516,
+      "range_relative_RMS_percent": 33.92589677837488,
+      "max_abs_difference": 0.8297244775508084
+    }
+  },
+  "nose_at_same_readable_station": {
+    "leeward": {
+      "s_over_rn": 0.02809599102326161,
+      "candidate": 56.09825815263832,
+      "reference": 46.872668693429745,
+      "relative_difference_percent": 19.682236399955077
+    },
+    "windward": {
+      "s_over_rn": 0.02809599102326161,
+      "candidate": 56.16231635636546,
+      "reference": 46.970543300281896,
+      "relative_difference_percent": 19.569228734104072
+    }
+  },
+  "pressure_difference_peaks": {
+    "candidate_difference": {
+      "value": 0.8353909492492662,
+      "s_over_rn": 0.5544505616395434
+    },
+    "reference_difference": {
+      "value": 1.5525601259723025,
+      "s_over_rn": 0.7119467037320357
+    },
+    "peak_difference_ratio": 0.5380731704197905
+  },
+  "style": {
+    "paper_fraction": 1,
+    "canvas_width_in": 7.0,
+    "print_scale": 0.8998875140607424,
+    "final_points": {
+      "axis_pt": 11.062031880161323,
+      "tick_pt": 8.407144228922606,
+      "legend_pt": 8.407144228922606,
+      "title_pt": 10.177069329748416,
+      "line_pt": 0.9,
+      "axes_pt": 0.65,
+      "grid_pt": 0.35,
+      "marker_pt": 3.2
+    }
+  },
+  "exports_sha256": {
+    "figures_new/five_degree_comparison_preview/five_degree_vs_Li2008.pdf": "1b49bf5f3bf0b48e18798c27d30666bd9a2e564f4b8923cb840bd1c588d20eb9",
+    "figures_new/five_degree_comparison_preview/five_degree_vs_Li2008.svg": "b0c0a97317d02fdce54e2edba3bd31214047c949656d5d339c561016e660a801",
+    "figures_new/five_degree_comparison_preview/five_degree_vs_Li2008.png": "daa2d1fc27f36f195cde21dd8a4a1b700f4c9807648d59db4beee8ea6c2b9749"
+  },
+  "protected_inputs_sha256": {
+    "cpc_new_CPCstyle_CPC_v4.tex": "6508f33f61436bc51e314e3eb51be4ee37e14f30ab8e8e2188ae4dd153496211",
+    "output/pdf/manuscript_v4_original_cone_restored.pdf": "085869983a602f0cec6286b13ad831bd9c43e7f302f9d77bb6d2a550dd402308",
+    "results/five_degree_cone_search/five_degree_wall_pressure_candidate.npz": "3fee5e0281589b98a22199c630a48a6815a733a75105321fbf0d7bb151a7cab0",
+    "results/cone_reference_correspondence/Li2008_leeward_fullrange.csv": "7cc94cfcef6d351f8045c950f3938a3445c08be3b08a07c4c6d74f60ceeb6cc5",
+    "results/cone_reference_correspondence/Li2008_windward_fullrange.csv": "ec870baee252f56930c3ff4d7fbb78ea48fb6153fadf3618601601b358aaab22"
+  },
+  "field_sources_verified": true,
+  "reference_source": "Li Figure 3 solid lines, left leeward/right windward",
+  "uncertainty_note": "Source reading precision is not experimental uncertainty; no confidence intervals or experimental error claimed.",
+  "assessment": "NOT_SUITABLE_AS_CURRENT_FIGURE9_VALIDATION_RESULT: visible pressure and asymmetry mismatches plus missing steady convergence record. The discrepancy alone does not establish its cause.",
+  "manuscript_modified": false,
+  "pdf_replaced": false,
+  "solver_executed": false,
+  "production_runs_launched": false,
+  "visual_review_status": "PASS",
+  "visual_review_scope": "Inspected the full three-panel PNG: all candidate pressures and asymmetry displayed without clipping; axes, labels, source identities and shared legend legible.",
+  "pdf_layout_check": "PASS"
+}

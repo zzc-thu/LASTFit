@@ -1,0 +1,5 @@
+{
+  "accepted": false,
+  "reason": "Physical radial metric ghost rows were zero before a linear finite extension was added. Native abort 92 correctly rejected nonfinite J.",
+  "old_results_preserved": true
+}

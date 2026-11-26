@@ -1,0 +1,35 @@
+{
+  "case_id": "A03_cylinder_G3",
+  "title": "圆柱三网格 G3 稳态",
+  "baseline": "dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13",
+  "review_ids": [
+    "R1.2"
+  ],
+  "task_ids": [
+    "R1.2"
+  ],
+  "grid": [
+    201,
+    121,
+    20
+  ],
+  "ranks": 4,
+  "baseflow_case": null,
+  "optional": false,
+  "status": "not_run",
+  "production_result_exists": false,
+  "requires_pilot": true,
+  "hard_holds": [
+    "长算按作者要求未启动；先核验本case网格/资源和真实RHS，完成短先导后再解除运行门槛。"
+  ],
+  "notes": "唯一空间收敛家族；表面/法向区间数逐层加倍，span维保留均匀周期20点。中网格旧场仅作续算初值。",
+  "config_source": "Long_Calculation_Cases\\L02_cylinder_L3_GMRES\\Config.cfg",
+  "source_config_sha256": "adc3befe3e36f33ed3c6d5eb54621ed74a825de2d63dbecdaec7d16bff17ce2c",
+  "source_zip_sha256": "0c4a979c43c99d112913714b702a7c3ca72f30228222ce7176dc3c285dd9af88",
+  "solver_sha256": "f4d07fd5f080e68258711f17183ef85b92acf344b70a4a1c02e1202d64b26337",
+  "probe_sha256": "81d8b01d92f63c4618ba666c31a370712be09dda03463a9038a7af63c0f4c0d2",
+  "math_parent": "LASTFit_implicit_repair; only Read_Para and Makefile differ in production sources",
+  "checked_build_not_performance": true,
+  "frequency_policy": "Historical forcing inputs, archived frames and FFT remain unchanged.",
+  "owned_domain_probe_scope": "Physical Q/RHS/J/shock quantities; unused exterior Q nonfinite count is reported separately"
+}

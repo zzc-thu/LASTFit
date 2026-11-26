@@ -1,0 +1,11 @@
+{
+  "scope": "Negative control for wall-constraint diagnostic, never a production initial guess",
+  "source": "F:\\article\\\u535a\u58eb\\cpc\\cpc_v4\\Long_Calculation_Cases\\Optimized_20261126\\A01_cylinder_G1\\jobs\\convergence_b00005_cfl2.744\\RESU",
+  "alteration": "Add 1e-3 to a single copied Cartesian momentum on j=1; source checkpoint untouched",
+  "files": {
+    "SF_Results00000.flowsfg": "8ffd38eae679265588b88e136a0469a589d1651853cf2f7fb03c8efa204635d3",
+    "SF_Results00000.shksfg": "5cb1999569c929d55d66bc8a218c1ac6b75fba3e22ef9da38398c54cf22c7eb0",
+    "SF_Results00001.flowsfg": "c44900188fdf2f247794615947d89e34940d08a82cd825be68971af20bcd65cb",
+    "SF_Results00001.shksfg": "f45c3585ba14b5fc0d6403b0ebd035088636b58910366f66d909a72028a91392"
+  }
+}

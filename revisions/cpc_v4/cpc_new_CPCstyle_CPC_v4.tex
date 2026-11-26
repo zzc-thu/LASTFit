@@ -1,0 +1,1643 @@
+% !TEX program = xelatex
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{pdflscape}
+\usepackage{subfigure}
+\usepackage{xcolor}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{10pt plus 2pt minus 2pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.78}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\newcommand\Real{\mbox{Re}}
+\newcommand\Imag{\mbox{Im}}
+\newcommand\Rey{\mbox{\textit{Re}}}
+\newcommand\Ma{\mbox{\textit{Ma}}}
+\newcommand\Prd{\mbox{\textit{Pr}}}
+\newcommand\Ec{\mbox{\textit{Ec}}}
+\newcommand\Sc{\mbox{\textit{Sc}}}
+
+
+% Revision convention requested by the author: lexical additions/replacements red; unchanged prose retains its color. Deletions are shown red-struck in the full comparison, not duplicated in this readable manuscript.
+\DeclareRobustCommand{\rev}[1]{{\color{red}\hypersetup{linkcolor=red,citecolor=red,urlcolor=red}#1}}
+\DeclareRobustCommand{\revdel}[1]{} % Deleted text is retained in source and shown red-struck in the comparison HTML.
+\newenvironment{revision}{\color{red}\hypersetup{linkcolor=red,citecolor=red,urlcolor=red}}{}
+\pdfstringdefDisableCommands{\def\rev#1{#1}}
+\setlength{\emergencystretch}{1em}
+
+% REVISION_VERIFIED[OUTLET_GCL] Shared repaired explicit/LNS path; native evidence in acceptance_gcl_04 and C02_repair/acceptance_03. Legacy production datasets and implicit solver acceptance remain separate.
+% REVISION_AUDITED[PARABOLA_RE] dd59 defines Re_Ref=6026.6; at L_ref=0.1 m this gives unit Re=60266 /m. Full production-grid configurations remain unlocated.
+% REVISION_AUDITED[HIFIRE_SCALE] L_ref=1 m is the geometry-consistent physical embedding; dd59 gives f0=687.01883768. Legacy exporter uses the finite-window FFT peak 666.66666667; bin spacing is 1/(N*dt_s). Existing data, figures and post-processing are frozen per author instruction on 2026-11-25. Actual production source revision, absolute time origin and E2/E3 configs remain unverified.
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{LASTFit Part I: A Three-Dimensional Shock-Fitting Solver for Perfect-Gas Hypersonic Base Flows and Receptivity}
+
+\author{Zhichao Zhu}
+\author{Youcheng Xi\corref{cor1}}
+\author{Song Fu}
+\cortext[cor1]{Corresponding author.}
+\affiliation{organization={School of Aerospace Engineering, Tsinghua University},
+            state={Beijing},
+            country={China}}
+
+\begin{abstract}
+Hypersonic stability and receptivity analyses require \rev{resolved} near-wall disturbances and their interaction with a moving bow shock. \rev{LASTFit} \rev{is} a three-dimensional Message Passing Interface (MPI)-parallel shock-fitting solver \rev{based} \rev{on} high-order finite differences. \rev{A} \rev{fitted} shock \rev{satisfies} the Rankine--Hugoniot relations\rev{,} \rev{and} \rev{its} \rev{height}, velocity, and acceleration are coupled to the flow \rev{field} and grid motion. \rev{The} \rev{software} \rev{includes} \rev{nonlinear} \rev{time-domain} \rev{acoustic} \rev{forcing} \rev{and} \rev{an} \rev{automatic-differentiation-based} \rev{linearized} \rev{Navier}\rev{-}\rev{-}\rev{Stokes} \rev{(}\rev{LNS}\rev{)} \rev{module}\rev{.} Part I treats a calorically perfect gas on body-fitted structured grids with no-slip isothermal or adiabatic walls. Circular-cylinder, parabolic-leading-edge, and inclined blunt-cone \rev{calculations} \rev{provide} \rev{comparisons} \rev{of} \rev{steady} \rev{fields}, derivative smoothness, \rev{and} acoustic response \rev{with} published data. \rev{The} \rev{parabolic-leading-edge} \rev{case} \rev{also} \rev{compares} \rev{nonlinear} \rev{and} \rev{LNS} \rev{temperature} \rev{responses} \rev{at} \rev{one} \rev{forcing} \rev{amplitude}\rev{.} A \rev{HIFiRE-5-type} elliptic-cone \rev{application} \rev{illustrates} \rev{circumferentially} \rev{varying} nonlinear \rev{wall-pressure} \rev{responses}\rev{.} \rev{A} \rev{repaired} \rev{shared} \rev{nonlinear}\rev{/}\rev{tangent} \rev{implementation} \rev{is} \rev{verified} \rev{separately} \rev{by} \rev{13} \rev{native} \rev{Taylor} \rev{configurations} \rev{and} \rev{static}\rev{/}\rev{moving} \rev{curved-grid} \rev{tests}\rev{.} \rev{Joint} \rev{flow}\rev{/}\rev{shock} \rev{directions} \rev{give} \rev{second-order} \rev{Taylor} \rev{remainders}\rev{,} \rev{and} \rev{compatible-boundary} \rev{inviscid} \rev{tests} \rev{retain} \rev{uniform} \rev{flow} \rev{to} a \rev{maximum} \rev{drift} \rev{of} \rev{$2.220\times10^{-15}$}. The \rev{historical} \rev{flow} \rev{datasets} \rev{have} \rev{not} \rev{been} \rev{regenerated} \rev{with} \rev{this} \rev{repair}.
+\end{abstract}
+
+\begin{keyword}
+shock-fitting \sep hypersonic flow \sep finite-difference method \sep MPI software \sep receptivity \sep linearized Navier-Stokes equations 
+\end{keyword}
+
+\end{frontmatter}
+
+\section*{Program Summary}
+\begin{description}[leftmargin=3.4cm,style=nextline]
+  \item[Program title:] LASTFit Part I
+
+  \item[Program version:] 0.1.0 \rev{baseline} \rev{with} \rev{the} \rev{supplied} \rev{GCL}\rev{/}\rev{operator} \rev{and} \rev{implicit-route} \rev{repair} \rev{patch}.
+  \item[Source revision:] \href{https://github.com/zzc-thu/LASTFit/tree/dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13}{\texttt{dd59ee8e59a3}} \rev{plus} \rev{\texttt{repair\_vs\_dd59.patch}}\rev{;} \rev{see} \rev{Section}\rev{~}\rev{\ref{sec:availability}}.
+  \item[Developer's repository link:] \url{https://github.com/zzc-thu/LASTFit.git}
+  \item[Licensing provisions:] BSD-3-Clause.
+  \item[Programming language:] Fortran\rev{,} \rev{including} \rev{Fortran} \rev{2003}\rev{/}\rev{2008} \rev{features}.
+  \item[Operating system:] The documented target platform is Linux. The supplied \texttt{Makefile} uses an MPI Fortran compiler wrapper and supports command-line overrides for compiler and library settings.
+  \item[Hardware requirements:] Central processing unit (CPU)-based calculation with MPI domain decomposition.
+  \item[External routines/libraries:] MPI and external Basic Linear Algebra Subprograms (BLAS)/Linear Algebra Package (LAPACK) libraries. Intel Math Kernel Library (MKL) is an optional provider of the linear-algebra routines. Generated Fortran tangent routines are included; the differentiation tool is needed only for regeneration. Visualization Toolkit (VTK)-compatible output can be read with ParaView.
+  \item[Nature of problem:] Computation of smooth steady hypersonic base flows and acoustic-forcing unsteady fields in shock-fitting coordinates. These outputs are used for boundary-layer stability and receptivity analysis over canonical and three-dimensional configurations.
+  \item[Solution method:] A fitted moving shock satisfies the Rankine--Hugoniot relations. The post-shock equations use fifth-order upwind inviscid and sixth-order central viscous discretizations on body-fitted grids. \rev{The} \rev{software} \rev{includes} \rev{explicit}\rev{,} \rev{approximate} \rev{line-relaxation}\rev{,} \rev{and} \rev{AD-Jacobian} \rev{GMRES} \rev{base-flow} advancement. \rev{In} \rev{the} \rev{repaired} \rev{explicit}\rev{/}\rev{LNS} \rev{path}\rev{,} \rev{nonlinear} acoustic response and LNS evolution \rev{use} \rev{a} \rev{shared} \rev{primal} \rev{for} flow variables, grid motion, and shock dynamics. \rev{Conservative} \rev{space}\rev{-}\rev{-}\rev{time} \rev{metrics} \rev{and} \rev{a} \rev{differentiable}\rev{,} \rev{spatially} \rev{constant} \rev{LF} \rev{bound} \rev{preserve} \rev{uniform} \rev{flow} \rev{in} \rev{the} \rev{tested} \rev{inviscid} \rev{subsystem}\rev{.}
+  \item[Input and output:] The runtime namelist is \texttt{Config.cfg}. It specifies geometry, analysis mode, grid dimensions, flow and forcing parameters, temporal controls, spatial scheme, and MPI partitioning. Outputs include flow and perturbation fields, flow/shock restart records, diagnostics, and ParaView-compatible VTK datasets. Fourier amplitudes and phases are derived from the sampled fields during analysis.
+  \item[Restrictions:] The examples use perfect gas, Sutherland-law viscosity, structured shock-fitting grids, and no-slip isothermal or adiabatic walls.
+\end{description}
+
+\section{Introduction}
+The onset and evolution of laminar--turbulent transition govern surface skin friction and heat transfer in hypersonic flow \citep{Reed96}. For configurations with attached or detached shocks, accurate transition prediction depends on the numerical representation of both the bow shock and the near-wall disturbance field. Direct numerical simulation and linear stability or receptivity analysis consequently require discretizations that preserve the amplitudes and phases of acoustic, entropy, vorticity, and instability waves with limited numerical dissipation.
+
+The bow-shock treatment is a principal numerical source of uncertainty in this setting. High-order finite-difference methods on structured grids are widely used in hypersonic stability and transition calculations because they provide high resolution at moderate computational cost \citep{Lele92,Zingg95}. In shock-capturing calculations, a strong shock is represented over a finite numerical thickness, and the local discretization may involve nonlinear reconstruction, limiting, or added dissipation to suppress oscillations near the discontinuity \citep{Harten87,Zhong98}. These procedures are robust for many hypersonic-flow simulations, but they can alter the amplitudes and phases of weak acoustic, entropy, and vorticity disturbances transmitted through a shock \citep{Kovasznay53,McKenzieWestphal68}. Shock-fitting provides a complementary formulation in which the shock is treated as a sharp moving boundary constrained by the Rankine--Hugoniot relations. This formulation appeared in early time-dependent blunt-body calculations by \citet{Moretti66} and was subsequently adopted in high-order hypersonic transition computations by \citet{Zhong98}. The present work uses shock-fitting to retain an explicit coupling between the moving shock and the downstream disturbance field.
+
+\rev{Three-dimensional} high-order shock-fitting \rev{predates} \rev{the} \rev{present} \rev{software}\rev{.} \rev{Zhong} \rev{and} \rev{Dong} \rev{used} \rev{a} \rev{three-dimensional} \rev{fifth-order} \rev{shock-fitting} \rev{scheme} for \rev{hypersonic} \rev{flow} \rev{over} \rev{a} \rev{blunt} \rev{2}\rev{:}\rev{1} \rev{elliptic} \rev{cone} \rev{\citep{Zhong13}}\rev{,} \rev{while} \rev{later} \rev{work} extended \rev{shock-fitting} to chemical or thermal nonequilibrium flows \citep{Prakash11}. \rev{Chen} \rev{and} \rev{Fu} \rev{developed} \rev{implicit} \rev{convergence} acceleration\rev{,} \rev{including} \rev{line} \rev{relaxation}\rev{,} for high-order shock-fitting \rev{\citep{Chen20}}\rev{.} \rev{These} \rev{spatial} \rev{and} \rev{implicit-method} \rev{developments} \rev{provide} \rev{the} \rev{basis} \rev{for} \rev{the} \rev{present} \rev{implementation}. More recently, \citet{Zhao25} reported a harmonic LNS shock-fitting formulation for hypersonic receptivity, \rev{and} HYMOR \rev{provided} a broader environment for modal, non-modal, and receptivity analyses \rev{with} automatic linearization and shock-fitting \citep{AntonAlvarez26}. LASTFit \rev{contributes} a \rev{Fortran}\rev{/}\rev{MPI} \rev{software} \rev{implementation} \rev{combining} three-dimensional \rev{nonlinear} \rev{shock-fitting}, time-domain acoustic forcing\rev{,} and \rev{an} LNS \rev{module} \rev{that} \rev{retains} \rev{the} moving-shock \rev{perturbations}.
+
+\begin{table}[htbp]
+\begin{revision}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Positioning of LASTFit relative to closely related shock-fitting and stability-analysis software or workflows.}
+\label{tab:software_positioning}
+\begin{tabular}{@{}C{0.18\textwidth}C{0.18\textwidth}C{0.24\textwidth}C{0.30\textwidth}@{}}
+\toprule
+Work or package & Geometry emphasis & Disturbance/linearization mode & Distinction relevant to LASTFit \\
+\midrule
+Zhao and Dong \citep{Zhao25} & Mainly two-dimensional receptivity setting & Harmonic shock-fitting LNS formulation & Recent reference for shock-fitting harmonic LNS; the present package focuses instead on a full three-dimensional MPI software workflow \\
+HYMOR \citep{AntonAlvarez26} & High-enthalpy hypersonic vehicles & Modal, non-modal, and receptivity analysis with automatic linearization and shock-fitting capability & Broader stability-analysis scope, complementary to the time-domain nonlinear/LNS coupling emphasized here \\
+LASTFit & Three-dimensional non-axisymmetric structured shock-fitting grids & Nonlinear acoustic forcing and AD-based LNS evolution with moving-shock perturbations & Fortran/MPI implementation providing base-flow, nonlinear forcing, and tangent-evolution components \\
+\bottomrule
+\end{tabular}
+\par
+\end{revision}
+\end{table}
+The resulting code base couples a nonlinear shock-fitting solver with a linearized Navier--Stokes solver. The nonlinear module computes smooth steady base flows and finite-amplitude unsteady fields under acoustic-wave forcing. The LNS module is formed by perturbing the complete shock-fitting system, including shock position, velocity, and acceleration, and is used to evolve small-amplitude disturbances about the computed base flow. The linearized equations retain the coupled perturbations of the flow residual, grid metrics, and shock dynamics.
+
+The remainder of the paper follows the solver workflow. Section 2 defines the software scope, code organization, and execution stages. Section 3 summarizes the shock-fitting Navier--Stokes formulation and its LNS extension, with lengthy characteristic matrices deferred to the appendices. Section 4 \rev{first} \rev{verifies} \rev{the} \rev{repaired} \rev{discrete} \rev{operator} \rev{and} \rev{geometry}, \rev{then} \rev{presents} \rev{the} \rev{historical} \rev{circular-cylinder}, \rev{parabolic-leading-edge}, and \rev{inclined} \rev{blunt-cone} \rev{benchmarks}. Section 5 presents the steady and acoustically forced HIFiRE-5-type elliptic-cone calculations as a non-axisymmetric three-dimensional application. The final sections document the build environment, example organization, reproducibility records, and software availability.
+\section{Software Scope, Code Organization, and Workflow}
+\label{sec:platform}
+LASTFit computes steady base flows and \rev{acoustically} \rev{forced} unsteady fields on body-fitted structured grids. \rev{Its} nonlinear and LNS \rev{modules} use \rev{a} moving-shock \rev{representation} \rev{with} grid \rev{metrics} and Rankine--Hugoniot coupling. The \rev{fitted} shock \rev{bounds} \rev{the} smooth \rev{post-shock} domain\rev{,} \rev{allowing} wall-normal disturbance profiles and \rev{high-order} \rev{derivatives} \rev{to} \rev{be} \rev{evaluated} \rev{without} \rev{a} \rev{captured} \rev{shock} \rev{layer} \rev{inside} \rev{that} \rev{domain}. Part I is restricted to a calorically perfect gas with Sutherland-law viscosity, structured grids, no-slip isothermal or adiabatic walls, and characteristic outlet treatment. \rev{The} \rev{three-dimensional} \rev{nonlinear} \rev{application} \rev{and} \rev{the} \rev{spanwise-uniform} \rev{LNS} \rev{comparison} \rev{exercise} \rev{different} \rev{parts} \rev{of} \rev{this} \rev{software} \rev{scope}\rev{.}
+
+The implementation is organized around the stages required to generate these outputs. Grid and geometry routines define the wall and bow-shock surfaces, the structured mesh, and the curvilinear metric terms. Nonlinear shock-fitting routines advance the conservative variables together with shock height and velocity, thereby updating the moving-shock boundary condition consistently with the interior residual. Once a smooth steady base flow has converged, the workflow separates into two disturbance-analysis modes. The nonlinear branch advances the complete flow and shock-motion system under finite-amplitude acoustic forcing. The LNS branch advances the perturbation system obtained by linearizing the complete shock-fitting equations about the base flow. Dedicated routines apply the shock, wall, outlet, polar-axis, and disturbance boundary conditions used by the benchmark and application cases.
+
+The computational workflow used in the present study can be summarized as follows:
+\begin{enumerate}[leftmargin=1.5em]
+  \item Select the geometry, flow parameters, grid size, wall condition, disturbance setting, time-advancement method, and MPI partition through the case-control file.
+  \item Generate or read a structured body-fitted mesh whose outer boundary coincides with the bow shock.
+  \item Evaluate the curvilinear metrics, initialize the conservative variables, and initialize the shock-related variables on the fitted outer boundary.
+  \item Compute a smooth steady shock-fitting base flow using explicit Runge-Kutta marching or implicit pseudo-time advancement.
+  \item For nonlinear unsteady shock-fitting calculations, impose free-stream acoustic disturbance waves upstream of the shock and advance the full coupled flow and shock-motion system.
+  \item For linearized Navier-Stokes shock-fitting calculations, use the converged smooth base flow and advance the coupled linearized flow and shock-motion equations for small-amplitude disturbances.
+  \item Output residual histories, flow fields, perturbation fields, wall-pressure histories, wall-normal profiles, Fourier amplitudes, phase distributions, and spectra for subsequent analysis.
+\end{enumerate}
+
+\begin{figure}[H]
+  \vspace{-0.4em}
+  \centering
+  \includegraphics[width=\textwidth]{Figure/lastfit_workflow.png}
+  \vspace{-0.8em}
+  \caption{Computational workflow of the LASTFit software package.}
+  \label{fig:workflow}
+  \vspace{-0.4em}
+\end{figure}
+
+Table \ref{tab:software_modules} summarizes the source-level modules used by this workflow. Build commands, release metadata, and repository information are reported separately in Section \ref{sec:availability}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Main software modules and their roles in the LASTFit workflow.}
+\label{tab:software_modules}
+\begin{tabular}{@{}C{0.18\textwidth}C{0.30\textwidth}C{0.22\textwidth}C{0.22\textwidth}@{}}
+\toprule
+Module & Workflow role & Main inputs & Main outputs \\
+\midrule
+Grid and geometry & Constructs the body-fitted grid, shock surface, wall-normal distribution, and metric terms & Grid files, geometry parameters, shock height & Coordinates and curvilinear metrics \\
+Steady shock-fitting solver & Converges the nonlinear flow and shock-motion system to a smooth base flow & Initial or restart field, flow parameters, wall condition & Base flow, shock state, residual histories \\
+Nonlinear unsteady solver & Computes finite-amplitude acoustic-forcing response on the moving shock-fitting grid & Base flow, disturbance parameters, time controls & Unsteady fields, shock histories, wall histories \\
+LNS solver & Advances the perturbation system linearized about the shock-fitting base flow & Base flow, tangent routines, disturbance variables & Perturbation fields, wall-normal profiles, harmonic amplitudes \\
+Boundary routines & Applies shock, wall, outlet, polar-axis, and disturbance-boundary treatments & Case options, local metric data & Boundary states and tangent boundary terms \\
+Output routines & Writes distributed solver fields and diagnostics for subsequent analysis & Flow fields, perturbations, and output cadence & VTK datasets, restart records, and diagnostic files \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The present version is aimed at single-domain structured-grid calculations with a shock-fitting outer boundary. A planned LASTFit Part II will extend the framework to five- and eleven-species gas models and multigrid acceleration; these capabilities are outside the scope of the present software release and validation. \rev{The} \rev{multigrid} \rev{selector} \rev{in} \rev{the} \rev{stated} \rev{baseline} \rev{is} \rev{an} \rev{unimplemented} \rev{framework}\rev{.} \rev{The} \rev{repaired} \rev{runtime} \rev{rejects} \rev{it} \rev{before} \rev{grid} \rev{allocation}\rev{;} \rev{the} \rev{present} \rev{GMRES} \rev{route} \rev{also} \rev{rejects} \rev{unsupported} \rev{preconditioner} \rev{selectors}\rev{.} Section \ref{sec:validation} introduces the benchmark cases used for external validation, and Section \ref{sec:hifire} applies the Part I workflow to the HIFiRE-5-type elliptic cone.
+
+In the present manuscript, ``high-order'' refers to the finite-difference stencils used by the solver. Stencil order is therefore distinguished from the observed order of the complete coupled algorithm, which also depends on shock-surface evolution, metric updates, boundary closures, polar-axis treatment, and time integration.
+
+\section{Governing Equations and Numerical Method}
+\label{sec:method}
+\subsection{Navier-Stokes Equations}
+The nondimensional Navier-Stokes equations are written as
+\begin{equation}
+  \frac{\partial \bm{U}}{\partial t}
+  + \frac{\partial \bm{F}_j^{\rm inv}}{\partial x_j}
+  - \frac{\partial \bm{F}_j^{\rm vis}}{\partial x_j}=0,
+  \label{eq:ns}
+\end{equation}
+where
+\begin{equation}
+  \bm{U}=
+  \begin{bmatrix}
+  \rho\\ \rho u_i\\ \rho E
+  \end{bmatrix},\quad
+  \bm{F}_j^{\rm inv}=
+  \begin{bmatrix}
+  \rho u_j\\ \rho u_i u_j+p\delta_{ij}\\ (\rho E+p)u_j
+  \end{bmatrix},\quad
+  \bm{F}_j^{\rm vis}=\frac{1}{\Rey}
+  \begin{bmatrix}
+  0\\ \tau_{ij}\\ u_k\tau_{jk}+k_T\frac{\partial T}{\partial x_j}
+  \end{bmatrix}.
+  \label{eq:fluxes}
+\end{equation}
+\rev{A} \rev{superscript} \rev{$*$} \rev{denotes} \rev{a} \rev{dimensional} \rev{quantity}\rev{.} \rev{The} \rev{reference} \rev{scales} \rev{are} \rev{$L_{\rm ref}$}, \rev{$U_\infty^*$}\rev{,} \rev{$\rho_\infty^*$}, and \rev{$T_\infty^*$}\rev{,} \rev{so} \rev{that} \rev{$x=x^*/L_{\rm ref}$}\rev{,} \rev{$t=t^*U_\infty^*/L_{\rm ref}$}\rev{,} \rev{$\rho=\rho^*/\rho_\infty^*$}\rev{,} \rev{and} \rev{$p=p^*/(\rho_\infty^*U_\infty^{*2})$}\rev{.} \rev{Throughout} \rev{this} \rev{paper}\rev{,} \rev{$M_\infty=U_\infty^*/c_\infty^*$} \rev{and} \rev{$\Rey=\rho_\infty^*U_\infty^*L_{\rm ref}/\mu_\infty^*$} \rev{denote} \rev{the} free-stream \rev{Mach} \rev{number} \rev{and} \rev{reference} \rev{Reynolds} \rev{number}\rev{.} \rev{The} \rev{dimensional} \rev{unit} \rev{Reynolds} \rev{number} is \rev{$\Rey/L_{\rm ref}$}\rev{,} \rev{in} \rev{${\rm m}^{-1}$}. The total energy and perfect-gas relation are
+\begin{revision}
+\begin{equation}
+  E=\frac{1}{\gamma-1}\frac{p}{\rho}+\frac{1}{2}u_k u_k,\qquad
+  p=\frac{1}{\gamma M_\infty^2}\rho T.
+\end{equation}
+\end{revision}
+The viscous stress tensor is
+\begin{equation}
+  \tau_{ij}=\mu\left(\frac{\partial u_i}{\partial x_j}+
+  \frac{\partial u_j}{\partial x_i}\right)
+  -\frac{2}{3}\mu\frac{\partial u_k}{\partial x_k}\delta_{ij}.
+\end{equation}
+The viscosity is evaluated using Sutherland's law,
+\begin{equation}
+  \mu^*=\mu_0\frac{T^{*3/2}}{T^*+S^*},\qquad
+  \mu=T^{3/2}\frac{1+S}{T+S},
+\end{equation}
+with \rev{$\mu_0=1.4584\times10^{-6}~{\rm kg\,m^{-1}\,s^{-1}\,K^{-1/2}}$}\rev{,} \rev{$S^*=110.4~{\rm K}$}\rev{,} and \rev{$S=S^*/T_\infty^*$}. The heat-conductivity coefficient is
+\begin{revision}
+\begin{equation}
+  k_T=\frac{\mu}{(\gamma-1)M_\infty^2\Prd}.
+\end{equation}
+\end{revision}
+
+\subsection{Shock-Fitting Formulation}
+The governing equations are solved in curvilinear coordinates $(\xi,\eta,\zeta,\tau)$ on a mesh whose outer boundary coincides with the bow shock. The shock is not captured inside the domain; instead, it is represented by discrete shock-surface variables. At each tangential shock-surface index, the code stores the shock height $H$, shock velocity $V$, and shock acceleration $a_s$. The wall-normal grid line is reconstructed from
+\begin{revision}
+\begin{equation}
+  \bm{x}(\xi,\eta,\zeta,\tau)
+  =\bm{x}_w(\xi,\zeta)
+  +\bm{n}_w(\xi,\zeta)H(\xi,\zeta,\tau)g(\eta),
+  \qquad g(0)=0,\quad g(1)=1,
+  \label{eq:grid-motion}
+\end{equation}
+\end{revision}
+where $\bm{x}_w$ is the wall point, $\bm{n}_w$ is the prescribed wall-normal grid-line direction, and \rev{$g(\eta)$} distributes points between the wall and the shock. The shock kinematics are
+\begin{equation}
+  V=\frac{\partial H}{\partial \tau},\qquad
+  a_s=\frac{\partial V}{\partial \tau}.
+  \label{eq:hva}
+\end{equation}
+Thus the grid velocity is \rev{$\bm{x}_\tau=\bm{n}_wVg$}. \rev{In} \rev{the} \rev{continuous} \rev{coordinate} \rev{transformation}\rev{,} \rev{the} metric time derivative \rev{satisfies}
+\begin{equation}
+  \eta_t=-\bm{x}_\tau\cdot\nabla\eta .
+  \label{eq:eta-time}
+\end{equation}
+At the shock surface, the same grid velocity gives the shock normal velocity used in the shock-attached Rankine-Hugoniot relation,
+\begin{equation}
+  v_n^{\rm shk}=\bm{x}_\tau^s\cdot\bm{n}_s,\qquad
+  \delta_\infty=\bm{u}_\infty\cdot\bm{n}_s-v_n^{\rm shk},
+  \label{eq:normal-relative-velocity}
+\end{equation}
+where $\bm{n}_s=(n_x,n_y,n_z)$ is the unit normal to the shock and $\delta_\infty$ is the pre-shock normal velocity in the shock-attached frame. Consequently, $H$ affects the grid location and metrics, while $V$ \rev{enters} the \rev{temporal} \rev{metrics} \rev{and} moving-grid flux\rev{.} \rev{For} \rev{the} \rev{$\eta$} \rev{direction},
+\begin{equation}
+  \hat{\bm{G}}
+  =\frac{1}{J}\left(\eta_x\bm{F}_1+\eta_y\bm{F}_2+\eta_z\bm{F}_3+\eta_t\bm{U}\right),
+  \qquad
+  \bm{R}=\bm{R}(\bm{U},H,V).
+  \label{eq:moving-grid-flux}
+\end{equation}
+
+The shock boundary state is constrained by the Rankine-Hugoniot condition along the $\eta$ grid line,
+\begin{equation}
+  \frac{\eta_x}{J}\left(\bm{F}_1^s-\bm{F}_1^\infty\right)
+  +\frac{\eta_y}{J}\left(\bm{F}_2^s-\bm{F}_2^\infty\right)
+  +\frac{\eta_z}{J}\left(\bm{F}_3^s-\bm{F}_3^\infty\right)
+  +\frac{\eta_t}{J}\left(\bm{U}^s-\bm{U}^\infty\right)=0,
+  \label{eq:rh}
+\end{equation}
+where superscripts $s$ and $\infty$ denote post-shock and pre-shock quantities. In the code, the pre-shock state is supplied by the free-stream and disturbance model, whereas the post-shock state is the first fluid state inside the fitted domain. Differentiating Eq. \eqref{eq:rh} in time and using the post-shock left eigenvector $\bm{L}^s$ associated with $\lambda^s=u^s n_x+v^s n_y+w^s n_z+c^s$ gives the shock acceleration $a_s$. The coupled semi-discrete state is therefore
+\begin{equation}
+  \frac{\partial \bm{U}}{\partial \tau}=\bm{R}(\bm{U},H,V),\qquad
+  \frac{\partial H}{\partial \tau}=V,\qquad
+  \frac{\partial V}{\partial \tau}=a_s(\bm{U},H,V).
+  \label{eq:sf-system}
+\end{equation}
+\rev{The} \rev{discrete} \rev{spatial} \rev{and} \rev{temporal} \rev{metrics} \rev{are} \rev{constructed} \rev{jointly} \rev{as} \rev{described} \rev{in} \rev{\ref{app:gcl-metrics}}\rev{.} Equation \eqref{eq:sf-system} defines the coupling implemented in LASTFit: $H$ updates the shock-fitting grid and metric terms, $V$ determines the grid velocity and $v_n^{\rm shk}$, and $a_s$ closes the subsequent update of $V$ through the time-differentiated Rankine--Hugoniot condition. The detailed discrete relations, including the auxiliary variables $\bm{a}$, $b$, and $D_n$ and the expression for $a_s=H_{\tau\tau}$, are given in \ref{app:moving-shock}.
+
+\subsection{Spatial Discretization}
+\label{sec:spatial-discretization}
+The transformed equations are discretized in conservative form in the smooth post-shock \rev{domain}. \rev{For} the \rev{$\xi$} \rev{direction}, \rev{define} \rev{the} \rev{contravariant} \rev{velocity} \rev{and} \rev{acoustic} \rev{speed} \rev{by} \rev{$U_\xi=\xi_xu+\xi_yv+\xi_zw+\xi_t$} \rev{and} \rev{$c_\xi=c|\nabla\xi|$}\rev{,} \rev{respectively}. \rev{A} \rev{smooth} \rev{local} \rev{wave-speed} \rev{estimate} is
+\begin{revision}
+\begin{equation}
+ \sigma_{\xi,\ell}=\frac{\sqrt{U_{\xi,\ell}^2+\delta^2c_{\xi,\ell}^2}+c_{\xi,\ell}}{J_\ell},
+ \qquad \delta=0.05,
+ \label{eq:lf-smooth}
+\end{equation}
+\end{revision}
+where \rev{$\ell$} \rev{runs} \rev{over} \rev{the} \rev{$N$} \rev{physical} \rev{nodes} \rev{and} \rev{$J>0$} is the \rev{inverse} \rev{mapping} \rev{Jacobian}. The \rev{square} \rev{root} \rev{regularizes} \rev{$|U_\xi|$}. The \rev{repaired} \rev{linear-upwind} \rev{branch} uses \rev{a} \rev{spatially} \rev{constant}\rev{,} \rev{differentiable} \rev{global} \rev{bound}\rev{:}
+\begin{revision}
+\begin{equation}
+ \alpha_\xi=\left(\sum_{\ell=1}^{N}\sigma_{\xi,\ell}^{p_g}\right)^{1/p_g},
+ \qquad p_g=\max\!\left(16,2\lceil\log_2N\rceil\right),\qquad
+ \hat{\bm F}^{\pm}=\tfrac12(\hat{\bm F}\pm\alpha_\xi\bm U).
+ \label{eq:lf-global}
+\end{equation}
+\end{revision}
+\rev{Thus} \rev{$\max_\ell\sigma_{\xi,\ell}\le\alpha_\xi\le\sqrt{2}\max_\ell\sigma_{\xi,\ell}$}\rev{,} \rev{independently} \rev{of} \rev{grid} \rev{size}\rev{.} The \rev{exponent} \rev{$p_g$} is \rev{fixed} \rev{for} \rev{a} \rev{given} \rev{grid}. \rev{A} \rev{global} \rev{maximum} \rev{is} \rev{used} \rev{only} \rev{for} \rev{floating-point} \rev{scaling} \rev{of} \rev{the} \rev{norm}\rev{.} \rev{The} \rev{same} \rev{construction} \rev{is} \rev{applied} \rev{in} \rev{the} \rev{other} \rev{directions}\rev{.}
+
+\rev{The} \rev{coefficient} \rev{is} \rev{recomputed} \rev{from} \rev{the} \rev{current} \rev{state} \rev{and} \rev{geometry} \rev{at} \rev{every} \rev{stage}\rev{;} \rev{it} \rev{is} \rev{constant} \rev{in} \rev{space}\rev{,} \rev{not} \rev{frozen} \rev{in} \rev{the} \rev{tangent}\rev{.} \rev{Its} \rev{derivative} \rev{includes} \rev{the} \rev{MPI} \rev{reduction}\rev{:}
+\begin{revision}
+\begin{equation}
+\begin{aligned}
+ \sigma_\xi'&=\frac{U_\xi U_\xi'+\delta^2c_\xi c_\xi'}{J\sqrt{U_\xi^2+\delta^2c_\xi^2}}
+ +\frac{c_\xi'}J-\frac{\sigma_\xi J'}J,\\
+ \alpha_\xi'&=\sum_{\ell=1}^{N}\left(\frac{\sigma_{\xi,\ell}}{\alpha_\xi}\right)^{p_g-1}\sigma_{\xi,\ell}'.
+\end{aligned}
+ \label{eq:lf-tangent}
+\end{equation}
+\end{revision}
+\rev{For} \rev{uniform} \rev{$\bm U$}, the \rev{split-flux} \rev{dissipation} \rev{vanishes}\rev{.} \rev{Compatibility} \rev{of} \rev{the} \rev{central} \rev{metrics} \rev{alone} \rev{does} \rev{not} \rev{ensure} \rev{this} \rev{property} \rev{for} \rev{an} \rev{upwind} \rev{scheme} \rev{\citep{ZhuHu19}}\rev{.} \rev{Here} \rev{it} is \rev{obtained} \rev{with} \rev{the} \rev{global} \rev{bound} in \rev{Eq}\rev{.}\rev{~}\rev{\eqref{eq:lf-global}}\rev{,} \rev{rather} \rev{than} \rev{that} \rev{reference's} \rev{local-difference} \rev{WENO} \rev{construction}\rev{.} \rev{The} \rev{advective} \rev{time-step} \rev{radius} \rev{uses} \rev{$J\alpha_\alpha$} \rev{in} \rev{direction} \rev{$\alpha$}\rev{,} \rev{with} the \rev{volume-change} \rev{rate} \rev{included} \rev{in} \rev{the} \rev{bound}\rev{.} \rev{Increased} \rev{dissipation} \rev{and} \rev{global} \rev{communication} \rev{must} \rev{be} \rev{assessed} \rev{in} \rev{production} \rev{accuracy} \rev{and} \rev{timing} \rev{studies}\rev{.}
+
+\rev{The} \rev{fifth-order} \rev{interior} \rev{upwind} \rev{derivatives} \rev{follow} \rev{\citet{Zhong98}}\rev{.} \rev{On} \rev{a} \rev{uniform} \rev{computational} \rev{mesh}\rev{,}
+
+\begin{revision}
+\begin{equation}
+ D_\alpha f_i=\frac{1}{\Delta\xi}\sum_{m=-3}^{3}a_m(\alpha)f_{i+m},
+ \label{eq:fd-family}
+\end{equation}
+\end{revision}
+
+\rev{where} \rev{the} \rev{coefficients}, \rev{ordered} \rev{from} \rev{$m=-3$} \rev{to} \rev{$3$}\rev{,} \rev{are}
+
+\begin{revision}
+\begin{equation}
+\begin{split}
+60\bm a(\alpha)=\big(&-1+\alpha/12,\ 9-\alpha/2,\ -45+5\alpha/4,\\
+&-5\alpha/3,\ 45+5\alpha/4,\ -9-\alpha/2,\ 1+\alpha/12\big).
+\end{split}
+\end{equation}
+\end{revision}
+
+\rev{The} \rev{positive} \rev{and} \rev{negative} \rev{split} \rev{fluxes} \rev{use} \rev{$\alpha=-6$} \rev{and} \rev{$+6$}\rev{,} \rev{respectively}\rev{.} \rev{The} \rev{central} \rev{derivative} \rev{uses} \rev{$\alpha=0$} \rev{and} \rev{has} \rev{sixth-order} \rev{interior} \rev{accuracy}\rev{.} \rev{At} \rev{the} \rev{first} \rev{three} \rev{points} \rev{next} \rev{to} \rev{a} \rev{physical} \rev{endpoint}\rev{,} \rev{the} \rev{first-derivative} \rev{closures} \rev{have} \rev{coefficient} \rev{vectors}
+
+\begin{revision}
+\begin{equation}
+\begin{aligned}
+\bm b_1&=(-25/12,\ 4,\ -3,\ 4/3,\ -1/4),\\
+\bm b_2&=(-1/4,\ -5/6,\ 3/2,\ -1/2,\ 1/12),\\
+\bm b_3&=(1/12,\ -2/3,\ 0,\ 2/3,\ -1/12).
+\end{aligned}
+\label{eq:fd-closures}
+\end{equation}
+\end{revision}
+
+\rev{Their} \rev{offsets} \rev{relative} \rev{to} \rev{the} \rev{evaluation} \rev{point} \rev{are} \rev{$0{:}4$}\rev{,} \rev{$-1{:}3$}, and \rev{$-2{:}2$}\rev{,} \rev{respectively}\rev{;} \rev{each} \rev{sum} \rev{is} \rev{divided} \rev{by} the \rev{computational} \rev{spacing}\rev{.} \rev{Opposite} \rev{endpoints} \rev{use} \rev{reflected} \rev{coefficients} \rev{with} \rev{the} \rev{derivative} \rev{sign} \rev{reversed}\rev{.} \rev{These} \rev{closures} \rev{are} \rev{fourth-order} \rev{first-derivative} \rev{formulas}\rev{.} \rev{Periodic} \rev{and} \rev{polar} \rev{overlaps} \rev{instead} \rev{supply} \rev{the} \rev{corresponding} \rev{stencil} \rev{data}\rev{.}
+
+\rev{Viscous} \rev{derivatives} \rev{are} \rev{evaluated} \rev{in} \rev{two} \rev{stages}\rev{:} \rev{central} \rev{first} \rev{derivatives} \rev{of} \rev{the} \rev{primitive} \rev{variables} \rev{are} \rev{transformed} \rev{to} \rev{Cartesian} \rev{gradients} \rev{to} \rev{form} \rev{stresses} \rev{and} \rev{heat} \rev{fluxes}\rev{;} \rev{the} \rev{transformed} \rev{viscous} \rev{fluxes} \rev{are} \rev{then} \rev{differentiated} \rev{with} \rev{the} \rev{central} \rev{operator}\rev{.} \rev{Thus} \rev{the} \rev{second} \rev{derivatives} \rev{arise} \rev{through} \rev{flux} \rev{construction} \rev{and} \rev{differentiation} \rev{rather} \rev{than} \rev{a} \rev{separate} \rev{direct} \rev{second-derivative} \rev{stencil}\rev{.} \rev{The} \rev{quoted} \rev{fifth}\rev{-} \rev{and} \rev{sixth-order} \rev{accuracies} \rev{describe} \rev{interior} \rev{formulas}\rev{,} \rev{not} \rev{an} \rev{observed} \rev{global} \rev{convergence} \rev{rate}\rev{.} \rev{Metric} \rev{terms} \rev{are} evaluated on the \rev{instantaneous} \rev{shock-fitting} grid \rev{using} the \rev{conservative} \rev{potentials} \rev{in} \rev{\ref{app:gcl-metrics}}. \rev{The} \rev{nonlinear} \rev{RK} \rev{stages} \rev{and} LNS tangent \rev{use} the same \rev{primal} \rev{geometry}, \rev{flux}\rev{,} \rev{boundary} \rev{projection}, and \rev{polar} \rev{continuation}. \rev{Verification} \rev{of} \rev{these} \rev{entries} \rev{is} \rev{reported} \rev{in} \rev{Section}\rev{~}\rev{\ref{sec:operator-verification}}.
+
+\subsection{Boundary Conditions}
+\label{sec:boundary-conditions}
+The shock boundary is updated by Eq. \eqref{eq:rh} together with the shock-motion variables $(H,V,a_s)$. The post-shock conservative variables are stored at the first grid line inside the computational domain, and the pre-shock state is supplied by the free stream and the prescribed disturbance. The Rankine--Hugoniot relation determines the shock boundary state, whereas its differentiated form determines the shock acceleration. Accordingly, the shock boundary constitutes a coupled component of the time-dependent state vector rather than an extrapolation boundary.
+
+At the wall, all velocity components satisfy the no-slip condition. The thermal boundary condition is either isothermal, with a prescribed wall temperature, or adiabatic, with zero normal heat flux. Wall-normal derivatives are evaluated with one-sided formulas so that pressure, temperature, vorticity, and perturbation profiles can be extracted consistently at the body surface.
+
+At a subsonic outlet, the code uses characteristic nonreflecting boundary conditions following \citet{poinsot92,kim2000generalized}. The transformed quasi-linear system is projected onto characteristic variables in the boundary-normal direction. For a typical subsonic exit plane, four characteristic waves leave the computational domain and are evaluated from interior one-sided derivatives, while one acoustic characteristic enters the domain. The incoming wave carries information about the far-field or prescribed mean exit pressure. Without appropriate control, weak reflected acoustic waves may re-enter the computational domain. The incoming acoustic characteristic is therefore adjusted through the static-pressure relaxation condition
+\begin{revision}
+\begin{equation}
+ L_-=K_{\rm out}(1-M_{n,\rm rel}^2)\frac{p-p_\infty}{\rho c},\qquad
+ p_\infty=\frac{1}{\gamma M_\infty^2},\qquad K_{\rm out}=0.25,
+ \label{eq:outlet-repair}
+\end{equation}
+\end{revision}
+\rev{for} \rev{the} \rev{subsonic} \rev{outflow} \rev{branch}\rev{,} \rev{where}
+\begin{revision}
+\begin{equation}
+ \bm n=\frac{\nabla\xi}{|\nabla\xi|},\qquad
+ M_{n,\rm rel}=\frac{\bm u\cdot\bm n+\xi_t/|\nabla\xi|}{c}.
+\end{equation}
+\end{revision}
+\rev{The} \rev{target} \rev{pressure} \rev{follows} \rev{the} \rev{$\rho_\infty^*U_\infty^{*2}$} \rev{scale} \rev{used} in \rev{Eq}\rev{.}\rev{~}\rev{\eqref{eq:fluxes}}. \rev{The} \rev{normalized} \rev{incoming} \rev{left} \rev{eigenvector} is \rev{chosen} \rev{so} \rev{that} \rev{$\bm l_-\delta\bm U=\delta p/(\rho c)-\bm n\cdot\delta\bm u$} \rev{and} \rev{$\bm l_-\bm r_-=1$}\rev{.} \rev{The} \rev{boundary-normal} \rev{split-flux} \rev{derivative} \rev{is} \rev{corrected} \rev{by} \rev{$\bm r_-(L_--\chi_-)/J$}\rev{,} \rev{where} \rev{$\chi_-$} \rev{is} \rev{its} \rev{characteristic} \rev{amplitude} \rev{after} \rev{subtracting} the \rev{differentiated} \rev{metric} \rev{contribution}\rev{.} \rev{Outgoing} \rev{characteristics} \rev{remain} \rev{unchanged}\rev{.} \rev{For} \rev{$M_{n,\rm rel}\ge1$}\rev{,} \rev{the} \rev{original} \rev{split} \rev{derivative} \rev{is} \rev{retained}\rev{.} \rev{Mesh} \rev{motion} \rev{shifts} \rev{the} \rev{eigenvalues}\rev{;} \rev{the} \rev{Euler} \rev{eigenvectors} \rev{use} \rev{the} \rev{physical} \rev{velocity} \rev{$\bm u\cdot\bm n$}\rev{.} \rev{The} \rev{characteristic} \rev{basis} \rev{is} \rev{detailed} \rev{in} \rev{\ref{app:characteristic}}, and the \rev{native} \rev{checks} \rev{include} the \rev{zero-pressure-difference}\rev{,} \rev{relaxation}, and \rev{supersonic} \rev{pass-through} \rev{limits}.
+
+For cone-like grids, a separate polar-axis treatment is used. To avoid the coordinate singularity, no physical grid point is placed exactly on the polar axis. Instead, the finite-difference stencil crossing the axis is completed by the overlapping coordinate line, as sketched in Figure \ref{fig:polar_axis_boundary}. The coordinate on the original side is denoted by $\xi$, and the coordinate on the overlapping side by $\tilde{\xi}$. When data are mapped from $\tilde{\xi}$ to $\xi$, scalar quantities are copied, whereas quantities whose local direction reverses across the axis are multiplied by $-1$:
+\begin{equation}
+  q(\xi)=q(\tilde{\xi}),\qquad
+  \chi(\xi)=-\chi(\tilde{\xi}) .
+  \label{eq:polar_parity}
+\end{equation}
+Here $H_s$ and $V_s$ denote the shock-surface height and shock velocity, corresponding to $H$ and $V$ in Eq. \eqref{eq:sf-system}. The even variable $q$ includes $\rho$, $p$, $T$, $H_s$, and $V_s$, while the signed quantity $\chi$ includes $U_\xi$, $\partial \bm{x}_w/\partial \xi$, $\partial \bm{n}_w/\partial \xi$, $\partial H_s/\partial \xi$, $\partial V_s/\partial \xi$, and $\partial(\rho,u,v,w,T)/\partial \xi$. This rule is also applied to the contravariant viscous-flux terms after the metric transformation,
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    \hat{\bm{F}}_{\xi}^{\rm vis}
+    &=\frac{\xi_x\bm{F}_1^{\rm vis}+\xi_y\bm{F}_2^{\rm vis}+\xi_z\bm{F}_3^{\rm vis}}{J},\\
+    \hat{\bm{F}}_{\eta}^{\rm vis}
+    &=\frac{\eta_x\bm{F}_1^{\rm vis}+\eta_y\bm{F}_2^{\rm vis}+\eta_z\bm{F}_3^{\rm vis}}{J},\\
+    \hat{\bm{F}}_{\zeta}^{\rm vis}
+    &=\frac{\zeta_x\bm{F}_1^{\rm vis}+\zeta_y\bm{F}_2^{\rm vis}+\zeta_z\bm{F}_3^{\rm vis}}{J}.
+  \end{aligned}
+  \right.
+  \label{eq:polar_vis_flux}
+\end{equation}
+For example, if the point $A$ is adjacent to the polar axis, the sixth-order stencil can be closed with the mirrored points $A'$, $B'$, and $C'$,
+\begin{equation}
+  \left.\frac{\partial f}{\partial \xi}\right|_{A}
+  =\frac{-f_{C'}+9f_{B'}-45f_{A'}+45f_B-9f_C+f_D}{60},
+  \qquad \Delta \xi=1 .
+  \label{eq:polar_stencil}
+\end{equation}
+The mapped values used in Eq. \eqref{eq:polar_stencil} already include the sign changes in Eq. \eqref{eq:polar_parity}. The same high-order interior stencil is therefore retained adjacent to the axis, while the shock-fitting variables remain coupled through $H_s$, $V_s$, $H_{s,\xi}$, and $V_{s,\xi}$. This treatment removes the coordinate singularity in cone-like grids without placing a physical grid point on the polar axis. \rev{Cartesian} \rev{conservative} \rev{and} \rev{primitive} \rev{components} \rev{are} \rev{continued} \rev{as} \rev{Cartesian} \rev{components}\rev{;} \rev{their} \rev{radial} \rev{derivatives} \rev{change} \rev{sign}\rev{.} \rev{The} \rev{repaired} \rev{nonlinear} \rev{and} \rev{tangent} \rev{paths} \rev{use} \rev{identical} \rev{half-turn} \rev{communication} \rev{and} \rev{parity} \rev{maps} \rev{for} \rev{flow} \rev{variables}\rev{,} \rev{shock} \rev{variables}\rev{,} \rev{and} \rev{transformed} \rev{fluxes}\rev{.} \rev{Ghosts} \rev{of} \rev{$H$} \rev{and} \rev{$V$} \rev{are} \rev{refreshed} \rev{before} \rev{reconstructing} \rev{the} \rev{grid}\rev{.}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\textwidth]{Figure/polar_axis_coordinate.png}
+  \caption{Coordinate relation used in the polar-axis boundary treatment. The right panel illustrates how the stencil at $A$ is completed by the overlapping points $A'$, $B'$, and $C'$ after the corresponding parity transformation.}
+  \label{fig:polar_axis_boundary}
+\end{figure}
+
+Free-stream disturbance boundary data are prescribed consistently with the nonlinear unsteady or LNS calculation being performed. For acoustic-receptivity cases, the imposed disturbance fixes the pre-shock perturbation state used in the shock relation; for LNS calculations, the corresponding linearized disturbance variables are supplied to the perturbation equations.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Boundary-condition roles in the present software package.}
+\label{tab:bc_roles}
+\begin{tabular}{@{}C{0.18\textwidth}C{0.32\textwidth}C{0.40\textwidth}@{}}
+\toprule
+Boundary & Treatment & Use in examples \\
+\midrule
+Shock & Rankine-Hugoniot relation coupled with $H$, $V$, and $a_s$ & Outer boundary, post-shock state, and shock-motion update \\
+Wall & No slip with isothermal or adiabatic thermal condition & Surface quantities and wall-normal profiles for validation and receptivity analysis \\
+Outlet & Characteristic nonreflecting treatment with pressure relaxation & Outgoing disturbances with controlled mean exit pressure \\
+Polar axis & Overlapping or mirrored grid treatment with parity changes for oriented quantities & Coordinate-singularity removal in cone-like asymmetric grids \\
+Disturbance & Prescribed free-stream acoustic perturbation variables or their linearized form & Forcing for nonlinear receptivity and LNS calculations \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Temporal Evolution}
+The temporal evolution is applied to the coupled shock-fitting state rather than to the flow variables alone. Using Eq. \eqref{eq:sf-system}, the semi-discrete system can be written as
+\begin{equation}
+  \frac{\partial \bm{\varphi}}{\partial \tau}=\bm{\mathcal{F}}(\bm{\varphi}),
+  \qquad
+  \bm{\varphi}=[\bm{U},H,V]^T,\quad
+  \bm{\mathcal{F}}=[\bm{R},V,a_s]^T .
+  \label{eq:temporal_compact}
+\end{equation}
+Thus every temporal update advances the conservative variables, the shock height, and the shock velocity in a single coupled state vector. In explicit mode, Eq. \eqref{eq:temporal_compact} is marched with a fourth-order Runge-Kutta scheme,
+\begin{equation}
+  \bm{k}_s=\bm{\mathcal{F}}\left(\bm{\varphi}^n+\Delta \tau
+  \sum_{r=1}^{s-1}a_{sr}\bm{k}_r\right),\qquad
+  \bm{\varphi}^{n+1}=\bm{\varphi}^n+\Delta \tau\sum_{s=1}^{4}b_s\bm{k}_s .
+  \label{eq:explicit_rk}
+\end{equation}
+At each Runge-Kutta stage, the current values of $H$ and $V$ determine the shock-fitting grid metrics and the moving-grid fluxes, while the Rankine-Hugoniot relation and its differentiated form provide the stage value of $a_s$. This option is used for time-accurate nonlinear unsteady calculations and can also be used to converge steady base flows by pseudo-time marching. Its time step is restricted by the explicit stability limit, and the representative base-flow calculations in this paper use a CFL number not larger than one.
+
+For accelerated steady base-flow convergence, an implicit pseudo-time update is also implemented. Linearizing Eq. \eqref{eq:temporal_compact} at pseudo-time level $k$ gives
+\begin{equation}
+  \left(\frac{\bm{I}}{\Delta \tau}
+  -\left.\frac{\partial \bm{\mathcal{F}}}{\partial \bm{\varphi}}\right|^k\right)
+  \Delta \bm{\varphi}=\bm{\mathcal{F}}(\bm{\varphi}^k),\qquad
+  \bm{\varphi}^{k+1}=\bm{\varphi}^{k}+\Delta \bm{\varphi}.
+  \label{eq:implicit_update}
+\end{equation}
+The Jacobian in Eq. \eqref{eq:implicit_update} contains the flow residual derivatives and the shock-motion derivatives with respect to $\bm{U}$, $H$, and $V$. In the implemented line-relaxation form, the wall-normal unknowns at a fixed surface index are solved together with the local shock increments, producing a quasi-block tridiagonal system in the $\eta$ direction. The retained implicit couplings include the wall-normal residual terms and the local $H$- and $V$-dependent shock-fitting terms; the remaining directional couplings are treated on the right-hand side of the linearized update. The detailed line unknowns and the corresponding block structure are given in \ref{app:implicit-lns-details}. \rev{The} \rev{DPLUR} \rev{line} \rev{matrices} \rev{retain} \rev{approximate} \rev{analytic} \rev{geometry} \rev{derivatives}\rev{.} \rev{Their} \rev{coefficients} \rev{are} \rev{prepared} \rev{before} \rev{the} \rev{shared} \rev{residual} \rev{is} \rev{refreshed}\rev{,} \rev{and} \rev{each} \rev{accepted} \rev{update} \rev{restores} \rev{the} \rev{conservative} \rev{geometry} \rev{through} \rev{the} \rev{same} \rev{production} \rev{stage}\rev{.} \rev{They} \rev{are} \rev{approximate} \rev{implicit} \rev{corrections}\rev{,} \rev{not} \rev{the} \rev{exact} \rev{derivative} \rev{used} \rev{by} \rev{LNS}\rev{.} \rev{The} \rev{repaired} \rev{GMRES} \rev{route} \rev{instead} \rev{evaluates}
+\begin{revision}
+\begin{equation}
+ \bm A\bm d=\frac{\bm d}{\Delta\tau}-\mathcal F'(\bm\varphi^k)\bm d,
+ \label{eq:implicit-ad-action}
+\end{equation}
+\end{revision}
+\rev{using} \rev{the} \rev{shared} \rev{generated} \rev{tangent} \rev{at} a \rev{frozen} \rev{base} \rev{state}. This \rev{avoids} \rev{finite-difference} \rev{perturbations} \rev{of} \rev{the} \rev{production} \rev{state} \rev{and} \rev{caches}\rev{.} \rev{Restarted} \rev{GMRES} \rev{uses} \rev{ten} \rev{Krylov} \rev{vectors}\rev{,} \rev{at} \rev{most} \rev{two} \rev{restart} \rev{cycles}\rev{,} \rev{and} \rev{a} \rev{true} \rev{relative} \rev{linear-residual} \rev{tolerance} \rev{of} \rev{0}\rev{.}\rev{1}\rev{.} \rev{Zero} \rev{right-hand} \rev{sides} \rev{and} \rev{exact} \rev{Krylov} \rev{closure} \rev{are} \rev{handled} \rev{explicitly}\rev{.} \rev{A} \rev{correction} \rev{that} \rev{fails} \rev{the} \rev{true-residual} \rev{tolerance} \rev{is} \rev{rejected}\rev{.} \rev{Section}\rev{~}\rev{\ref{sec:operator-verification}} \rev{gives} \rev{short} \rev{native} \rev{entry} \rev{checks}\rev{;} \rev{production} \rev{convergence} \rev{and} \rev{large-CFL} \rev{behavior} \rev{require} \rev{separate} \rev{flow} \rev{calculations}.
+
+\rev{The} \rev{convergence} \rev{monitor} \rev{is} \rev{based} \rev{on} \rev{the} \rev{accepted} \rev{conservative-variable} \rev{update}\rev{,} \rev{rather} \rev{than} \rev{the} \rev{norm} \rev{of} \rev{the} \rev{semi-discrete} \rev{right-hand} \rev{side}\rev{.} \rev{For} \rev{component} \rev{$m$}\rev{,} \rev{the} \rev{implemented} \rev{diagnostic} \rev{is}
+
+\begin{revision}
+\begin{equation}
+ \mathcal D_m=\frac{1}{P}\sum_{r=1}^{P}\frac{1}{N_r}
+ \sum_{(i,j,k)\in\Omega_r}|\Delta U_{m,i,j,k}|,
+ \label{eq:update-monitor}
+\end{equation}
+\end{revision}
+
+\rev{where} \rev{$P$} \rev{is} \rev{the} \rev{number} \rev{of} \rev{MPI} \rev{ranks} \rev{and} \rev{$\Omega_r$} \rev{contains} \rev{the} \rev{local} \rev{owned} \rev{points} \rev{with} \rev{$2\le j\le N_y-1$}\rev{;} \rev{$N_r$} \rev{is} \rev{their} \rev{number}\rev{.} \rev{The} \rev{monitor} \rev{reports} \rev{density} \rev{(}\rev{$m=1$}\rev{)} \rev{and} \rev{total-energy} \rev{density} \rev{(}\rev{$m=5$}\rev{)}\rev{.} \rev{It} \rev{is} \rev{an} \rev{average} \rev{of} \rev{local} \rev{mean} \rev{absolute} \rev{updates}\rev{,} \rev{with} \rev{neither} \rev{volume} \rev{weighting} \rev{nor} \rev{division} \rev{by} \rev{the} \rev{initial} \rev{value}\rev{;} \rev{it} \rev{equals} \rev{a} \rev{global} \rev{point} \rev{average} \rev{only} \rev{for} \rev{equal} \rev{local} \rev{point} \rev{counts}\rev{.} \rev{For} \rev{RK4}\rev{,} \rev{$\Delta\bm U$} \rev{includes} \rev{the} \rev{time-step-weighted} \rev{stage} \rev{sum}\rev{;} \rev{for} \rev{implicit} \rev{marching}\rev{,} \rev{it} \rev{is} \rev{the} \rev{accepted} \rev{correction}\rev{.} \rev{Figure} \rev{\ref{fig:residual_history}} \rev{compares} \rev{update-based} \rev{convergence} \rev{histories}\rev{.} \rev{The} \rev{implicit} \rev{case} \rev{uses} \rev{a} \rev{CFL} \rev{number} \rev{greater} \rev{than} \rev{5}\rev{,} \rev{compared} \rev{with} \rev{at} \rev{most} \rev{1} \rev{for} \rev{the} \rev{explicit} \rev{case}\rev{,} \rev{and} \rev{reaches} \rev{small} \rev{updates} \rev{in} \rev{fewer} \rev{iterations}\rev{.} \rev{An} \rev{update} \rev{history} \rev{alone} \rev{does} \rev{not} \rev{determine} \rev{spatial} \rev{error} \rev{or} \rev{wall-clock} \rev{speedup}\rev{.}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\textwidth]{Figure/Res_Round3D.png}
+  \caption{\rev{Update-based} \rev{convergence} \rev{histories} \rev{for} the \rev{circular-cylinder} \rev{base} \rev{flow}\rev{;} \rev{the} \rev{monitor} \rev{is} \rev{defined} \rev{in} \rev{Eq}.\rev{~}\rev{\eqref{eq:update-monitor}}\rev{.}}
+  \label{fig:residual_history}
+\end{figure}
+
+\subsection{Linearized Navier-Stokes Solver}
+After a converged shock-fitting steady state is obtained, the LNS solver computes small-amplitude disturbance evolution about that base flow. The base state comprises the conservative variables, the fitted shock position, and the associated shock-motion variables. The instantaneous variables are decomposed as
+\begin{equation}
+  \bm{U}=\bm{U}_0+\bm{u}',\qquad H=H_0+H',\qquad V=V_0+V'.
+  \label{eq:lns_decomposition}
+\end{equation}
+Here $\bm{U}_0$, $H_0$, and $V_0$ define the steady shock-fitting grid, while $\bm{u}'$, $H'$, and $V'$ describe the perturbation of the flow field, shock height, and shock velocity. Since the moving-grid metrics and the Rankine-Hugoniot boundary condition depend on $H$ and $V$, omitting $H'$ or $V'$ would break the consistency between the interior perturbation field and the moving shock boundary. Perturbing the full shock-fitting system gives
+\begin{equation}
+\begin{aligned}
+  \frac{\partial \bm{u}'}{\partial \tau}
+  &=\frac{\partial \bm{R}}{\partial \bm{U}_0}\bm{u}'
+  +\frac{\partial \bm{R}}{\partial H_0}H'
+  +\frac{\partial \bm{R}}{\partial V_0}V',\\
+  \frac{\partial H'}{\partial \tau}&=V',\\
+  \frac{\partial V'}{\partial \tau}
+  &=\frac{\partial a_s}{\partial \bm{U}_0}\bm{u}'
+  +\frac{\partial a_s}{\partial H_0}H'
+  +\frac{\partial a_s}{\partial V_0}V'.
+\end{aligned}
+\label{eq:lns}
+\end{equation}
+The first equation contains \rev{perturbations} of the transformed \rev{residual} \rev{and} \rev{its} moving-grid \rev{metrics}. The second equation is \rev{$H'_\tau=V'$}\rev{,} \rev{and} the third \rev{contains} \rev{perturbations} of the shock acceleration\rev{.} \rev{In} \rev{Eq}\rev{.}\rev{~}\rev{\eqref{eq:lns}}\rev{,} \rev{$\bm R$} \rev{and} \rev{$a_s$} \rev{are} \rev{evaluated} \rev{by} the \rev{shared} \rev{\texttt{sf\_coupled\_primal}} \rev{routine}. \rev{The} \rev{production} \rev{nonlinear} \rev{stage} \rev{calls} \rev{this} \rev{primal}, \rev{while} the LNS \rev{stage} \rev{calls} \rev{its} \rev{generated} \rev{tangent}\rev{.} \rev{Geometry}, \rev{Rankine}\rev{-}\rev{-}\rev{Hugoniot} \rev{and} \rev{wall} \rev{projection}, outlet \rev{correction}, and \rev{polar} \rev{communication} \rev{are} \rev{included} \rev{in} \rev{this} \rev{path}. The \rev{block} form in \ref{app:implicit-lns-details} \rev{defines} \rev{the} \rev{coupling}\rev{,} \rev{and} \rev{Section}\rev{~}\rev{\ref{sec:operator-verification}} \rev{reports} \rev{the} \rev{corresponding} \rev{entry} \rev{and} \rev{Taylor} \rev{checks}.
+
+The \rev{tangent} residual and \rev{shock} \rev{acceleration} are evaluated as Jacobian actions without assembling a dense global matrix. \rev{Forward} tangent \rev{sources} are generated \rev{locally} \rev{with} \rev{TAPENADE} \rev{3}\rev{.}\rev{16} from the \rev{maintained} \rev{flow}\rev{,} \rev{geometry}\rev{,} \rev{and} \rev{boundary} \rev{primals}\rev{.} \rev{The} \rev{regeneration} \rev{script} \rev{records} \rev{the} \rev{active} \rev{inputs}\rev{,} \rev{outputs}\rev{,} differentiation \rev{heads}\rev{,} \rev{tool} \rev{hash}\rev{,} \rev{and} \rev{generated-source} \rev{hashes}\rev{.} \rev{Linear} \rev{difference}\rev{/}\rev{communication} \rev{callbacks} \rev{and} \rev{the} \rev{global} \rev{LF} \rev{reduction} \rev{have} \rev{explicit} \rev{tangent} \rev{maps}\rev{.} \rev{Generated} \rev{derivative} \rev{algebra} \rev{is} \rev{not} \rev{edited} \rev{by} \rev{hand}.
+
+The LNS boundary data are the \rev{first-order} \rev{perturbations} of the shock, wall, and \rev{outlet} \rev{conditions} about the base state. \rev{At} \rev{the} \rev{shock}\rev{,} \rev{the} \rev{prescribed} \rev{upstream} \rev{disturbance} \rev{enters} \rev{the} \rev{tangent} \rev{Rankine}\rev{-}\rev{-}\rev{Hugoniot} \rev{relation}\rev{.} \rev{Wall} \rev{velocity} \rev{perturbations} \rev{satisfy} \rev{no} \rev{slip}\rev{,} \rev{with} \rev{the} \rev{thermal} \rev{perturbation} \rev{determined} \rev{by} \rev{the} \rev{selected} \rev{wall} \rev{model}\rev{.} The \rev{tangent} \rev{also} \rev{retains} \rev{the} \rev{state} and \rev{geometry} \rev{dependence} \rev{of} \rev{the} \rev{outlet} \rev{correction} \rev{and} \rev{the} \rev{$H'$}\rev{-} \rev{and} \rev{$V'$}\rev{-}\rev{dependent} \rev{space}\rev{-}\rev{-}\rev{time} \rev{metrics}.
+
+The perturbation system is advanced explicitly in physical time using a fourth-order \rev{Adams}\rev{-}\rev{-}\rev{Bashforth} scheme with \rev{three} \rev{classical} \rev{fourth-order} \rev{Runge}\rev{-}\rev{-}\rev{Kutta} startup steps,
+\begin{equation}
+  \bm{Q}'^{\,n+1}=\bm{Q}'^{\,n}
+  +\Delta \tau
+  \left(
+  \frac{55}{24}\bm{\phi}^n
+  -\frac{59}{24}\bm{\phi}^{n-1}
+  +\frac{37}{24}\bm{\phi}^{n-2}
+  -\frac{9}{24}\bm{\phi}^{n-3}
+  \right),
+  \label{eq:lns_ab4}
+\end{equation}
+where \rev{$\bm{\phi}(\bm{Q}',\tau)=[\bm{R}',V',a_s']^T$} \rev{includes} \rev{the} \rev{prescribed} \rev{time-dependent} \rev{upstream} \rev{disturbance}\rev{.} \rev{All} \rev{three} \rev{state} \rev{components} \rev{use} \rev{the} \rev{same} \rev{history} \rev{weights}\rev{,} \rev{including} \rev{the} \rev{shock-height} \rev{equation}\rev{.} \rev{At} \rev{a} \rev{fixed} \rev{base} \rev{flow}\rev{,} \rev{the} \rev{linear} \rev{operator} is \rev{evaluated} \rev{on} the \rev{weighted} \rev{state} \rev{and} \rev{the} \rev{prescribed} \rev{forcing} \rev{is} \rev{combined} \rev{at} \rev{the} \rev{corresponding} \rev{historical} \rev{times}\rev{.} \rev{The} \rev{algebraic} \rev{boundary} \rev{projection} \rev{then} \rev{uses} \rev{the} \rev{forcing} \rev{at} \rev{the} \rev{new} \rev{time}\rev{.} \rev{The} \rev{startup} \rev{stages} \rev{evaluate} \rev{it} \rev{at} \rev{their} \rev{Runge}\rev{-}\rev{-}\rev{Kutta} \rev{stage} \rev{times}. The LNS module \rev{isolates} \rev{first-order} \rev{responses} and \rev{supports} \rev{linear} \rev{superposition} \rev{about} \rev{a} \rev{fixed} \rev{base} \rev{flow}\rev{.} \rev{These} \rev{properties} \rev{motivate} \rev{its} \rev{use} \rev{independently} \rev{of} \rev{whether} \rev{its} \rev{present} \rev{implementation} \rev{is} \rev{faster} \rev{than} nonlinear \rev{time} \rev{integration}. Section\rev{~}\ref{sec:validation} \rev{reports} \rev{a} response-level \rev{comparison} \rev{at} \rev{one} \rev{forcing} \rev{amplitude}\rev{;} \rev{it} \rev{does} \rev{not} \rev{establish} \rev{an} \rev{asymptotic} \rev{error} \rev{law}.
+
+\section{Benchmark Validation}
+\label{sec:validation}
+The benchmark cases in this section provide the external comparisons summarized in Table \ref{tab:validation_matrix}. Each calculation is compared with published experimental or numerical data where suitable reference curves are available. Digitized reference data are evaluated by interpolating the present solution to the published sampling locations and applying a common set of integral error measures. The selected cases exercise distinct components of the solver.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Benchmark validation matrix used in the present study.}
+\label{tab:validation_matrix}
+\begin{tabular}{@{}C{0.22\textwidth}C{0.27\textwidth}C{0.39\textwidth}@{}}
+\toprule
+Case & Capability tested & Evidence or quantity \\
+\midrule
+Circular cylinder & Steady high-order shock-fitting solution & Wall pressure coefficient and temperature contours against \citet{Zhong98} \\
+Parabolic leading edge & Steady smoothness and unsteady receptivity & Pressure, vorticity, pressure derivatives, and temperature perturbation amplitudes against \citet{Zhong01} \\
+Parabolic leading edge with LNS & Linearized shock-fitting system & Temperature amplitudes against nonlinear unsteady shock-fitting results and \citet{Zhong01} \\
+Blunt cone at $1^\circ$ angle of attack & Three-dimensional asymmetric base flow and polar-axis treatment & Leeward and windward wall pressure against \citet{Li08} \\
+\bottomrule
+\end{tabular}
+\end{table}
+For a compared quantity $q$ sampled at $N$ common reference locations, the comparison uses the mean absolute error (MAE), root-mean-square error (RMS), and range-relative error (RRE),
+\begin{equation}
+\begin{alignedat}{2}
+  e_i &= q_i^{\rm pre}-q_i^{\rm ref}, \qquad&
+  {\rm MAE} &= \frac{1}{N}\sum_{i=1}^{N}|e_i|,\\
+  {\rm RMS} &= \left(\frac{1}{N}\sum_{i=1}^{N}e_i^2\right)^{1/2},\qquad&
+  {\rm RRE} &= \frac{{\rm RMS}}
+  {\max_i(q_i^{\rm ref})-\min_i(q_i^{\rm ref})}.
+\end{alignedat}
+\label{eq:validation_error_measures}
+\end{equation}
+Here $i$ denotes the sampling index, $N$ the number of common reference locations, $q_i^{\rm pre}$ and $q_i^{\rm ref}$ the present and reference values after interpolation, and $e_i$ the signed interpolation error. The MAE characterizes the mean curve offset with limited sensitivity to isolated points. The RMS is retained as the principal absolute error because it is more sensitive to localized curve mismatch or station offset. The RRE normalizes the RMS by the range of the reference curve and is reported as a percentage. This range-normalized quantity is used as the principal dimensionless measure when pressure, vorticity, and temperature-amplitude data have different scales.
+
+\subsection{\rev{Verification of the Repaired Discrete Operator}}
+\label{sec:operator-verification}
+\rev{Two} \rev{source} \rev{versions} \rev{are} \rev{distinguished}\rev{.} \rev{The} \rev{historical} \rev{flow} \rev{benchmarks} \rev{and} \rev{HIFiRE} \rev{application} \rev{below} \rev{retain} \rev{their} \rev{original} \rev{datasets}\rev{.} \rev{The} \rev{operator} \rev{and} \rev{geometric} \rev{tests} \rev{in} \rev{this} \rev{subsection} \rev{use} \rev{the} \rev{repaired} \rev{source} \rev{derived} \rev{exclusively} \rev{from} \rev{revision} \rev{\texttt{dd59ee8e59a3}}\rev{,} \rev{supplied} \rev{with} \rev{a} \rev{patch} \rev{and} \rev{source} \rev{hashes}\rev{.} \rev{Those} \rev{historical} \rev{flow} \rev{datasets} \rev{have} \rev{not} \rev{been} \rev{regenerated} \rev{with} \rev{the} \rev{repaired} \rev{metrics}\rev{,} \rev{LF} \rev{bound}\rev{,} \rev{outlet}\rev{,} \rev{and} \rev{polar} \rev{branches}\rev{.} \rev{Consequently}\rev{,} \rev{their} \rev{response} \rev{comparisons} \rev{are} \rev{not} \rev{used} \rev{to} \rev{validate} \rev{the} \rev{repaired} \rev{implementation}\rev{.}
+
+\subsubsection{\rev{Nonlinear--tangent consistency}}
+\rev{The} \rev{native} \rev{Fortran}\rev{/}\rev{MPI} \rev{tests} \rev{evaluate} \rev{the} \rev{shared} \rev{primal}\rev{,} \rev{an} \rev{independent} \rev{global-array} \rev{nonlinear} \rev{reference}\rev{,} \rev{the} \rev{production} \rev{nonlinear} \rev{entry}\rev{,} \rev{and} \rev{the} \rev{actual} \rev{LNS} \rev{residual} \rev{and} \rev{boundary} \rev{entries}\rev{.} \rev{The} \rev{independent} \rev{reference} \rev{constructs} \rev{its} \rev{fluxes} \rev{and} \rev{characteristic} \rev{projection} \rev{separately}\rev{,} \rev{using} \rev{the} \rev{same} \rev{prescribed} \rev{discretization} \rev{and} \rev{geometric} \rev{entry}\rev{.} \rev{Base-state} \rev{agreement} \rev{with} \rev{this} \rev{reference} \rev{and} \rev{agreement} \rev{of} \rev{the} \rev{production} \rev{entry} \rev{with} \rev{the} \rev{shared} \rev{primal} \rev{are} \rev{recorded} \rev{separately}\rev{.} \rev{Taylor} \rev{increments} \rev{are} \rev{evaluated} \rev{with} \rev{the} \rev{shared} \rev{nonlinear} \rev{primal} \rev{and} \rev{its} \rev{generated} \rev{tangent}\rev{,} \rev{not} \rev{with} \rev{the} \rev{independent} \rev{reference}\rev{.}
+
+\rev{Thirteen} \rev{configurations} \rev{cover} \rev{regular} \rev{and} \rev{three-dimensional} \rev{polar} \rev{grids}\rev{,} \rev{one}\rev{,} \rev{two}\rev{,} \rev{and} \rev{four} \rev{MPI} \rev{ranks}\rev{,} \rev{subsonic} \rev{and} \rev{supersonic} \rev{outlet} \rev{states}\rev{,} \rev{isothermal} \rev{and} \rev{adiabatic} \rev{walls}\rev{,} \rev{and} \rev{first}\rev{-} \rev{and} \rev{fifth-order} \rev{branches}\rev{.} \rev{Additional} \rev{outlet} \rev{checks} \rev{place} \rev{physical} \rev{and} \rev{moving-frame} \rev{normal} \rev{Mach} \rev{numbers} \rev{on} \rev{opposite} \rev{sides} \rev{of} \rev{unity}\rev{.} \rev{Directions} \rev{perturb} \rev{$\bm U$}\rev{,} \rev{$H$}\rev{,} \rev{and} \rev{$V$} \rev{separately} \rev{and} \rev{jointly}\rev{,} \rev{and} \rev{also} \rev{perturb} \rev{the} \rev{upstream} \rev{state} \rev{and} \rev{its} \rev{material-time} \rev{derivatives}\rev{.} \rev{Interior}\rev{,} \rev{wall}\rev{,} \rev{outlet}\rev{,} \rev{polar-overlap}\rev{,} \rev{and} \rev{shock-acceleration} \rev{errors} \rev{are} \rev{recorded} \rev{separately}\rev{.}
+
+\rev{The} \rev{Taylor} \rev{amplitudes} \rev{are} \rev{$a=10^0,10^{-1},\ldots,10^{-7}$}\rev{.} \rev{With} \rev{fixed} \rev{component} \rev{scales}\rev{,} \rev{the} \rev{uncorrected} \rev{increment} \rev{is} \rev{first} \rev{order} \rev{and} \rev{the} \rev{linearization} \rev{remainder} \rev{is} \rev{second} \rev{order}\rev{.} \rev{Fits} \rev{use} \rev{$1\ge a\ge10^{-2}$}\rev{,} \rev{or} \rev{$1\ge a\ge10^{-1}$} \rev{when} \rev{the} \rev{final} \rev{point} \rev{reaches} \rev{the} \rev{prescribed} \rev{round-off} \rev{allowance}\rev{.} \rev{The} \rev{acceptance} \rev{intervals} \rev{are} \rev{$0.85\le p_1\le1.15$} \rev{and} \rev{$1.8\le p_2\le2.2$}\rev{.} \rev{The} \rev{upstream} \rev{test} \rev{direction} \rev{is} \rev{scaled} \rev{tenfold} \rev{to} \rev{resolve} \rev{its} \rev{wall} \rev{remainder} \rev{above} \rev{round-off}\rev{;} \rev{this} \rev{changes} \rev{neither} \rev{production} \rev{forcing} \rev{nor} \rev{the} \rev{acceptance} \rev{intervals}\rev{.} \rev{Across} \rev{520} \rev{perturbation} \rev{evaluations}\rev{,} \rev{all} \rev{780} \rev{direction}\rev{/}\rev{region} \rev{checks} \rev{satisfy} \rev{these} \rev{criteria}\rev{.} \rev{Table}\rev{~}\rev{\ref{tab:native-taylor}} \rev{reports} \rev{the} \rev{joint-direction} \rev{results}\rev{;} \rev{definitions} \rev{are} \rev{given} \rev{in} \rev{Eq}\rev{.}\rev{~}\rev{\eqref{eq:taylor-criteria}}\rev{.}
+
+\rev{The} \rev{maximum} \rev{RMS} \rev{difference} \rev{between} \rev{the} \rev{independent} \rev{nonlinear} \rev{reference} \rev{and} \rev{shared} \rev{primal} \rev{at} \rev{the} \rev{base} \rev{state} \rev{is} \rev{$1.015\times10^{-11}$}\rev{.} \rev{The} \rev{production} \rev{nonlinear} \rev{entry} \rev{agrees} \rev{exactly} \rev{with} \rev{the} \rev{shared} \rev{primal} \rev{in} \rev{the} \rev{recorded} \rev{base-state} \rev{comparisons}\rev{.} \rev{The} \rev{maximum} \rev{RMS} \rev{discrepancy} \rev{at} \rev{the} \rev{actual} \rev{LNS} \rev{residual}\rev{/}\rev{boundary} \rev{entries} \rev{is} \rev{$5.449\times10^{-14}$}\rev{.} \rev{The} \rev{coupled} \rev{residual} \rev{includes} \rev{the} \rev{outlet} \rev{projection}\rev{,} \rev{moving} \rev{metrics}\rev{,} \rev{and} \rev{shock} \rev{acceleration}\rev{.} \rev{These} \rev{tests} \rev{establish} \rev{local} \rev{directional} \rev{consistency} \rev{on} \rev{the} \rev{sampled} \rev{smooth} \rev{branches}\rev{.} \rev{They} \rev{do} \rev{not} \rev{measure} \rev{finite-amplitude} \rev{receptivity}\rev{,} \rev{outlet} \rev{reflection}\rev{,} \rev{or} \rev{convergence} \rev{of} \rev{the} \rev{inherited} \rev{implicit} \rev{solvers}\rev{.}
+
+\begin{table}[!htbp]
+\begin{revision}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Joint $(\bm U,H,V)$ Taylor remainder orders for the repaired source. Unless specified otherwise, fifth-order spatial discretization and an isothermal wall are used. The last two columns are maximum RMS discrepancies across the separately reported regions.}
+\label{tab:native-taylor}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Configuration & Ranks & $p_2(\bm R)$ & $p_2(a_s)$ & $E_{\rm ref}$ & LNS entry \\
+\midrule
+Regular, subsonic & 1 & 1.9978 & 1.9980 & $5.20\times10^{-14}$ & $3.48\times10^{-15}$ \\
+Polar, subsonic & 1 & 1.9978 & 1.9979 & $6.82\times10^{-13}$ & $6.24\times10^{-15}$ \\
+Regular, subsonic & 2 & 1.9978 & 1.9980 & $5.18\times10^{-14}$ & $3.48\times10^{-15}$ \\
+Polar, subsonic & 2 & 1.9978 & 1.9979 & $6.82\times10^{-13}$ & $6.10\times10^{-15}$ \\
+Regular, subsonic & 4 & 1.9978 & 1.9980 & $5.22\times10^{-14}$ & $3.48\times10^{-15}$ \\
+Polar, subsonic & 4 & 1.9978 & 1.9979 & $6.82\times10^{-13}$ & $5.95\times10^{-15}$ \\
+Regular, supersonic & 1 & 1.9978 & 1.9974 & $2.81\times10^{-12}$ & $5.19\times10^{-14}$ \\
+Polar, supersonic & 1 & 1.9978 & 1.9975 & $1.02\times10^{-11}$ & $5.44\times10^{-14}$ \\
+Regular, supersonic & 4 & 1.9978 & 1.9974 & $2.81\times10^{-12}$ & $5.19\times10^{-14}$ \\
+Polar, supersonic & 4 & 1.9978 & 1.9975 & $9.71\times10^{-12}$ & $5.45\times10^{-14}$ \\
+Polar, adiabatic & 1 & 1.9978 & 1.9979 & $1.32\times10^{-13}$ & $5.59\times10^{-15}$ \\
+Regular, first order & 1 & 1.9993 & 1.9978 & $3.97\times10^{-14}$ & $3.27\times10^{-15}$ \\
+Polar, first order & 1 & 1.9990 & 1.9978 & $3.96\times10^{-13}$ & $2.84\times10^{-14}$ \\
+\bottomrule
+\end{tabular}
+\par
+\end{revision}
+\end{table}
+
+\subsubsection{\rev{Geometric conservation and free-stream preservation}}
+\rev{The} \rev{geometric} \rev{tests} \rev{use} \rev{prescribed} \rev{three-dimensional} \rev{static} \rev{and} \rev{moving} \rev{grids} \rev{with} \rev{compatible} \rev{open} \rev{boundaries} \rev{and} \rev{periodic} \rev{or} \rev{polar} \rev{continuation}\rev{.} \rev{They} \rev{reuse} \rev{the} \rev{production} \rev{geometry} \rev{routine} \rev{and} \rev{the} \rev{inviscid} \rev{split-flux} \rev{kernel}\rev{.} \rev{No-slip} \rev{walls} \rev{and} \rev{Rankine}\rev{-}\rev{-}\rev{Hugoniot} \rev{jumps} \rev{are} \rev{excluded} \rev{because} \rev{they} \rev{are} \rev{incompatible} \rev{with} \rev{a} \rev{spatially} \rev{uniform} \rev{state}\rev{.} \rev{Thus} \rev{this} \rev{is} \rev{an} \rev{inviscid} \rev{geometric} \rev{verification}\rev{,} \rev{separate} \rev{from} \rev{a} \rev{physical} \rev{shock-fitting} \rev{calculation}\rev{.}
+
+\rev{The} \rev{initial} \rev{state} \rev{is} \rev{$\rho=1$}\rev{,} \rev{$(u,v,w)=(0.4,0.03,0.02)$}\rev{,} \rev{and} \rev{$p=1/(1.4\times6^2)$}\rev{,} \rev{with} \rev{$\gamma=1.4$}\rev{.} \rev{The} \rev{value} \rev{6} \rev{specifies} \rev{the} \rev{reference} \rev{Mach} \rev{scale}\rev{,} \rev{not} \rev{the} \rev{actual} \rev{Mach} \rev{number} \rev{of} \rev{this} \rev{uniform} \rev{state}\rev{.} \rev{The} \rev{normal} \rev{distribution} \rev{is} \rev{$g(\eta)=\eta+0.06\sin(\pi\eta)/\pi$}\rev{.} \rev{Regular} \rev{and} \rev{polar} \rev{curved} \rev{grid} \rev{families} \rev{each} \rev{have} \rev{three} \rev{levels}\rev{,} \rev{listed} \rev{in} \rev{Table}\rev{~}\rev{\ref{tab:gcl-native}}\rev{.} \rev{Static}\rev{/}\rev{moving} \rev{and} \rev{one}\rev{/}\rev{four-rank} \rev{combinations} \rev{give} \rev{24} \rev{cases}\rev{.} \rev{A} \rev{further} \rev{fine} \rev{polar} \rev{moving-grid} \rev{case} \rev{halves} \rev{the} \rev{time} \rev{step}\rev{.} \rev{The} \rev{motion} \rev{is} \rev{prescribed} \rev{over} \rev{$0.17\le\tau\le0.171$}\rev{,} \rev{with} \rev{$\Delta\tau=10^{-4}$} \rev{for} \rev{ten} \rev{RK4} \rev{steps}\rev{,} \rev{or} \rev{$5\times10^{-5}$} \rev{for} \rev{twenty} \rev{steps}\rev{.} \rev{The} \rev{analytic} \rev{wall}\rev{,} \rev{normal}\rev{,} \rev{and} \rev{height} \rev{functions} \rev{are} \rev{supplied} \rev{in} \rev{the} \rev{verification} \rev{driver}\rev{.}
+
+\begin{table}[!htbp]
+\begin{revision}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Moving-grid free-stream verification on one MPI rank. RHS values are RMS over physical nodes; temporal-GCL and conservative-state drift values are maximum absolute errors. All quantities are nondimensional.}
+\label{tab:gcl-native}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Geometry & Grid & RHS RMS & Temporal GCL & State drift \\
+\midrule
+Regular & $13\times9\times12$ & $1.14\times10^{-14}$ & $1.48\times10^{-15}$ & $0$ \\
+Regular & $25\times17\times24$ & $2.83\times10^{-14}$ & $4.04\times10^{-15}$ & $0$ \\
+Regular & $49\times33\times48$ & $7.86\times10^{-14}$ & $1.12\times10^{-14}$ & $1.11\times10^{-16}$ \\
+Polar & $12\times9\times12$ & $1.44\times10^{-14}$ & $2.26\times10^{-15}$ & $0$ \\
+Polar & $24\times17\times24$ & $3.24\times10^{-14}$ & $3.16\times10^{-14}$ & $1.11\times10^{-16}$ \\
+Polar & $48\times33\times48$ & $8.14\times10^{-14}$ & $2.10\times10^{-13}$ & $6.66\times10^{-16}$ \\
+\bottomrule
+\end{tabular}
+\par
+\end{revision}
+\end{table}
+
+\rev{Across} \rev{all} \rev{25} \rev{curved-grid} \rev{cases}\rev{,} \rev{the} \rev{maximum} \rev{absolute} \rev{uniform-flow} \rev{RHS} \rev{is} \rev{$7.703\times10^{-12}$}\rev{,} \rev{the} \rev{maximum} \rev{temporal-GCL} \rev{residual} \rev{is} \rev{$2.097\times10^{-13}$}\rev{,} \rev{and} \rev{the} \rev{maximum} \rev{state} \rev{drift} \rev{is} \rev{$2.220\times10^{-15}$}\rev{.} \rev{The} \rev{fixed} \rev{absolute} \rev{tolerances} \rev{are} \rev{$10^{-11}$}\rev{,} \rev{$10^{-11}$}\rev{,} \rev{and} \rev{$10^{-12}$}\rev{,} \rev{respectively}\rev{.} \rev{Static} \rev{and} \rev{moving} \rev{Cartesian} \rev{controls} \rev{also} \rev{satisfy} \rev{them}\rev{.} \rev{Four} \rev{additional} \rev{first-order} \rev{moving-grid} \rev{cases}\rev{,} \rev{covering} \rev{both} \rev{geometries} \rev{on} \rev{one} \rev{and} \rev{four} \rev{ranks}\rev{,} \rev{give} \rev{a} \rev{maximum} \rev{RHS} \rev{of} \rev{$7.666\times10^{-14}$} \rev{and} \rev{zero} \rev{recorded} \rev{drift}\rev{.} \rev{No} \rev{reference-residual} \rev{subtraction} \rev{or} \rev{uniform-state} \rev{bypass} \rev{is} \rev{applied}\rev{.}
+
+\rev{The} \rev{spatial} \rev{metric} \rev{identities} \rev{have} \rev{maximum} \rev{$J$}\rev{-}\rev{scaled} \rev{RMS} \rev{and} \rev{absolute} \rev{residuals} \rev{of} \rev{$4.531\times10^{-13}$} \rev{and} \rev{$1.548\times10^{-11}$}\rev{,} \rev{respectively}\rev{.} \rev{These} \rev{are} \rev{retained} \rev{as} \rev{floating-point} \rev{residuals} \rev{rather} \rev{than} \rev{interpreted} \rev{as} \rev{truncation-error} \rev{convergence}\rev{.} \rev{Every} \rev{physical-node} \rev{geometry} \rev{update} \rev{has} \rev{a} \rev{finite} \rev{positive} \rev{Jacobian}\rev{.} \rev{Independent} \rev{analytic} \rev{cofactor}\rev{,} \rev{volume}\rev{,} \rev{and} \rev{grid-motion} \rev{flux} \rev{comparisons} \rev{decrease} \rev{across} \rev{all} \rev{three} \rev{levels}\rev{,} \rev{with} \rev{observed} \rev{exponents} \rev{between} \rev{4}\rev{.}\rev{20} \rev{and} \rev{5}\rev{.}\rev{73}\rev{.} \rev{Table}\rev{~}\rev{\ref{tab:gcl-geometry}} \rev{reports} \rev{these} \rev{independent} \rev{errors}\rev{.} \rev{They} \rev{assess} \rev{geometric} \rev{approximation}\rev{,} \rev{not} \rev{the} \rev{spatial} \rev{convergence} \rev{of} \rev{a} \rev{viscous} \rev{flow} \rev{solution}\rev{.}
+
+\begin{table}[!htbp]
+\begin{revision}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Independent analytic geometry comparisons for the moving grids in Table~\ref{tab:gcl-native}. Cofactor and volume errors are relative RMS; grid-motion flux errors are absolute RMS.}
+\label{tab:gcl-geometry}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Geometry & Grid & Cofactors & Volume & Grid-motion flux \\
+\midrule
+Regular & $13\times9\times12$ & $1.16\times10^{-4}$ & $1.63\times10^{-4}$ & $8.08\times10^{-6}$ \\
+Regular & $25\times17\times24$ & $2.88\times10^{-6}$ & $8.87\times10^{-6}$ & $2.65\times10^{-7}$ \\
+Regular & $49\times33\times48$ & $9.10\times10^{-8}$ & $4.04\times10^{-7}$ & $9.57\times10^{-9}$ \\
+Polar & $12\times9\times12$ & $4.54\times10^{-3}$ & $4.84\times10^{-3}$ & $8.40\times10^{-4}$ \\
+Polar & $24\times17\times24$ & $9.60\times10^{-5}$ & $1.19\times10^{-4}$ & $3.89\times10^{-5}$ \\
+Polar & $48\times33\times48$ & $1.81\times10^{-6}$ & $2.52\times10^{-6}$ & $7.94\times10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\par
+\end{revision}
+\end{table}
+
+ \rev{The} \rev{one}\rev{/}\rev{four-rank} \rev{pointwise} \rev{discrepancy} \rev{is} \rev{at} \rev{most} \rev{$6.542\times10^{-12}$}\rev{;} \rev{the} \rev{time-step-halving} \rev{drift} \rev{discrepancy} \rev{is} \rev{$7.772\times10^{-16}$}\rev{.}
+
+\rev{The} \rev{implemented} \rev{$\dot{\mathcal V}$} \rev{is} \rev{also} \rev{compared} \rev{with} \rev{the} \rev{automatically} \rev{generated} \rev{directional} \rev{derivative} \rev{of} \rev{the} \rev{discrete} \rev{volume}\rev{,} \rev{using} \rev{$\delta\bm x=\bm w$}\rev{.} \rev{Their} \rev{maximum} \rev{$J$}\rev{-}\rev{scaled} \rev{difference} \rev{is} \rev{$4.278\times10^{-14}$}\rev{.} \rev{A} \rev{separately} \rev{retained} \rev{five-point} \rev{time} \rev{difference}\rev{,} \rev{with} \rev{increment} \rev{$10^{-4}$}\rev{,} \rev{differs} \rev{by} \rev{up} \rev{to} \rev{$8.314\times10^{-8}$} \rev{because} \rev{temporal} \rev{subtraction} \rev{amplifies} \rev{spatial-difference} \rev{round-off}\rev{.} \rev{The} \rev{AD} \rev{comparison} \rev{checks} \rev{the} \rev{algebraic} \rev{volume} \rev{derivative}\rev{;} \rev{it} \rev{does} \rev{not} \rev{replace} \rev{the} \rev{independent} \rev{analytic} \rev{geometry} \rev{comparisons}\rev{.}
+
+\rev{Finally}\rev{,} \rev{four} \rev{calls} \rev{to} \rev{the} \rev{actual} \rev{time-step} \rev{and} \rev{CFL} \rev{entries} \rev{cover} \rev{both} \rev{geometries} \rev{on} \rev{one}\rev{/}\rev{four} \rev{ranks}\rev{.} \rev{Their} \rev{advective} \rev{radii} \rev{bound} \rev{independently} \rev{evaluated} \rev{local} \rev{wave} \rev{speeds} \rev{and} \rev{give} \rev{a} \rev{common} \rev{step} \rev{satisfying} \rev{$\Delta\tau\max R_{\rm ds}=0.15$}\rev{.} \rev{This} \rev{is} \rev{an} \rev{entry-level} \rev{consistency} \rev{check}\rev{,} \rev{not} \rev{a} \rev{long-time} \rev{stability} \rev{or} \rev{performance} \rev{result}\rev{.}
+
+
+\subsubsection{\rev{Implicit actions and production-grid initialization}}
+\rev{The} \rev{implicit} \rev{GMRES} \rev{action} \rev{uses} \rev{the} \rev{generated} \rev{derivative} \rev{of} \rev{the} \rev{shared} \rev{primal} \rev{at} \rev{a} \rev{frozen} \rev{pseudo-time} \rev{state}\rev{,} \rev{as} \rev{in} \rev{Eq}\rev{.}\rev{~}\rev{\eqref{eq:implicit-ad-action}}\rev{.} \rev{Thirteen} \rev{native} \rev{configurations} \rev{cover} \rev{the} \rev{same} \rev{regular}\rev{/}\rev{polar}\rev{,} \rev{wall}\rev{,} \rev{outlet}\rev{,} \rev{spatial-scheme}\rev{,} \rev{and} \rev{MPI} \rev{branches}\rev{.} \rev{Known-solution} \rev{linear} \rev{systems} \rev{test} \rev{normalization}\rev{,} \rev{zero} \rev{right-hand} \rev{sides}\rev{,} \rev{exact} \rev{Krylov} \rev{closure}\rev{,} \rev{restarted} \rev{convergence}\rev{,} \rev{and} \rev{budget} \rev{exhaustion}\rev{.} \rev{Coupled} \rev{tests} \rev{compare} \rev{the} \rev{production} \rev{action} \rev{with} \rev{the} \rev{explicitly} \rev{seeded} \rev{shared} \rev{tangent} \rev{and} \rev{independently} \rev{evaluate} \rev{the} \rev{true} \rev{linear} \rev{residual}\rev{.}
+
+\rev{The} \rev{maximum} \rev{relative} \rev{production-action} \rev{discrepancy} \rev{is} \rev{$0$}\rev{,} \rev{and} \rev{the} \rev{manufactured} \rev{coupled} \rev{systems} \rev{have} \rev{maximum} \rev{true} \rev{relative} \rev{residual} \rev{$7.461\times10^{-11}$} \rev{and} \rev{solution} \rev{error} \rev{$7.461\times10^{-11}$}\rev{.} \rev{Twelve} \rev{one}\rev{/}\rev{two}\rev{/}\rev{four-rank} \rev{comparisons} \rev{of} \rev{globally} \rev{assembled} \rev{action} \rev{and} \rev{solution} \rev{arrays} \rev{have} \rev{maximum} \rev{scaled} \rev{difference} \rev{$1.749\times10^{-14}$}\rev{.} \rev{Matrix-vector} \rev{evaluations} \rev{leave} \rev{the} \rev{nonlinear} \rev{state}\rev{,} \rev{residual}\rev{,} \rev{and} \rev{geometric} \rev{caches} \rev{unchanged}\rev{.} \rev{Actual} \rev{GMRES} \rev{and} \rev{DPLUR} \rev{pseudo-time} \rev{entries} \rev{retain} \rev{finite} \rev{admissible} \rev{states} \rev{and} \rev{refresh} \rev{the} \rev{conservative} \rev{metrics} \rev{in} \rev{the} \rev{tested} \rev{single} \rev{steps}\rev{.} \rev{Their} \rev{nonlinear} \rev{RHS} \rev{ratios} \rev{are} \rev{recorded} \rev{separately}\rev{;} \rev{residual} \rev{reduction} \rev{is} \rev{not} \rev{an} \rev{acceptance} \rev{condition} \rev{for} \rev{these} \rev{synthetic} \rev{nonsteady} \rev{states}\rev{.} \rev{These} \rev{checks} \rev{do} \rev{not} \rev{establish} \rev{production} \rev{base-flow} \rev{convergence} \rev{or} \rev{large-CFL} \rev{robustness}\rev{.}
+
+\rev{The} \rev{geometric} \rev{initialization} \rev{is} \rev{checked} \rev{separately} \rev{on} \rev{circular-cylinder}\rev{,} \rev{inclined} \rev{blunt-cone}\rev{,} \rev{parabolic-leading-edge}\rev{,} \rev{and} \rev{compact} \rev{HIFiRE} \rev{grids}\rev{.} \rev{These} \rev{use} \rev{the} \rev{actual} \rev{grid} \rev{generators} \rev{and} \rev{projected} \rev{nonlinear} \rev{residual} \rev{on} \rev{one} \rev{and} \rev{four} \rev{ranks}\rev{,} \rev{with} \rev{zero} \rev{time} \rev{steps}\rev{.} \rev{The} \rev{regular} \rev{rounded}\rev{/}\rev{parabolic} \rev{head} \rev{uses} \rev{a} \rev{symmetric} \rev{signed} \rev{clustering} \rev{parameter} \rev{valid} \rev{for} \rev{odd} \rev{and} \rev{even} \rev{point} \rev{counts}\rev{.} \rev{The} \rev{extruded} \rev{coordinate} \rev{retains} \rev{affine} \rev{periodic} \rev{ghosts} \rev{instead} \rev{of} \rev{copying} \rev{it} \rev{as} \rev{a} \rev{periodic} \rev{scalar}\rev{.} \rev{All} \rev{eight} \rev{configurations} \rev{give} \rev{finite} \rev{positive} \rev{physical} \rev{Jacobians} \rev{and} \rev{admissible} \rev{projected} \rev{states}\rev{.} \rev{The} \rev{maximum} \rev{field-scaled} \rev{one}\rev{/}\rev{four-rank} \rev{difference} \rev{is} \rev{$4.616\times10^{-12}$}\rev{;} \rev{no} \rev{time} \rev{advancement} \rev{or} \rev{convergence} \rev{claim} \rev{is} \rev{made}\rev{.} \rev{These} \rev{initialization} \rev{checks} \rev{do} \rev{not} \rev{regenerate} \rev{the} \rev{historical} \rev{benchmark} \rev{flow} \rev{fields} \rev{or} \rev{the} \rev{production-grid} \rev{HIFiRE} \rev{response}\rev{.}
+
+
+\rev{\textbf{Temporal integration checks.}} \rev{The} \rev{repaired} \rev{forcing} \rev{sampler} \rev{is} \rev{checked} \rev{against} \rev{its} \rev{analytic} \rev{waveform} \rev{for} \rev{four} \rev{prescribed} \rev{disturbance} \rev{branches} \rev{at} \rev{integer}\rev{,} \rev{half-stage}\rev{,} \rev{and} \rev{AB-weighted} \rev{history} \rev{times}\rev{.} \rev{Four} \rev{regular}\rev{/}\rev{polar} \rev{one}\rev{/}\rev{four-rank} \rev{configurations} \rev{pass} \rev{these} \rev{checks} \rev{and} \rev{zero}\rev{/}\rev{small-forcing} \rev{coupled-startup} \rev{smoke} \rev{checks}\rev{.} \rev{The} \rev{production} \rev{RK4} \rev{startup} \rev{routine}\rev{,} \rev{AB4} \rev{weights}\rev{,} \rev{and} \rev{harmonic} \rev{sampler} \rev{are} \rev{also} \rev{exercised} \rev{on} \rev{an} \rev{analytically} \rev{solved} \rev{forced} \rev{oscillator} \rev{using} \rev{four} \rev{halved} \rev{time} \rev{steps}\rev{;} \rev{the} \rev{observed} \rev{orders} \rev{are} \rev{3}\rev{.}\rev{906}\rev{,} \rev{3}\rev{.}\rev{958}\rev{,} \rev{3}\rev{.}\rev{980}\rev{.} \rev{This} \rev{is} \rev{a} \rev{time-algorithm} \rev{check}\rev{,} \rev{not} \rev{physical-flow} \rev{temporal} \rev{convergence}\rev{.} \rev{After} \rev{the} \rev{temporal} \rev{changes}\rev{,} \rev{two} \rev{current-build} \rev{Taylor} \rev{configurations} \rev{pass} \rev{120} \rev{direction}\rev{/}\rev{region} \rev{checks}\rev{;} \rev{the} \rev{shared} \rev{spatial} \rev{primal}\rev{,} \rev{generated} \rev{tangent}\rev{,} \rev{and} \rev{LNS} \rev{RHS}\rev{/}\rev{BC} \rev{adapter} \rev{bodies} \rev{are} \rev{unchanged} \rev{from} \rev{the} \rev{complete} \rev{thirteen-configuration} \rev{suite}\rev{.} \rev{Three-dimensional} \rev{perturbation} \rev{coordinates} \rev{are} \rev{synchronized} \rev{in} \rev{all} \rev{Cartesian} \rev{components}\rev{.} \rev{A} \rev{compatible} \rev{integration} \rev{marker} \rev{is} \rev{required} \rev{to} \rev{resume} \rev{the} \rev{repaired} \rev{LNS} \rev{state} \rev{histories}\rev{;} \rev{legacy} \rev{histories} \rev{must} \rev{be} \rev{restarted}\rev{.} \rev{The} \rev{physical} \rev{temporal-refinement} \rev{calculations} \rev{remain} \rev{separate}\rev{.}
+
+\subsection{Steady Hypersonic Viscous Flow over a Circular Cylinder}
+The first validation case is the steady hypersonic viscous flow over a circular cylinder. This case follows the canonical shock-fitting benchmark used by \citet{Zhong98} and is selected because it contains a strong detached bow shock, a curved no-slip wall, and a smooth subsonic region between the shock and the body. The cylinder radius $R$ is used as the reference length, and the nondimensional wall geometry is therefore $r/R=1$. Density, velocity, and temperature are nondimensionalized by their free-stream values. The Reynolds number $Re_\infty=2050$ is based on $R$ and the free-stream quantities. The free-stream Mach number is $M_\infty=5.73$, the free-stream and wall temperatures are $T_\infty=39.6698~{\rm K}$ and $T_w=210.02~{\rm K}$, and the gas parameters are $\gamma=1.4$ and $Pr=0.77$.
+
+Although the physical benchmark is two-dimensional, the present calculation is run with the three-dimensional code on a $101\times61\times20$ structured grid in the surface, wall-normal, and spanwise directions. The 20 spanwise points are not used to resolve a physical spanwise wavelength; rather, they exercise the three-dimensional storage, metric, boundary-condition, and output infrastructure while imposing a spanwise-periodic and spanwise-uniform solution. For the comparison with the two-dimensional reference data, the wall-pressure curve and temperature contours are extracted from the mid-span plane, $k=10$ in the present indexing. Other spanwise planes give the same result to plotting accuracy after convergence, confirming that no spurious spanwise variation is introduced.
+
+Figure \ref{fig:residual_history} is obtained from the circular-cylinder benchmark. The density and total-energy \rev{update} \rev{diagnostics} decrease by more than ten orders of magnitude \rev{to} a \rev{numerical} plateau. For the \rev{stated} grid and flow conditions, implicit pseudo-time \rev{marching} \rev{requires} \rev{fewer} \rev{iterations}. The \rev{wall-pressure} \rev{comparison} \rev{below} \rev{uses} the \rev{historical} implicit solution. \rev{The} \rev{released} \rev{temperature} \rev{checkpoint} \rev{is} \rev{identified} \rev{separately}\rev{.} \rev{This} \rev{iterative-convergence} \rev{comparison} \rev{is} \rev{distinct} \rev{from} \rev{a} \rev{spatial} \rev{refinement} \rev{study}\rev{.}
+
+Figure \ref{fig:cylinder_compare} compares the present calculation with experimental data and the two-dimensional numerical results of \citet{Zhong98}. The wall pressure coefficient,
+\begin{equation}
+  C_p=\frac{p_w-p_\infty}{\frac{1}{2}\rho_\infty U_\infty^2},
+  \label{eq:cp}
+\end{equation}
+is plotted as a function of the surface angle $\theta$ measured from the stagnation line. The three-dimensional spanwise-periodic result agrees closely with the two-dimensional shock-fitting solution throughout the plotted range, including the stagnation region and the monotonic pressure decrease along the cylinder surface. Table \ref{tab:cylinder_cp_error} quantifies this comparison using Eq. \eqref{eq:validation_error_measures} with $q=C_p$ after interpolation to the reference sampling angles. The RRE of $0.147\%$ corresponds to a small fraction of the total pressure-coefficient variation. \rev{At} \rev{the} \rev{47} \rev{numerical-reference} \rev{points}\rev{,} \rev{the} \rev{largest} \rev{absolute} \rev{difference} \rev{is} \rev{$6.776\times10^{-3}$} \rev{at} \rev{$\theta=74.40^\circ$}\rev{.} \rev{This} \rev{pointwise} \rev{comparison} \rev{uses} \rev{the} \rev{archived} \rev{numerical} \rev{curve}\rev{,} \rev{not} \rev{a} \rev{new} \rev{extraction} \rev{of} \rev{experimental} \rev{points}\rev{.} The experimental measurements\rev{,} \rev{reported} \rev{in} \rev{the} \rev{circular-cylinder} \rev{literature} \rev{by} \rev{\citet{Tewfik60}} \rev{and} \rev{reproduced} \rev{by} \rev{\citet{Zhong98}}\rev{,} provide an additional graphical reference, while the \rev{released} temperature \rev{field} \rev{supplies} the \rev{separate} \rev{diagnostics} \rev{described} \rev{below}. This case therefore verifies that the steady shock-fitting update, high-order upwind inviscid discretization, viscous wall treatment, shock-boundary coupling, and three-dimensional periodic infrastructure reproduce the established two-dimensional benchmark without measurable spanwise artifacts at the plotted resolution.
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Wall-pressure error measures for the circular-cylinder benchmark.}
+\label{tab:cylinder_cp_error}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Quantity & Section & Range & $N$ & MAE & RMS & RRE \\
+\midrule
+$C_p$ & Wall & $0^\circ\le\theta\le90^\circ$ & 47 & $1.76\times10^{-3}$ & $2.32\times10^{-3}$ & $0.147\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\vspace{-0.4em}
+\begin{figure}[!htbp]
+  \centering
+  \begin{minipage}[c]{0.47\textwidth}
+    \centering
+    \subfigure[]{\label{fig:cylinder_cp}\includegraphics[width=\linewidth]{Figure/Compare_Cp_round3D.png}}
+    \\[1.0em]
+    \subfigure[]{\label{fig:cylinder_heat}\includegraphics[width=\linewidth]{figures_new/short_completion/cylinder_reference_heatflux.pdf}}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.47\textwidth}
+    \centering
+    \subfigure[]{\label{fig:cylinder_t}\includegraphics[width=0.94\linewidth]{figures_new/short_completion/cylinder_temperature_threeway_wall_intrusion_repaired.pdf}}
+  \end{minipage}
+  \caption{Steady hypersonic viscous flow over a circular cylinder: (a) wall pressure coefficient \rev{compared} \rev{with} \rev{\citet{Zhong98}}\rev{;} (b) \rev{normalized} \rev{wall} \rev{heat-transfer} \rev{distribution} compared with the \rev{spectral} \rev{result} \rev{and} \rev{experimental} \rev{symbols} \rev{reproduced} \rev{in} \rev{Figure}\rev{~}\rev{8} of \rev{\citet{Kopriva94}}\rev{;} \rev{(}\rev{c}\rev{)} \rev{temperature} \rev{contours} \rev{at} \rev{$T/T_\infty=4.25,4.50,\ldots,7.50$}\rev{.} \rev{Red} \rev{solid} \rev{lines} \rev{show} \rev{the} \rev{released} \rev{field}\rev{.} \rev{Blue} \rev{dashed} \rev{and} \rev{green} \rev{dash-dotted} \rev{lines} \rev{show} \rev{the} \rev{spectral} \rev{and} \rev{fifth-order} \rev{results} \rev{reproduced} \rev{in} \rev{the} \rev{upper} \rev{and} \rev{lower} \rev{halves} \rev{of} \rev{Figure}\rev{~}\rev{16} \rev{in} \citet{Zhong98}\rev{,} \rev{respectively}. \rev{Each} \rev{source} \rev{half} \rev{is} \rev{calibrated} \rev{independently}\rev{.} \rev{Reconstructed} \rev{near-wall}\rev{,} \rev{label} \rev{and} \rev{outlet} \rev{portions} \rev{are} \rev{visual} \rev{guides} \rev{and} \rev{do} \rev{not} \rev{provide} \rev{independent} \rev{quantitative} \rev{comparison} \rev{data}\rev{.}}
+  \label{fig:cylinder_compare}
+\end{figure}
+
+\rev{The} \rev{released} \rev{$101\times61\times20$} \rev{cylinder} \rev{checkpoint} \rev{supplies} \rev{the} \rev{thermal} \rev{comparisons} \rev{in} \rev{Figure}\rev{~}\rev{\ref{fig:cylinder_compare}}\rev{(}\rev{b}\rev{,}\rev{c}\rev{)}\rev{;} \rev{the} \rev{historical} \rev{pressure} \rev{curves} \rev{are} \rev{retained} \rev{separately}\rev{.} \rev{At} \rev{the} \rev{isothermal} \rev{wall}\rev{,} \rev{the} \rev{angular} \rev{heat-transfer} \rev{distribution} \rev{is} \rev{evaluated} \rev{from} \rev{the} \rev{outward} \rev{normal} \rev{temperature} \rev{gradient}\rev{.} \rev{The} \rev{five-point} \rev{fourth-order} \rev{endpoint} \rev{derivative} \rev{is} \rev{divided} \rev{by} \rev{the} \rev{matching} \rev{coordinate} \rev{derivative} \rev{on} \rev{the} \rev{nonuniform} \rev{normal} \rev{grid}\rev{.} \rev{For} \rev{constant} \rev{wall} \rev{conductivity}\rev{,} \rev{$Q(\theta)/Q(0)=\partial_nT(\theta)/\partial_nT(0)$}\rev{.} \rev{Each} \rev{numerical} \rev{profile} \rev{is} \rev{normalized} \rev{by} \rev{its} \rev{own} \rev{stagnation} \rev{heat} \rev{flux} \rev{$Q_s$}\rev{;} \rev{the} \rev{experimental} \rev{symbols} \rev{use} \rev{the} \rev{published} \rev{spectral} \rev{stagnation} \rev{value}\rev{.} \rev{Eight} \rev{separately} \rev{identifiable} \rev{experimental} \rev{markers} \rev{and} \rev{the} \rev{continuous} \rev{spectral} \rev{curve} \rev{are} \rev{read} \rev{from} \rev{Figure}\rev{~}\rev{8} \rev{of} \rev{\citet{Kopriva94}}\rev{.} \rev{The} \rev{normalized} \rev{numerical-profile} \rev{RMS} \rev{difference} \rev{is} \rev{about} \rev{$6.8\times10^{-3}$} \rev{over} \rev{$2^\circ\le\theta\le88^\circ$}\rev{,} \rev{with} \rev{a} \rev{range-relative} \rev{discrepancy} \rev{of} \rev{approximately} \rev{$0.8\%$}\rev{.} \rev{The} \rev{reproduced} \rev{experimental} \rev{points} \rev{lie} \rev{above} \rev{both} \rev{numerical} \rev{profiles} \rev{over} \rev{much} \rev{of} \rev{this} \rev{interval}\rev{;} \rev{no} \rev{experimental} \rev{uncertainty} \rev{is} \rev{inferred} \rev{from} \rev{their} \rev{image} \rev{reading}\rev{.}
+
+\rev{The} \rev{temperature} \rev{comparison} \rev{in} \rev{Figure}\rev{~}\rev{\ref{fig:cylinder_compare}}\rev{(}\rev{c}\rev{)} \rev{uses} \rev{all} \rev{fourteen} \rev{levels} \rev{shown} \rev{in} \rev{Figure}\rev{~}\rev{16} \rev{of} \rev{\citet{Zhong98}}\rev{.} \rev{The} \rev{upper-half} \rev{spectral} \rev{result}\rev{,} \rev{attributed} \rev{there} \rev{to} \rev{Kopriva}\rev{,} \rev{and} \rev{the} \rev{lower-half} \rev{fifth-order} \rev{result} \rev{are} \rev{digitized} \rev{separately}\rev{.} \rev{Each} \rev{half} \rev{uses} \rev{an} \rev{independent} \rev{affine} \rev{calibration} \rev{from} \rev{resolved} \rev{wall} \rev{and} \rev{outlet} \rev{stroke} \rev{centres} \rev{and} \rev{the} \rev{stagnation} \rev{axis}\rev{.} \rev{The} \rev{wall-stroke-centre} \rev{RMS} \rev{deviations} \rev{are} \rev{$0.46$} \rev{and} \rev{$0.38$} \rev{source} \rev{pixel}\rev{,} \rev{respectively}\rev{.} \rev{The} \rev{plotted} \rev{window} \rev{is} \rev{$-0.54\le(x-x_n)/R\le1.00$} \rev{and} \rev{$-2.70\le y/R\le0$}\rev{,} \rev{with} \rev{equal} \rev{axis} \rev{scaling}\rev{.} \rev{The} \rev{computed} \rev{contours} \rev{use} \rev{sixteen-fold} \rev{bilinear} \rev{cell} \rev{subdivision} \rev{while} \rev{retaining} \rev{the} \rev{original} \rev{$101\times61$} \rev{mid-span} \rev{nodal} \rev{values} \rev{exactly}\rev{.} \rev{This} \rev{subdivision} \rev{refines} \rev{the} \rev{contour} \rev{display} \rev{without} \rev{changing} \rev{the} \rev{computed} \rev{solution}\rev{.}
+
+\rev{Printed-label} \rev{gaps} \rev{and} \rev{short} \rev{scan} \rev{interruptions} \rev{are} \rev{bridged} \rev{using} \rev{neighbouring} \rev{reference} \rev{segments}\rev{.} \rev{For} \rev{obscured} \rev{lower-half} \rev{near-wall} \rev{portions} \rev{at} \rev{$T/T_\infty=6.00$}\rev{-}\rev{-}\rev{$6.75$}\rev{,} \rev{the} \rev{corresponding} \rev{upper-half} \rev{shape} \rev{is} \rev{continued} \rev{with} \rev{a} \rev{displacement} \rev{estimated} \rev{from} \rev{readable} \rev{lower-half} \rev{overlap}\rev{.} \rev{Each} \rev{$5.50$} \rev{near-wall} \rev{continuation} \rev{instead} \rev{uses} \rev{its} \rev{own} \rev{source's} \rev{$5.75$} \rev{contour} \rev{and} \rev{a} \rev{gap} \rev{ratio} \rev{measured} \rev{from} \rev{clear} \rev{$5.50$} \rev{strokes}\rev{.} \rev{A} \rev{reconstructed} \rev{outlet-head} \rev{tangent} \rev{is} \rev{taken} \rev{normal} \rev{to} \rev{the} \rev{outlet} \rev{where} \rev{the} \rev{frame} \rev{obscures} \rev{its} \rev{direction}\rev{.} \rev{These} \rev{reconstructed} \rev{portions} \rev{are} \rev{visual} \rev{guides}\rev{,} \rev{not} \rev{independent} \rev{measurements}\rev{,} \rev{and} \rev{are} \rev{excluded} \rev{from} \rev{quantitative} \rev{accuracy} \rev{assessment}\rev{.} \rev{Every} \rev{reference} \rev{contour} \rev{is} \rev{checked} \rev{to} \rev{remain} \rev{outside} \rev{the} \rev{cylinder}\rev{;} \rev{no} \rev{reference} \rev{isotherm} \rev{is} \rev{aligned} \rev{to} \rev{the} \rev{present} \rev{solution}\rev{.}
+
+\rev{The} \rev{released} \rev{field} \rev{gives} \rev{a} \rev{stagnation} \rev{shock} \rev{stand-off} \rev{distance} \rev{$\Delta/R=0.4855$}\rev{.} \rev{The} \rev{contour} \rev{comparison} \rev{assesses} \rev{thermal-field} \rev{shape} \rev{qualitatively}\rev{;} \rev{it} \rev{does} \rev{not} \rev{supply} \rev{a} \rev{temperature-field} \rev{norm} \rev{or} \rev{an} \rev{experimental} \rev{uncertainty} \rev{estimate}\rev{.}
+
+\subsection{Steady and Unsteady Flow over a Parabolic Leading Edge}
+\label{sec:parabolic-leading-edge}
+The parabolic leading-edge geometry is
+\begin{equation}
+  x^*=b^*{y^*}^2-d^*,
+\end{equation}
+with $b^*=40~{\rm m}^{-1}$ and $d^*=0.1~{\rm m}$. The reference length is $L_{\rm ref}=0.1~{\rm m}$, so that the nose radius $R_{\rm head}^*=1/(2b^*)=0.0125~{\rm m}$ corresponds to the nondimensional value $R_{\rm head}=0.125$. The free-stream Mach number is $M_\infty=15$, the \rev{reference} Reynolds number is $Re_\infty=6026.6$\rev{,} \rev{based} \rev{on} \rev{$L_{\rm ref}=0.1~{\rm m}$} \rev{and} \rev{corresponding} \rev{to} \rev{a} \rev{unit} \rev{Reynolds} \rev{number} \rev{of} \rev{$6.0266\times10^4~{\rm m}^{-1}$}, the free-stream temperature is $T_\infty=192.989~{\rm K}$, and the isothermal wall temperature is $T_w=1000~{\rm K}$. The gas parameters are $\gamma=1.4$ and $Pr=0.72$. A $181\times161\times8$ structured grid is used, with the outer boundary fitted to the bow shock. The spanwise direction is retained only to use the three-dimensional solver infrastructure; the steady comparison is extracted from a representative spanwise plane because the benchmark is two-dimensional.
+
+\rev{For} \rev{a} \rev{dimensional} \rev{ideal-air} \rev{interpretation} \rev{with} \rev{$R^*=287.05~{\rm J\,kg^{-1}\,K^{-1}}$}\rev{,} \rev{these} \rev{parameters} \rev{give} \rev{$U_\infty^*=M_\infty\sqrt{\gamma R^*T_\infty^*}=4177.345~{\rm m\,s^{-1}}$} \rev{and}\rev{,} \rev{using} \rev{the} \rev{viscosity} \rev{law} \rev{in} \rev{Section}\rev{~}\rev{3}\rev{.}\rev{1}\rev{,} \rev{$\mu_\infty^*=1.288771\times10^{-5}~{\rm Pa\,s}$}\rev{.} \rev{The} \rev{density} \rev{and} \rev{pressure} \rev{reconstructed} \rev{from} \rev{the} \rev{stated} \rev{Reynolds} \rev{number} \rev{are} \rev{$\rho_\infty^*=\Rey\mu_\infty^*/(U_\infty^*L_{\rm ref})=1.859292\times10^{-4}~{\rm kg\,m^{-3}}$} \rev{and} \rev{$p_\infty^*=\rho_\infty^*R^*T_\infty^*=10.3000~{\rm Pa}$}\rev{.} \rev{These} \rev{values} \rev{specify} \rev{a} \rev{consistent} \rev{dimensional} \rev{embedding} \rev{of} \rev{the} \rev{reported} \rev{nondimensional} \rev{case}\rev{;} \rev{they} \rev{are} \rev{not} \rev{recovered} \rev{historical} \rev{production-input} \rev{records}\rev{.}
+
+The steady base-flow solution is compared with the reference data of \citet{Zhong01} in Figure \ref{fig:para_steady_compare}. The plotted coordinate $x$ is nondimensionalized by $L_{\rm ref}$ and shifted consistently with the reference data, so that the nose is located near $x=-1$. Pressure and spanwise vorticity are sampled on two curves: the wall surface, denoted by the body-fitted line $\eta=0$, and the outer interior grid line adjacent to the fitted bow shock. These two curves correspond respectively to the near-wall viscous response and to the post-shock state supplied by the shock-fitting boundary update. The pressure and vorticity panels are compared directly with the available digitized reference curves. \rev{In} \rev{these} \rev{steady} \rev{comparison} \rev{plots}\rev{,} \rev{$\bar p=p/p_\infty$}\rev{;} \rev{with} \rev{the} \rev{solver} \rev{pressure} \rev{convention}\rev{,} \rev{$\bar p=\gamma M_\infty^2p$}\rev{.} \rev{This} \rev{factor} \rev{is} \rev{315} \rev{for} \rev{the} \rev{stated} \rev{Mach-15} \rev{case}\rev{.} The first and second \rev{derivatives} \rev{of} \rev{$\bar p$} are reconstructed from the \rev{archived} \rev{pressure} \rev{samples} by \rev{degree-five} \rev{least-squares} \rev{fits} \rev{to} \rev{seven} \rev{neighboring} \rev{points} in \rev{the} \rev{shifted} physical \rev{coordinate} \rev{$x$}\rev{,} \rev{scaled} \rev{locally} \rev{for} \rev{conditioning}\rev{.} \rev{One-sided} \rev{neighbor} \rev{sets} \rev{are} \rev{used} \rev{at} \rev{the} \rev{endpoints}\rev{.} \rev{All} \rev{four} \rev{panels} \rev{display} \rev{$-1\le x\le1.5$}\rev{,} \rev{covering} \rev{the} \rev{tabulated} \rev{comparison} \rev{intervals}\rev{.} \rev{Blue} \rev{denotes} \rev{the} \rev{wall} and \rev{red} the \rev{post-shock} \rev{line} \rev{in} \rev{every} \rev{panel}. These derivatives serve as base-flow quality diagnostics for the subsequent receptivity calculation. Shock smearing or inconsistent metric evaluation near a fitted shock commonly appears first as oscillatory high-order derivatives. Figures \ref{fig:para_dp} and \ref{fig:para_d2p} \rev{are} \rev{postprocessing} \rev{diagnostics} \rev{of} \rev{these} \rev{archived} \rev{pressure} \rev{curves}\rev{.} \rev{Their} \rev{local} \rev{fits} \rev{do} \rev{not} \rev{independently} \rev{verify} the \rev{discrete} \rev{viscous} \rev{operator} \rev{or} \rev{establish} \rev{its} \rev{global} \rev{convergence} \rev{order}.
+
+Table \ref{tab:para_pressure_error} applies the same interpolation procedure to pressure and vorticity. The present curves are transformed to the shifted $x$ coordinate used by the digitized data of \citet{Zhong01}, and the error norms are evaluated over the reliable single-valued overlap of the reference curves. Near-nose points for which the published curves are nearly vertical are excluded. The pressure comparisons yield sub-percent RRE values, and the wall-vorticity curve remains close to the reference data over the retained interval. The post-shock vorticity has a small absolute RMS error; its larger RRE arises from the narrow reference range behind the shock, where the vorticity remains close to zero over much of the comparison interval.
+
+\begin{table}[!ht]
+\begin{revision}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Steady pressure and vorticity error measures for the parabolic leading-edge benchmark.}
+\label{tab:para_pressure_error}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Quantity & Section & $x$ range & $N$ & MAE & RMS & RRE \\
+\midrule
+$\bar p$ & Wall & $[-0.931,\,1.423]$ & 35 & 0.559 & 0.858 & $0.602\%$ \\
+$\bar p$ & Post-shock & $[-0.922,\,1.273]$ & 32 & 0.249 & 0.307 & $0.264\%$ \\
+$\omega$ & Wall & $[-0.938,\,1.477]$ & 22 & 0.554 & 0.731 & $1.293\%$ \\
+$\omega$ & Post-shock & $[-0.916,\,1.194]$ & 20 & 0.061 & 0.073 & $3.862\%$ \\
+\bottomrule
+\end{tabular}
+\par
+\end{revision}
+\end{table}
+
+\begin{figure}[!ht]
+  \centering
+  \subfigure[]{\label{fig:para_p}\includegraphics[width=0.47\textwidth]{figures_new/pointwise/parabola_p.pdf}}
+  \hfill
+  \subfigure[]{\label{fig:para_w}\includegraphics[width=0.47\textwidth]{figures_new/pointwise/parabola_w.pdf}}
+  \vspace{0.05cm}
+  \subfigure[]{\label{fig:para_dp}\includegraphics[width=0.47\textwidth]{figures_new/pointwise/parabola_dp.pdf}}
+  \hfill
+  \subfigure[]{\label{fig:para_d2p}\includegraphics[width=0.47\textwidth]{figures_new/pointwise/parabola_d2p.pdf}}
+  \caption{\rev{Parabolic-leading-edge} \rev{comparison} \rev{with} \rev{\citet{Zhong01}} \rev{over} the \rev{complete} \rev{tabulated} \rev{interval}: (a) \rev{$\bar p=p/p_\infty$}\rev{,} (b) \rev{spanwise} vorticity, (c) \rev{$\mathrm d\bar p/\mathrm dx$}\rev{,} and (d) \rev{$\mathrm d^2\bar p/\mathrm dx^2$}\rev{.} \rev{The} \rev{wall} \rev{is} \rev{blue} \rev{and} \rev{the} \rev{post-shock} \rev{line} \rev{red} \rev{in} \rev{every} \rev{panel}\rev{.} \rev{Curves} \rev{are} \rev{reprocessed} from \rev{archived} \rev{data}\rev{;} \rev{derivatives} \rev{use} the \rev{stated} \rev{seven-point} \rev{local} \rev{fits}.}
+  \label{fig:para_steady_compare}
+\end{figure}
+
+Unsteady receptivity is examined by imposing a planar fast acoustic wave on the steady base flow. The wave is incident in the streamwise direction, with zero incidence angle relative to the free stream. The free-stream perturbation is written as
+\begin{equation}
+  q'_\infty(x,y,t)=|q'_\infty|\exp\left[{\rm i}k_\infty(x-c_\infty t)\right],
+\end{equation}
+with $k_\infty=15$. Here $k_\infty$ is the nondimensional wave number in the solver coordinates; equivalently, if a dimensional wavelength $\lambda_\infty^*$ is used, $k_\infty=2\pi L_{\rm ref}/\lambda_\infty^*$. The nondimensional angular frequency is $\omega=k_\infty c_\infty$, where $c_\infty$ is the phase speed of the imposed fast acoustic mode in the same nondimensional variables. For fast acoustic forcing, the perturbation amplitudes satisfy
+\begin{revision}
+\begin{equation}
+|u_\infty'|=\epsilon,\quad |\rho_\infty'|=\epsilon M_\infty,\quad |p_\infty'|=\epsilon/M_\infty,\quad |s_\infty'|=|v_\infty'|=0,
+\end{equation}
+\end{revision}
+where $\epsilon=5\times10^{-4}$\rev{.} \rev{Since} \rev{$p_\infty=1/(\gamma M_\infty^2)$}\rev{,} \rev{the} \rev{relative} \rev{pressure} \rev{amplitude} \rev{is} \rev{$|p_\infty^\prime|/p_\infty=\gamma M_\infty\epsilon$}\rev{.} \rev{Normalization} \rev{by} \rev{$p_\infty^*$} \rev{must} \rev{therefore} \rev{be} \rev{distinguished} \rev{from} \rev{normalization} \rev{by} \rev{$\rho_\infty^*U_\infty^{*2}$}.
+The forcing period is $T_f=2\pi/\omega$. \rev{In} \rev{the} \rev{present} \rev{normalization} \rev{the} \rev{fast-acoustic} \rev{phase} \rev{speed} is \rev{$c_\infty=1+1/M_\infty$}\rev{.} \rev{Harmonic} \rev{analysis} \rev{requires} \rev{a} \rev{window} \rev{in} \rev{which} the monitored \rev{response} \rev{has} \rev{become} periodic. \rev{Repeatability} of the \rev{complex} first-harmonic \rev{response} over successive \rev{periods} \rev{provides} \rev{a} \rev{station-dependent} \rev{check}\rev{;} \rev{an} \rev{instantaneous} \rev{contour} \rev{does} \rev{not} \rev{establish} \rev{that} \rev{condition}. The stored \rev{parabolic-case} fields are sampled with $\Delta t_s=0.03$\rev{.} \rev{For} \rev{an} \rev{integer-period} \rev{analysis} window, the coefficient \rev{convention} is
+\begin{revision}
+\begin{equation}
+  C_1(x,y)=\frac{1}{N_fT_f}
+  \int_{t_0}^{t_0+N_fT_f}q'(x,y,t)\exp(-{\rm i}\omega t)\,{\rm d}t ,
+  \label{eq:fourier_sampling_para}
+\end{equation}
+\end{revision}
+where $t_0$ is chosen after the transient part of the signal has been discarded and $N_f$ is the number of forcing periods used in the sampling window. Equation \eqref{eq:fourier_sampling_para} is the continuous counterpart of the discrete Fourier extraction used in the post-processing. \rev{For} \rev{$n\ge1$}\rev{,} \rev{the} \rev{complex} \rev{peak} \rev{amplitude} \rev{is} \rev{$\hat q_n=2C_n$}\rev{,} \rev{whereas} \rev{$C_0$} \rev{is} \rev{the} \rev{mean}\rev{.} \rev{Thus} \rev{a} \rev{real} \rev{signal} \rev{is} \rev{reconstructed} \rev{as} \rev{$q'=C_0+\mathrm{Re}\{\sum_{n\ge1}\hat q_n\exp({\rm i}n\omega t)\}$}\rev{.} \rev{Coefficients} \rev{$|C_n|$} \rev{and} \rev{peak} \rev{amplitudes} \rev{$|\hat q_n|$} \rev{differ} \rev{by} \rev{a} \rev{factor} \rev{of} \rev{two}\rev{;} \rev{an} \rev{input-normalized} \rev{amplitude} \rev{uses} \rev{the} \rev{latter}\rev{.}
+
+The periodic disturbance field is decomposed as
+\begin{revision}
+\begin{equation}
+  q'(x,y,t)=\Real\left\{\sum_{n=0}^{N}|q_n'(x,y)|
+  \exp[{\rm i}(+n\omega t+\Phi_n(x,y))]\right\}.
+\end{equation}
+\end{revision}
+Figure \ref{fig:para_inst_pert} presents \rev{an} instantaneous streamwise-velocity perturbation. The contours \rev{show} interaction of the incident fast acoustic wave with the fitted bow shock and the resulting \rev{post-shock} disturbance field\rev{.} \rev{This} \rev{snapshot} \rev{provides} \rev{qualitative} \rev{spatial} \rev{information}\rev{;} \rev{quantitative} \rev{comparison} \rev{uses} the \rev{temperature} \rev{harmonic} profiles below.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{Figure/Pert_U_contour.png}
+  \caption{Instantaneous streamwise-velocity perturbation contours, $u'$, under incident fast-acoustic forcing\rev{,} shown on several spanwise slices of the shock-fitting domain.}
+  \label{fig:para_inst_pert}
+\end{figure}
+
+The temperature \rev{harmonic} \rev{profiles} \rev{are} extracted along \rev{the} \rev{two} wall-normal grid lines in Figure \ref{fig:para_lns}. \rev{Their} wall intercepts correspond approximately to $y_w=0.27$ and $0.41$, or $x_w=-0.70$ and $-0.33$ in the coordinates of Figure \ref{fig:para_steady_compare}. The \rev{plotted} quantity is \rev{$A_T(\eta)=|\hat T_1(\eta)|/\epsilon$}, where \rev{$T'=T^*/T_\infty^*-\bar T$} and $\epsilon=5\times10^{-4}$\rev{.} \rev{The} \rev{plotted} \rev{profiles} \rev{compare} the \rev{wall-normal} response with the reference \rev{data} \rev{of} \rev{\citet{Zhong01}}. \rev{Station} \rev{coordinates}, \rev{coefficient} \rev{conventions}, and \rev{sampling} \rev{windows} \rev{must} \rev{be} \rev{matched} \rev{before} \rev{assigning} the \rev{observed} offsets \rev{to} \rev{a} \rev{physical} \rev{or} \rev{numerical} \rev{cause}.
+
+Figure \ref{fig:para_lns} compares the LNS and nonlinear \rev{temperature} \rev{responses} \rev{with} \rev{the} \rev{reference} \rev{data} \rev{for} \rev{the} \rev{parabolic} \rev{leading} \rev{edge}\rev{.} \rev{At} \rev{the} \rev{reported} \rev{forcing} \rev{amplitude}\rev{,} \rev{Table}\rev{~}\rev{\ref{tab:para_lns_error}} \rev{gives} \rev{a} \rev{3}\rev{.}\rev{90}\rev{\%} \rev{LNS}\rev{-}\rev{-}\rev{nonlinear} \rev{relative} \rev{error} at \rev{$x_w\approx-0.70$}. \rev{That} \rev{value} \rev{characterizes} the \rev{tabulated} \rev{station} \rev{only}\rev{;} the \rev{downstream} \rev{profile} \rev{at} \rev{$x_w\approx-0.33$} \rev{must} \rev{be} \rev{assessed} \rev{separately}\rev{.} \rev{The} \rev{displayed} \rev{response} \rev{comparison} \rev{at} \rev{one} \rev{amplitude} \rev{is} \rev{not} \rev{a} \rev{Taylor} \rev{test} of the \rev{coupled} \rev{discrete} \rev{residual} \rev{and} \rev{shock} \rev{acceleration}\rev{,} \rev{nor} \rev{a} \rev{validation} \rev{of} \rev{three-dimensional} \rev{LNS} \rev{evolution}.
+
+Table \ref{tab:para_lns_error} evaluates the internal LNS--nonlinear difference at a representative station using common wall-normal samples. This comparison avoids the station-placement and digitization differences associated with the external reference curves. The comparison uses the temperature amplitude at the prescribed forcing level and the wall station specified in the table.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{LNS--nonlinear consistency error for temperature-amplitude profiles.}
+\label{tab:para_lns_error}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Quantity & Comparison & Station & RMS & RRE \\
+\midrule
+$A_T=|\hat{T}_1|/\epsilon$ & LNS--nonlinear & $x_w\approx-0.70$ & $4.83\times10^{-3}$ & $3.90\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.58\textwidth]{Figure/Compare_T_LNS.png}
+  \caption{Normalized first-harmonic temperature amplitudes from the LNS solver, nonlinear shock-fitting solver, and reference data. The profiles are sampled along wall-normal grid lines at the approximate wall locations $x_w=-0.70$ and $x_w=-0.33$. The normalization is $A_T=|\hat{T}_1|/\epsilon$, with $\epsilon=5\times10^{-4}$.}
+  \label{fig:para_lns}
+\end{figure}
+
+\subsection[Blunt Cone at 1 degree Angle of Attack]{Blunt Cone at $1^\circ$ Angle of Attack}
+The blunt-cone \rev{comparison} \rev{considers} the \rev{spherical-nose} \rev{region} under asymmetric flow conditions. The \rev{nominal} reference configuration follows \citet{Li08}: a spherical-nosed cone with nose radius $r_n$, half-cone angle $\theta_h=5^\circ$, and angle of attack $1^\circ$. Lengths in this subsection are nondimensionalized by $r_n$. The \rev{nominal} \rev{reference} \rev{conditions} are \rev{$Re_n=\rho_\infty u_\infty r_n/\mu_\infty=10,000$}\rev{,} $M_\infty=6$, $T_\infty=79~{\rm K}$, $T_w=294~{\rm K}$, $\gamma=1.4$, and $Pr=0.72$.
+
+The \rev{recovered} field \rev{used} in Figure\rev{~}\rev{\ref{fig:cone_pressure_compare}} \rev{contains} \rev{$31\times101\times41$} \rev{saved} \rev{nodes}\rev{.} \rev{Removing} \rev{one} \rev{polar} \rev{ghost} \rev{row} \rev{and} \rev{one} \rev{circumferential} \rev{duplicate} \rev{leaves} \rev{$30\times101\times40$} \rev{physical} \rev{nodes}\rev{.} \rev{The} \rev{wall} \rev{coordinates} \rev{lie} \rev{on} \rev{a} \rev{unit} \rev{spherical} \rev{nose}\rev{,} \rev{ending} \rev{at} \rev{the} \rev{connection} \rev{position} \rev{for} \rev{a} \rev{$5^\circ$} \rev{cone}\rev{.} \rev{The} \rev{available} \rev{domain} \rev{is} \rev{$0.02514\le s/r_n\le1.48353$}\rev{;} \rev{no} \rev{straight-cone} \rev{segment} \rev{is} \rev{saved}\rev{.} \rev{Here} \rev{$s$} \rev{is} \rev{the} \rev{actual} \rev{wall} \rev{arc} \rev{length} \rev{measured} \rev{from} \rev{the} \rev{nose}. The wall pressure is sampled \rev{on} the two opposite \rev{meridians} in the angle-of-attack plane. \rev{Stored} \rev{pressure} \rev{is} \rev{converted} \rev{to} \rev{$p_w/p_\infty$} \rev{by} the \rev{factor} \rev{$\gamma M_\infty^2=50.4$}\rev{,} \rev{consistent} \rev{with} the \rev{saved} \rev{ratio} \rev{$\rho T/p$}. The \rev{saved} \rev{wall-temperature} \rev{ratio} is \rev{approximately} \rev{$3.72152$}.
+
+\rev{Figure}\rev{~}\rev{\ref{fig:cone_mesh}} \rev{retains} \rev{the} \rev{original} \rev{grid} \rev{and} \rev{flow} \rev{images} \rev{for} \rev{qualitative} \rev{context}\rev{.} \rev{The} \rev{$120\times151\times40$} \rev{repository} \rev{example} \rev{is} \rev{a} \rev{separate} \rev{dataset}\rev{.} \rev{The} \rev{exact} \rev{original} \rev{production} \rev{configuration}\rev{,} \rev{source} \rev{revision}\rev{,} \rev{and} \rev{complete} \rev{convergence} \rev{history} \rev{for} \rev{the} \rev{recovered} \rev{nose} \rev{field} \rev{have} \rev{not} \rev{been} \rev{located}\rev{.} \rev{Its} \rev{saved} \rev{interior} \rev{$\mathrm{d}U_1$}\rev{-}\rev{-}\rev{$\mathrm{d}U_5$} \rev{fields} \rev{have} \rev{a} \rev{maximum} \rev{magnitude} \rev{of} \rev{approximately} \rev{$1.03\times10^{-9}$}\rev{.} \rev{This} \rev{record} \rev{does} \rev{not} \rev{replace} \rev{a} \rev{new} \rev{residual} \rev{or} \rev{convergence} \rev{test} \rev{of} \rev{the} \rev{repaired} \rev{solver}\rev{.} \rev{The} \rev{data-source} \rev{distinctions} \rev{are} \rev{retained} \rev{in} \rev{Section}\rev{~}\rev{\ref{sec:reproducibility}}\rev{.}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures_new/cone_review_preview/cone_original_restored_preview.pdf}
+  \caption{Blunt-cone benchmark at $1^\circ$ angle of attack: (a) \rev{the} \rev{original} shock-fitting computational grid and (b) \rev{the} \rev{original} steady wall-pressure distribution with velocity contours on the streamwise cross-section. \rev{The} \rev{numerical} \rev{scales} \rev{labeled} \rev{$U$} \rev{and} \rev{$P$} \rev{are} \rev{retained}\rev{.} \rev{These} \rev{images} \rev{provide} \rev{qualitative} \rev{context}\rev{;} \rev{Figure}\rev{~}\rev{\ref{fig:cone_pressure_compare}} \rev{uses} \rev{the} \rev{recovered} \rev{nose-region} \rev{field} \rev{over} \rev{its} \rev{actual} \rev{coordinate} \rev{range}\rev{.}}
+  \label{fig:cone_mesh}
+\end{figure}
+
+Figure\rev{~}\rev{\ref{fig:cone_pressure_compare}}(\rev{a}\rev{,}b) compares the leeward and windward wall \rev{pressures} with the \rev{solid} \rev{numerical} curves \rev{in} \rev{Figure}\rev{~}\rev{3} of \citet{Li08}. \rev{Each} \rev{reference} \rev{panel} \rev{is} \rev{independently} \rev{calibrated} \rev{from} \rev{its} \rev{labeled} \rev{ticks}\rev{.} The comparison is \rev{restricted} to the \rev{recovered} \rev{nose} \rev{domain}\rev{;} \rev{neither} \rev{dataset} \rev{is} \rev{extrapolated} \rev{downstream}. \rev{Table}\rev{~}\rev{\ref{tab:cone_pressure_error}} \rev{uses} \rev{61} \rev{equally} \rev{spaced} \rev{evaluation} \rev{stations} \rev{over} \rev{$0.05\le s/r_n\le1.45$}, \rev{within} the \rev{common} \rev{data} \rev{range}\rev{.} \rev{These} \rev{interpolated} \rev{stations} \rev{are} \rev{not} \rev{independent} \rev{measurements}. The \rev{range-relative} \rev{RMS} \rev{differences} \rev{are} \rev{$0.158\%$} \rev{and} \rev{$0.145\%$} \rev{for} \rev{the} leeward and \rev{windward} \rev{meridians}\rev{,} \rev{respectively}.
+
+\rev{Figure}\rev{~}\rev{\ref{fig:cone_pressure_compare}}\rev{(}\rev{c}\rev{)} \rev{compares} \rev{the} \rev{windward-minus-leeward} \rev{pressure} \rev{difference}\rev{,} \rev{$\Delta\bar p_w=(p_{w,\mathrm{wind}}-p_{w,\mathrm{lee}})/p_\infty$}\rev{.} \rev{The} \rev{recovered} \rev{difference} \rev{uses} \rev{the} \rev{original} \rev{common} \rev{wall} \rev{stations} \rev{without} \rev{filtering}\rev{.} \rev{Each} \rev{digitized} \rev{reference} \rev{pressure} \rev{is} \rev{reconstructed} \rev{independently} \rev{before} \rev{subtraction}\rev{.} \rev{The} \rev{pressure-difference} \rev{RMS} \rev{discrepancy} \rev{is} \rev{$0.01498$}\rev{,} \rev{and} \rev{the} \rev{maximum} \rev{absolute} \rev{discrepancy} \rev{is} \rev{$0.03247$} \rev{on} \rev{the} \rev{declared} \rev{evaluation} \rev{grid}\rev{.} \rev{The} \rev{sampled} \rev{peak} \rev{is} \rev{approximately} \rev{$1.543$}\rev{,} \rev{compared} \rev{with} \rev{$1.553$} \rev{from} \rev{the} \rev{reference} \rev{reconstruction}\rev{.} \rev{These} \rev{values} \rev{describe} \rev{agreement} \rev{with} \rev{digitized} \rev{numerical} \rev{curves} \rev{over} \rev{the} \rev{nose} \rev{region}\rev{,} \rev{not} \rev{experimental} \rev{uncertainty} \rev{or} \rev{accuracy} \rev{over} \rev{the} \rev{unsaved} \rev{downstream} \rev{cone}\rev{.}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{\rev{Nose-region} \rev{wall-pressure} \rev{differences} \rev{from} the \rev{digitized} \rev{numerical} \rev{reference} of \rev{\citet{Li08}}. \rev{The} \rev{evaluation} \rev{interval} \rev{is} \rev{$0.05\le s/r_n\le1.45$}\rev{.}}
+\label{tab:cone_pressure_error}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Quantity & Section & \rev{$s/r_n$} range & $N$ & MAE & RMS & RRE \\
+\midrule
+$P_w/P_\infty$ & Leeward & \rev{$[0.05,\,1.45]$} & \rev{61} & 0.\rev{05735} & 0.\rev{06757} & \rev{$0.158\%$} \\
+$P_w/P_\infty$ & Windward & \rev{$[0.05,\,1.45]$} & \rev{61} & 0.\rev{05021} & 0.\rev{06169} & \rev{$0.145\%$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures_new/five_degree_deep_search/recovered_nose5_vs_Li2008.pdf}
+  \caption{\rev{Nose-region} \rev{wall-pressure} \rev{comparison}: (a) leeward and (b) windward \rev{meridians}\rev{;} \rev{(}\rev{c}\rev{)} \rev{windward-minus-leeward} \rev{pressure} \rev{difference}\rev{.} \rev{Red} \rev{solid} \rev{lines} \rev{use} \rev{the} \rev{recovered} \rev{$30\times101\times40$} \rev{field}\rev{.} \rev{Blue} \rev{dashed} \rev{lines} \rev{follow} \rev{the} \rev{independently} \rev{digitized} \rev{solid} \rev{numerical} \rev{curves} \rev{in} \rev{Figure}\rev{~}\rev{3} \rev{of} \citet{Li08}. \rev{Only} \rev{the} \rev{available} \rev{domain}\rev{,} \rev{ending} \rev{at} \rev{$s/r_n=1.48353$}\rev{,} \rev{is} \rev{shown}\rev{.} \rev{No} \rev{downstream} \rev{values} \rev{are} \rev{extrapolated}\rev{,} \rev{and} \rev{the} \rev{recovered} \rev{curves} \rev{are} \rev{not} \rev{filtered} \rev{or} \rev{aligned} \rev{to} \rev{the} \rev{reference}\rev{.}}
+  \label{fig:cone_pressure_compare}
+\end{figure}
+
+\section{Three-Dimensional Application: HIFiRE-5-Type Elliptic Cone}
+\label{sec:hifire}
+The HIFiRE-5-type elliptic cone provides a non-axisymmetric three-dimensional application of the LASTFit framework. The calculation comprises a steady base flow and its response to prescribed fast-acoustic forcing. The same discretization couples the non-axisymmetric flow field, moving bow shock, and circumferentially varying wall-pressure response. The model is a 38.1\% scaled blunted elliptic cone with an axis ratio of 2:1, a short-axis nose radius of 0.95 mm, and a half-cone angle of $7^\circ$, consistent with the wind-tunnel model of \citet{JulianoBorg15} and previous elliptic-cone studies \citep{Zhong13,Zhang16}. The flow parameters are
+\begin{equation}
+\begin{aligned}
+  &M_\infty=6,\qquad T_\infty^*=52~{\rm K},\qquad T_w^*=300~{\rm K},\\
+  &\gamma=1.4,\qquad Pr=0.72,\qquad Re_\infty=10.2\times10^6/{\rm m}.
+\end{aligned}
+\end{equation}
+The body surface is no-slip and isothermal. The computational grid contains $160\times151\times160$ points (Figure \ref{fig:hifire_mesh}).
+The steady solution preserves the geometric symmetries and resolves differences between the long- and short-axis meridians. The unsteady calculation resolves the wall-pressure response to prescribed acoustic forcing.
+The nondimensional variables follow the convention of Eq. \eqref{eq:fluxes}: density, velocity, and temperature are scaled by the free-stream values, and pressure is scaled by $\rho_\infty^*U_\infty^{*2}$. With this scaling the free-stream pressure is $p_\infty=1/(\gamma M_\infty^2)$. Dimensional lengths are related to the solver coordinates by $x=x^*/L_{\rm ref}$; a dimensional surface distance is recovered as $s^*=L_{\rm ref}s$\rev{.} \rev{For} \rev{this} \rev{HIFiRE} \rev{geometry}\rev{,} \rev{$L_{\rm ref}=1~{\rm m}$}\rev{,} \rev{so} \rev{that} the \rev{input} \rev{nose} \rev{radius} \rev{$R_{\rm head}=0.00095$} \rev{represents} \rev{$0.95~{\rm mm}$}\rev{;} \rev{$\Rey=10.2\times10^6$} \rev{then} \rev{corresponds} \rev{to} \rev{a} \rev{unit} \rev{Reynolds} \rev{number} \rev{of} \rev{$10.2\times10^6~{\rm m}^{-1}$}. Coordinates and distances are nondimensional unless marked with an asterisk or explicitly labelled in millimetres. In the HIFiRE-5 figures, the labels $x$ (mm) and $s$ (mm) denote dimensional distances; the asterisks are omitted from the plot labels for readability.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.58\textwidth]{Figure/mesh_Hifire5b.png}
+  \caption{Computational grid for the HIFiRE-5-type elliptic cone.}
+  \label{fig:hifire_mesh}
+\end{figure}
+
+\subsection{Steady Base Flow}
+The steady calculation assesses the consistency of the shock-fitting grid, metric terms, wall treatment, and fitted bow-shock boundary on a non-axisymmetric body. The long axis of the elliptic cone is aligned with the $Z$ direction and corresponds to circumferential angles $\theta=90^\circ$ and $270^\circ$. The short axis is aligned with the $Y$ direction and corresponds to $\theta=0^\circ$ and $180^\circ$. The nearly identical distributions on the positive and negative sides of each axis indicate that the base-flow solution preserves the symmetries imposed by the geometry and boundary conditions.
+The base-flow profiles in Figure \ref{fig:hifire_profiles} are sampled at $x^*\approx0.224$, $0.834$, and $2.152$ mm. The pressure histories and spectra in Figures \ref{fig:hifire_response} and \ref{fig:hifire_spectra} are sampled at $x^*\approx0.236$, $0.851$, and $2.235$ mm. Here $x^*$ identifies the axial position of the wall point: it is the distance from the nose projected onto the free-stream $x$ direction, rather than a grid-point number or a distance along the curved wall. At each labelled $x$ position, the base-flow profile is taken along the local wall-normal grid line, whereas the pressure history and spectrum are evaluated at the wall point on the specified principal meridian. The profile stations and the pressure-monitoring stations are close but distinct; their actual wall coordinates are therefore reported separately.
+
+Figure \ref{fig:hifire_pressure}(a) illustrates the coordinates used in the wall maps on the three-dimensional pressure field. The streamwise surface coordinate $s$ is the cumulative physical distance along a wall meridian from the nose, computed by summing the distances between successive wall-grid points. Thus $s$ includes the transverse displacement of the curved surface and generally differs from the axial position $x^*$. The circumferential angle $\theta=\operatorname{atan2}(Z,Y)$ is measured from $+Y$ toward $+Z$ and unwrapped over $0^\circ$--$360^\circ$. The wall-pressure map in Figure \ref{fig:hifire_pressure}(b) and the harmonic maps in Figure \ref{fig:hifire_response}(b,c) use $s$ in millimetres and $\theta$ in degrees. Because the cone is elliptic, $s$ is evaluated separately on each meridian; the downstream edge therefore need not be a line of constant $s$.
+
+Figure \ref{fig:hifire_pressure} presents pressure contours and the wall-pressure map. Pressure is nondimensionalized using the free-stream density and velocity scales, consistent with Eq. \eqref{eq:fluxes}. The maximum pressure occurs near the nose and reaches approximately $P=0.93$. Downstream of the immediate nose region, the wall pressure differs between the long- and short-axis meridians, resolving the circumferential non-uniformity induced by the elliptic cross-section. The pressure field thus provides a qualitative consistency check of the shock-fitting grid, metric terms, and wall treatment on the non-axisymmetric body.
+
+\begin{figure}[htbp]
+  \centering
+  \subfigure[]{\label{fig:hifire_p_contour}\includegraphics[width=0.42\textwidth]{Figure/Contour_P_Hifire5b_coordinates.png}}
+  \hfill
+  \subfigure[]{\label{fig:hifire_p_map}\includegraphics[width=0.56\textwidth]{Figure/wall_pressure_map.png}}
+  \caption{Pressure distribution for the HIFiRE-5-type elliptic cone: (a) pressure contours with wall coordinates indicated in black; (b) wall-pressure map in $s$ (mm) and $\theta$ (degrees). The wall curve in (a) indicates the downstream surface distance $s$, with a leader identifying its origin ($s=0$). The short axis is $Y$ ($\theta=0^\circ,180^\circ$), and the long axis is $Z$ ($\theta=90^\circ,270^\circ$). The curved arrow shows the direction of increasing $\theta$ from $+Y$ toward $+Z$; the $\theta=0$ leader identifies the $+Y$ reference direction.}
+  \label{fig:hifire_pressure}
+\end{figure}
+
+Figure \ref{fig:hifire_profiles} compares the wall-normal base-flow distributions on the long- and short-axis meridians at three streamwise stations. Each profile is sampled along the local wall-normal grid line. The velocity increases smoothly from the no-slip value at the wall toward the outer inviscid level. The temperature decreases from the imposed isothermal wall value, approximately $T=5.77$ in nondimensional form, toward the colder outer flow. Together with the wall-pressure map in Figure \ref{fig:hifire_pressure}(b), these profiles indicate that the grid metrics, wall treatment, and fitted outer boundary produce smooth base-flow distributions on the elliptic cone.
+
+To give a compact measure of the geometric effect, a boundary-layer thickness is estimated from the local tangential speed,
+\begin{equation}
+  u_t(i,j,k)=\left\|\bm{u}_{i,j,k}
+  -\left(\bm{u}_{i,j,k}\cdot\bm{n}_{w,i,k}\right)\bm{n}_{w,i,k}\right\|,
+  \qquad
+  u_t(i,j_{99},k)=0.99\,u_e(i,k),
+  \label{eq:hifire_delta99}
+\end{equation}
+where $\bm{n}_{w,i,k}$ is the outward wall normal and $u_e$ is the tangential speed at the local boundary-layer edge on the same wall-normal grid line. The reported $\delta_{99}$ is a nondimensional wall-normal distance in the solver scaling; a dimensional thickness would be recovered as $\delta_{99}^*=L_{\rm ref}\delta_{99}$. The long-axis estimates are of order $2.4\times10^{-4}$, $4.5\times10^{-4}$, and $8.2\times10^{-4}$ at the three stations, while the corresponding short-axis values are about $1.3$--$1.7$ times larger. The estimated short-axis boundary layer is thicker than its long-axis counterpart at all three stations, and the difference increases downstream. This resolved circumferential variation establishes the steady field used as the base state for the subsequent acoustic-forcing calculation.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures_new/pointwise/hifire_normal_profiles.pdf}
+  \vspace{-0.8em}
+  \caption{Wall-normal distributions of steady velocity and temperature for the HIFiRE-5-type elliptic cone. Rows show velocity and temperature; columns correspond to wall locations $x^*\approx0.224$, $0.834$, and $2.152$ mm. The ordinate $h$ is the nondimensional wall-normal distance\rev{,} \rev{shown} \rev{in} \rev{units} \rev{of} \rev{$10^{-3}$}. In each panel, the long-axis and short-axis profiles are sampled along local wall-normal grid lines on the two principal meridians.}
+  \label{fig:hifire_profiles}
+\end{figure}
+
+\subsection{Fast-Acoustic Receptivity}
+\rev{For} \rev{the} \rev{prescribed} \rev{$M_\infty=6$} \rev{and} \rev{$k_\infty=3700$}\rev{,} \rev{the} \rev{phase} \rev{relation} \rev{gives} \rev{$c_\infty=7/6$}\rev{,} \rev{$\omega=4316.6667$}\rev{,} \rev{and} \rev{$f_0=687.01884$} \rev{in} \rev{solver} \rev{time}\rev{.} \rev{For} \rev{$N$} \rev{uniformly} \rev{sampled} \rev{frames} \rev{separated} \rev{by} \rev{$\Delta t_s$}\rev{,} \rev{the} \rev{FFT} \rev{frequency} \rev{spacing} \rev{is} \rev{$\Delta f=1/(N\Delta t_s)$}\rev{.} \rev{The} \rev{archived} \rev{wall} \rev{maps} \rev{retain} \rev{$f_{\rm a}=666.66667$} \rev{as} \rev{their} \rev{finite-window} \rev{analysis} \rev{frequency}\rev{.} \rev{The} \rev{frame} \rev{count} \rev{and} \rev{sampling} \rev{interval} \rev{determine} \rev{the} \rev{spectral} \rev{resolution}\rev{;} \rev{neither} \rev{changes} \rev{the} \rev{prescribed} \rev{forcing} \rev{phase}\rev{.}
+
+\rev{The} \rev{plotted} \rev{output} \rev{time} \rev{is} \rev{the} \rev{file-order} \rev{coordinate} \rev{$t_m=m\Delta t_s$}\rev{,} \rev{with} \rev{$m=0,\ldots,N-1$} \rev{and} \rev{$\Delta t_s=2.0\times10^{-4}$}\rev{.} \rev{The} \rev{historical} \rev{exporters} \rev{sort} \rev{the} \rev{saved} \rev{frames} \rev{and} \rev{assign} \rev{this} \rev{coordinate} \rev{from} \rev{their} \rev{ordinal} \rev{positions}\rev{.} \rev{The} \rev{nonlinear} \rev{and} \rev{perturbation} \rev{writers} \rev{share} \rev{a} \rev{file} \rev{counter}\rev{,} \rev{which} \rev{both} \rev{writers} \rev{increment} \rev{during} \rev{an} \rev{output} \rev{event}\rev{.} \rev{Consequently}\rev{,} \rev{frame} \rev{identifiers} \rev{separated} \rev{by} \rev{two} \rev{do} \rev{not} \rev{imply} \rev{twice} \rev{the} \rev{physical} \rev{sampling} \rev{interval}\rev{.} \rev{The} \rev{45-frame} \rev{E-4} \rev{record} \rev{spans} \rev{relative} \rev{times} \rev{$0\le t_m\le0.0088$}\rev{;} \rev{its} \rev{last} \rev{23} \rev{frames} \rev{span} \rev{$0.0044\le t_m\le0.0088$}\rev{.} \rev{These} \rev{relative} \rev{labels} \rev{do} \rev{not} \rev{identify} \rev{the} \rev{absolute} \rev{forcing} \rev{start} \rev{time} \rev{or} \rev{demonstrate} \rev{downstream} \rev{periodicity}\rev{.} \rev{No} \rev{time-unit} \rev{conversion} \rev{from} \rev{$687.01884$} \rev{to} \rev{$666.66667$} \rev{is} \rev{established} \rev{by} \rev{this} \rev{indexing} \rev{convention}\rev{.}
+
+The unsteady calculation \rev{applies} \rev{a} \rev{planar} \rev{fast} \rev{acoustic} \rev{disturbance} \rev{to} the \rev{three-dimensional} \rev{base} \rev{flow}\rev{.} \rev{Its} \rev{nominal} \rev{wave} \rev{number} \rev{is} \rev{$k_\infty=3700$} \rev{and} \rev{its} \rev{amplitude} \rev{is} \rev{$\epsilon=5\times10^{-4}$}\rev{.} \rev{With} the \rev{length} and \rev{time} \rev{scales} defined in Section\rev{~}\rev{3}\rev{.}\rev{1}\rev{,} \rev{$\omega=k_\infty c_\infty$}\rev{,} \rev{$f_0=\omega/(2\pi)$}\rev{,} \rev{$k_\infty=k_\infty^*L_{\rm ref}$}\rev{,} \rev{and} \rev{$f_0=f_0^*L_{\rm ref}/U_\infty^*$}. The \rev{forcing} \rev{frequency} \rev{is} \rev{defined} \rev{by} \rev{this} \rev{phase} \rev{relation}, \rev{not} \rev{by} the \rev{location} \rev{of} \rev{the} \rev{largest} \rev{sampled} \rev{Fourier} \rev{bin}. The \rev{disturbance} enters through the upstream state \rev{at} the \rev{fitted} \rev{shock}; no \rev{wall} forcing is applied. \rev{The} circumferentially \rev{varying} base flow produces a three-dimensional \rev{response} \rev{even} \rev{for} \rev{a} \rev{planar} \rev{incident} \rev{wave}. The \rev{stored} wall-pressure histories \rev{have} a \rev{reported} sampling \rev{interval} of \rev{$\Delta t_s=2.0\times10^{-4}$} in the output-time convention. \rev{Local} \rev{periodicity} \rev{and} \rev{agreement} \rev{between} \rev{that} \rev{time} \rev{convention} \rev{and} the \rev{phase} \rev{used} \rev{by} \rev{the} \rev{forcing} \rev{must} \rev{be} \rev{established} \rev{before} \rev{interpreting} \rev{harmonic} \rev{amplitudes} and \rev{phases}.
+
+Figure \ref{fig:hifire_response} summarizes the wall-pressure response in both the time domain and the first-harmonic representation. The $x$ labels in the time histories and spectra refer to the dimensional axial positions of the monitored wall points, $x^*\approx0.236$, $0.851$, and $2.235$ mm, on the long- and short-axis meridians. The time histories in Figure \ref{fig:hifire_response}(a) indicate downstream propagation of the wall signal: the response appears first at the upstream station, and the extrema shift to later times at downstream stations. The long-axis trace has a slightly larger peak level than the short-axis trace, while the phase separation between the two traces increases downstream.
+
+\begin{figure}[!htbp]
+  \centering
+  \subfigure[]{\label{fig:hifire_histories}\includegraphics[width=0.92\textwidth]{Figure/pressure_perturbation_time_histories.png}}
+  \vspace{0.4em}
+
+  \subfigure[]{\label{fig:hifire_amp}\includegraphics[width=0.485\textwidth]{Figure/late_wall_pressure_harmonic_amplitude_map.png}}
+  \hfill
+  \subfigure[]{\label{fig:hifire_phase}\includegraphics[width=0.485\textwidth]{Figure/late_wall_pressure_harmonic_phase_map.png}}
+  \caption{Wall-pressure response for the HIFiRE-5-type elliptic cone under $\epsilon=5\times10^{-4}$ fast acoustic forcing: (a) perturbation histories \rev{including} \rev{the} \rev{startup} \rev{interval} at representative stations, (b) first-harmonic amplitude, and (c) first-harmonic phase. Panels (b) and (c) use the physical wall coordinates $s$ (mm) and $\theta$ (degrees).}
+  \label{fig:hifire_response}
+\end{figure}
+
+For the harmonic maps, $\hat p_1$ denotes the \rev{complex} \rev{peak} \rev{amplitude} at \rev{the} \rev{archived} \rev{analysis} \rev{frequency} \rev{$f_{\rm a}=666.66667$}\rev{,} \rev{rather} \rev{than} \rev{the} \rev{prescribed} \rev{$f_0=687.01884$}. The amplitude is reported as the unnormalized nondimensional value $|\hat p_1|$ in units of $10^{-3}$, and the phase is plotted relative to $\hat p_1^{\rm ref}$ at the upstream end of the $\theta=90^\circ$ long-axis meridian.
+
+The wall-resolved amplitude map provides the spatial distribution of the acoustic response. The maximum amplitude is approximately $4.64\times10^{-3}$, with the strongest response near the front part of the body and around the long-axis side. For a compact circumferential measure, the long-axis mean is computed from the two long-axis meridians $\theta=90^\circ$ and $270^\circ$, and the short-axis mean from $\theta=0^\circ$ and $180^\circ$, over $0.236\lesssim x^*\lesssim2.235$ mm. With this definition, the mean harmonic amplitude along the long axis is about 1.42 times that along the short axis. The phase map gives the corresponding spatial phase organization.
+
+The corresponding amplitude-dependent spectra are shown in Figure \ref{fig:hifire_spectra}.
+
+\begin{figure}[!hbtp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{Figure/fourier_station_spectra_by_axis.png}
+  \caption{Input-amplitude-normalized spectra of wall-pressure perturbations at representative wall stations for three fast-acoustic-disturbance amplitudes, E-4 ($\epsilon=5\times10^{-4}$), E-3 ($\epsilon=5\times10^{-3}$), and E-2 ($\epsilon=5\times10^{-2}$). Here $A=|\hat p(f)|/\epsilon$ denotes the spectral amplitude normalized by the imposed acoustic amplitude; the plotted peak is therefore not constrained to be unity.}
+  \label{fig:hifire_spectra}
+\end{figure}
+
+Three fast-acoustic forcing amplitudes are imposed, $\epsilon=5\times10^{-4}$, $5\times10^{-3}$, and $5\times10^{-2}$, corresponding to the E-4, E-3, and E-2 cases in Figure \ref{fig:hifire_spectra}. The spectra are not normalized by the maximum value at each station. Instead, the plotted quantity is
+\begin{equation}
+  A(f)=\frac{|\hat p(f)|}{\epsilon},
+  \label{eq:hifire_spectrum_norm}
+\end{equation}
+where $\hat p(f)$ is the discrete Fourier \rev{peak-amplitude} \rev{estimate} of the \rev{nondimensional} wall-pressure perturbation and $\epsilon$ is the imposed \rev{velocity-amplitude} \rev{parameter}. This normalization \rev{permits} \rev{comparison} in input-amplitude units \rev{and} \rev{does} \rev{not} \rev{constrain} \rev{a} spectral peak to unity. \rev{The} \rev{spectra} at $x^*\approx0.236$, $0.851$, and $2.235$ mm \rev{show} dominant \rev{low-frequency} \rev{peaks} \rev{and} \rev{additional} \rev{spectral} \rev{content}\rev{.} \rev{The} \rev{peak-bin} \rev{frequencies} \rev{in} \rev{Table}\rev{~}\rev{\ref{tab:hifire_harmonic_scaling}} \rev{are} \rev{estimates} \rev{from} \rev{different} \rev{finite} \rev{windows}\rev{.} \rev{Their} \rev{displacement} \rev{from} \rev{each} \rev{other} \rev{must} \rev{not} \rev{be} \rev{interpreted} \rev{as} \rev{a} \rev{change} \rev{in} the imposed \rev{forcing} frequency. \rev{Classification} \rev{of} \rev{the} \rev{response} \rev{as} \rev{asymptotically} linear \rev{or} \rev{nonlinear} \rev{requires} \rev{matched-window} \rev{estimates} \rev{at} the \rev{prescribed} \rev{$f_0$} \rev{and} $2f_0$ and \rev{their} \rev{amplitude} \rev{dependence}.
+
+\begin{table}[htbp]
+\begin{revision}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Reported finite-window HIFiRE-5 wall-pressure spectral estimates. The long- and short-axis amplitudes are averages over the two corresponding principal meridians; peak-bin frequencies are not prescribed forcing frequencies.}
+\label{tab:hifire_harmonic_scaling}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Case & $\epsilon$ & Retained frames & Peak-bin $f$ & Long $|\hat p_1|/\epsilon$ & Short $|\hat p_1|/\epsilon$ & Long/short \\
+\midrule
+E-4 & $5\times10^{-4}$ & 23--45 & 666.667 & 3.370 & 2.602 & 1.295 \\
+E-3 & $5\times10^{-3}$ & 62--123 & 691.057 & 3.128 & 2.450 & 1.277 \\
+E-2 & $5\times10^{-2}$ & 25--49 & 714.286 & 3.184 & 2.428 & 1.311 \\
+\bottomrule
+\end{tabular}
+\par
+\end{revision}
+\end{table}
+
+\rev{For} the \rev{reported} sampling interval $\Delta t_s=2.0\times10^{-4}$\rev{,} the \rev{different} retained windows have different \rev{Fourier-bin} \rev{spacings}. The \rev{previously} \rev{extracted} second-harmonic-to-fundamental ratios are approximately 0.042 for E-4, 0.025--0.030 for E-3, and 0.238--0.278 for E-2. \rev{In} \rev{particular}\rev{,} \rev{the} \rev{E-4} \rev{ratio} \rev{exceeds} \rev{the} \rev{E-3} \rev{value}\rev{.} These \rev{finite-window} \rev{estimates} \rev{alone} \rev{therefore} \rev{do} \rev{not} \rev{establish} \rev{a} \rev{monotonic} \rev{harmonic-scaling} \rev{law}\rev{.} \rev{A} \rev{consistent} \rev{comparison} \rev{requires} \rev{common} \rev{coefficient} \rev{conventions}\rev{,} \rev{resolved} \rev{sampling}\rev{,} \rev{verified} \rev{local} \rev{periodicity}\rev{,} \rev{and} \rev{extraction} at the \rev{prescribed} \rev{frequencies}.
+
+\FloatBarrier
+
+\section{Reproducibility and Software Availability}
+\label{sec:reproducibility}
+\label{sec:availability}
+The source code and representative case data are available at \url{https://github.com/zzc-thu/LASTFit}. \rev{The} \rev{immutable} \rev{baseline} \rev{is} repository revision \href{https://github.com/zzc-thu/LASTFit/tree/dd59ee8e59a3f64d52fc3c64f78ac8c1cfb01b13}{\texttt{dd59ee8e59a3}}, identified as version 0.1.0 in the citation metadata\rev{.} \rev{The} \rev{repaired} \rev{operator} \rev{evaluated} \rev{in} \rev{Section}\rev{~}\rev{\ref{sec:operator-verification}} \rev{additionally} \rev{requires} \rev{the} \rev{supplied} \rev{\texttt{repair\_vs\_dd59.patch}} \rev{in} \rev{\texttt{LASTFit\_\allowbreak dd59\_\allowbreak implicit\_\allowbreak repair\_\allowbreak source.zip}}\rev{.} \rev{This} \rev{patch} \rev{is} \rev{not} \rev{part} \rev{of} \rev{the} \rev{cited} \rev{baseline} \rev{commit}\rev{.} \rev{Its} \rev{manifest} \rev{identifies} \rev{all} \rev{changed} \rev{sources} \rev{and} \rev{the} \rev{verified} \rev{production} \rev{executable}. The repository contains a BSD-3-Clause license, a build and execution guide, and case-specific documentation. This revision is an untagged research snapshot; no formal release or archival DOI is associated with it.
+
+\subsection{Build and Execution}
+Table \ref{tab:source_build_info} summarizes the implementation and dependencies. The supplied tangent sources are compiled with the nonlinear and LNS modules; their generation is not part of the build procedure.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Implementation and build information for LASTFit Part I.}
+\label{tab:source_build_info}
+\begin{tabular}{@{}C{0.22\textwidth}C{0.70\textwidth}@{}}
+\toprule
+Item & Description \\
+\midrule
+Language & Fortran modules for nonlinear flow, grid motion, shock fitting, temporal integration, and LNS evolution \\
+Parallel model & Distributed-memory MPI, with streamwise and circumferential partitioning specified in \texttt{Config.cfg} \\
+Build & GNU Make with an MPI Fortran wrapper and configurable compiler/linker options; executable \texttt{src/SFSolver} \\
+Linear algebra & External BLAS/LAPACK; Intel MKL is an optional implementation \\
+LNS implementation & Generated Fortran tangent sources included; differentiation tool required only for regeneration \\
+Input & Fortran namelist \texttt{Config.cfg}, containing geometry, flow, grid, forcing, temporal, and MPI controls \\
+Output & Flow and perturbation fields, flow/shock restart records, diagnostic files, and distributed \texttt{.vts}/\texttt{.pvts} datasets \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The documented target is Linux with GNU Make, an MPI Fortran compiler, and external linear-algebra libraries. From the repository root, the default build command is
+\begin{center}
+  \texttt{make -C src}
+\end{center}
+Each calculation runs in an isolated directory containing the executable, \texttt{Config.cfg}, and the required runtime subdirectories. The launch command is
+\begin{center}
+  \texttt{mpirun -np N ./SFSolver}
+\end{center}
+where $N=n_{\mathrm{px0}}n_{\mathrm{pz0}}$ is the MPI partition count specified by \texttt{npx0} and \texttt{npz0}. The supplied guides include complete staging commands for each primary example. Compiler and library settings are configurable through the supplied build system.
+
+\rev{A} \rev{separate} \rev{interface} \rev{repair} \rev{imports} \rev{MPI} \rev{routines} \rev{and} \rev{constants} \rev{directly} \rev{from} \rev{the} \rev{\texttt{mpi}} \rev{module} \rev{and} \rev{initializes} \rev{the} \rev{packed} \rev{input} \rev{buffers}\rev{.} \rev{Native} \rev{input-only} \rev{checks} \rev{cover} \rev{33} \rev{full} \rev{configurations} \rev{and} \rev{55} \rev{input} \rev{or} \rev{derived} \rev{quantities}\rev{.} \rev{The} \rev{39} \rev{checks} \rev{include} \rev{one}\rev{/}\rev{four-rank} \rev{comparisons} \rev{and} \rev{comparison} \rev{with} \rev{the} \rev{parent} \rev{build}\rev{;} \rev{all} \rev{checked} \rev{values} \rev{agree} \rev{exactly}\rev{.} \rev{GNU} \rev{Make} \rev{4}\rev{.}\rev{4}\rev{.}\rev{1} \rev{dry} \rev{runs} \rev{parse} \rev{both} \rev{the} \rev{stated} \rev{baseline} \rev{and} \rev{the} \rev{normalized} \rev{dependency} \rev{rule}\rev{.} \rev{Native} \rev{GNU} \rev{Fortran}\rev{/}\rev{Open} \rev{MPI} \rev{compilation} \rev{remains} \rev{unverified}\rev{;} \rev{these} \rev{checks} \rev{supply} \rev{no} \rev{performance} \rev{measurements}\rev{.}
+
+\rev{The} \rev{native} \rev{verification} \rev{reported} \rev{here} \rev{was} \rev{built} \rev{on} \rev{Windows} \rev{with} \rev{Intel} \rev{Fortran}\rev{,} \rev{Intel} \rev{MPI} \rev{2021}\rev{.}\rev{11}\rev{,} \rev{and} \rev{MKL}\rev{,} \rev{using} \rev{\texttt{/Od /fpp /heap-arrays /traceback /Qmkl /check:bounds}}\rev{.} \rev{This} \rev{checked} \rev{build} \rev{is} \rev{separate} \rev{from} \rev{the} \rev{documented} \rev{Linux} \rev{target} \rev{and} \rev{supplies} \rev{no} \rev{optimized} \rev{timing} \rev{result}\rev{.} \rev{The} \rev{delivered} \rev{scripts} \rev{contain} \rev{the} \rev{exact} \rev{compile}\rev{,} \rev{link}\rev{,} \rev{regeneration}\rev{,} \rev{and} \rev{test} \rev{commands}\rev{.} \rev{The} \rev{implicit} \rev{contracts} \rev{are} \rev{recorded} \rev{in} \rev{\texttt{implicit\_\allowbreak native/\allowbreak acceptance\_\allowbreak 01}}\rev{,} \rev{and} \rev{zero-step} \rev{physical-grid} \rev{checks} \rev{in} \rev{\texttt{production\_\allowbreak preflight/\allowbreak coarse\_\allowbreak 03}}\rev{.} \rev{These} \rev{native} \rev{checks} \rev{precede}\rev{,} \rev{and} \rev{do} \rev{not} \rev{replace}\rev{,} \rev{the} \rev{production} \rev{calculations}\rev{.} \rev{Taylor} \rev{records} \rev{are} \rev{in} \rev{\texttt{operator\_\allowbreak taylor/\allowbreak acceptance\_\allowbreak implicit\_\allowbreak 01}}\rev{;} \rev{geometric} \rev{records} \rev{are} \rev{in} \rev{\texttt{C02\_\allowbreak repair/\allowbreak runs/\allowbreak acceptance\_\allowbreak 03}}\rev{.}
+
+Nonlinear continuation reads rank-matched flow and shock records from \texttt{RESU/}. The LNS solver reads its nonlinear base flow from \texttt{RESU\_STEADY/}, even when perturbation continuation is disabled. Grid dimensions and MPI partitioning are retained when restarting a calculation. The restart files use Fortran unformatted records; portability across compiler/runtime environments has not been established.
+
+\subsection{Example Data and Reproduction Scope}
+Each example uses the following reference-data layout:
+\begin{center}
+\begin{minipage}{0.74\textwidth}
+\ttfamily\small
+case/Config.cfg\\
+case/grid/\\
+case/restart/\\
+case/output/\\
+case/README.md\\
+case/SHA256SUMS
+\end{minipage}
+\end{center}
+The solver generates its mesh from the configuration; files in \texttt{grid/} are reference grids rather than runtime inputs. The \texttt{output/} directory contains representative solver fields and a README identifying runtime output locations. Postprocessed spectra, harmonic maps, and plotting datasets are not distributed. Table \ref{tab:repro_cases} distinguishes these examples from the production calculations used in the manuscript.
+
+\begin{table}[htbp]
+\begin{revision}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Repository examples and representative data. Example grids are distinguished from the manuscript production grids.}
+\label{tab:repro_cases}
+\begin{tabular}{@{}C{0.20\textwidth}C{0.18\textwidth}C{0.26\textwidth}C{0.28\textwidth}@{}}
+\toprule
+Example & Repository grid & Included data & Relation to manuscript \\
+\midrule
+Circular cylinder & $101\times61\times20$ & Configuration, grid, flow/shock restart, and steady field & Same grid size as the benchmark \\
+Parabolic leading edge, nonlinear and LNS & $81\times51\times8$ & Configurations, grids, restart/base-flow inputs, and representative fields & Compact examples; manuscript grid is $181\times161\times8$ \\
+Blunt cone at $1^\circ$ incidence & $120\times151\times40$ & Configuration, grid, flow/shock restart, and steady field & Separate example; Figure~\ref{fig:cone_pressure_compare} uses the recovered $30\times101\times40$ nose field \\
+HIFiRE-5-type elliptic cone & $90\times41\times40$ (steady); $90\times81\times160$ (unsteady) & Compact configurations, grids, acoustic base-flow input, and compact steady field & Manuscript grid is $160\times151\times160$; full histories excluded \\
+\bottomrule
+\end{tabular}
+\par
+\end{revision}
+\end{table}
+
+\rev{The} \rev{source-based} \rev{figure} \rev{revisions} \rev{provide} \rev{extracted} \rev{curves}\rev{,} \rev{source-file} \rev{hashes}\rev{,} \rev{and} \rev{plotting} \rev{scripts}\rev{.} \rev{The} \rev{recovered} \rev{nose} \rev{field} \rev{used} \rev{in} \rev{Figure}\rev{~}\rev{\ref{fig:cone_pressure_compare}} \rev{has} \rev{four} \rev{pieces} \rev{and} \rev{$31\times101\times41$} \rev{saved} \rev{nodes}\rev{.} \rev{Its} \rev{$30\times101\times40$} \rev{physical} \rev{grid} \rev{covers} \rev{only} \rev{$s/r_n\le1.48353$}\rev{.} \rev{Raw} \rev{fields}\rev{,} \rev{opposite-meridian} \rev{pressure} \rev{profiles}\rev{,} \rev{and} \rev{the} \rev{comparison} \rev{script} \rev{are} \rev{preserved} \rev{with} \rev{the} \rev{source} \rev{package}\rev{.} \rev{The} \rev{exact} \rev{original} \rev{production} \rev{configuration} \rev{and} \rev{convergence} \rev{history} \rev{remain} \rev{unverified}\rev{.} \rev{The} \rev{previously} \rev{recovered} \rev{$200\times151\times40$} \rev{seven-degree} \rev{archive} \rev{is} \rev{not} \rev{used} \rev{for} \rev{this} \rev{comparison}\rev{.} \rev{A} \rev{separate} \rev{parabolic} \rev{perturbation} \rev{field} \rev{with} \rev{$181\times241\times8$} \rev{nodes} \rev{is} \rev{not} \rev{substituted} \rev{for} \rev{the} \rev{reported} \rev{$181\times161\times8$} \rev{response} \rev{dataset}\rev{.}
+
+Each case includes SHA-256 checksums for its configuration and numerical files. PVTS datasets are supplied with the VTS pieces referenced by their headers. These checks establish file integrity and dataset completeness.
+
+The compact examples provide inputs for exercising the solver modes. They do not provide complete production-grid time histories or all figure-generation inputs. In particular, reproduction of Figure \ref{fig:para_lns} and Table \ref{tab:para_lns_error} requires the common base flow, forcing parameters, temporal controls, and retained Fourier sampling window. The complete comparison series are not distributed in Git.
+
+The HIFiRE example supplies compact grids, matching acoustic base-flow inputs, and a representative compact steady field. Production-grid fields, wall-harmonic maps, and complete time histories are not distributed. The compact example therefore does not reproduce the production-grid spectra.
+
+Reproduction records identify the source revision, compiler and MPI versions, grid and partition, advancement controls, and analysis window. The build, staging, and file-integrity procedures are documented in the repository.
+
+\FloatBarrier
+
+\section{Conclusions}
+\label{sec:conclusions}
+LASTFit Part I \rev{provides} a three-dimensional \rev{Fortran}\rev{/}\rev{MPI} shock-fitting \rev{workflow} \rev{for} \rev{perfect-gas} \rev{base} \rev{flows} \rev{and} \rev{acoustically} \rev{forced} \rev{responses}. \rev{The} \rev{moving} \rev{shock} \rev{is} \rev{coupled} \rev{to} the flow \rev{field} \rev{through} \rev{its} \rev{height}, \rev{velocity}\rev{,} \rev{acceleration}, and \rev{grid} \rev{metrics}. The software \rev{includes} \rev{explicit} \rev{and} \rev{implicit} \rev{nonlinear} \rev{advancement} \rev{and} \rev{an} \rev{AD-based} \rev{LNS} \rev{module} \rev{retaining} \rev{moving-shock} \rev{perturbations}\rev{.} \rev{Its} \rev{contribution} \rev{is} \rev{the} \rev{implementation} \rev{and} \rev{organization} \rev{of} \rev{these} \rev{components}\rev{,} \rev{building} \rev{on} \rev{established} \rev{high-order} shock-fitting and \rev{implicit} \rev{line-relaxation} \rev{methods}.
+
+The \rev{circular-cylinder} \rev{and} \rev{parabolic-leading-edge} \rev{benchmarks} \rev{compare} \rev{steady} \rev{fields}\rev{,} \rev{derivative} \rev{smoothness}\rev{,} \rev{and} \rev{acoustic} \rev{responses} \rev{with} available reference data. The parabolic-leading-edge \rev{case} \rev{supplies} \rev{an} \rev{LNS}\rev{-}\rev{-}\rev{nonlinear} response \rev{comparison} \rev{at} \rev{one} \rev{amplitude}. The \rev{inclined} blunt cone \rev{exercises} asymmetric \rev{base-flow} and polar-axis treatment\rev{,} \rev{while} \rev{the} HIFiRE-5-type \rev{elliptic} \rev{cone} \rev{illustrates} circumferentially varying \rev{nonlinear} wall-pressure \rev{responses}\rev{.} \rev{The} \rev{repaired} \rev{shared} \rev{primal} \rev{and} \rev{tangent} \rev{additionally} \rev{pass} \rev{the} \rev{reported} \rev{native} \rev{directional} \rev{tests}\rev{.} \rev{Conservative} \rev{space}\rev{-}\rev{-}\rev{time} \rev{metrics} \rev{and} \rev{a} \rev{spatially} \rev{constant} \rev{differentiable} \rev{LF} \rev{bound} \rev{retain} \rev{uniform} \rev{flow} \rev{on} \rev{the} \rev{tested} \rev{static} \rev{and} \rev{moving} \rev{curved} \rev{grids}\rev{.} \rev{These} \rev{operator} \rev{and} \rev{geometric} \rev{results} \rev{complement} \rev{the} \rev{historical} \rev{flow} \rev{demonstrations}\rev{;} \rev{viscous} \rev{solution} \rev{convergence} \rev{and} \rev{three-dimensional} \rev{LNS} response \rev{accuracy} \rev{require} \rev{their} \rev{own} \rev{production} \rev{evidence}.
+
+\section*{Acknowledgements}
+This work received support from the NSFC grants 12388101, U2541235, 12202242 and 12172195.
+
+\appendix
+\section{Discrete Coupling of Moving-Shock Variables}
+\label{app:moving-shock}
+This appendix defines the discrete coupling of shock height, velocity, and acceleration to the moving grid and the Rankine--Hugoniot condition. At a shock-surface index $(i,k)$, the solver stores
+\begin{equation}
+  H_{i,k},\qquad V_{i,k}=\left(\frac{\partial H}{\partial \tau}\right)_{i,k},\qquad
+  a_{s,i,k}=\left(\frac{\partial V}{\partial \tau}\right)_{i,k}
+  =\left(\frac{\partial^2 H}{\partial \tau^2}\right)_{i,k}.
+  \label{eq:app-hva}
+\end{equation}
+Here $H$ is the distance from the wall to the fitted shock along the prescribed wall-normal grid line, $V$ is the shock-height velocity, and $a_s$ is the shock-height acceleration. For each wall-normal index $j$, the grid point is reconstructed as
+\begin{revision}
+\begin{equation}
+  x=x_w+n_{wx}Hg,\qquad
+  y=y_w+n_{wy}Hg,\qquad
+  z=z_w+n_{wz}Hg .
+  \label{eq:app-grid-component}
+\end{equation}
+\end{revision}
+where $(x_w,y_w,z_w)$ is the wall point, $(n_{wx},n_{wy},n_{wz})$ is the prescribed grid-line direction, and \rev{$g(\eta)$} distributes points between the wall and shock. The limits are \rev{$g=0$} at the wall and \rev{$g=1$} at the shock. Suppressing the $z$ component recovers the two-dimensional form. For any tangential computational direction $\alpha\in\{\xi,\zeta\}$, the spatial derivatives are
+\begin{revision}
+\begin{equation}
+\begin{aligned}
+  x_{\alpha}&=x_{w,\alpha}+\left(n_{wx,\alpha}H+n_{wx}H_{\alpha}\right)g,
+  & x_{\eta}&=n_{wx}Hg_{\eta},
+  & x_{\tau}&=n_{wx}Vg,\\
+  y_{\alpha}&=y_{w,\alpha}+\left(n_{wy,\alpha}H+n_{wy}H_{\alpha}\right)g,
+  & y_{\eta}&=n_{wy}Hg_{\eta},
+  & y_{\tau}&=n_{wy}Vg,\\
+  z_{\alpha}&=z_{w,\alpha}+\left(n_{wz,\alpha}H+n_{wz}H_{\alpha}\right)g,
+  & z_{\eta}&=n_{wz}Hg_{\eta},
+  & z_{\tau}&=n_{wz}Vg.
+\end{aligned}
+\label{eq:app-grid-derivatives}
+\end{equation}
+\end{revision}
+The time derivatives used by the moving-grid terms are, for example,
+\begin{revision}
+\begin{equation}
+  x_{\alpha\tau}=\left(n_{wx,\alpha}V+n_{wx}V_{\alpha}\right)g,\qquad
+  x_{\eta\tau}=n_{wx}Vg_\eta,
+\end{equation}
+\end{revision}
+with analogous expressions for $y$ and $z$. These relations establish the dependence of the moving-grid residual on $H$, its tangential derivatives, and $V$. The metric time derivative follows from the inverse transformation,
+\begin{equation}
+  \eta_t=-(x_\tau\eta_x+y_\tau\eta_y+z_\tau\eta_z),
+  \label{eq:app-eta-time}
+\end{equation}
+so the contravariant $\eta$-flux contains the moving-grid contribution
+\begin{equation}
+  \hat{\bm{G}}
+  =\frac{1}{J}\left(\eta_x\bm{F}_1+\eta_y\bm{F}_2+\eta_z\bm{F}_3+\eta_t\bm{U}\right).
+\end{equation}
+
+At the shock surface, the Rankine-Hugoniot condition is
+\begin{equation}
+  \frac{\eta_x}{J}\left(\bm{F}_1^s-\bm{F}_1^\infty\right)
+  +\frac{\eta_y}{J}\left(\bm{F}_2^s-\bm{F}_2^\infty\right)
+  +\frac{\eta_z}{J}\left(\bm{F}_3^s-\bm{F}_3^\infty\right)
+  +\frac{\eta_t}{J}\left(\bm{U}^s-\bm{U}^{\infty}\right)=0.
+  \label{eq:app-rh}
+\end{equation}
+Define the auxiliary variables
+\begin{equation}
+  \bm{a}
+  =\frac{J}{|\nabla\eta|}
+  \left(\frac{\eta_x}{J},\frac{\eta_y}{J},\frac{\eta_z}{J}\right),
+  \qquad
+  b=\frac{J}{|\nabla\eta|}\left(\frac{\eta_t}{J}\right),
+  \label{eq:app-ab}
+\end{equation}
+where $\bm{a}$ is the normalized metric vector in the shock-normal direction and $b$ is the normalized metric time coefficient. The shock normal is therefore
+\begin{equation}
+  \bm{n}_s=(n_x,n_y,n_z)=\frac{\nabla\eta}{|\nabla\eta|},
+  \qquad
+  n_x=\frac{\eta_x}{|\nabla\eta|},\quad
+  n_y=\frac{\eta_y}{|\nabla\eta|},\quad
+  n_z=\frac{\eta_z}{|\nabla\eta|}.
+  \label{eq:app-shock-normal}
+\end{equation}
+The shock normal velocity and the relative upstream normal velocity are
+\begin{equation}
+  v_n^{\rm shk}=x_\tau^s n_x+y_\tau^s n_y+z_\tau^s n_z,
+  \qquad
+  \delta_\infty=u_\infty n_x+v_\infty n_y+w_\infty n_z-v_n^{\rm shk}.
+  \label{eq:app-relative-velocity}
+\end{equation}
+Here $v_n^{\rm shk}$ is the shock speed normal to the shock surface, and $\delta_\infty$ is the pre-shock normal velocity measured in the shock-attached frame. Differentiating Eq. \eqref{eq:app-rh} in time and multiplying by $J/|\nabla\eta|$ gives
+\begin{equation}
+  \bm{a}_{\tau}\cdot\left(\bm{F}^s-\bm{F}^{\infty}\right)
+  +\bm{a}\cdot\Delta\bm{F}_{\tau}
+  +b_{\tau}\left(\bm{U}^s-\bm{U}^{\infty}\right)
+  +b\Delta\bm{U}_{\tau}
+  =0,
+  \label{eq:app-rh-time}
+\end{equation}
+where $\Delta(\cdot)=(\cdot)^s-(\cdot)^{\infty}$ and $\Delta\bm{F}_{\tau}=\partial(\bm{F}^s-\bm{F}^{\infty})/\partial\tau$. The moving shock enters Eq. \eqref{eq:app-rh-time} through
+\begin{equation}
+  x_{\tau\tau}=n_{wx}a_sh,\qquad
+  y_{\tau\tau}=n_{wy}a_sh,\qquad
+  z_{\tau\tau}=n_{wz}a_sh ,
+  \label{eq:app-grid-acceleration}
+\end{equation}
+and at the shock surface \rev{$g=1$}. The grid-geometry identity for $b_\tau$ is
+\begin{equation}
+  b_\tau
+  =
+  -\left(a_{x\tau}x_\tau+a_{y\tau}y_\tau+a_{z\tau}z_\tau\right)
+  -D_na_s,
+  \qquad
+  D_n=n_xn_{wx}+n_yn_{wy}+n_zn_{wz}.
+  \label{eq:app-btau}
+\end{equation}
+Here $a_{x\tau}$, $a_{y\tau}$, and $a_{z\tau}$ are the components of $\bm{a}_{\tau}$; $D_n$ is the projection of the grid-line direction $(n_{wx},n_{wy},n_{wz})$ onto the shock normal. The flow part is closed by projecting Eq. \eqref{eq:app-rh-time} with the left eigenvector associated with the largest post-shock characteristic speed,
+\begin{equation}
+  \lambda^s=u^s n_x+v^s n_y+w^s n_z+c^s,
+\end{equation}
+\begin{equation}
+  \bm{L}^s=
+  \begin{bmatrix}
+  \dfrac{\gamma-1}{2}\left({u^s}^2+{v^s}^2+{w^s}^2\right)
+  -(u^s n_x+v^s n_y+w^s n_z)c^s\\
+  n_x c^s-(\gamma-1)u^s\\
+  n_y c^s-(\gamma-1)v^s\\
+  n_z c^s-(\gamma-1)w^s\\
+  \gamma-1
+  \end{bmatrix}^{T}.
+  \label{eq:app-left-eigenvector}
+\end{equation}
+Projection with $\bm{L}^s$ yields the following expression for $b_\tau$:
+\begin{equation}
+  b_\tau
+  =
+  -\frac{\bm{L}^s}
+  {\bm{L}^s\cdot\left(\bm{U}^s-\bm{U}^{\infty}\right)}
+  \cdot
+  \left[
+  \left(\lambda^s-v_n^{\rm shk}\right)\frac{\partial\bm{U}^s}{\partial\tau}
+  +\bm{a}_{\tau}\cdot\left(\bm{F}^s-\bm{F}^{\infty}\right)
+  -\left(
+  \frac{\partial\bm{F}^{\infty}}{\partial\tau}
+  -v_n^{\rm shk}\frac{\partial\bm{U}^{\infty}}{\partial\tau}
+  \right)
+  \right].
+  \label{eq:app-btau-rh}
+\end{equation}
+Equating Eq. \eqref{eq:app-btau} and Eq. \eqref{eq:app-btau-rh} gives the shock acceleration used in the solver,
+\begin{equation}
+\begin{aligned}
+  a_s=\frac{\partial^2H}{\partial\tau^2}
+  &=
+  \frac{
+  \bm{L}^s\cdot
+  \left[
+  \left(\lambda^s-v_n^{\rm shk}\right)\dfrac{\partial\bm{U}^s}{\partial\tau}
+  +\bm{a}_{\tau}\cdot\left(\bm{F}^s-\bm{F}^{\infty}\right)
+  \right]}
+  {D_n\,\bm{L}^s\cdot\left(\bm{U}^s-\bm{U}^{\infty}\right)}
+  -\frac{a_{x\tau}x_\tau+a_{y\tau}y_\tau+a_{z\tau}z_\tau}{D_n} \\
+  &\quad
+  -\frac{
+  \bm{L}^s\cdot
+  \left(
+  \dfrac{\partial\bm{F}^{\infty}}{\partial\tau}
+  -v_n^{\rm shk}\dfrac{\partial\bm{U}^{\infty}}{\partial\tau}
+  \right)}
+  {D_n\,\bm{L}^s\cdot\left(\bm{U}^s-\bm{U}^{\infty}\right)} .
+\end{aligned}
+\label{eq:app-shock-acceleration}
+\end{equation}
+Equation \eqref{eq:app-shock-acceleration} defines the code-level coupling. The current value of $H$ determines the shock-fitting grid and metric terms; $V=H_\tau$ determines $x_\tau$, $y_\tau$, $z_\tau$, $\eta_t$, and $v_n^{\rm shk}$; and the time-differentiated Rankine--Hugoniot condition determines $a_s=H_{\tau\tau}$. The time integrator then advances $H$ and $V$ through Eq. \eqref{eq:app-hva}. The LNS formulation retains the first-order perturbations of this complete coupled operation.
+
+\section{\rev{Characteristic Decomposition in a Moving Coordinate}}
+\label{app:characteristic}
+\rev{Let} \rev{$\bm v=(u,v,w)^T$}\rev{,} \rev{$\bm g=\nabla\xi$}\rev{,} \rev{$w_\xi=\bm v\cdot\bm g$}\rev{,} \rev{$q^2=\bm v\cdot\bm v$}\rev{,} \rev{$K=\gamma-1$}\rev{,} \rev{and} \rev{$H_{\rm tot}=E+p/\rho$}\rev{.} \rev{Here} \rev{$H_{\rm tot}$} \rev{is} \rev{total} \rev{enthalpy} \rev{and} \rev{is} \rev{distinct} \rev{from} \rev{the} \rev{shock} \rev{height} \rev{$H$}\rev{.} \rev{For} \rev{$\bm U=(\rho,\rho\bm v,\rho E)^T$}\rev{,} \rev{the} \rev{stationary} \rev{contracted} \rev{Euler-flux} \rev{Jacobian} \rev{is}
+
+\begin{revision}
+\begin{equation}
+\bm A_0=\frac{\partial(\xi_x\bm F_1^{\rm inv}+\xi_y\bm F_2^{\rm inv}+\xi_z\bm F_3^{\rm inv})}{\partial\bm U}
+=\begin{bmatrix}
+0&\bm g^T&0\\
+\tfrac12Kq^2\bm g-w_\xi\bm v & w_\xi\bm I+\bm v\bm g^T-K\bm g\bm v^T &K\bm g\\
+w_\xi(\tfrac12Kq^2-H_{\rm tot})&H_{\rm tot}\bm g^T-Kw_\xi\bm v^T&\gamma w_\xi
+\end{bmatrix}.
+\label{eq:characteristic-jacobian}
+\end{equation}
+\end{revision}
+
+\rev{The} \rev{matrix} \rev{is} \rev{displayed} \rev{in} \rev{$1+3+1$} \rev{block} \rev{form}\rev{,} \rev{with} \rev{conservative-variable} \rev{increments} \rev{as} \rev{column} \rev{vectors}\rev{.} \rev{At} \rev{fixed} \rev{metrics}\rev{,} \rev{the} \rev{moving-coordinate} \rev{Jacobian} \rev{is} \rev{$\bm A_m=\bm A_0+\xi_t\bm I$}\rev{.} \rev{The} \rev{derivative} \rev{of} \rev{$\hat{\bm F}=(\bm g\cdot\bm F+\xi_t\bm U)/J$} \rev{with} \rev{respect} \rev{to} \rev{$\bm U$} \rev{is} \rev{$\bm A_m/J$}\rev{;} \rev{with} \rev{respect} \rev{to} \rev{$\bm U/J$}\rev{,} \rev{it} \rev{is} \rev{$\bm A_m$}\rev{.} \rev{Thus} \rev{the} \rev{spatial} \rev{contraction} \rev{$w_\xi$} \rev{and} \rev{moving-coordinate} \rev{velocity} \rev{$U_\xi=w_\xi+\xi_t$} \rev{must} \rev{be} \rev{distinguished}\rev{.}
+
+\rev{An} \rev{explicit} \rev{characteristic} \rev{basis} \rev{can} \rev{be} \rev{specified} \rev{without} \rev{introducing} \rev{undefined} \rev{auxiliary} \rev{matrices}\rev{.} \rev{Define} \rev{$\bm n=\bm g/|\bm g|$} and \rev{two} \rev{mutually} \rev{orthogonal} \rev{unit} \rev{tangents} \rev{$\bm t_1,\bm t_2$} \rev{perpendicular} \rev{to} \rev{$\bm n$}. \rev{For} \rev{an} \rev{increment} \rev{$\delta\bm U=(\delta\rho,\delta\bm m,\delta(\rho E))^T$}\rev{,} \rev{set}
+
+\begin{revision}
+\begin{equation}
+\delta\bm v=\frac{\delta\bm m-\bm v\delta\rho}{\rho},\qquad
+\delta p=K\left[\delta(\rho E)-\bm v\cdot\delta\bm m+\tfrac12q^2\delta\rho\right],
+\end{equation}
+\end{revision}
+
+\rev{and} \rev{$c=\sqrt{\gamma p/\rho}$}\rev{.} \rev{The} \rev{left} \rev{transformation} \rev{$\bm L$} \rev{is} \rev{defined} \rev{by}
+
+\begin{revision}
+\begin{equation}
+\bm\chi=\bm L\delta\bm U=
+\begin{bmatrix}
+\delta\rho-\delta p/c^2\\
+\bm t_1\cdot\delta\bm v\\
+\bm t_2\cdot\delta\bm v\\
+\delta p+\rho c\bm n\cdot\delta\bm v\\
+\delta p-\rho c\bm n\cdot\delta\bm v
+\end{bmatrix}
+=\begin{bmatrix}\chi_0&\chi_{t1}&\chi_{t2}&\chi_+&\chi_-\end{bmatrix}^T.
+\end{equation}
+\end{revision}
+
+\rev{Its} \rev{inverse} \rev{$\bm R$} \rev{follows} \rev{from}
+
+\begin{revision}
+\begin{equation}
+\begin{aligned}
+\delta p&=(\chi_++\chi_-)/2, & \delta v_n&=(\chi_+-\chi_-)/(2\rho c),\\
+\delta\rho&=\chi_0+\delta p/c^2, & \delta\bm v&=\delta v_n\bm n+\chi_{t1}\bm t_1+\chi_{t2}\bm t_2,\\
+\delta\bm m&=\bm v\delta\rho+\rho\delta\bm v, &
+\delta(\rho E)&=\tfrac12q^2\delta\rho+\rho\bm v\cdot\delta\bm v+\delta p/K.
+\end{aligned}
+\end{equation}
+\end{revision}
+
+\rev{Consequently}\rev{,} \rev{$\bm L\bm R=\bm I$}\rev{,} \rev{$\bm A_m=\bm R\bm\Lambda_m\bm L$}\rev{,} \rev{and}
+
+\begin{revision}
+\begin{equation}
+\bm\Lambda_m=\mathrm{diag}\big(U_\xi,U_\xi,U_\xi,U_\xi+c|\bm g|,U_\xi-c|\bm g|\big).
+\end{equation}
+\end{revision}
+
+\rev{The} \rev{eigenvalues} \rev{of} \rev{$\bm A_0$} \rev{instead} \rev{contain} \rev{$w_\xi$}\rev{.} \rev{The} \rev{characteristic} \rev{amplitudes} \rev{and} \rev{any} \rev{imposed} \rev{relaxation} \rev{term} \rev{must} \rev{use} \rev{the} \rev{same} \rev{eigenvector} \rev{normalization}\rev{;} \rev{arbitrary} \rev{rescaling} \rev{of} \rev{a} \rev{characteristic} \rev{variable} \rev{requires} \rev{rescaling} \rev{its} \rev{boundary} \rev{condition}\rev{.}
+
+\section{Implicit Formulation and Linearized Shock-Fitting System}
+\label{app:implicit-lns-details}
+This appendix collects the auxiliary matrix and verification details that support the main temporal-evolution and LNS descriptions. In the implicit base-flow solver, the wall-normal unknowns at a fixed surface index are grouped together with the local shock increments,
+\begin{equation}
+  \Delta \bm{\varphi}_{i,k}
+  =
+  \left[
+  \Delta \bm{U}_{i,2,k},\ldots,\Delta \bm{U}_{i,N_y-1,k},
+  \Delta H_{i,k},\Delta V_{i,k}
+  \right]^T .
+  \label{eq:implicit_line_unknown}
+\end{equation}
+This grouping leads to a quasi-block tridiagonal system in the $\eta$ direction. The diagonal and wall-normal neighboring blocks contain the dominant residual derivatives with respect to the wall-normal flow variables, while the final block columns contain the local derivatives with respect to $H$ and $V$. The remaining streamwise and spanwise neighbor terms are evaluated on the right-hand side of the linearized update.
+
+For the LNS solver, the perturbation state and the linearized operator can be written as
+\begin{equation}
+  \frac{\partial \bm{Q}'}{\partial \tau}
+  =
+  \bm{\mathcal{L}}\bm{Q}',\qquad
+  \bm{Q}'=
+  \begin{bmatrix}
+  \bm{u}'\\ H'\\ V'
+  \end{bmatrix},
+  \label{eq:lns_compact}
+\end{equation}
+where
+\begin{equation}
+  \bm{\mathcal{L}}=
+  \begin{bmatrix}
+  \dfrac{\partial \bm{R}}{\partial \bm{U}_0}
+  & \dfrac{\partial \bm{R}}{\partial H_0}
+  & \dfrac{\partial \bm{R}}{\partial V_0}\\[2ex]
+  \bm{0} & 0 & \bm{I}\\[1ex]
+  \dfrac{\partial a_s}{\partial \bm{U}_0}
+  & \dfrac{\partial a_s}{\partial H_0}
+  & \dfrac{\partial a_s}{\partial V_0}
+  \end{bmatrix}.
+  \label{eq:lns_operator}
+\end{equation}
+Equivalently, the tangent residual and tangent shock acceleration are evaluated as
+\begin{equation}
+  \bm{\phi}(\bm{Q}')=
+  \begin{bmatrix}
+  \bm{R}'\\ V'\\ a_s'
+  \end{bmatrix}
+  =
+  \bm{\mathcal{L}}\bm{Q}' .
+  \label{eq:lns_phi}
+\end{equation}
+The block form in Eq. \eqref{eq:lns_operator} is used only to define the mathematical coupling. The production code evaluates the Jacobian action through tangent routines rather than by assembling a dense global matrix.
+
+
+
+\subsection{\rev{Discrete tangent consistency criteria}}
+\rev{Define} \rev{the} \rev{complete} \rev{state} \rev{$\bm Q=(\bm U,H,V)^T$} \rev{and} \rev{right-hand} \rev{side} \rev{$\mathcal F(\bm Q)=(\bm R,V,a_s)^T$}\rev{.} \rev{Let} \rev{$\mathcal F_{\rm NS}$} \rev{be} \rev{the} \rev{production} \rev{nonlinear} \rev{implementation}\rev{,} \rev{$\mathcal F_{\rm AD}$} \rev{the} \rev{primal} \rev{supplied} \rev{to} \rev{differentiation}\rev{,} \rev{and} \rev{$\mathcal L_{\rm AD}$} \rev{its} \rev{tangent} \rev{action}\rev{.} \rev{A} \rev{consistency} \rev{assessment} \rev{must} \rev{distinguish} \rev{agreement} \rev{between} \rev{the} \rev{two} \rev{primal} \rev{implementations} \rev{from} \rev{correctness} \rev{of} \rev{the} \rev{generated} \rev{derivative}\rev{.}
+
+\rev{For} \rev{a} \rev{physically} \rev{admissible} \rev{base} \rev{state} \rev{$\bm Q_0$} \rev{and} \rev{a} \rev{perturbation} \rev{direction} \rev{$\bm d$} \rev{satisfying} \rev{the} \rev{boundary} \rev{constraints}\rev{,} \rev{define}
+\begin{revision}
+\begin{equation}
+\begin{aligned}
+E_0&=\|\mathcal F_{\rm NS}(\bm Q_0)-\mathcal F_{\rm AD}(\bm Q_0)\|,\\
+E_{\rm AD}(a)&=\|\mathcal F_{\rm AD}(\bm Q_0+a\bm d)-\mathcal F_{\rm AD}(\bm Q_0)-a\mathcal L_{\rm AD}\bm d\|,\\
+E_{\rm NS}(a)&=\|\mathcal F_{\rm NS}(\bm Q_0+a\bm d)-\mathcal F_{\rm NS}(\bm Q_0)-a\mathcal L_{\rm AD}\bm d\|.
+\end{aligned}
+\label{eq:taylor-criteria}
+\end{equation}
+\end{revision}
+\rev{For} \rev{a} \rev{smooth} \rev{correct} \rev{tangent}\rev{,} \rev{$E_{\rm AD}(a)=O(a^2)$} \rev{before} \rev{round-off} \rev{dominates}\rev{.} \rev{The} \rev{same} \rev{behavior} \rev{of} \rev{$E_{\rm NS}$} \rev{additionally} \rev{tests} \rev{consistency} \rev{with} \rev{the} \rev{production} \rev{residual}\rev{.} \rev{$E_0$} \rev{is} \rev{reported} \rev{separately} \rev{and} \rev{must} \rev{not} \rev{be} \rev{subtracted} \rev{silently} \rev{to} \rev{conceal} \rev{different} \rev{base-state} \rev{residuals}\rev{.} \rev{Component} \rev{scales} \rev{are} \rev{fixed} \rev{independently} \rev{of} \rev{$a$}\rev{,} \rev{and} \rev{errors} \rev{are} \rev{reported} \rev{separately} \rev{for} \rev{the} \rev{interior}\rev{,} \rev{wall}\rev{,} \rev{outlet}\rev{,} \rev{polar} \rev{overlap}\rev{,} \rev{and} \rev{shock} \rev{acceleration}\rev{.} \rev{Directions} \rev{perturbing} \rev{$\bm U$}\rev{,} \rev{$H$}\rev{,} \rev{and} \rev{$V$} \rev{separately} \rev{and} \rev{jointly} \rev{distinguish} \rev{the} \rev{sources} \rev{of} \rev{disagreement}\rev{.} \rev{In} \rev{the} \rev{repaired} \rev{path}\rev{,} \rev{the} \rev{production} \rev{entry} \rev{calls} \rev{the} \rev{shared} \rev{primal}\rev{,} \rev{so} \rev{the} \rev{first} \rev{two} \rev{implementations} \rev{are} \rev{no} \rev{longer} \rev{independent}\rev{.} \rev{A} \rev{separate} \rev{global-array} \rev{reference} \rev{$\mathcal F_{\rm ref}$} \rev{provides} \rev{the} \rev{additional} \rev{base-state} \rev{check} \rev{$E_{\rm ref}=\|\mathcal F_{\rm ref}(\bm Q_0)-\mathcal F_{\rm AD}(\bm Q_0)\|$}\rev{.} \rev{Section}\rev{~}\rev{\ref{sec:operator-verification}} \rev{reports} \rev{this} \rev{reference} \rev{discrepancy} \rev{separately} \rev{from} \rev{the} \rev{production-entry} \rev{check} \rev{and} \rev{the} \rev{shared-primal} \rev{Taylor} \rev{remainders}\rev{.}
+
+\rev{For} \rev{matched} \rev{nonlinear} \rev{and} \rev{LNS} \rev{initial}\rev{/}\rev{boundary} \rev{data} \rev{at} \rev{forcing} \rev{amplitude} \rev{$\epsilon$}\rev{,} \rev{the} \rev{finite-time} \rev{instantaneous} \rev{difference} \rev{satisfies} \rev{$\bm Q_{\rm NS}-\bm Q_0-\bm Q'_{\rm LNS}=O(\epsilon^2)$} \rev{when} \rev{the} \rev{tangent} \rev{is} \rev{consistent} \rev{and} \rev{discretization} \rev{and} \rev{iterative} \rev{errors} \rev{are} \rev{smaller}\rev{.} \rev{Hence} \rev{an} \rev{input-amplitude-normalized} \rev{absolute} \rev{difference} \rev{is} \rev{expected} \rev{to} \rev{be} \rev{$O(\epsilon)$}\rev{.} \rev{A} \rev{first-harmonic-only} \rev{difference} \rev{can} \rev{have} \rev{a} \rev{different} \rev{leading} \rev{order} \rev{when} \rev{quadratic} \rev{terms} \rev{contribute} \rev{only} \rev{to} \rev{the} \rev{mean} \rev{and} \rev{second} \rev{harmonic}\rev{.} \rev{At} \rev{least} \rev{three} \rev{amplitudes}\rev{,} \rev{matched} \rev{time} \rev{windows}\rev{,} \rev{and} \rev{separate} \rev{time-step} \rev{refinement} \rev{are} \rev{needed} \rev{to} \rev{identify} \rev{the} \rev{relevant} \rev{scaling} \rev{rather} \rev{than} \rev{inferring} \rev{it} \rev{from} \rev{one} \rev{response} \rev{plot}\rev{.}
+
+
+\section{\rev{Discrete Conservative Metrics and Grid Motion}}
+\label{app:gcl-metrics}
+\rev{Let} \rev{$D_\xi,D_\eta,D_\zeta$} \rev{be} \rev{the} \rev{tensor-product} \rev{central} \rev{differences}\rev{,} \rev{including} \rev{their} \rev{endpoint} \rev{closures} \rev{and} \rev{overlap} \rev{continuation}\rev{.} \rev{Write} \rev{$\nabla_h=(D_\xi,D_\eta,D_\zeta)^T$} \rev{and} \rev{let} \rev{$\bm w=\bm x_\tau$} \rev{denote} \rev{the} \rev{physical} \rev{grid} \rev{velocity}\rev{.} \rev{Conservative} \rev{metric} \rev{constructions} \rev{address} \rev{the} \rev{compatibility} \rev{of} \rev{transformed} \rev{spatial} \rev{and} \rev{temporal} \rev{derivatives} \rev{\citep{Abe14}}\rev{.} \rev{The} \rev{present} \rev{implementation} \rev{uses} \rev{the} \rev{following} \rev{nonsymmetric} \rev{potential} \rev{form}\rev{:}
+\begin{revision}
+\begin{equation}
+\begin{aligned}
+ \bm A_x&=\nabla_h\times(y\nabla_h z),&
+ \bm A_y&=-\nabla_h\times(x\nabla_h z),\\
+ \bm A_z&=\nabla_h\times(x\nabla_h y),&
+ \mathcal V&=\nabla_h\cdot(x\bm A_x),\qquad J=\mathcal V^{-1}.
+\end{aligned}
+\label{eq:gcl-spatial}
+\end{equation}
+\end{revision}
+\rev{The} \rev{three} \rev{entries} \rev{of} \rev{$\bm A_x$} \rev{are} \rev{$(\xi_x,\eta_x,\zeta_x)/J$}\rev{;} \rev{$\bm A_y$} \rev{and} \rev{$\bm A_z$} \rev{are} \rev{defined} \rev{analogously}\rev{.} \rev{Here} \rev{$\mathcal V$} \rev{is} \rev{the} \rev{discrete} \rev{mapping} \rev{volume}\rev{,} \rev{distinct} \rev{from} \rev{the} \rev{shock} \rev{velocity} \rev{$V$}\rev{.} \rev{Its} \rev{time} \rev{derivative} \rev{and} \rev{the} \rev{temporal} \rev{cofactor} \rev{vector} \rev{are} \rev{constructed} \rev{together}\rev{:}
+\begin{revision}
+\begin{equation}
+\begin{aligned}
+ \dot{\bm A}_x&=\nabla_h\times(w_y\nabla_h z+y\nabla_h w_z),\\
+ \dot{\mathcal V}&=\nabla_h\cdot(w_x\bm A_x+x\dot{\bm A}_x),\\
+ \bm T&=w_y\nabla_h z+y\nabla_h w_z-\nabla_h(yw_z),\\
+ \bm B&=-w_x\bm A_x-x\dot{\bm A}_x+\nabla_h\times(x\bm T).
+\end{aligned}
+\label{eq:gcl-temporal}
+\end{equation}
+\end{revision}
+\rev{The} \rev{entries} \rev{of} \rev{$\bm B$} \rev{are} \rev{$(\xi_t,\eta_t,\zeta_t)/J$}\rev{.} \rev{Commuting} \rev{mixed} \rev{tensor} \rev{derivatives} \rev{give}
+\begin{revision}
+\begin{equation}
+ \nabla_h\cdot\bm A_j=0\quad(j=x,y,z),\qquad
+ \dot{\mathcal V}+\nabla_h\cdot\bm B=0.
+ \label{eq:discrete-gcl}
+\end{equation}
+\end{revision}
+\rev{Thus} \rev{$\dot{\mathcal V}$} \rev{is} \rev{the} \rev{derivative} \rev{of} \rev{the} \rev{implemented} \rev{discrete} \rev{volume}\rev{,} \rev{rather} \rev{than} \rev{a} \rev{separately} \rev{assigned} \rev{cancellation} \rev{term}\rev{.} \rev{In} \rev{the} \rev{continuum} \rev{limit}\rev{,} \rev{$B_\alpha=-\sum_j A_{j,\alpha}w_j$}\rev{.}
+
+\rev{For} \rev{each} \rev{computational} \rev{direction} \rev{$\alpha$}\rev{,} \rev{define}
+\begin{revision}
+\begin{equation}
+ \hat{\bm F}_\alpha=\sum_j A_{j,\alpha}\bm F_j^{\rm inv}+B_\alpha\bm U,
+ \qquad
+ \hat{\bm F}^{\rm vis}_\alpha=\sum_j A_{j,\alpha}\bm F_j^{\rm vis}.
+\end{equation}
+\end{revision}
+\rev{The} \rev{flow} \rev{update} \rev{advances} \rev{the} \rev{physical} \rev{conservative} \rev{state}\rev{:}
+\begin{revision}
+\begin{equation}
+ \bm R=J\left[-\sum_\alpha D^{\rm up}_\alpha\hat{\bm F}_\alpha
+ +\sum_\alpha D_\alpha\hat{\bm F}^{\rm vis}_\alpha
+ -\dot{\mathcal V}\bm U\right].
+ \label{eq:gcl-residual}
+\end{equation}
+\end{revision}
+\rev{Here} \rev{$D^{\rm up}_\alpha$} \rev{denotes} \rev{the} \rev{split-flux} \rev{derivative}\rev{,} \rev{whose} \rev{central} \rev{part} \rev{is} \rev{$D_\alpha$}\rev{.} \rev{For} \rev{a} \rev{uniform} \rev{state}\rev{,} \rev{the} \rev{spatially} \rev{constant} \rev{LF} \rev{coefficient} \rev{removes} \rev{the} \rev{dissipative} \rev{contribution}\rev{,} \rev{and} \rev{Eq}\rev{.}\rev{~}\rev{\eqref{eq:discrete-gcl}} \rev{cancels} \rev{the} \rev{remaining} \rev{geometric} \rev{terms}\rev{.}
+
+\rev{The} \rev{same} \rev{difference} \rev{operators}\rev{,} \rev{MPI} \rev{exchanges}\rev{,} \rev{and} \rev{polar} \rev{parity} \rev{maps} \rev{are} \rev{used} \rev{for} \rev{these} \rev{potentials} \rev{and} \rev{fluxes}\rev{.} \rev{The} \rev{first} \rev{coordinate} \rev{derivatives} \rev{retain} \rev{the} \rev{actual} \rev{coordinate} \rev{ghosts}\rev{,} \rev{including} \rev{translational} \rev{periodicity}\rev{.} \rev{Metric} \rev{ghosts} \rev{at} \rev{physical} \rev{radial} \rev{endpoints} \rev{use} \rev{constant} \rev{extension}\rev{;} \rev{the} \rev{physical-node} \rev{derivative} \rev{rows} \rev{are} \rev{unchanged}\rev{.} \rev{Polar} \rev{continuation} \rev{retains} \rev{the} \rev{signs} \rev{of} \rev{oriented} \rev{cofactors} \rev{and} \rev{the} \rev{inverse} \rev{Jacobian}\rev{.} \rev{Shock} \rev{normals} \rev{and} \rev{their} \rev{time} \rev{derivatives} \rev{are} \rev{evaluated} \rev{from} \rev{the} \rev{same} \rev{cofactors} \rev{and} \rev{$\dot{\bm A}_x,\dot{\bm A}_y,\dot{\bm A}_z$}\rev{.}
+
+\rev{These} \rev{identities} \rev{establish} \rev{a} \rev{semi-discrete} \rev{geometric} \rev{compatibility} \rev{condition}\rev{.} \rev{They} \rev{do} \rev{not} \rev{constitute} \rev{a} \rev{proof} \rev{of} \rev{fully} \rev{discrete} \rev{global} \rev{integral} \rev{conservation} \rev{or} \rev{entropy} \rev{stability} \rev{for} \rev{the} \rev{existing} \rev{endpoint} \rev{closures} \rev{and} \rev{physical-state} \rev{Runge}\rev{-}\rev{-}\rev{Kutta} \rev{update}\rev{.} \rev{The} \rev{present} \rev{potential} \rev{is} \rev{nonsymmetric}\rev{;} \rev{it} \rev{is} \rev{not} \rev{the} \rev{full} \rev{symmetric} \rev{space}\rev{-}\rev{-}\rev{time} \rev{construction} \rev{studied} \rev{by} \rev{\citet{Abe14}}\rev{.}
+
+
+\begin{thebibliography}{00}
+\bibitem[Reed et al.(1996)]{Reed96}
+H.L. Reed, W.S. Saric, D. Arnal,
+Linear stability theory applied to boundary layers,
+Annual Review of Fluid Mechanics 28 (1996) 389--428.
+\url{https://doi.org/10.1146/annurev.fl.28.010196.002133}.
+
+\bibitem[Lele(1992)]{Lele92}
+S.K. Lele,
+Compact finite difference schemes with spectral-like resolution,
+Journal of Computational Physics 103 (1992) 16--42.
+\url{https://doi.org/10.1016/0021-9991(92)90324-R}.
+
+\bibitem[Zingg et al.(1996)]{Zingg95}
+D.W. Zingg, H. Lomax, H. Jurgens,
+High-accuracy finite-difference schemes for linear wave propagation,
+SIAM Journal on Scientific Computing 17 (1996) 328--346.
+\url{https://doi.org/10.1137/S1064827594267173}.
+
+\bibitem[Harten et al.(1987)]{Harten87}
+A. Harten, B. Engquist, S. Osher, S.R. Chakravarthy,
+Uniformly high order accurate essentially non-oscillatory schemes, III,
+Journal of Computational Physics 71 (1987) 231--303.
+\url{https://doi.org/10.1016/0021-9991(87)90031-3}.
+
+\bibitem[Zhong(1998)]{Zhong98}
+X. Zhong,
+High-order finite-difference schemes for numerical simulation of hypersonic boundary-layer transition,
+Journal of Computational Physics 144 (1998) 662--709.
+\url{https://doi.org/10.1006/jcph.1998.6010}.
+
+\bibitem[Kovasznay(1953)]{Kovasznay53}
+L.S.G. Kovasznay,
+Turbulence in supersonic flow,
+Journal of the Aeronautical Sciences 20 (1953) 657--674.
+\url{https://doi.org/10.2514/8.2793}.
+
+\bibitem[McKenzie and Westphal(1968)]{McKenzieWestphal68}
+J.F. McKenzie, K.O. Westphal,
+Interaction of linear waves with oblique shock waves,
+Physics of Fluids 11 (1968) 2350--2362.
+\url{https://doi.org/10.1063/1.1691825}.
+
+\bibitem[Moretti and Abbett(1966)]{Moretti66}
+G. Moretti, M. Abbett,
+A time-dependent computational method for blunt body flows,
+AIAA Journal 4 (1966) 2136--2141.
+\url{https://doi.org/10.2514/3.3867}.
+
+\bibitem[Prakash et al.(2011)]{Prakash11}
+A. Prakash, N. Parsons, X. Wang, X. Zhong,
+High-order shock-fitting methods for direct numerical simulation of hypersonic flow with chemical and thermal nonequilibrium,
+Journal of Computational Physics 230 (2011) 8474--8507.
+\url{https://doi.org/10.1016/j.jcp.2011.08.001}.
+
+\bibitem[Chen and Fu(2020)]{Chen20}
+X. Chen, S. Fu,
+Convergence acceleration for high-order shock-fitting methods in hypersonic flow applications with efficient implicit time-stepping schemes,
+Computers \& Fluids 210 (2020) 104668.
+\url{https://doi.org/10.1016/j.compfluid.2020.104668}.
+
+\bibitem[Zhao and Dong(2025)]{Zhao25}
+L. Zhao, M. Dong,
+Excitation of non-modal perturbations in hypersonic boundary layers by free stream forcing: shock-fitting harmonic linearised Navier--Stokes approach,
+Journal of Fluid Mechanics 1013 (2025) A44.
+\url{https://doi.org/10.1017/jfm.2025.10231}.
+
+\bibitem[Antón-Álvarez and Lozano-Durán(2026)]{AntonAlvarez26}
+A. Antón-Álvarez, A. Lozano-Durán,
+HYMOR: An open-source package for modal, non-modal, and receptivity analysis in high-enthalpy hypersonic vehicles,
+Computer Physics Communications 328 (2026) 110340.
+\url{https://doi.org/10.1016/j.cpc.2026.110340}.
+
+\bibitem[Poinsot and Lele(1992)]{poinsot92}
+T.J. Poinsot, S.K. Lele,
+Boundary conditions for direct simulations of compressible viscous flows,
+Journal of Computational Physics 101 (1992) 104--129.
+\url{https://doi.org/10.1016/0021-9991(92)90046-2}.
+
+\bibitem[Kim and Lee(2000)]{kim2000generalized}
+J.W. Kim, D.J. Lee,
+Generalized characteristic boundary conditions for computational aeroacoustics,
+AIAA Journal 38 (2000) 2040--2049.
+\url{https://doi.org/10.2514/2.891}.
+
+\bibitem[Zhong(2001)]{Zhong01}
+X. Zhong,
+Leading-edge receptivity to free-stream disturbance waves for hypersonic flow over a parabola,
+Journal of Fluid Mechanics 441 (2001) 315--367.
+\url{https://doi.org/10.1017/S0022112001004918}.
+
+\bibitem[Li et al.(2008)]{Li08}
+X. Li, D. Fu, Y. Ma,
+Direct numerical simulation of hypersonic boundary layer transition over a blunt cone,
+AIAA Journal 46 (2008) 2899--2913.
+\url{https://doi.org/10.2514/1.37305}.
+
+\bibitem[Juliano et al.(2015)]{JulianoBorg15}
+T.J. Juliano, M.P. Borg, S.P. Schneider,
+Quiet tunnel measurements of HIFiRE-5 boundary-layer transition,
+AIAA Journal 53 (2015) 832--846.
+\url{https://doi.org/10.2514/1.J053189}.
+
+\bibitem[Zhong and Dong(1999)]{Zhong13}
+X. Zhong, H. Dong,
+Hypersonic boundary-layer receptivity to freestream disturbances over an elliptic cross-section cone,
+in: 37th Aerospace Sciences Meeting and Exhibit, Reno, NV, 1999,
+AIAA Paper 1999-0409.
+\url{https://doi.org/10.2514/6.1999-409}.
+
+\bibitem[Zhang(2016)]{Zhang16}
+S.L. Zhang,
+The instability and wave propagation in the hypersonic 2:1 elliptic cone boundary layer,
+Ph.D. thesis, Tianjin University, Tianjin, China, 2016 (in Chinese).
+\bibitem[Abe et al.(2014)]{Abe14}
+\rev{Y}\rev{.} \rev{Abe}\rev{,} \rev{T}\rev{.} \rev{Nonomura}\rev{,} \rev{N}\rev{.} \rev{Iizuka}\rev{,} \rev{K}\rev{.} \rev{Fujii}\rev{,}
+\rev{Geometric} \rev{interpretations} \rev{and} \rev{spatial} \rev{symmetry} \rev{property} \rev{of} \rev{metrics} \rev{in} \rev{the} \rev{conservative} \rev{form} \rev{for} \rev{high-order} \rev{finite-difference} \rev{schemes} \rev{on} \rev{moving} \rev{and} \rev{deforming} \rev{grids}\rev{,}
+\rev{Journal} \rev{of} \rev{Computational} \rev{Physics} \rev{260} \rev{(}\rev{2014}\rev{)} \rev{163}\rev{-}\rev{-}\rev{203}\rev{.}
+\rev{\href{https://doi.org/10.1016/j.jcp.2013.12.019}{doi:10.1016/j.jcp.2013.12.019}}\rev{.}
+
+\bibitem[Zhu and Hu(2019)]{ZhuHu19}
+\rev{Y}\rev{.} \rev{Zhu}\rev{,} \rev{X}\rev{.} \rev{Hu}\rev{,}
+\rev{Free-stream} \rev{preserving} \rev{linear-upwind} \rev{and} \rev{WENO} \rev{schemes} \rev{on} \rev{curvilinear} \rev{grids}\rev{,}
+\rev{Journal} \rev{of} \rev{Computational} \rev{Physics} \rev{399} \rev{(}\rev{2019}\rev{)} \rev{108907}\rev{.}
+\rev{\href{https://doi.org/10.1016/j.jcp.2019.108907}{doi:10.1016/j.jcp.2019.108907}}\rev{.}
+
+\bibitem[Kopriva(1994)]{Kopriva94}
+\rev{D}\rev{.} \rev{A}\rev{.} \rev{Kopriva}\rev{,}
+\rev{Spectral} \rev{Solution} \rev{of} \rev{the} \rev{Viscous} \rev{Blunt} \rev{Body} \rev{Problem}\rev{.} \rev{II}\rev{:} \rev{Multidomain} \rev{Approximation}\rev{,}
+\rev{ICASE} \rev{Report} \rev{94-73}\rev{,} \rev{NASA} \rev{Contractor} \rev{Report} \rev{194971} \rev{(}\rev{1994}\rev{)}\rev{.}
+\rev{\url{https://ntrs.nasa.gov/citations/19950010852}}\rev{.}
+
+\bibitem[Tewfik and Giedt(1960)]{Tewfik60}
+\rev{O}\rev{.} \rev{K}\rev{.} \rev{Tewfik}\rev{,} \rev{W}\rev{.} \rev{H}\rev{.} \rev{Giedt}\rev{,}
+\rev{Heat} \rev{transfer}\rev{,} \rev{recovery} \rev{factor}\rev{,} \rev{and} \rev{pressure} \rev{distributions} \rev{around} \rev{a} \rev{circular} \rev{cylinder}\rev{,} \rev{normal} \rev{to} \rev{a} \rev{supersonic} \rev{rarefied-air} \rev{stream}\rev{,}
+\rev{Journal} \rev{of} \rev{the} \rev{Aerospace} \rev{Sciences} \rev{27} \rev{(}\rev{10}\rev{)} \rev{(}\rev{1960}\rev{)} \rev{721}\rev{-}\rev{-}\rev{729}\rev{.}
+\rev{\url{https://doi.org/10.2514/8.8737}}\rev{.}
+
+\end{thebibliography}
+
+\end{document}
+
+
+
+
+
+
+
+
+
+
